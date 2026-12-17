@@ -6623,6 +6623,80 @@
       ]
     },
     {
+      "id": "salivary-cortisol-late-night",
+      "code": "SALIVARY_CORTISOL_LATE_NIGHT",
+      "name": {
+        "en": "Salivary cortisol (late night)",
+        "fr": "Cortisol salivaire (fin de soirée)"
+      },
+      "abbreviation": "LNSC",
+      "category": "adrenal-growth",
+      "unit": "µg/dL",
+      "loinc": "58642-0",
+      "description": "Free cortisol in saliva collected between 11 p.m. and midnight, at the low point of the cortisol rhythm; the first-line screen for Cushing syndrome.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 0.1
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS)",
+            "urls": [
+              "https://ltd.aruplab.com/Tests/Pub/3016866"
+            ],
+            "quote": "11 p.m. to midnight: <0.1 ug/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Collected between 11 p.m. and midnight with a Salivette device. Values at or above the limit call for a repeat test; not a diagnosis on their own.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "salivary-cortisol-morning",
+      "code": "SALIVARY_CORTISOL_AM",
+      "name": {
+        "en": "Salivary cortisol (morning)",
+        "fr": "Cortisol salivaire (matin)"
+      },
+      "abbreviation": "Saliva cortisol AM",
+      "category": "adrenal-growth",
+      "unit": "µg/dL",
+      "loinc": "58674-3",
+      "description": "Free cortisol in saliva collected between 7 and 9 a.m.; reflects the morning peak of the cortisol rhythm.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.1,
+            "max": 0.75
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS)",
+            "urls": [
+              "https://ltd.aruplab.com/Tests/Pub/3016866"
+            ],
+            "quote": "7 a.m. to 9 a.m.: 0.1-0.75 ug/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Collected between 7 and 9 a.m. with a Salivette device. Saliva values are about ten times lower than serum: do not compare with serum cortisol.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "vitamin-d",
       "code": "VITAMIN_D",
       "name": {
@@ -7156,22 +7230,23 @@
             "max": null
           },
           "optimal": {
-            "min": 8.6,
+            "min": 9.2,
             "max": 9.9
           },
           "basis": "functional",
           "source": {
-            "citation": "Rupa Health, Optimal Ranges (Access Medical Labs column)",
+            "citation": "Hou et al. 2023, Front Nutr (NHANES 1999-2018, 51,042 adults; L-shaped serum calcium mortality; lower bound) / Rupa Health, Optimal Ranges, Access Medical Labs column (upper bound)",
             "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36687714/",
               "https://www.rupahealth.com/optimal-ranges"
             ],
-            "quote": "Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90",
+            "quote": "Compared with participants in the first quartile (Q1) of serum calcium level [≤2.299 mmol/L], the risk of all-cause mortality was lower for participants in the second quartile (Q2) [2.300-2.349 mmol/L] / Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90",
             "accessed": "2026-12-17"
           },
-          "note": "Total calcium. Labcorp and Boston Heart columns give only the upper bound (> 9.90 mg/dL).",
+          "note": "Total serum calcium. Lower bound: all-cause mortality is higher in the bottom quartile (≤2.299 mmol/L); 2.300 mmol/L = 9.2 mg/dL at 0.25 mmol/L per mg/dL. Mortality did not change further above the median (2.350 mmol/L, 9.4 mg/dL). No outcome source supports a higher upper bound.",
           "ancestry": "all",
           "optimal_si": {
-            "min": 2.15,
+            "min": 2.3,
             "max": 2.48
           }
         }
@@ -7625,19 +7700,20 @@
             "max": null
           },
           "optimal": {
-            "min": 13,
+            "min": 11.8,
             "max": 15
           },
-          "basis": "longevity",
+          "basis": "functional",
           "source": {
-            "citation": "Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality)",
+            "citation": "Hurst et al. 2010, Am J Clin Nutr (RCT, plasma selenium at which selenoprotein P was optimised; lower bound) / Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality; upper bound)",
             "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/20181815/",
               "https://pubmed.ncbi.nlm.nih.gov/18299496/"
             ],
-            "quote": "However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL).",
+            "quote": "steady state concentrations of 118.3 +/- 13.1, 152.0 +/- 24.3, and 177.4 +/- 26.3 ng/mL in those who consumed 50, 100, or 200 microg Se-yeast/d, respectively / However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL).",
             "accessed": "2026-12-17"
           },
-          "note": "130–150 ng/mL = 13–15 µg/dL.",
+          "note": "Lower bound: plasma selenium reached with the 50 µg/d dose, the dose the trial found necessary to optimise selenoprotein P (118.3 ng/mL = 11.8 µg/dL). Upper bound: mortality rises above 150 ng/mL (15 µg/dL).",
           "ancestry": "all"
         }
       ]
