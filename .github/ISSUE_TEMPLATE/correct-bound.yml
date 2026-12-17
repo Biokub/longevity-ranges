@@ -1,0 +1,62 @@
+name: Correct a bound or quoted value
+description: Report a bound, formula, unit, or quote that does not match its cited source.
+title: "fix: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when an existing value, quote, or conversion is wrong. A correction without a source will be asked for one.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry ID or name
+      description: The biomarker/calculation id (for example `ldl-cholesterol`) or its name/abbreviation.
+      placeholder: "ldl-cholesterol / LDL-C"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current value
+      description: What the file currently says (bound, unit, formula, quote, or LOINC).
+      placeholder: "optimal: ≤ 70 mg/dL (ranges[0])"
+    validations:
+      required: true
+  - type: textarea
+    id: corrected
+    attributes:
+      label: Corrected value
+      description: What it should be, including unit conversions if the source uses a different unit.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Source URL supporting the correction
+      description: Direct link to the page or PDF. If the current source is wrong, link the source that shows the right value.
+      placeholder: "https://…"
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Verbatim quote
+      description: Exact words from the source that state the corrected value or formula.
+    validations:
+      required: true
+  - type: input
+    id: accessed
+    attributes:
+      label: Date accessed
+      description: YYYY-MM-DD, the day you checked the source.
+      placeholder: "2026-12-17"
+    validations:
+      required: true
+  - type: textarea
+    id: conversion
+    attributes:
+      label: Unit conversion (if any)
+      description: Show the conversion factor or formula and where it comes from, if the source unit differs from the dataset unit.
+    validations:
+      required: false

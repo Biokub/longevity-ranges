@@ -1,0 +1,88 @@
+name: Add a biomarker or longevity metric
+description: Propose a new blood biomarker, non-blood metric, or derived calculation with sourced ranges.
+title: "add: "
+labels: ["new-entry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New entries need at least one sourced range: citation, direct URL, verbatim quote, and accessed date. If you can, open a pull request with the YAML file; this form is fine for proposing one first.
+  - type: input
+    id: name
+    attributes:
+      label: Entry name and abbreviation
+      description: English name, French name if you have one, and abbreviation.
+      placeholder: "Fasting insulin / Insuline à jeun (FI)"
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: Proposed ID and category
+      description: Kebab-case id and a category from `data/categories.yaml` (or propose a new category).
+      placeholder: "fasting-insulin (metabolic)"
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: Entry type
+      description: blood biomarker, non-blood longevity metric, or derived calculation
+      placeholder: "blood biomarker"
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed optimal range(s)
+      description: Bounds, unit, sex, age band, ancestry, and basis (`longevity`, `functional`, or `lab-reference`). Include formula and inputs for a calculation.
+      placeholder: "Optimal: 2–6 µIU/mL, all adults, longevity"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Source URL
+      description: Direct link to the page or PDF that states the number(s).
+      placeholder: "https://…"
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Verbatim quote
+      description: Exact words from the source that state the number(s) or formula.
+    validations:
+      required: true
+  - type: input
+    id: citation
+    attributes:
+      label: Citation
+      description: Author/year/journal or organisation and document title.
+      placeholder: "Author et al. 2025, Journal (finding)"
+    validations:
+      required: true
+  - type: input
+    id: accessed
+    attributes:
+      label: Date accessed
+      description: YYYY-MM-DD, the day you checked the source.
+      placeholder: "2026-12-17"
+    validations:
+      required: true
+  - type: input
+    id: loinc
+    attributes:
+      label: LOINC code (optional)
+      description: Code matching the specimen and unit, or leave blank if none exists.
+      placeholder: "1884-6"
+    validations:
+      required: false
+  - type: input
+    id: si
+    attributes:
+      label: SI conversion (optional)
+      description: SI unit and conversion factor or formula, with a source.
+      placeholder: "mmol/L, factor 0.0259"
+    validations:
+      required: false
