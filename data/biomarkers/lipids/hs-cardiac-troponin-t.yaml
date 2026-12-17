@@ -7,25 +7,14 @@ unit: "ng/L"
 loinc: "67151-1"
 description: "Cardiac troponin T measured with a high-sensitivity assay; elevation indicates myocardial injury."
 ranges:
-  - sex: female
+  - sex: all
     age: { min: null, max: null }
-    optimal: { min: null, max: 14 }
-    basis: lab-reference
+    optimal: { min: null, max: 6 }
+    basis: longevity
     source:
-      citation: "Vanderbilt University Medical Center, High Sensitivity Troponin Fact Sheet and Suspected ACS Evaluation Pathway (2024)"
+      citation: "Hicks et al. 2023, Arterioscler Thromb Vasc Biol (NHANES; elevated cardiac biomarkers and mortality)"
       urls:
-        - https://www.testmenu.com/vanderbiltmedicallabs/TestDirectory/SiteFile?fileName=sidebar%5CHighSensTroponinFactSheetSuspectedACSEvalPath.pdf
-      quote: "Sex-specific upper limits of normal (99th percentile) ° 14 ng/L for adults assigned female at birth ° 22 ng/L for adults assigned male at birth"
+        - https://pubmed.ncbi.nlm.nih.gov/37317848/
+      quote: "The prevalence of elevated NT-proBNP (≥125 ng/L), hs-troponin T (≥6 ng/L), and hs-troponin I (≥6 ng/L for men and ≥4 ng/L for women) was 54.0±3.4%, 73.9±3.5%, and 32.3±3.7%, respectively, among adults with PAD and 32.9±1.9%, 72.8±2.0%, and 22.7±1.9%, respectively, among adults with PN. / After a maximum follow-up of 21 years, elevated NT-proBNP, hs-troponin T, and hs-troponin I were each associated with all-cause and cardiovascular mortality, with higher risks of death observed among adults with elevated cardiac biomarkers plus PAD or PN compared with elevated biomarkers alone."
       accessed: "2026-12-17"
-    note: "99th-percentile upper reference limit for the Roche hs-cTnT assay; values above indicate myocardial injury. This is not a longevity target."
-  - sex: male
-    age: { min: null, max: null }
-    optimal: { min: null, max: 22 }
-    basis: lab-reference
-    source:
-      citation: "Vanderbilt University Medical Center, High Sensitivity Troponin Fact Sheet and Suspected ACS Evaluation Pathway (2024)"
-      urls:
-        - https://www.testmenu.com/vanderbiltmedicallabs/TestDirectory/SiteFile?fileName=sidebar%5CHighSensTroponinFactSheetSuspectedACSEvalPath.pdf
-      quote: "Sex-specific upper limits of normal (99th percentile) ° 14 ng/L for adults assigned female at birth ° 22 ng/L for adults assigned male at birth"
-      accessed: "2026-12-17"
-    note: "99th-percentile upper reference limit for the Roche hs-cTnT assay; values above indicate myocardial injury. This is not a longevity target."
+    note: "In US adults ≥40 without prevalent cardiovascular disease, ≥6 ng/L was the elevated category associated with all-cause and cardiovascular mortality. The assay's sex-specific 99th-percentile upper reference limits (14 ng/L women, 22 ng/L men) define myocardial injury and are higher."
