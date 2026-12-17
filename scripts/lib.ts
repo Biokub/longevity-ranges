@@ -812,10 +812,9 @@ export function readmeBlocks(
   const tableFor = (c: Category, label: "Biomarker" | "Metric") => {
     const rows = inCat(c).flatMap((b) =>
       b.ranges.map((r, i) => {
-        const loinc = b.loinc ? `<br><sub>[${b.loinc}](https://loinc.org/${b.loinc}/)</sub>` : "";
         const name =
           i === 0
-            ? `[**${md(b.abbreviation)}**](https://github.com/${REPO}/blob/main/data/biomarkers/${b.category}/${b.id}.yaml)<br><sub>${md(b.name.en)}</sub>${loinc}`
+            ? `[**${md(b.abbreviation)}**](https://github.com/${REPO}/blob/main/data/biomarkers/${b.category}/${b.id}.yaml)<br><sub>${md(b.name.en)}</sub>`
             : "";
         const unit = `${md(b.unit)}${b.si ? `<br><sub>SI: ${md(b.si.unit)}</sub>` : ""}`;
         return `| ${name} | **${formatOptimal(r.optimal)}** | ${unit} | ${formatAppliesTo(r, popMap)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
@@ -850,10 +849,9 @@ export function readmeBlocks(
         "| :-- | :-- | :-: | :-- | :-- | :-- | :-: |",
         ...calculations.flatMap((c) =>
           c.ranges.map((r, i) => {
-            const loinc = c.loinc ? `<br><sub>[${c.loinc}](https://loinc.org/${c.loinc}/)</sub>` : "";
             const name =
               i === 0
-                ? `[**${md(c.abbreviation)}**](https://github.com/${REPO}/blob/main/data/calculations/${c.category}/${c.id}.yaml)<br><sub>${md(c.name.en)}</sub>${loinc}`
+                ? `[**${md(c.abbreviation)}**](https://github.com/${REPO}/blob/main/data/calculations/${c.category}/${c.id}.yaml)<br><sub>${md(c.name.en)}</sub>`
                 : "";
             const inputs = c.inputs.map((x) => `${x.as} ← \`${x.ref}\` (${x.unit})`).join(", ");
             const formula =
