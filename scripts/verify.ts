@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { calculationFunctionName, evaluateFormula, type Calculation } from "./lib.ts";
+import { toCalcScript } from "./explorer.ts";
 
 interface CalculationCase {
   id: string;
@@ -141,6 +142,19 @@ export async function verifyCalculations(calculations: Calculation[], generatedJ
     assertClose(actual, testCase.expected, `${calculation.id} generated function`);
     const sourceValue = evaluateFormula(calculation.formula, formulaEnv(testCase.inputs));
     assertClose(actual, sourceValue, `${calculation.id} source formula`);
+  }
+
+  // The explorer inlines the same functions as a classic script keyed by calculation id.
+  const explorerScript = toCalcScript(
+    generatedJs,
+    Object.fromEntries(calculations.map((c) => [c.id, calculationFunctionName(c.id)])),
+  );
+  const sandbox: { LONGEVITY_RANGES_CALCULATIONS?: Record<string, (inputs: Record<string, number | string>) => number> } = {};
+  new Function("window", explorerScript)(sandbox);
+  for (const calculation of calculations) {
+    const fn = sandbox.LONGEVITY_RANGES_CALCULATIONS?.[calculation.id];
+    assert.equal(typeof fn, "function", `explorer script is missing ${calculation.id}`);
+    assertClose(fn!(caseById.get(calculation.id)!.inputs), caseById.get(calculation.id)!.expected, `${calculation.id} explorer function`);
   }
 
   const egfrCrCys = module[calculationFunctionName("egfr-creatinine-cystatin-c")] as (

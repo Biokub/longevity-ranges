@@ -614,7 +614,7 @@ Each biomarker looks like this:
 
 - full-text search and filters over biomarker, metric and calculation entries (name in English and French, abbreviation, id, code, LOINC, category, kind and basis);
 - sex, age and ancestry profile controls that highlight the matching sex/age/ancestry range and show every optimal range with its basis, applies-to, source citation, verbatim quote, links and accessed date;
-- a private lab panel that stores measured values in the browser's `localStorage`, compares each value with the matching optimal range (below, within or above), shows the distance to the optimal bounds, groups entries by status priority or category, and produces a printable report with the target and source quote for each value. Share links encode the panel in the URL fragment so no data leaves the browser.
+- a private lab panel that stores measured values in the browser's `localStorage`, compares each value with the matching optimal range (below, within or above), shows the distance to the optimal bounds, groups entries by status priority or category, and produces a printable report with the target and source quote for each value. Derived calculations are computed from the values already in the panel and the profile's age and sex, using the same generated functions as `dist/calculations.js`; a value typed by hand overrides the computed one. Share links encode the panel in the URL fragment so no data leaves the browser.
 
 Because the dataset has no population standard deviation or risk model, the panel reports range distances only; it does not compute z-scores or modeled hazard ratios.
 

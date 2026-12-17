@@ -918,7 +918,11 @@ export function render() {
       [FHIR_PATH]: toFhir(biomarkers, populations),
       [CALC_JS_PATH]: calcModule.js,
       [CALC_DTS_PATH]: calcModule.dts,
-      [EXPLORER_PATH]: toExplorer(doc),
+      [EXPLORER_PATH]: toExplorer(
+        doc,
+        calcModule.js,
+        Object.fromEntries(calculations.map((c) => [c.id, calculationFunctionName(c.id)])),
+      ),
       [README_PATH]: applyBlocks(
         readFileSync(README_PATH, "utf8"),
         readmeBlocks(categories, populations, biomarkers, calculations),

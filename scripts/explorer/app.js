@@ -27,6 +27,7 @@
     return a.abbreviation.localeCompare(b.abbreviation, "en", { sensitivity: "base" });
   });
   const entryById = new Map(ENTRIES.map((e) => [e.id, e]));
+  const CALC_FUNCTIONS = window.LONGEVITY_RANGES_CALCULATIONS || {};
 
   function normalizeText(value) {
     return String(value ?? "")
@@ -351,11 +352,85 @@
     return { kind: "evaluated", status, range, distanceText };
   }
 
+  function manualValue(id) {
+    const record = state.entries[id];
+    return record && typeof record.value === "number" && Number.isFinite(record.value) ? record.value : null;
+  }
+
+  // Computes a derived calculation from the values entered in the panel and the profile.
+  // Returns { ok: true, value } or { ok: false, missing: [entry ids], needs: [demographics], error }.
+  function computeCalculation(entry) {
+    const fn = CALC_FUNCTIONS[entry.id];
+    if (entry.kind !== "calculation" || typeof fn !== "function") return { ok: false, missing: [], needs: [] };
+    const inputs = {};
+    const missing = [];
+    for (const input of entry.inputs) {
+      const value = manualValue(input.ref);
+      if (value === null) missing.push(input.ref);
+      else inputs[input.as] = value;
+    }
+    const needs = [];
+    for (const d of entry.demographics || []) {
+      if (d === "age") {
+        if (profileAge() === null) needs.push("age");
+        else inputs.age = profileAge();
+      } else if (d === "sex") {
+        if (!state.profile.sex) needs.push("sex");
+        else inputs.sex = state.profile.sex;
+      }
+    }
+    if (missing.length || needs.length) return { ok: false, missing: [...new Set(missing)], needs };
+    const value = fn(inputs);
+    if (!Number.isFinite(value)) {
+      return { ok: false, missing: [], needs: [], error: "The formula is undefined for these values (for example the log of 0)." };
+    }
+    return { ok: true, value };
+  }
+
+  // The value used for status: a value typed by the user wins over a computed one.
+  function effectiveValue(id) {
+    const manual = manualValue(id);
+    if (manual !== null) return { value: manual, computed: false };
+    const entry = entryById.get(id);
+    if (entry && entry.kind === "calculation") {
+      const result = computeCalculation(entry);
+      if (result.ok) return { value: result.value, computed: true };
+    }
+    return { value: null, computed: false };
+  }
+
   function evalForId(id) {
     const entry = entryById.get(id);
     if (!entry) return { kind: "no-value", reason: "Unknown entry." };
-    const record = state.entries[id];
-    return evaluateValue(entry, record ? record.value : null, profileForResolve());
+    return evaluateValue(entry, effectiveValue(id).value, profileForResolve());
+  }
+
+  function formatComputed(value) {
+    return String(Number(value.toPrecision(4)));
+  }
+
+  function calcStatusHtml(entry) {
+    if (entry.kind !== "calculation") return "";
+    const result = computeCalculation(entry);
+    const manual = manualValue(entry.id);
+    if (result.ok) {
+      const text = manual !== null
+        ? `Computed from your values: <strong>${esc(formatComputed(result.value))} ${esc(entry.unit)}</strong>. The value you typed is used instead.`
+        : `Computed from your values: <strong>${esc(formatComputed(result.value))} ${esc(entry.unit)}</strong>. Type a value to override it.`;
+      return `<p class="calc-status ok">${text}</p>`;
+    }
+    if (result.error) return `<p class="calc-status">${esc(result.error)}</p>`;
+    const parts = [];
+    if (result.missing && result.missing.length) {
+      const names = result.missing.map((ref) => esc(entryById.get(ref)?.abbreviation || ref)).join(", ");
+      parts.push(`values for ${names}`);
+    }
+    if (result.needs && result.needs.length) parts.push(`your ${result.needs.join(" and ")} in the profile`);
+    if (!parts.length) return "";
+    const button = result.missing && result.missing.length
+      ? ` <button class="btn small ghost no-print" type="button" data-add-missing="${esc(entry.id)}">Add missing inputs</button>`
+      : "";
+    return `<p class="calc-status">To compute it from your panel, add ${parts.join(" and ")}.${button}</p>`;
   }
 
   function targetBox(entry, range) {
@@ -374,6 +449,10 @@
   }
 
   function computedHtml(entry, evaluation) {
+    return calcStatusHtml(entry) + evaluationHtml(entry, evaluation);
+  }
+
+  function evaluationHtml(entry, evaluation) {
     if (evaluation.kind === "evaluated") {
       return `<span class="status-badge ${evaluation.status}">${STATUS_LABEL[evaluation.status]}</span>
 <p class="distance">${esc(evaluation.distanceText)}</p>
@@ -586,6 +665,8 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
     const record = state.entries[entry.id];
     const value = record && record.value !== null ? record.value : "";
     const statusKey = evalStatusKey(evaluation);
+    const computedResult = entry.kind === "calculation" ? computeCalculation(entry) : null;
+    const placeholder = computedResult && computedResult.ok ? formatComputed(computedResult.value) : "";
     const cat = categoryById.get(entry.category);
     const loinc = entry.loinc
       ? ` · LOINC <a href="https://loinc.org/${esc(entry.loinc)}/" target="_blank" rel="noopener noreferrer">${esc(entry.loinc)}</a>`
@@ -601,7 +682,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
   <div class="pe-body">
     <div>
       <label class="value-label">Measured
-        <input type="number" step="any" inputmode="decimal" data-value-id="${esc(entry.id)}" value="${esc(value)}">
+        <input type="number" step="any" inputmode="decimal" data-value-id="${esc(entry.id)}" value="${esc(value)}" placeholder="${esc(placeholder)}">
         <span>${esc(entry.unit)}</span>
       </label>
     </div>
@@ -677,7 +758,7 @@ ${group.ids
     renderReport();
   }
 
-  function renderReportItemHtml(entry, value, evaluation) {
+  function renderReportItemHtml(entry, value, evaluation, computed) {
     const cat = categoryById.get(entry.category);
     const loinc = entry.loinc
       ? ` · LOINC <a href="https://loinc.org/${esc(entry.loinc)}/" target="_blank" rel="noopener noreferrer">${esc(entry.loinc)}</a>`
@@ -710,7 +791,7 @@ ${sourceBlock(entry.formula_source, "Formula source")}`
     return `<div class="report-item">
   <h4>${heading}</h4>
   <p class="pe-sub">${meta}</p>
-  <p><strong>Measured:</strong> ${formatNum(value)} ${esc(entry.unit)}</p>
+  <p><strong>${computed ? "Computed" : "Measured"}:</strong> ${computed ? esc(formatComputed(value)) : formatNum(value)} ${esc(entry.unit)}${computed ? " (from the values in this panel)" : ""}</p>
   ${statusBlock}
   ${calc}
 </div>`;
@@ -718,10 +799,7 @@ ${sourceBlock(entry.formula_source, "Formula source")}`
 
   function renderReport() {
     const container = document.getElementById("report");
-    const measuredIds = Object.keys(state.entries).filter((id) => {
-      const record = state.entries[id];
-      return record && typeof record.value === "number" && Number.isFinite(record.value);
-    });
+    const measuredIds = Object.keys(state.entries).filter((id) => effectiveValue(id).value !== null);
     const generated = new Date().toLocaleString(undefined, {
       dateStyle: "medium",
       timeStyle: "short",
@@ -813,7 +891,8 @@ ${sourceBlock(entry.formula_source, "Formula source")}`
 ${group.ids
   .map((id) => {
     const entry = entryById.get(id);
-    return renderReportItemHtml(entry, state.entries[id].value, evaluations.get(id));
+    const effective = effectiveValue(id);
+    return renderReportItemHtml(entry, effective.value, evaluations.get(id), effective.computed);
   })
   .join("\n")}`,
       )
@@ -949,19 +1028,18 @@ ${group.ids
     renderPanel();
   }
 
-  function onValueInput(input) {
-    const id = input.dataset.valueId;
-    if (!state.entries[id]) return;
-    const raw = input.value;
-    let value = raw === "" ? null : Number(raw);
-    if (value !== null && !Number.isFinite(value)) value = null;
-    state.entries[id].value = value;
-    saveState();
+  function refreshRow(id) {
     const entry = entryById.get(id);
-    const evaluation = evaluateValue(entry, value, profileForResolve());
+    if (!entry || !state.entries[id]) return;
+    const evaluation = evalForId(id);
     const computed = document.querySelector(`[data-computed-id="${id}"]`);
     if (computed) computed.innerHTML = computedHtml(entry, evaluation);
-    const row = input.closest(".panel-entry");
+    const input = document.querySelector(`input[data-value-id="${id}"]`);
+    if (input && entry.kind === "calculation") {
+      const result = computeCalculation(entry);
+      input.placeholder = result.ok ? formatComputed(result.value) : "";
+    }
+    const row = document.querySelector(`[data-panel-id="${id}"]`);
     if (row) {
       row.classList.remove(
         "status-below",
@@ -971,6 +1049,21 @@ ${group.ids
         "status-no-value",
       );
       row.classList.add(`status-${evalStatusKey(evaluation)}`);
+    }
+  }
+
+  function onValueInput(input) {
+    const id = input.dataset.valueId;
+    if (!state.entries[id]) return;
+    const raw = input.value;
+    let value = raw === "" ? null : Number(raw);
+    if (value !== null && !Number.isFinite(value)) value = null;
+    state.entries[id].value = value;
+    saveState();
+    refreshRow(id);
+    for (const otherId of Object.keys(state.entries)) {
+      const other = entryById.get(otherId);
+      if (other && other.kind === "calculation" && other.inputs.some((i) => i.ref === id)) refreshRow(otherId);
     }
     document.getElementById("panel-summary").innerHTML = renderSummaryHtml();
     renderReport();
@@ -1084,6 +1177,23 @@ ${group.ids
       renderPanel();
     });
     document.getElementById("panel-entries").addEventListener("click", (event) => {
+      const addMissing = event.target.closest("button[data-add-missing]");
+      if (addMissing) {
+        const entry = entryById.get(addMissing.dataset.addMissing);
+        const result = entry ? computeCalculation(entry) : null;
+        const missing = (result && result.missing) || [];
+        for (const ref of missing) {
+          if (entryById.has(ref) && !state.entries[ref]) state.entries[ref] = { value: null };
+        }
+        if (missing.length) {
+          saveState();
+          updatePanelCount();
+          renderPanel();
+          focusValueInput(missing[0]);
+          showToast(`Added ${missing.length} input${missing.length > 1 ? "s" : ""}`);
+        }
+        return;
+      }
       const button = event.target.closest("button[data-remove-id]");
       if (!button) return;
       const id = button.dataset.removeId;

@@ -113,12 +113,23 @@ const HTML = `<!doctype html>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script type="application/json" id="explorer-data">__DATA__</script>
+<script>__CALC__</script>
 <script>__JS__</script>
 </body>
 </html>
 `;
 
-export function toExplorer(doc: unknown): string {
+// Inlines the generated calculation module as a classic script exposing
+// window.LONGEVITY_RANGES_CALCULATIONS: { [calculation id]: (inputs) => number }.
+export function toCalcScript(calcJs: string, functionNames: Record<string, string>): string {
+  const body = calcJs.replace(/^export function /gm, "function ");
+  const map = Object.entries(functionNames)
+    .map(([id, fn]) => `    ${JSON.stringify(id)}: ${fn},`)
+    .join("\n");
+  return `window.LONGEVITY_RANGES_CALCULATIONS = (() => {\n${body}\n  return {\n${map}\n  };\n})();`;
+}
+
+export function toExplorer(doc: unknown, calcJs: string, functionNames: Record<string, string>): string {
   const css = readFileSync(new URL("./explorer/style.css", import.meta.url), "utf8");
   const js = readFileSync(new URL("./explorer/app.js", import.meta.url), "utf8");
   const json = JSON.stringify(doc)
@@ -127,5 +138,6 @@ export function toExplorer(doc: unknown): string {
     .replace(/\u2029/g, "\\u2029");
   return HTML.replace("__CSS__", () => css)
     .replace("__DATA__", () => json)
+    .replace("__CALC__", () => toCalcScript(calcJs, functionNames).replace(/<\/script/gi, "<\\/script"))
     .replace("__JS__", () => js);
 }
