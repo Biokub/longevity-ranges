@@ -27,6 +27,7 @@ const HTML = `<!doctype html>
     <nav class="tabs" aria-label="Views">
       <button class="tab active" type="button" data-tab="explore"><span data-i18n="tabExplore">Explore</span></button>
       <button class="tab" type="button" data-tab="panel"><span data-i18n="tabPanel">My lab panel</span> <span class="pill" id="panel-count">0</span></button>
+      <button class="tab" type="button" data-tab="pheno"><span data-i18n="tabPheno">PhenoAge</span></button>
     </nav>
   </div>
 </header>
@@ -105,6 +106,10 @@ const HTML = `<!doctype html>
     <div id="panel-summary" class="summary"></div>
     <div id="panel-entries"></div>
     <p class="honesty-note" data-i18n="honesty">Status compares each measured value with the published optimal range for your profile. The dataset has no population standard deviations or risk model, so no z-score or hazard ratio is computed. Distances are shown in the entry's own units.</p>
+  </section>
+
+  <section id="view-pheno" class="view">
+    <div id="pheno-view" class="pheno-view"></div>
   </section>
 </main>
 

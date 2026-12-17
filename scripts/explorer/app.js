@@ -150,6 +150,28 @@
       fastingAtLeast: "at least {hours} h",
       sourceLink: "source",
       alsoReportedAs: "Also reported as",
+      whatYouNeed: "What you need",
+      formulaAndSource: "Formula and source",
+      addWithInputs: "+ Add with its {count} inputs",
+      toastAddedWithInputs: "{name} and its inputs added to the panel",
+      yourAge: "your age (profile)",
+      tabPheno: "PhenoAge",
+      phenoEyebrow: "Biological age",
+      phenoTitle: "PhenoAge",
+      phenoText: "Levine's PhenoAge estimates a biological age from 9 routine blood tests and your age. Enter the values from a recent blood test; the result is computed in this browser and nothing is sent.",
+      phenoTests: "The 9 blood tests, usually in a standard check-up",
+      phenoAgeHint: "Add your age in the profile above.",
+      phenoShared: "Values entered here also appear in My lab panel.",
+      phenoDetails: "See the formula and sources",
+      phenoResultTitle: "Your PhenoAge",
+      phenoYears: "{value} years",
+      phenoYounger: "{value} years younger than your age ({age})",
+      phenoOlder: "{value} years older than your age ({age})",
+      phenoSame: "Same as your age ({age})",
+      phenoAdvanceOnly: "Gap with chronological age: {value} years. Add your age in the profile to see your phenotypic age.",
+      phenoProgress: "{have} of {total} blood tests entered",
+      phenoMissing: "Missing: {list}",
+      phenoSource: "Levine et al. 2018. Educational estimate, not a diagnosis.",
     },
     fr: {
       language: "Langue",
@@ -291,6 +313,28 @@
       fastingAtLeast: "au moins {hours} h",
       sourceLink: "source",
       alsoReportedAs: "Aussi appelé",
+      whatYouNeed: "Ce qu'il faut",
+      formulaAndSource: "Formule et source",
+      addWithInputs: "+ Ajouter avec ses {count} entrées",
+      toastAddedWithInputs: "{name} et ses entrées ajoutés au bilan",
+      yourAge: "votre âge (profil)",
+      tabPheno: "PhenoAge",
+      phenoEyebrow: "Âge biologique",
+      phenoTitle: "PhenoAge",
+      phenoText: "Le PhenoAge de Levine estime un âge biologique à partir de 9 analyses de sang courantes et de votre âge. Saisissez les valeurs d'une prise de sang récente ; le calcul se fait dans ce navigateur et rien n'est envoyé.",
+      phenoTests: "Les 9 analyses, présentes dans un bilan sanguin standard",
+      phenoAgeHint: "Renseignez aussi votre âge dans le profil ci-dessus.",
+      phenoShared: "Les valeurs saisies ici apparaissent aussi dans Mon bilan.",
+      phenoDetails: "Voir la formule et les sources",
+      phenoResultTitle: "Votre PhenoAge",
+      phenoYears: "{value} ans",
+      phenoYounger: "{value} ans de moins que votre âge ({age} ans)",
+      phenoOlder: "{value} ans de plus que votre âge ({age} ans)",
+      phenoSame: "Identique à votre âge ({age} ans)",
+      phenoAdvanceOnly: "Écart avec l'âge chronologique : {value} ans. Renseignez votre âge dans le profil pour voir votre âge phénotypique.",
+      phenoProgress: "{have} analyses saisies sur {total}",
+      phenoMissing: "Manquantes : {list}",
+      phenoSource: "Levine et al. 2018. Estimation éducative, pas un diagnostic.",
     },
   };
 
@@ -791,12 +835,21 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
     return evaluation.kind === "unresolved" ? "unresolved" : "no-value";
   }
 
+  function calcInputsHtml(entry) {
+    const items = entry.inputs.map((input) => {
+      const ref = entryById.get(input.ref);
+      const name = ref ? loc(ref.name) : input.ref;
+      return `<li><span>${esc(name)}</span> <span class="unit">${esc(input.unit)}</span></li>`;
+    });
+    for (const d of entry.demographics || []) {
+      items.push(`<li class="demo"><span>${esc(d === "sex" ? t("needSex") : t("yourAge"))}</span></li>`);
+    }
+    return `<ul class="calc-inputs">${items.join("")}</ul>`;
+  }
+
   function renderCalculationBox(entry) {
-    const inputs = entry.inputs
-      .map(
-        (input) =>
-          `<code>${esc(input.as)}</code> ← <code>${esc(input.ref)}</code> (${esc(input.unit)})`,
-      )
+    const mapping = entry.inputs
+      .map((input) => `<code>${esc(input.as)}</code> ← <code>${esc(input.ref)}</code> (${esc(input.unit)})`)
       .join(", ");
     const demographics = entry.demographics?.length
       ? `<p><strong>${esc(t("demographics"))}</strong> ${entry.demographics
@@ -808,13 +861,17 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
       : "";
     const note = entry.note ? `<p class="range-note"${enAttr()}>${esc(entry.note)}</p>` : "";
     return `<div class="calc-box">
-  <p class="calc-label">${esc(t("formula"))}</p>
-  <code class="formula">${esc(entry.formula)}</code>
-  <p><strong>${esc(t("inputs"))}</strong> ${inputs}</p>
-  ${demographics}
-  ${sourceBlock(entry.formula_source, t("formulaSource"))}
+  <p class="calc-label">${esc(t("whatYouNeed"))}</p>
+  ${calcInputsHtml(entry)}
   ${interpretation}
-  ${note}
+  <details class="calc-details">
+    <summary>${esc(t("formulaAndSource"))}</summary>
+    <code class="formula">${esc(entry.formula)}</code>
+    <p><strong>${esc(t("inputs"))}</strong> ${mapping}</p>
+    ${demographics}
+    ${sourceBlock(entry.formula_source, t("formulaSource"))}
+    ${note}
+  </details>
 </div>`;
   }
 
@@ -913,6 +970,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
       ${renderFacts(entry)}
     </div>
     <div class="card-actions no-print">
+      ${entry.kind === "calculation" ? `<button class="btn small" type="button" data-add-with-inputs="${esc(entry.id)}">${esc(t("addWithInputs", { count: entry.inputs.length }))}</button>` : ""}
       <button class="btn small" type="button" data-add-id="${esc(entry.id)}">${esc(t("addToPanel"))}</button>
     </div>
   </div>
@@ -1064,6 +1122,8 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
     document.getElementById("panel-count").textContent = String(ids.length);
     document.getElementById("panel-summary").innerHTML = renderSummaryHtml();
     document.getElementById("group-mode").value = state.groupMode;
+    if (phenoEditing) renderPhenoResult();
+    else renderPhenoView();
 
     if (!ids.length) {
       entriesEl.innerHTML = `<div class="pe-empty">${esc(t("panelEmpty"))}</div>`;
@@ -1143,6 +1203,148 @@ ${group.ids
   function focusValueInput(id) {
     const input = document.querySelector(`[data-value-id="${id}"]`);
     if (input) input.focus();
+  }
+
+  // Adds a calculation and every input it needs, then opens the panel on the first empty value.
+  function addWithInputs(calcId) {
+    const calc = entryById.get(calcId);
+    if (!calc || calc.kind !== "calculation") return;
+    for (const id of [calcId, ...calc.inputs.map((input) => input.ref)]) {
+      if (entryById.has(id) && !state.entries[id]) state.entries[id] = { value: null };
+    }
+    saveState();
+    updatePanelCount();
+    renderPanel();
+    renderExplore();
+    switchTab("panel");
+    const firstEmpty = calc.inputs.map((input) => input.ref).find((ref) => manualValue(ref) === null);
+    if (firstEmpty) focusValueInput(firstEmpty);
+    else if (profileAge() === null) document.getElementById("profile-age").focus();
+    showToast(t("toastAddedWithInputs", { name: calc.abbreviation }));
+  }
+
+  const PHENOAGE_ID = "phenoage-advance";
+
+  function formatYears(value) {
+    const text = String(Math.round(Math.abs(value) * 10) / 10);
+    return lang === "fr" ? text.replace(".", ",") : text;
+  }
+
+  // State of the PhenoAge calculation from the panel values and the profile.
+  function phenoStatus() {
+    const calc = entryById.get(PHENOAGE_ID);
+    if (!calc) return null;
+    const refs = calc.inputs.map((input) => input.ref);
+    const missing = refs.filter((ref) => manualValue(ref) === null);
+    const effective = state.entries[PHENOAGE_ID] ? effectiveValue(PHENOAGE_ID) : { value: null };
+    let advance = effective.value;
+    if (advance === null) {
+      const result = computeCalculation(calc);
+      if (result.ok) advance = result.value;
+    }
+    const age = profileAge();
+    return {
+      calc,
+      total: refs.length,
+      have: refs.length - missing.length,
+      missing,
+      age,
+      advance,
+      phenoAge: advance !== null && age !== null ? age + advance : null,
+    };
+  }
+
+  function phenoResultHtml(status) {
+    if (status.advance === null) {
+      const missingNames = status.missing.map((ref) => loc(entryById.get(ref)?.name) || ref).join(", ");
+      return `<div class="pheno-progress">
+  <div class="pheno-bar"><span style="width:${Math.round((status.have / status.total) * 100)}%"></span></div>
+  <p>${esc(t("phenoProgress", { have: status.have, total: status.total }))}</p>
+  ${missingNames ? `<p class="pheno-missing">${esc(t("phenoMissing", { list: missingNames }))}</p>` : ""}
+  ${status.age === null ? `<p class="pheno-missing">${esc(t("phenoAgeHint"))}</p>` : ""}
+</div>`;
+    }
+    if (status.phenoAge === null) {
+      const signed = `${status.advance > 0 ? "+" : status.advance < 0 ? "−" : ""}${formatYears(status.advance)}`;
+      return `<p class="pheno-gap">${esc(t("phenoAdvanceOnly", { value: signed }))}</p>`;
+    }
+    const gap = Math.round(status.advance * 10) / 10;
+    let gapText;
+    let gapClass;
+    if (gap < 0) {
+      gapText = t("phenoYounger", { value: formatYears(gap), age: status.age });
+      gapClass = "within";
+    } else if (gap > 0) {
+      gapText = t("phenoOlder", { value: formatYears(gap), age: status.age });
+      gapClass = "above";
+    } else {
+      gapText = t("phenoSame", { age: status.age });
+      gapClass = "within";
+    }
+    return `<p class="pheno-value">${esc(t("phenoYears", { value: formatYears(status.phenoAge) }))}</p>
+<p class="pheno-gap ${gapClass}">${esc(gapText)}</p>`;
+  }
+
+  // Featured block at the top of Explore: how to get PhenoAge, or its result once computed.
+  let phenoEditing = false;
+
+  // PhenoAge tab: a short form over the 9 inputs, sharing values with the lab panel.
+  function renderPhenoView() {
+    const el = document.getElementById("pheno-view");
+    const status = phenoStatus();
+    if (!status) {
+      el.innerHTML = "";
+      return;
+    }
+    const fields = status.calc.inputs
+      .map((input) => {
+        const ref = entryById.get(input.ref);
+        const value = manualValue(input.ref);
+        return `<label class="pheno-field">
+  <span class="pheno-field-name">${esc(loc(ref?.name) || input.ref)}</span>
+  <span class="pheno-field-input"><input type="number" step="any" inputmode="decimal" data-pheno-input="${esc(input.ref)}" value="${value === null ? "" : esc(value)}"><span class="unit">${esc(input.unit)}</span></span>
+</label>`;
+      })
+      .join("");
+    el.innerHTML = `<div class="pheno-intro">
+  <p class="pheno-eyebrow">${esc(t("phenoEyebrow"))}</p>
+  <h2>${esc(t("phenoTitle"))}</h2>
+  <p class="pheno-text">${esc(t("phenoText"))}</p>
+</div>
+<div class="pheno-layout">
+  <div class="pheno-form">
+    <p class="calc-label">${esc(t("phenoTests"))}</p>
+    <div class="pheno-fields">${fields}</div>
+    <p class="pheno-note">${esc(t("phenoShared"))}</p>
+  </div>
+  <aside class="pheno-result" id="pheno-result" aria-live="polite"></aside>
+</div>`;
+    renderPhenoResult();
+  }
+
+  function renderPhenoResult() {
+    const el = document.getElementById("pheno-result");
+    const status = phenoStatus();
+    if (!el || !status) return;
+    el.innerHTML = `<h3>${esc(t("phenoResultTitle"))}</h3>
+${phenoResultHtml(status)}
+<p class="pheno-source">${esc(t("phenoSource"))}</p>
+<button class="btn small ghost" type="button" data-pheno-details>${esc(t("phenoDetails"))}</button>`;
+  }
+
+  function onPhenoInput(input) {
+    const ref = input.dataset.phenoInput;
+    const raw = input.value;
+    let value = raw === "" ? null : Number(raw);
+    if (value !== null && !Number.isFinite(value)) value = null;
+    if (!state.entries[ref]) state.entries[ref] = { value: null };
+    state.entries[ref].value = value;
+    if (!state.entries[PHENOAGE_ID]) state.entries[PHENOAGE_ID] = { value: null };
+    saveState();
+    phenoEditing = true;
+    renderPanel();
+    phenoEditing = false;
+    renderPhenoResult();
   }
 
   function addEntry(id, options) {
@@ -1250,6 +1452,7 @@ ${group.ids
       if (other && other.kind === "calculation" && other.inputs.some((i) => i.ref === id)) refreshRow(otherId);
     }
     document.getElementById("panel-summary").innerHTML = renderSummaryHtml();
+    renderPhenoView();
   }
 
   function renderSelectOptions() {
@@ -1356,9 +1559,34 @@ ${group.ids
     });
 
     document.getElementById("results").addEventListener("click", (event) => {
+      const withInputs = event.target.closest("button[data-add-with-inputs]");
+      if (withInputs) {
+        addWithInputs(withInputs.dataset.addWithInputs);
+        return;
+      }
       const button = event.target.closest("button[data-add-id]");
       if (!button) return;
       addEntry(button.dataset.addId);
+    });
+
+    // "See the formula and sources" in the PhenoAge tab opens its card in Explore.
+    document.addEventListener("click", (event) => {
+      if (event.target.closest("button[data-pheno-details]")) {
+        switchTab("explore");
+        document.getElementById("filter-search").value = "PhenoAge";
+        renderExplore();
+        const card = document.querySelector(`.card[data-entry-id="${PHENOAGE_ID}"]`);
+        if (card) {
+          const details = card.querySelector(".calc-details");
+          if (details) details.open = true;
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+
+    document.getElementById("pheno-view").addEventListener("input", (event) => {
+      const input = event.target.closest("input[data-pheno-input]");
+      if (input) onPhenoInput(input);
     });
 
     document.getElementById("add-search").addEventListener("input", renderAddCombo);

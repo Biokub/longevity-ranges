@@ -216,6 +216,33 @@ main { max-width: var(--page); margin: 0 auto; padding: 24px 20px 56px; }
 .results-meta { margin: 16px 2px 12px; color: var(--muted); font-size: 13.5px; }
 .profile-note { color: var(--ink-soft); }
 
+/* PhenoAge tab */
+.pheno-intro { max-width: 70ch; margin-bottom: 18px; }
+.pheno-eyebrow { margin: 0; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.pheno-intro h2 { margin: 4px 0 0; font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
+.pheno-text { margin: 8px 0 0; color: var(--ink-soft); font-size: 15px; }
+.pheno-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
+.pheno-form, .pheno-result { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+.pheno-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin-top: 10px; }
+.pheno-field { display: flex; flex-direction: column; gap: 6px; }
+.pheno-field-name { font-size: 14px; color: var(--ink-soft); }
+.pheno-field-input { display: flex; align-items: center; gap: 8px; }
+.pheno-field-input input { width: 120px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.pheno-field-input .unit { color: var(--muted); font-size: 13px; }
+.pheno-note { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
+.pheno-result { position: sticky; top: 16px; }
+.pheno-result h3 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pheno-value { margin: 10px 0 0; font-size: 44px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pheno-gap { margin: 8px 0 0; font-size: 15px; color: var(--ink-soft); }
+.pheno-gap.within { color: var(--within); }
+.pheno-gap.above { color: var(--above); }
+.pheno-progress p { margin: 8px 0 0; font-size: 14px; }
+.pheno-missing { color: var(--muted); font-size: 13px !important; }
+.pheno-bar { margin-top: 12px; height: 6px; border-radius: 6px; background: var(--surface); overflow: hidden; }
+.pheno-bar span { display: block; height: 100%; background: var(--ink); border-radius: 6px; }
+.pheno-source { margin: 14px 0 6px; color: var(--muted); font-size: 12.5px; }
+.pheno-result .btn { margin-left: -13px; }
+
 /* Entry cards */
 .cards { display: flex; flex-direction: column; gap: 12px; }
 .card {
@@ -234,7 +261,7 @@ main { max-width: var(--page); margin: 0 auto; padding: 24px 20px 56px; }
 .pe-title .entry-name { font-size: 15px; }
 .desc { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-soft); max-width: 75ch; }
 .ids { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.card-actions { flex: 0 0 auto; }
+.card-actions { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 .facts strong, .aliases strong { color: var(--ink-soft); font-weight: 600; margin-right: 3px; }
 .aliases { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
@@ -259,6 +286,14 @@ main { max-width: var(--page); margin: 0 auto; padding: 24px 20px 56px; }
 .calc-box p { margin: 0 0 6px; }
 .calc-box p:last-child { margin-bottom: 0; }
 .calc-label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.calc-inputs { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.calc-inputs li { background: var(--card); border-radius: 99px; padding: 5px 11px 4px; font-size: 13.5px; }
+.calc-inputs .unit { color: var(--muted); font-size: 12px; margin-left: 2px; }
+.calc-inputs li.demo { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-soft); }
+.calc-details { margin-top: 10px; }
+.calc-details summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; }
+.calc-details summary:hover { color: var(--ink); }
+.calc-details[open] summary { margin-bottom: 10px; }
 .formula { display: block; margin: 0 0 10px; padding: 10px 12px; background: var(--card); border-radius: 7px; white-space: pre-wrap; word-break: break-word; }
 .interpretation { color: var(--ink-soft); }
 
@@ -386,6 +421,9 @@ footer a:hover { color: var(--band-ink); text-decoration-color: currentColor; }
   .filters .search-field { grid-column: 1 / -1; }
   .filters label.check { grid-column: 1 / 2; }
   .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pheno-layout { grid-template-columns: 1fr; }
+  .pheno-result { position: static; }
+  .card-actions { flex-direction: row; align-items: center; flex-wrap: wrap; }
   .pe-body { grid-template-columns: 1fr; }
   .card-head { flex-direction: column; }
 }
@@ -396,6 +434,7 @@ footer a:hover { color: var(--band-ink); text-decoration-color: currentColor; }
   .filters label.check { grid-column: auto; }
   .filters #clear-filters { justify-self: start; }
   .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pheno-fields { grid-template-columns: 1fr; }
   .card { padding: 16px; }
 }
 

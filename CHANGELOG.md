@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `npm run gaps` freshness and gaps report script with Markdown and `--json` output.
 - Changelog and contributing pointers to the templates and gaps report.
 - Explorer: EN/FR language switch for the interface and bilingual labels (browser language by default, `?lang=` override, remembered locally).
+- Explorer: PhenoAge tab with a form for the 9 blood tests that shows phenotypic age and its gap with chronological age; values are shared with the lab panel.
+- Explorer: calculation cards list their inputs by name and offer "Add with its inputs"; the formula and source move into a collapsible section.
 
 ### Changed
 
