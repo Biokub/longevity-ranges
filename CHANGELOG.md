@@ -12,6 +12,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub issue templates for proposing or verifying a source, correcting a bound, and adding a biomarker, plus a pull request checklist.
 - `npm run gaps` freshness and gaps report script with Markdown and `--json` output.
 - Changelog and contributing pointers to the templates and gaps report.
+- Explorer: EN/FR language switch for the interface and bilingual labels (browser language by default, `?lang=` override, remembered locally).
+- Explorer: PhenoAge tab with a form for the 9 blood tests that shows phenotypic age and its gap with chronological age; values are shared with the "My results" tab.
+- Explorer: calculation cards list their inputs by name and offer "Add with its inputs"; the formula and source move into a collapsible section.
+
+### Changed
+
+- Explorer: the lab panel tab is renamed "My results" ("Mes résultats" in French).
+- Explorer: restyled to the Biokub brand (dark header band with the Biokub wordmark, League Spartan inlined under the SIL Open Font License, single burnt-orange accent).
+
+### Removed
+
+- Explorer: the Report tab and its "Print report" button.
+- Explorer: panel share links. Panel data from an old `#panel=` link is ignored and removed from the address bar.
 
 ## [1.1.0] - 2026-12-17
 
