@@ -59,6 +59,8 @@
       statusBelow: "Below optimal",
       statusWithin: "Within optimal",
       statusAbove: "Above optimal",
+      statusBorderline: "Borderline",
+      statusAbnormal: "Abnormal",
       notEvaluated: "Not evaluated",
       noValue: "No value",
       allAdults: "All adults",
@@ -68,6 +70,7 @@
       ageUnit: "y",
       source: "Source",
       formulaSource: "Formula source",
+      thresholdSource: "Threshold source",
       accessed: "Accessed {date}",
       reasonSex: "Set your sex to match a sex-specific range.",
       reasonAncestry: "Set your ancestry to match an ancestry-specific range.",
@@ -222,6 +225,8 @@
       statusBelow: "Sous l'optimal",
       statusWithin: "Dans l'optimal",
       statusAbove: "Au-dessus de l'optimal",
+      statusBorderline: "Limite",
+      statusAbnormal: "Anormal",
       notEvaluated: "Non évalué",
       noValue: "Sans valeur",
       allAdults: "Tous les adultes",
@@ -231,6 +236,7 @@
       ageUnit: "ans",
       source: "Source",
       formulaSource: "Source de la formule",
+      thresholdSource: "Source du seuil",
       accessed: "Consulté le {date}",
       reasonSex: "Renseignez votre sexe pour appliquer une plage propre au sexe.",
       reasonAncestry: "Renseignez votre ascendance pour appliquer une plage propre à l'ascendance.",
@@ -710,8 +716,28 @@
         ? `${t("insideRange")}${lang === "fr" ? " : " : ": "}${parts.join(", ")}`
         : t("insideRange");
     }
-    return { kind: "evaluated", status, range, distanceText };
+    return { kind: "evaluated", status, tier: tierOf(range, value), range, distanceText };
   }
+
+  // Mirrors tierOf in scripts/lib.ts: borderline = outside optimal but not past a sourced abnormal threshold.
+  function tierOf(range, value) {
+    const { min, max } = range.optimal;
+    if ((min === null || value >= min) && (max === null || value <= max)) return "optimal";
+    const a = range.abnormal;
+    if (!a) return null;
+    if (a.low && ("lt" in a.low ? value < a.low.lt : value <= a.low.lte)) return "abnormal";
+    if (a.high && ("gt" in a.high ? value > a.high.gt : value >= a.high.gte)) return "abnormal";
+    return "borderline";
+  }
+
+  function abnormalText(a, unit) {
+    const parts = [];
+    if (a.low) parts.push("lt" in a.low ? `< ${a.low.lt}` : `≤ ${a.low.lte}`);
+    if (a.high) parts.push("gt" in a.high ? `> ${a.high.gt}` : `≥ ${a.high.gte}`);
+    return `${parts.join(` ${t("or")} `)} ${unit}`;
+  }
+
+  const TIER_KEY = { borderline: "statusBorderline", abnormal: "statusAbnormal" };
 
   function manualValue(id) {
     const record = state.entries[id];
@@ -817,7 +843,10 @@
 
   function evaluationHtml(entry, evaluation) {
     if (evaluation.kind === "evaluated") {
-      return `<span class="status-badge ${evaluation.status}">${esc(statusLabel(evaluation.status))}</span>
+      const tier = TIER_KEY[evaluation.tier]
+        ? ` <span class="tier-badge ${evaluation.tier}">${esc(t(TIER_KEY[evaluation.tier]))}</span>`
+        : "";
+      return `<span class="status-badge ${evaluation.status}">${esc(statusLabel(evaluation.status))}</span>${tier}
 <p class="distance">${esc(evaluation.distanceText)}</p>
 ${targetBox(entry, evaluation.range)}`;
     }
@@ -881,6 +910,10 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
         ? `<span class="optimal-si">SI: ${formatOpt(range.optimal_si)} ${esc(entry.si.unit)}</span>`
         : "";
     const note = range.note ? `<p class="range-note"${enAttr()}>${esc(range.note)}</p>` : "";
+    const abnormal = range.abnormal
+      ? `<div class="abnormal"><p><span class="tier-badge abnormal">${esc(t("statusAbnormal"))}</span> ${esc(abnormalText(range.abnormal, entry.unit))}${range.abnormal.note ? ` · <span${enAttr()}>${esc(range.abnormal.note)}</span>` : ""}</p>
+  ${sourceBlock(range.abnormal.source, t("thresholdSource"))}</div>`
+      : "";
     return `<div class="range${matched ? " match" : ""}">
   <div class="range-main">
     <span class="optimal">${formatOpt(range.optimal)} ${esc(entry.unit)}</span>
@@ -890,6 +923,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
   </div>
   ${note}
   ${sourceBlock(range.source)}
+  ${abnormal}
 </div>`;
   }
 
@@ -1033,12 +1067,14 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
     let within = 0;
     let unresolved = 0;
     let noValue = 0;
+    let abnormal = 0;
     for (const id of ids) {
       const evaluation = evalForId(id);
       if (evaluation.kind === "evaluated") {
         if (evaluation.status === "below") below++;
         else if (evaluation.status === "above") above++;
         else within++;
+        if (evaluation.tier === "abnormal") abnormal++;
       } else if (evaluation.kind === "unresolved") unresolved++;
       else noValue++;
     }
@@ -1049,6 +1085,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
       stat("below", t("statusBelow"), below),
       stat("within", t("statusWithin"), within),
       stat("above", t("statusAbove"), above),
+      stat("abnormal", t("statusAbnormal"), abnormal),
       stat("unresolved", t("notEvaluated"), unresolved),
       stat("unresolved", t("noValue"), noValue),
     ].join("");
@@ -1062,7 +1099,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
   }
 
   function statusRank(evaluation) {
-    if (evaluation.kind === "evaluated") return evaluation.status === "within" ? 3 : 0;
+    if (evaluation.kind === "evaluated") return evaluation.status === "within" ? 3 : evaluation.tier === "abnormal" ? -1 : 0;
     return evaluation.kind === "unresolved" ? 1 : 2;
   }
 

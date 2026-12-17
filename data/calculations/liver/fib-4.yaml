@@ -41,3 +41,12 @@ ranges:
       quote: "FIB-4 scores of less than 1.3 excluded the presence of advanced fibrosis in 89% of patients."
       accessed: "2026-12-17"
     note: "Rule-out threshold for advanced fibrosis, not a longevity outcome target. Less reliable at ages below 35 or above 65. Platelets in 10^9/L are numerically equal to 10^3/µL."
+    abnormal:
+      high: { gte: 2.67 }
+      source:
+        citation: "AASLD Liver Fellow Network, Why are non-invasive risk scores such as FIB-4 used in clinical practice?"
+        urls:
+          - https://www.aasld.org/liver-fellow-network/core-series/why-series/why-are-non-invasive-risk-scores-such-fib-4-used
+        quote: "a FIB-4 score greater than or equal to 2.67 had an 80% positive predictive value"
+        accessed: "2026-12-18"
+      note: "Rules in advanced fibrosis; 1.3 to 2.67 is indeterminate."

@@ -39,6 +39,17 @@ ranges:
         - https://lamkinclinic.com/ferritin/
       quote: "FM Optimal (M) 70 to 150 ng/mL"
       accessed: "2026-12-17"
+    abnormal:
+      low: { lt: 15 }
+      high: { gt: 200 }
+      source:
+        citation: "WHO 2020, Guideline on use of ferritin concentrations to assess iron status in individuals and populations (Table 1)"
+        urls:
+          - https://www.who.int/publications/i/item/9789240000124
+          - https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content
+        quote: "Adults (20–59 years) <15 <70 >150 females >200 males >500"
+        accessed: "2026-12-18"
+      note: "Iron deficiency below 15 µg/L; risk of iron overload above 200 µg/L in apparently healthy men (1 ng/mL = 1 µg/L). Ferritin rises with inflammation."
   - sex: female
     age: { min: null, max: null }
     optimal: { min: 50, max: 100 }
@@ -49,3 +60,14 @@ ranges:
         - https://lamkinclinic.com/ferritin/
       quote: "FM Optimal (W) 50 to 100 ng/mL"
       accessed: "2026-12-17"
+    abnormal:
+      low: { lt: 15 }
+      high: { gt: 150 }
+      source:
+        citation: "WHO 2020, Guideline on use of ferritin concentrations to assess iron status in individuals and populations (Table 1)"
+        urls:
+          - https://www.who.int/publications/i/item/9789240000124
+          - https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content
+        quote: "Adults (20–59 years) <15 <70 >150 females >200 males >500"
+        accessed: "2026-12-18"
+      note: "Iron deficiency below 15 µg/L; risk of iron overload above 150 µg/L in apparently healthy menstruating women (1 ng/mL = 1 µg/L). Ferritin rises with inflammation."

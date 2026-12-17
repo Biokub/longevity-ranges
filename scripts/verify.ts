@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculationFunctionName, evaluateFormula, type Calculation } from "./lib.ts";
+import { calculationFunctionName, evaluateFormula, tierOf, type Biomarker, type Calculation, type Tier } from "./lib.ts";
 import { toCalcScript } from "./explorer.ts";
 
 interface CalculationCase {
@@ -188,4 +188,33 @@ export async function verifyCalculations(calculations: Calculation[], generatedJ
     75.42893524046042,
     "egfr-cystatin-c female value",
   );
+}
+
+/** Tier boundaries on real entries: inclusive optimal, then gt/gte and lt/lte thresholds. */
+export function verifyTiers(biomarkers: Biomarker[]) {
+  const range = (id: string, sex = "all") => {
+    const b = biomarkers.find((x) => x.id === id);
+    assert.ok(b, `missing biomarker ${id}`);
+    const r = b.ranges.find((x) => x.sex === sex && x.ancestry === "all");
+    assert.ok(r, `missing ${sex} range for ${id}`);
+    return r;
+  };
+  const cases: [string, string, number, Tier | null][] = [
+    ["fasting-glucose", "all", 85, "optimal"],
+    ["fasting-glucose", "all", 100, "borderline"],
+    ["fasting-glucose", "all", 125.9, "borderline"],
+    ["fasting-glucose", "all", 126, "abnormal"],
+    ["hdl-cholesterol", "male", 40, "borderline"],
+    ["hdl-cholesterol", "male", 39.9, "abnormal"],
+    ["ferritin", "female", 150, "borderline"],
+    ["ferritin", "female", 150.1, "abnormal"],
+    ["ferritin", "female", 14, "abnormal"],
+    ["hs-crp", "all", 3, "borderline"],
+    ["hs-crp", "all", 3.1, "abnormal"],
+    ["apob", "all", 200, null],
+  ];
+  for (const [id, sex, value, expected] of cases) {
+    assert.equal(tierOf(range(id, sex), value), expected, `${id} ${sex} ${value}`);
+  }
+  return cases.length;
 }

@@ -41,3 +41,12 @@ ranges:
       quote: "use a LDL-C threshold of 70 mg/dL (1.8 mmol/L) / LDL cholesterol below 30 or an ApoB below 40 milligrams per deciliter"
       accessed: "2026-12-17"
     note: "No lower bound: the sources consider very low LDL-C safe."
+    abnormal:
+      high: { gte: 160 }
+      source:
+        citation: "NCEP Adult Treatment Panel III (NHLBI), At-a-Glance Quick Desk Reference, 2001"
+        urls:
+          - https://www.nhlbi.nih.gov/files/docs/guidelines/atglance.pdf
+        quote: "130-159 Borderline high 160-189 High"
+        accessed: "2026-12-18"
+      note: "ATP III: 160 mg/dL and above is high."

@@ -39,3 +39,12 @@ ranges:
         - https://www.nhlbi.nih.gov/files/docs/guidelines/atglance.pdf
       quote: "Total Cholesterol <200 Desirable"
       accessed: "2026-12-17"
+    abnormal:
+      high: { gte: 240 }
+      source:
+        citation: "NCEP Adult Treatment Panel III (NHLBI), At-a-Glance Quick Desk Reference, 2001"
+        urls:
+          - https://www.nhlbi.nih.gov/files/docs/guidelines/atglance.pdf
+        quote: "Total Cholesterol <200 Desirable 200-239 Borderline high"
+        accessed: "2026-12-18"
+      note: "ATP III: 240 mg/dL and above is high."

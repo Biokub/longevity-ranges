@@ -23,6 +23,31 @@ export interface Range {
   basis: Basis;
   source: Source;
   note?: string;
+  abnormal?: Abnormal;
+}
+export interface Abnormal {
+  low?: { lt: number } | { lte: number };
+  high?: { gt: number } | { gte: number };
+  source: Source;
+  note?: string;
+}
+export type Tier = "optimal" | "borderline" | "abnormal";
+
+/** Tier of a value for one range: optimal, borderline (outside optimal, not abnormal) or abnormal. Null when the range has no abnormal thresholds and the value is outside optimal. */
+export function tierOf(range: Pick<Range, "optimal" | "abnormal">, value: number): Tier | null {
+  const { min, max } = range.optimal;
+  if ((min === null || value >= min) && (max === null || value <= max)) return "optimal";
+  const a = range.abnormal;
+  if (!a) return null;
+  if (a.low && ("lt" in a.low ? value < a.low.lt : value <= a.low.lte)) return "abnormal";
+  if (a.high && ("gt" in a.high ? value > a.high.gt : value >= a.high.gte)) return "abnormal";
+  return "borderline";
+}
+
+export function abnormalLabel(a: Abnormal): { low: string | null; high: string | null } {
+  const low = a.low ? ("lt" in a.low ? `<${a.low.lt}` : `≤${a.low.lte}`) : null;
+  const high = a.high ? ("gt" in a.high ? `>${a.high.gt}` : `≥${a.high.gte}`) : null;
+  return { low, high };
 }
 export interface Si {
   unit: string;
@@ -431,6 +456,17 @@ export function load(): {
       if (min === null && max === null) err(`${at}: optimal needs at least one bound`);
       if (min !== null && max !== null && min > max) err(`${at}: optimal.min > optimal.max`);
       if (r.age.min !== null && r.age.max !== null && r.age.min > r.age.max) err(`${at}: age.min > age.max`);
+      if (r.abnormal && !r.abnormal.low && !r.abnormal.high) err(`${at}: abnormal needs low or high`);
+      if (r.abnormal?.low) {
+        const low = r.abnormal.low;
+        if (min === null) err(`${at}: abnormal.low needs an optimal lower bound`);
+        else if ("lt" in low ? low.lt > min : low.lte >= min) err(`${at}: abnormal.low overlaps the optimal range`);
+      }
+      if (r.abnormal?.high) {
+        const high = r.abnormal.high;
+        if (max === null) err(`${at}: abnormal.high needs an optimal upper bound`);
+        else if ("gt" in high ? high.gt < max : high.gte <= max) err(`${at}: abnormal.high overlaps the optimal range`);
+      }
     });
     // Age bands must not overlap for the same ancestry and sex.
     for (const key of new Set(ranges.map((r) => `${r.ancestry ?? "all"}|${r.sex}`))) {
@@ -610,12 +646,20 @@ const csvCell = (v: unknown) => {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
+const ABNORMAL_COLUMNS = ["abnormal_low", "abnormal_high", "abnormal_citation", "abnormal_urls", "abnormal_quote"];
+const abnormalCells = (r: Range) => {
+  if (!r.abnormal) return [null, null, null, null, null];
+  const { low, high } = abnormalLabel(r.abnormal);
+  return [low, high, r.abnormal.source.citation, r.abnormal.source.urls.join(" "), r.abnormal.source.quote];
+};
+
 export function toCsv(biomarkers: Biomarker[]): string {
   const header = [
     "id", "code", "name_en", "name_fr", "abbreviation", "category", "unit", "si_unit",
     "sex", "ancestry", "age_min", "age_max", "optimal_min", "optimal_max", "optimal_si_min", "optimal_si_max",
     "basis", "citation", "urls", "quote", "accessed",
     "aliases_en", "aliases_fr", "specimen", "fasting", "fasting_hours_min", "fasting_hours_max", "direction",
+    ...ABNORMAL_COLUMNS,
   ];
   const lines = [header.join(",")];
   for (const b of biomarkers) {
@@ -628,6 +672,7 @@ export function toCsv(biomarkers: Biomarker[]): string {
           r.basis, r.source.citation, r.source.urls.join(" "), r.source.quote ?? null, r.source.accessed ?? null,
           b.aliases.en.join(" | "), b.aliases.fr.join(" | "), b.specimen?.join(" ") ?? null,
           b.fasting?.status ?? null, b.fasting?.hours?.min ?? null, b.fasting?.hours?.max ?? null, b.direction,
+          ...abnormalCells(r),
         ].map(csvCell).join(","),
       );
     }
@@ -642,6 +687,7 @@ export function toCalculationsCsv(calculations: Calculation[]): string {
     "basis", "citation", "urls", "quote", "accessed",
     "formula_citation", "formula_urls", "formula_quote", "formula_accessed",
     "aliases_en", "aliases_fr", "direction",
+    ...ABNORMAL_COLUMNS,
   ];
   const lines = [header.join(",")];
   for (const c of calculations) {
@@ -654,6 +700,7 @@ export function toCalculationsCsv(calculations: Calculation[]): string {
           r.basis, r.source.citation, r.source.urls.join(" "), r.source.quote ?? null, r.source.accessed ?? null,
           c.formula_source.citation, c.formula_source.urls.join(" "), c.formula_source.quote, c.formula_source.accessed,
           c.aliases.en.join(" | "), c.aliases.fr.join(" | "), c.direction,
+          ...abnormalCells(r),
         ].map(csvCell).join(","),
       );
     }

@@ -132,6 +132,53 @@
         },
         "note": {
           "type": "string"
+        },
+        "abnormal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source"
+          ],
+          "description": "Clinical thresholds beyond which a value is abnormal (a diagnostic or guideline cut-off, e.g. diabetes, CKD, hypertension). A value outside optimal but not abnormal is borderline. Only set when a guideline states the threshold.",
+          "properties": {
+            "low": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "maxProperties": 1,
+              "description": "Abnormal when the value is below (lt) or at or below (lte) this threshold.",
+              "properties": {
+                "lt": {
+                  "type": "number"
+                },
+                "lte": {
+                  "type": "number"
+                }
+              }
+            },
+            "high": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "maxProperties": 1,
+              "description": "Abnormal when the value is above (gt) or at or above (gte) this threshold.",
+              "properties": {
+                "gt": {
+                  "type": "number"
+                },
+                "gte": {
+                  "type": "number"
+                }
+              }
+            },
+            "source": {
+              "$ref": "#/$defs/source"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     },

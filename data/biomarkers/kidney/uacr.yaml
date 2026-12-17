@@ -23,3 +23,12 @@ ranges:
       quote: "ACR 1.1 mg/mmol (10 mg/g) or more are independent predictors of mortality risk in the general population."
       accessed: "2026-12-17"
     note: "1.1 mg/mmol = 10 mg/g. The 30 mg/g microalbuminuria threshold is a clinical cutoff, not the risk-minimizing level; risk rises continuously. Spot urine test; transient elevation can occur with exercise, fever or urinary infection. Confirm abnormal results on repeat testing."
+    abnormal:
+      high: { gte: 30 }
+      source:
+        citation: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (albuminuria categories)"
+        urls:
+          - https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf
+        quote: "A2 30–300 3–30 30–300 Moderately increased"
+        accessed: "2026-12-18"
+      note: "Albuminuria category A2 or A3 when persistent for more than 3 months."

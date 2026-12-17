@@ -22,3 +22,12 @@ ranges:
       quote: "NORMAL LESS THAN 120 and LESS THAN 80"
       accessed: "2026-12-17"
     note: "Resting office reading; normal category from AHA/ACC blood pressure classification. Single readings are not diagnostic."
+    abnormal:
+      high: { gte: 90 }
+      source:
+        citation: "American Heart Association, Understanding Blood Pressure Readings (hypertension stage 2)"
+        urls:
+          - https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings
+        quote: "STAGE 2 HYPERTENSION (High Blood Pressure) 140 OR HIGHER or 90 OR HIGHER"
+        accessed: "2026-12-18"
+      note: "Stage 2 hypertension. 80 to 89 mmHg (stage 1) falls in the borderline tier."
