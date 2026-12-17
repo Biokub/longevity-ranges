@@ -1,0 +1,20 @@
+id: omega-3-index
+code: OMEGA_3_INDEX
+name: { en: "Omega-3 Index", fr: "Index oméga-3" }
+abbreviation: "O3I"
+category: fatty-acids
+unit: "%"
+loinc: "90911-9"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 8, max: 12 }
+    basis: longevity
+    source:
+      citation: "Harris & von Schacky (Omega-3 Index risk zones); OmegaQuant Analytics desirable range"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/18541601/
+        - https://pubmed.ncbi.nlm.nih.gov/15208005/
+        - https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf
+      quote: "An Omega-3 Index of > or = 8% was associated with the greatest cardioprotection / Desirable Range: 8% – 12%"
+      accessed: "2026-12-17"

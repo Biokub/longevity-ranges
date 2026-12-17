@@ -1,0 +1,29 @@
+id: estradiol
+code: ESTRADIOL
+name: { en: "Estradiol", fr: "Estradiol" }
+abbreviation: "E2"
+category: sex-hormones
+unit: "pg/mL"
+loinc: "2243-4"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 20, max: 40 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Estradiol (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/estradiol/
+      quote: "FM Optimal (M) 20 to 40 pg/mL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 27, max: 161 }
+    basis: lab-reference
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Estradiol (standard range, follicular phase)"
+      urls:
+        - https://lamkinclinic.com/estradiol/
+      quote: "Standard (W, follicular) 27 to 161 pg/mL"
+      accessed: "2026-12-17"
+    note: "Follicular phase."

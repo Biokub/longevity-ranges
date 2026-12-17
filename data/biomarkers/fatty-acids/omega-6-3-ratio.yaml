@@ -1,0 +1,18 @@
+id: omega-6-3-ratio
+code: OMEGA_6_3_RATIO
+name: { en: "Omega-6 to omega-3 ratio", fr: "Rapport oméga-6 / oméga-3" }
+abbreviation: "n-6:n-3"
+category: fatty-acids
+unit: "ratio"
+loinc: "90910-1"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 4 }
+    basis: longevity
+    source:
+      citation: "Simopoulos 2002 (Omega-6:3 ratio) (<4:1 optimal)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/12442909/
+      quote: "a ratio of 4/1 was associated with a 70% decrease in total mortality"
+      accessed: "2026-12-17"

@@ -1,0 +1,18 @@
+id: triglycerides
+code: TRIGLYCERIDES
+name: { en: "Triglycerides", fr: "Triglycérides" }
+abbreviation: "TG"
+category: lipids
+unit: "mg/dL"
+loinc: "2571-8"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 80 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Triglycerides (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/triglycerides/
+      quote: "FM Optimal Below 80 mg/dL"
+      accessed: "2026-12-17"

@@ -1,0 +1,18 @@
+id: free-t4
+code: T4_FREE
+name: { en: "Free thyroxine", fr: "Thyroxine libre" }
+abbreviation: "FT4"
+category: thyroid
+unit: "ng/dL"
+loinc: "3024-7"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 1.1, max: 1.8 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Free T4 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/free-t4/
+      quote: "FM Optimal 1.1 to 1.8 ng/dL"
+      accessed: "2026-12-17"

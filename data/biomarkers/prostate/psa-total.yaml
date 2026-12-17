@@ -1,0 +1,52 @@
+id: psa-total
+code: PSA
+name: { en: "Total prostate-specific antigen", fr: "Antigène prostatique spécifique total" }
+abbreviation: "PSA"
+category: prostate
+unit: "ng/mL"
+loinc: "2857-1"
+ranges:
+  - sex: male
+    age: { min: 40, max: 49 }
+    optimal: { min: null, max: 2.5 }
+    basis: lab-reference
+    source:
+      citation: "Oesterling et al. 1993, JAMA: age-specific reference ranges for serum PSA (Olmsted County, 95th percentile)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/7688054/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/
+      quote: "40 to 49 years is 0.0 to 2.5 ng/mL"
+      accessed: "2026-12-17"
+  - sex: male
+    age: { min: 50, max: 59 }
+    optimal: { min: null, max: 3.5 }
+    basis: lab-reference
+    source:
+      citation: "Oesterling et al. 1993, JAMA: age-specific reference ranges for serum PSA (Olmsted County, 95th percentile)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/7688054/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/
+      quote: "50 to 59 years, 0.0 to 3.5 ng/mL"
+      accessed: "2026-12-17"
+  - sex: male
+    age: { min: 60, max: 69 }
+    optimal: { min: null, max: 4.5 }
+    basis: lab-reference
+    source:
+      citation: "Oesterling et al. 1993, JAMA: age-specific reference ranges for serum PSA (Olmsted County, 95th percentile)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/7688054/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/
+      quote: "60 to 69 years, 0.0 to 4.5 ng/mL"
+      accessed: "2026-12-17"
+  - sex: male
+    age: { min: 70, max: 79 }
+    optimal: { min: null, max: 6.5 }
+    basis: lab-reference
+    source:
+      citation: "Oesterling et al. 1993, JAMA: age-specific reference ranges for serum PSA (Olmsted County, 95th percentile)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/7688054/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/
+      quote: "70 to 79 years, 0.0 to 6.5 ng/mL"
+      accessed: "2026-12-17"

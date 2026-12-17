@@ -1,0 +1,28 @@
+id: creatine-kinase
+code: CREATINE_KINASE
+name: { en: "Creatine kinase", fr: "Créatine kinase" }
+abbreviation: "CK"
+category: liver
+unit: "U/L"
+loinc: "2157-6"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 39, max: 308 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Creatine Kinase (CK), Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/8336
+      quote: ">3 months: 39-308 U/L"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 26, max: 192 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Creatine Kinase (CK), Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/8336
+      quote: ">3 months: 26-192 U/L"
+      accessed: "2026-12-17"

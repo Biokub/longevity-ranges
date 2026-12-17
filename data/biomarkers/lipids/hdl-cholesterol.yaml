@@ -1,0 +1,32 @@
+id: hdl-cholesterol
+code: HDL
+name: { en: "HDL cholesterol", fr: "Cholestérol HDL" }
+abbreviation: "HDL-C"
+category: lipids
+unit: "mg/dL"
+loinc: "2085-9"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 50, max: 80 }
+    basis: longevity
+    source:
+      citation: "U-shaped HDL-C mortality curve (nadir ~50-60 mg/dL men, risk inflection ~80; PubMed 37971636, 41284745, 28419274)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/37971636/
+        - https://pubmed.ncbi.nlm.nih.gov/41284745/
+        - https://pubmed.ncbi.nlm.nih.gov/28419274/
+      quote: "very-high HDL-cholesterol (≥ 80 mg/dL in men) are associated with a higher risk / 50-60 mg/dL in males"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 58, max: 115 }
+    basis: longevity
+    source:
+      citation: "U-shaped HDL-C mortality curve: lowest death risk at 58-74 mg/dL in women; excess mortality from 116 mg/dL in women (Madsen et al. 2017, Eur Heart J)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/37971636/
+        - https://pubmed.ncbi.nlm.nih.gov/41284745/
+        - https://pubmed.ncbi.nlm.nih.gov/28419274/
+      quote: "58-74 mg/dL in females / 3.0-3.49 mmol/L (116-134 mg/dL)"
+      accessed: "2026-12-17"

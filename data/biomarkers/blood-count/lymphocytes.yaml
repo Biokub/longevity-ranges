@@ -1,0 +1,18 @@
+id: lymphocytes
+code: LYMPHOCYTES
+name: { en: "Lymphocytes", fr: "Lymphocytes" }
+abbreviation: "LYMPH"
+category: blood-count
+unit: "10^3/µL"
+loinc: "731-0"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 0.95, max: 3.07 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/9109
+      quote: "> or =18 years: 0.95-3.07 x 10(9)/L"
+      accessed: "2026-12-17"

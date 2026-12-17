@@ -1,0 +1,52 @@
+id: psa-free
+code: PSA_FREE
+name: { en: "Free PSA", fr: "PSA libre" }
+abbreviation: "fPSA"
+category: prostate
+unit: "ng/mL"
+loinc: "10886-0"
+ranges:
+  - sex: male
+    age: { min: 40, max: 49 }
+    optimal: { min: null, max: 0.5 }
+    basis: lab-reference
+    source:
+      citation: "Oesterling et al. 1995, J Urol: age-specific reference ranges for free, complexed and total PSA (95th percentile)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/7543605/
+      quote: "0.5, 1.0 and 2.0 ng./ml. for men 40 to 49 years old"
+      accessed: "2026-12-17"
+    note: "The first value of each triplet in the source is free PSA."
+  - sex: male
+    age: { min: 50, max: 59 }
+    optimal: { min: null, max: 0.7 }
+    basis: lab-reference
+    source:
+      citation: "Oesterling et al. 1995, J Urol: age-specific reference ranges for free, complexed and total PSA (95th percentile)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/7543605/
+      quote: "0.7, 1.5 and 3.0 ng./ml. for men 50 to 59 years old"
+      accessed: "2026-12-17"
+    note: "The first value of each triplet in the source is free PSA."
+  - sex: male
+    age: { min: 60, max: 69 }
+    optimal: { min: null, max: 1 }
+    basis: lab-reference
+    source:
+      citation: "Oesterling et al. 1995, J Urol: age-specific reference ranges for free, complexed and total PSA (95th percentile)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/7543605/
+      quote: "1.0, 2.0 and 4.0 ng./ml. for men 60 to 69 years old"
+      accessed: "2026-12-17"
+    note: "The first value of each triplet in the source is free PSA."
+  - sex: male
+    age: { min: 70, max: 79 }
+    optimal: { min: null, max: 1.2 }
+    basis: lab-reference
+    source:
+      citation: "Oesterling et al. 1995, J Urol: age-specific reference ranges for free, complexed and total PSA (95th percentile)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/7543605/
+      quote: "1.2, 3.0 and 5.5 ng./ml. for men 70 to 79 years old"
+      accessed: "2026-12-17"
+    note: "The first value of each triplet in the source is free PSA."

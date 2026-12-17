@@ -1,0 +1,19 @@
+id: ala
+code: ALA
+name: { en: "Alpha-linolenic acid (RBC)", fr: "Acide alpha-linolénique (érythrocytaire)" }
+abbreviation: "ALA"
+category: fatty-acids
+unit: "%"
+loinc: "75113-1"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 0.1, max: 1.9 }
+    basis: lab-reference
+    source:
+      citation: "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)"
+      urls:
+        - https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf
+      quote: "Alpha-Linolenic (18:3n3) 0.43% 0.10 – 1.90%"
+      accessed: "2026-12-17"
+    note: "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75113-1 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."

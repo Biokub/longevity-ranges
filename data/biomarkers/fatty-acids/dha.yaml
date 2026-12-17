@@ -1,0 +1,19 @@
+id: dha
+code: DHA
+name: { en: "Docosahexaenoic acid (RBC)", fr: "Acide docosahexaénoïque (érythrocytaire)" }
+abbreviation: "DHA"
+category: fatty-acids
+unit: "%"
+loinc: "90914-3"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 1, max: 6.5 }
+    basis: lab-reference
+    source:
+      citation: "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)"
+      urls:
+        - https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf
+      quote: "Docosahexaenoic (DHA, 22:6n3) 3.35% 1.00 – 6.50%"
+      accessed: "2026-12-17"
+    note: "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."

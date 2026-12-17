@@ -1,0 +1,18 @@
+id: fasting-insulin
+code: INSULIN_FASTING
+name: { en: "Fasting insulin", fr: "Insuline à jeun" }
+abbreviation: "Insulin"
+category: metabolic
+unit: "µIU/mL"
+loinc: "20448-7"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 2, max: 6 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Fasting Insulin (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/fasting-insulin/
+      quote: "FM Optimal 2 – 6 µIU/mL"
+      accessed: "2026-12-17"

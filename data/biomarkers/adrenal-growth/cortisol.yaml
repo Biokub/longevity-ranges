@@ -1,0 +1,19 @@
+id: cortisol
+code: CORTISOL
+name: { en: "Cortisol", fr: "Cortisol" }
+abbreviation: "Cortisol"
+category: adrenal-growth
+unit: "µg/dL"
+loinc: "2143-6"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 12, max: 20 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Cortisol (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/cortisol/
+      quote: "FM Optimal (AM) 12 to 20 mcg/dL"
+      accessed: "2026-12-17"
+    note: "Morning draw (7 to 9 am)."

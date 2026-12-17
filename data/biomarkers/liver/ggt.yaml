@@ -1,0 +1,18 @@
+id: ggt
+code: GGT
+name: { en: "Gamma-glutamyl transferase", fr: "Gamma-glutamyl transférase" }
+abbreviation: "GGT"
+category: liver
+unit: "U/L"
+loinc: "2324-2"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 25 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: GGT (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/ggt/
+      quote: "FM Optimal Below 25 U/L"
+      accessed: "2026-12-17"

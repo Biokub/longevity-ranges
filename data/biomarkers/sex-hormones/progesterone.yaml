@@ -1,0 +1,29 @@
+id: progesterone
+code: PROGESTERONE
+name: { en: "Progesterone", fr: "Progestérone" }
+abbreviation: "P4"
+category: sex-hormones
+unit: "ng/mL"
+loinc: "2839-9"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: null, max: 0.2 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Progesterone, Serum (adult reference values)"
+      urls:
+        - https://mayocliniclabs.com/test-catalog/overview/8141/progesterone-serum
+      quote: "> or = 18 years: <0.20 ng/mL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 1.8, max: 24 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Progesterone, Serum (adult reference values)"
+      urls:
+        - https://mayocliniclabs.com/test-catalog/overview/8141/progesterone-serum
+      quote: "-Luteal phase: 1.8-24 ng/mL"
+      accessed: "2026-12-17"
+    note: "Luteal phase."

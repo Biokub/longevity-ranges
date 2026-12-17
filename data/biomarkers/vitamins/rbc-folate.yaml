@@ -1,0 +1,19 @@
+id: rbc-folate
+code: FOLATE_ERYTHROCYTE
+name: { en: "Red blood cell folate", fr: "Folates érythrocytaires" }
+abbreviation: "RBC folate"
+category: vitamins
+unit: "ng/mL"
+loinc: "2283-0"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 400, max: null }
+    basis: longevity
+    source:
+      citation: "WHO red blood cell folate threshold for neural tube defect prevention, as applied in Am J Clin Nutr 2019;109(5):1452-1461"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/31005964/
+      quote: "(RBC) folate concentration below the threshold 906 nmol/L or 400 ng/mL"
+      accessed: "2026-12-17"
+    note: "Threshold set for women of reproductive age."

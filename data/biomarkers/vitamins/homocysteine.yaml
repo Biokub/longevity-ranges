@@ -1,0 +1,18 @@
+id: homocysteine
+code: HOMOCYSTEINE
+name: { en: "Homocysteine", fr: "Homocystéine" }
+abbreviation: "Hcy"
+category: vitamins
+unit: "µmol/L"
+loinc: "13965-9"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 7 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Homocysteine (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/homocysteine/
+      quote: "FM Optimal Below 7 µmol/L"
+      accessed: "2026-12-17"

@@ -1,0 +1,18 @@
+id: total-cholesterol
+code: CHOLESTEROL_TOTAL
+name: { en: "Total cholesterol", fr: "Cholestérol total" }
+abbreviation: "TC"
+category: lipids
+unit: "mg/dL"
+loinc: "2093-3"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 200 }
+    basis: longevity
+    source:
+      citation: "NCEP Adult Treatment Panel III (NHLBI), At-a-Glance Quick Desk Reference, 2001"
+      urls:
+        - https://www.nhlbi.nih.gov/files/docs/guidelines/atglance.pdf
+      quote: "Total Cholesterol <200 Desirable"
+      accessed: "2026-12-17"

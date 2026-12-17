@@ -1,0 +1,18 @@
+id: copper
+code: COPPER
+name: { en: "Copper", fr: "Cuivre" }
+abbreviation: "Cu"
+category: minerals
+unit: "µg/dL"
+loinc: "5631-7"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 80, max: 110 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Copper (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/copper/
+      quote: "FM Optimal 80 to 110 mcg/dL"
+      accessed: "2026-12-17"

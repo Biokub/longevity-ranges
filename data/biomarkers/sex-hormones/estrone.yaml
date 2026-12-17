@@ -1,0 +1,29 @@
+id: estrone
+code: ESTRONE
+name: { en: "Estrone", fr: "Estrone" }
+abbreviation: "E1"
+category: sex-hormones
+unit: "pg/mL"
+loinc: "2258-2"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 10, max: 60 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Estrone, Serum (adult reference values), Tanner stage V"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/81418/estrone-serum
+      quote: "10-60 pg/mL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 17, max: 200 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Estrone, Serum (adult reference values), Tanner stage V"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/81418/estrone-serum
+      quote: "17-200 pg/mL"
+      accessed: "2026-12-17"
+    note: "Premenopausal."

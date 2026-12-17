@@ -1,0 +1,19 @@
+id: platelets
+code: PLATELETS
+name: { en: "Platelets", fr: "Plaquettes" }
+abbreviation: "PLT"
+category: blood-count
+unit: "10^3/µL"
+loinc: "777-3"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 200, max: 300 }
+    basis: functional
+    source:
+      citation: "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)"
+      urls:
+        - https://www.rupahealth.com/optimal-ranges
+      quote: "Platelets x10E3/µL Labcorp Below Optimal: < 200.00 Above Optimal: > 300.00"
+      accessed: "2026-12-17"
+    note: "Outcome data show a U-shaped mortality curve; the lowest risk sits near the middle of the reference interval rather than at its edges."

@@ -1,0 +1,31 @@
+# Categories, in README display order.
+- id: lipids
+  name: { en: "Lipids & cardiovascular", fr: "Lipides et cardiovasculaire" }
+- id: metabolic
+  name: { en: "Glucose & metabolic health", fr: "Glycémie et métabolisme" }
+- id: inflammation
+  name: { en: "Inflammation", fr: "Inflammation" }
+- id: liver
+  name: { en: "Liver, pancreas & enzymes", fr: "Foie, pancréas et enzymes" }
+- id: kidney
+  name: { en: "Kidney", fr: "Reins" }
+- id: thyroid
+  name: { en: "Thyroid", fr: "Thyroïde" }
+- id: sex-hormones
+  name: { en: "Sex hormones", fr: "Hormones sexuelles" }
+- id: adrenal-growth
+  name: { en: "Adrenal & growth", fr: "Surrénales et croissance" }
+- id: vitamins
+  name: { en: "Vitamins, methylation & antioxidants", fr: "Vitamines, méthylation et antioxydants" }
+- id: minerals
+  name: { en: "Minerals & electrolytes", fr: "Minéraux et électrolytes" }
+- id: iron
+  name: { en: "Iron status", fr: "Statut en fer" }
+- id: fatty-acids
+  name: { en: "Omega fatty acids", fr: "Acides gras oméga" }
+- id: blood-count
+  name: { en: "Complete blood count", fr: "Numération formule sanguine" }
+- id: prostate
+  name: { en: "Prostate", fr: "Prostate" }
+- id: toxic-metals
+  name: { en: "Toxic metals", fr: "Métaux toxiques" }

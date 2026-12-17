@@ -1,0 +1,69 @@
+id: bioavailable-testosterone
+code: TESTOSTERONE_BIOAVAILABLE
+name: { en: "Bioavailable testosterone", fr: "Testostérone biodisponible" }
+abbreviation: "BAT"
+category: sex-hormones
+unit: "ng/dL"
+loinc: "2990-0"
+ranges:
+  - sex: male
+    age: { min: 20, max: 29 }
+    optimal: { min: 83, max: 257 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/80065
+      quote: "20-29 years: 83-257 ng/dL"
+      accessed: "2026-12-17"
+  - sex: male
+    age: { min: 30, max: 39 }
+    optimal: { min: 72, max: 235 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/80065
+      quote: "30-39 years: 72-235 ng/dL"
+      accessed: "2026-12-17"
+  - sex: male
+    age: { min: 40, max: 49 }
+    optimal: { min: 61, max: 213 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/80065
+      quote: "40-49 years: 61-213 ng/dL"
+      accessed: "2026-12-17"
+  - sex: male
+    age: { min: 50, max: 59 }
+    optimal: { min: 50, max: 190 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/80065
+      quote: "50-59 years: 50-190 ng/dL"
+      accessed: "2026-12-17"
+  - sex: male
+    age: { min: 60, max: 69 }
+    optimal: { min: 40, max: 168 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/80065
+      quote: "60-69 years: 40-168 ng/dL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: 20, max: 50 }
+    optimal: { min: 0.8, max: 10 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/80065
+      quote: "20-50 years (not on oral estrogen): 0.80-10 ng/dL"
+      accessed: "2026-12-17"
+    note: "Women not on oral estrogen. On oral estrogen: 0.80-4.0 ng/dL."

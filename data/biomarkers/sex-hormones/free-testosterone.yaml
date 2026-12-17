@@ -1,0 +1,28 @@
+id: free-testosterone
+code: TESTOSTERONE_FREE
+name: { en: "Free testosterone", fr: "Testostérone libre" }
+abbreviation: "FT"
+category: sex-hormones
+unit: "pg/mL"
+loinc: "2991-8"
+ranges:
+  - sex: male
+    age: { min: 18, max: 69 }
+    optimal: { min: 46, max: 224 }
+    basis: lab-reference
+    source:
+      citation: "Quest Diagnostics, Testosterone Free, Calculation (adult reference range, 18-69 years)"
+      urls:
+        - https://testdirectory.questdiagnostics.com/test/test-detail/18944/testosterone-free?cc=MASTER
+      quote: "18-69 Years 46.0-224.0"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: 18, max: 69 }
+    optimal: { min: 0.2, max: 5 }
+    basis: lab-reference
+    source:
+      citation: "Quest Diagnostics, Testosterone Free, Calculation (adult reference range, 18-69 years)"
+      urls:
+        - https://testdirectory.questdiagnostics.com/test/test-detail/18944/testosterone-free?cc=MASTER
+      quote: "18-69 Years 46.0-224.0 0.2-5.0"
+      accessed: "2026-12-17"

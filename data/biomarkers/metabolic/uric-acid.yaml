@@ -1,0 +1,18 @@
+id: uric-acid
+code: URIC_ACID
+name: { en: "Uric acid", fr: "Acide urique" }
+abbreviation: "UA"
+category: metabolic
+unit: "mg/dL"
+loinc: "3084-1"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 5.5 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Uric Acid (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/uric-acid/
+      quote: "FM Optimal Below 5.5 mg/dL"
+      accessed: "2026-12-17"

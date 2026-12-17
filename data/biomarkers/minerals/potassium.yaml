@@ -1,0 +1,18 @@
+id: potassium
+code: POTASSIUM
+name: { en: "Potassium", fr: "Potassium" }
+abbreviation: "K"
+category: minerals
+unit: "mmol/L"
+loinc: "2823-3"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 4, max: 4.5 }
+    basis: longevity
+    source:
+      citation: "CKD Prognosis Consortium meta-analysis (lowest all-cause mortality 4.0-4.5 mmol/L; PMC5930249)"
+      urls:
+        - https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5930249/
+      quote: "the lowest risk at serum potassium of 4–4.5 mmol/L"
+      accessed: "2026-12-17"

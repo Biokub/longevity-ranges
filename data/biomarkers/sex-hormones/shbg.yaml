@@ -1,0 +1,28 @@
+id: shbg
+code: SHBG
+name: { en: "Sex hormone-binding globulin", fr: "Protéine porteuse des hormones sexuelles" }
+abbreviation: "SHBG"
+category: sex-hormones
+unit: "nmol/L"
+loinc: "13967-5"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 20, max: 40 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: SHBG (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/shbg/
+      quote: "FM Optimal (M) 20 to 40 nmol/L"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 40, max: 80 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: SHBG (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/shbg/
+      quote: "FM Optimal (W) 40 to 80 nmol/L"
+      accessed: "2026-12-17"

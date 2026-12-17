@@ -1,0 +1,28 @@
+id: ferritin
+code: FERRITIN
+name: { en: "Ferritin", fr: "Ferritine" }
+abbreviation: "Ferritin"
+category: iron
+unit: "ng/mL"
+loinc: "2276-4"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 70, max: 150 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/ferritin/
+      quote: "FM Optimal (M) 70 to 150 ng/mL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 50, max: 100 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/ferritin/
+      quote: "FM Optimal (W) 50 to 100 ng/mL"
+      accessed: "2026-12-17"

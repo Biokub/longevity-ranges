@@ -1,0 +1,29 @@
+id: fsh
+code: FSH
+name: { en: "Follicle-stimulating hormone", fr: "Hormone folliculo-stimulante" }
+abbreviation: "FSH"
+category: sex-hormones
+unit: "mIU/mL"
+loinc: "15067-2"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 1.2, max: 15.8 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Follicle-Stimulating Hormone (FSH), Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/602753
+      quote: ">18 years: 1.2-15.8 IU/L"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 2.9, max: 14.6 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Follicle-Stimulating Hormone (FSH), Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/602753
+      quote: "Follicular: 2.9-14.6 IU/L"
+      accessed: "2026-12-17"
+    note: "Premenopausal, follicular phase."

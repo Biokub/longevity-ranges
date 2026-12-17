@@ -1,0 +1,18 @@
+id: neutrophils
+code: NEUTROPHILS
+name: { en: "Neutrophils", fr: "Polynucléaires neutrophiles" }
+abbreviation: "NEUT"
+category: blood-count
+unit: "10^3/µL"
+loinc: "751-8"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 1.56, max: 6.45 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/9109
+      quote: "> or =18 years: 1.56-6.45 x 10(9)/L"
+      accessed: "2026-12-17"

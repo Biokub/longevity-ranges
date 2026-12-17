@@ -1,0 +1,19 @@
+id: selenium
+code: SELENIUM
+name: { en: "Selenium", fr: "Sélénium" }
+abbreviation: "Se"
+category: minerals
+unit: "µg/dL"
+loinc: "5724-0"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 11, max: 15 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Selenium (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/selenium/
+      quote: "FM Optimal 110 to 150 ng/mL"
+      accessed: "2026-12-17"
+    note: "110-150 ng/mL = 11-15 µg/dL."

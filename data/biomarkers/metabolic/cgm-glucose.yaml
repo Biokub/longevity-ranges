@@ -1,0 +1,19 @@
+id: cgm-glucose
+code: GLUCOSE_CGM
+name: { en: "Glucose (continuous monitoring)", fr: "Glycémie (capteur continu)" }
+abbreviation: "CGM"
+category: metabolic
+unit: "mg/dL"
+loinc: "99504-3"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 70, max: 140 }
+    basis: longevity
+    source:
+      citation: "Time in Tight Range consensus 70-140 mg/dL (International Consensus on Time in Range, Diabetes Care 2019; TITR review Dom 2024)"
+      urls:
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC6467165/
+        - https://onlinelibrary.wiley.com/doi/10.1111/dom.16033
+      quote: "occasionally 70–140 mg/dL [3.9–7.8 mmol/L]"
+      accessed: "2026-12-17"

@@ -1,0 +1,18 @@
+id: oxidized-ldl
+code: OXIDIZED_LDL
+name: { en: "Oxidized LDL", fr: "LDL oxydées" }
+abbreviation: "oxLDL"
+category: lipids
+unit: "U/L"
+loinc: "54238-1"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 40 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Oxidized LDL (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/oxidized-ldl/
+      quote: "FM Optimal Below 40 U/L"
+      accessed: "2026-12-17"

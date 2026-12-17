@@ -1,0 +1,18 @@
+id: direct-bilirubin
+code: DIRECT_BILIRUBIN
+name: { en: "Direct bilirubin", fr: "Bilirubine conjuguée" }
+abbreviation: "DBIL"
+category: liver
+unit: "mg/dL"
+loinc: "1968-7"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 0, max: 0.3 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Bilirubin, Direct, Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/81787/bilirubin-direct-serum
+      quote: "> or =12 months: 0.0-0.3 mg/dL"
+      accessed: "2026-12-17"

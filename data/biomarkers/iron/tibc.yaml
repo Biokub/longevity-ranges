@@ -1,0 +1,18 @@
+id: tibc
+code: TIBC
+name: { en: "Total iron-binding capacity", fr: "Capacité totale de fixation du fer" }
+abbreviation: "TIBC"
+category: iron
+unit: "µg/dL"
+loinc: "2500-7"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 250, max: 370 }
+    basis: lab-reference
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: TIBC (standard range)"
+      urls:
+        - https://lamkinclinic.com/tibc/
+      quote: "Standard Range 250 to 370 mcg/dL"
+      accessed: "2026-12-17"

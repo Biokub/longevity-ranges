@@ -1,0 +1,18 @@
+id: mch
+code: MCH
+name: { en: "Mean corpuscular hemoglobin", fr: "Teneur corpusculaire moyenne en hémoglobine" }
+abbreviation: "MCH"
+category: blood-count
+unit: "pg"
+loinc: "785-6"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 27, max: 32 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Complete blood count"
+      urls:
+        - https://medlineplus.gov/ency/article/003642.htm
+      quote: "MCH: 27 to 32 pg/cell"
+      accessed: "2026-12-17"

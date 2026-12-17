@@ -1,0 +1,18 @@
+id: chloride
+code: CHLORIDE
+name: { en: "Chloride", fr: "Chlorure" }
+abbreviation: "Cl"
+category: minerals
+unit: "mmol/L"
+loinc: "2075-0"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 98, max: 107 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Comprehensive Metabolic Panel, Serum (CMAMA) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/113631
+      quote: "> or =18 years: 98-107 mmol/L"
+      accessed: "2026-12-17"

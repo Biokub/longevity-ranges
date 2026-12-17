@@ -1,0 +1,18 @@
+id: total-protein
+code: TOTAL_PROTEIN
+name: { en: "Total protein", fr: "Protéines totales" }
+abbreviation: "TP"
+category: liver
+unit: "g/dL"
+loinc: "2885-2"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 6.3, max: 7.9 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Comprehensive Metabolic Panel, Serum (CMAMA) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/113631
+      quote: "> or =1 year: 6.3-7.9 g/dL"
+      accessed: "2026-12-17"

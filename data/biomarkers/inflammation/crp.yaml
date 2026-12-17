@@ -1,0 +1,20 @@
+id: crp
+code: CRP
+name: { en: "C-reactive protein", fr: "Protéine C-réactive" }
+abbreviation: "CRP"
+category: inflammation
+unit: "mg/L"
+loinc: "1988-5"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 1 }
+    basis: longevity
+    source:
+      citation: "Pearson et al. 2003, AHA/CDC scientific statement on markers of inflammation and cardiovascular disease, Circulation"
+      urls:
+        - https://www.ahajournals.org/doi/10.1161/01.CIR.0000052939.59093.45
+        - https://pubmed.ncbi.nlm.nih.gov/12551878/
+      quote: "The cutpoints of low risk (<1.0 mg/L), average risk (1.0 to 3.0 mg/L), and high risk (>3.0 mg/L)"
+      accessed: "2026-12-17"
+    note: "Standard CRP assays are not precise at this level: measure hs-CRP to apply this range."

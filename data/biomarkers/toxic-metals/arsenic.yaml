@@ -1,0 +1,19 @@
+id: arsenic
+code: ARSENIC
+name: { en: "Arsenic (whole blood)", fr: "Arsenic (sang total)" }
+abbreviation: "As"
+category: toxic-metals
+unit: "µg/L"
+loinc: "5583-0"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 13 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Heavy Metals Screen with Demographics, Blood (HMDB) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/39183
+      quote: "<13 ng/mL"
+      accessed: "2026-12-17"
+    note: "ng/mL = µg/L. Blood arsenic only reflects exposure within about 2 days; urine is the preferred specimen."

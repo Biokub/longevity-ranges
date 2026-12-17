@@ -1,0 +1,18 @@
+id: fasting-glucose
+code: GLUCOSE_FASTING
+name: { en: "Fasting glucose", fr: "Glycémie à jeun" }
+abbreviation: "FPG"
+category: metabolic
+unit: "mg/dL"
+loinc: "1558-6"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 72, max: 85 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Fasting Glucose (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/fasting-glucose/
+      quote: "FM Optimal 72 to 85 mg/dL"
+      accessed: "2026-12-17"

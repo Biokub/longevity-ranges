@@ -1,0 +1,29 @@
+id: creatinine
+code: CREATININE
+name: { en: "Creatinine", fr: "Créatinine" }
+abbreviation: "CREA"
+category: kidney
+unit: "mg/dL"
+loinc: "2160-0"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 0.8, max: 1.1 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Creatinine (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/creatinine/
+      quote: "FM Optimal (M) 0.8 to 1.1 mg/dL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 0.59, max: 1.04 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Creatinine with eGFR, Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/48216/creatinine-with-estimated-glomerular-filtration-rate-egfr-serum
+      quote: "> or =16 years: 0.59-1.04 mg/dL"
+      accessed: "2026-12-17"
+    note: "The source gives no functional optimal range for women."

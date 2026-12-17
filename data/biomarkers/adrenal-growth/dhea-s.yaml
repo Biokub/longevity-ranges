@@ -1,0 +1,28 @@
+id: dhea-s
+code: DHEA_S
+name: { en: "DHEA sulfate", fr: "Sulfate de DHEA" }
+abbreviation: "DHEA-S"
+category: adrenal-growth
+unit: "µg/dL"
+loinc: "2191-5"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 300, max: 450 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: DHEA-S (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/dhea-s/
+      quote: "FM Optimal (M) 300 to 450 mcg/dL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 150, max: 300 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: DHEA-S (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/dhea-s/
+      quote: "FM Optimal (W) 150 to 300 mcg/dL"
+      accessed: "2026-12-17"

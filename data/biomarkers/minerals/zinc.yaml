@@ -1,0 +1,18 @@
+id: zinc
+code: ZINC
+name: { en: "Zinc", fr: "Zinc" }
+abbreviation: "Zn"
+category: minerals
+unit: "µg/dL"
+loinc: "5763-8"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 80, max: 110 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Zinc (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/zinc/
+      quote: "FM Optimal 80 to 110 mcg/dL"
+      accessed: "2026-12-17"

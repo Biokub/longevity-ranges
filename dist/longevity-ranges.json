@@ -1,0 +1,4089 @@
+{
+  "name": "longevity-ranges",
+  "version": "1.0.0",
+  "homepage": "https://github.com/Biokub/longevity-ranges",
+  "license": "CC-BY-4.0",
+  "disclaimer": "Educational reference for adults. Not medical advice.",
+  "categories": [
+    {
+      "id": "lipids",
+      "name": {
+        "en": "Lipids & cardiovascular",
+        "fr": "Lipides et cardiovasculaire"
+      }
+    },
+    {
+      "id": "metabolic",
+      "name": {
+        "en": "Glucose & metabolic health",
+        "fr": "Glycémie et métabolisme"
+      }
+    },
+    {
+      "id": "inflammation",
+      "name": {
+        "en": "Inflammation",
+        "fr": "Inflammation"
+      }
+    },
+    {
+      "id": "liver",
+      "name": {
+        "en": "Liver, pancreas & enzymes",
+        "fr": "Foie, pancréas et enzymes"
+      }
+    },
+    {
+      "id": "kidney",
+      "name": {
+        "en": "Kidney",
+        "fr": "Reins"
+      }
+    },
+    {
+      "id": "thyroid",
+      "name": {
+        "en": "Thyroid",
+        "fr": "Thyroïde"
+      }
+    },
+    {
+      "id": "sex-hormones",
+      "name": {
+        "en": "Sex hormones",
+        "fr": "Hormones sexuelles"
+      }
+    },
+    {
+      "id": "adrenal-growth",
+      "name": {
+        "en": "Adrenal & growth",
+        "fr": "Surrénales et croissance"
+      }
+    },
+    {
+      "id": "vitamins",
+      "name": {
+        "en": "Vitamins, methylation & antioxidants",
+        "fr": "Vitamines, méthylation et antioxydants"
+      }
+    },
+    {
+      "id": "minerals",
+      "name": {
+        "en": "Minerals & electrolytes",
+        "fr": "Minéraux et électrolytes"
+      }
+    },
+    {
+      "id": "iron",
+      "name": {
+        "en": "Iron status",
+        "fr": "Statut en fer"
+      }
+    },
+    {
+      "id": "fatty-acids",
+      "name": {
+        "en": "Omega fatty acids",
+        "fr": "Acides gras oméga"
+      }
+    },
+    {
+      "id": "blood-count",
+      "name": {
+        "en": "Complete blood count",
+        "fr": "Numération formule sanguine"
+      }
+    },
+    {
+      "id": "prostate",
+      "name": {
+        "en": "Prostate",
+        "fr": "Prostate"
+      }
+    },
+    {
+      "id": "toxic-metals",
+      "name": {
+        "en": "Toxic metals",
+        "fr": "Métaux toxiques"
+      }
+    }
+  ],
+  "biomarkers": [
+    {
+      "id": "apoa1",
+      "code": "APO_A1",
+      "name": {
+        "en": "Apolipoprotein A1",
+        "fr": "Apolipoprotéine A1"
+      },
+      "abbreviation": "ApoA1",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "loinc": "1869-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 140,
+            "max": 190
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Faaborg-Andersen et al. 2023, Eur J Prev Cardiol: U-shaped ApoA1 mortality in UK Biobank (upper bound); Lamkin Clinic functional optimal range (lower bound)",
+            "urls": [
+              "https://academic.oup.com/eurjpc/article-abstract/30/4/293/6815667",
+              "https://lamkinclinic.com/apolipoprotein-a1/"
+            ],
+            "quote": "Individuals in the highest decile of ApoA1 levels (1.91-2.50 g/L) demonstrated higher cardiovascular / FM Optimal Above 140 mg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "1.91 g/L = 191 mg/dL. The lowest-risk decile in the study was 167-175 mg/dL."
+        }
+      ]
+    },
+    {
+      "id": "apob",
+      "code": "APO_B",
+      "name": {
+        "en": "Apolipoprotein B",
+        "fr": "Apolipoprotéine B"
+      },
+      "abbreviation": "ApoB",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "loinc": "1884-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 60
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Peter Attia (Outlive / AMA #43) 2022 (ceiling ~60 mg/dL, target 30-40; lower is better, no biological floor)",
+            "urls": [
+              "https://peterattiamd.com/early-and-aggressive-lowering-of-apob/",
+              "https://peterattiamd.com/ama43/"
+            ],
+            "quote": "Peter views the “ceiling” to be ~60 milligrams per deciliter",
+            "accessed": "2026-12-17"
+          },
+          "note": "No lower bound: the source recommends going as low as possible."
+        }
+      ]
+    },
+    {
+      "id": "hdl-cholesterol",
+      "code": "HDL",
+      "name": {
+        "en": "HDL cholesterol",
+        "fr": "Cholestérol HDL"
+      },
+      "abbreviation": "HDL-C",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "loinc": "2085-9",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 50,
+            "max": 80
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "U-shaped HDL-C mortality curve (nadir ~50-60 mg/dL men, risk inflection ~80; PubMed 37971636, 41284745, 28419274)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/37971636/",
+              "https://pubmed.ncbi.nlm.nih.gov/41284745/",
+              "https://pubmed.ncbi.nlm.nih.gov/28419274/"
+            ],
+            "quote": "very-high HDL-cholesterol (≥ 80 mg/dL in men) are associated with a higher risk / 50-60 mg/dL in males",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 58,
+            "max": 115
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "U-shaped HDL-C mortality curve: lowest death risk at 58-74 mg/dL in women; excess mortality from 116 mg/dL in women (Madsen et al. 2017, Eur Heart J)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/37971636/",
+              "https://pubmed.ncbi.nlm.nih.gov/41284745/",
+              "https://pubmed.ncbi.nlm.nih.gov/28419274/"
+            ],
+            "quote": "58-74 mg/dL in females / 3.0-3.49 mmol/L (116-134 mg/dL)",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ldl-cholesterol",
+      "code": "LDL",
+      "name": {
+        "en": "LDL cholesterol",
+        "fr": "Cholestérol LDL"
+      },
+      "abbreviation": "LDL-C",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "loinc": "2089-1",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 70
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "AHA/ACC 2018 (LDL <70 mg/dL for very high risk); Attia (LDL <30 associated with very low ASCVD risk)",
+            "urls": [
+              "https://www.ahajournals.org/doi/10.1161/CIR.0000000000000625",
+              "https://peterattiamd.com/early-and-aggressive-lowering-of-apob/"
+            ],
+            "quote": "use a LDL-C threshold of 70 mg/dL (1.8 mmol/L) / LDL cholesterol below 30 or an ApoB below 40 milligrams per deciliter",
+            "accessed": "2026-12-17"
+          },
+          "note": "No lower bound: the sources consider very low LDL-C safe."
+        }
+      ]
+    },
+    {
+      "id": "lipoprotein-a",
+      "code": "LP_A",
+      "name": {
+        "en": "Lipoprotein(a)",
+        "fr": "Lipoprotéine(a)"
+      },
+      "abbreviation": "Lp(a)",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "loinc": "10835-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 30
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Kronenberg et al. 2022, European Atherosclerosis Society consensus statement on lipoprotein(a), Eur Heart J",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36036785/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/"
+            ],
+            "quote": "Lp(a) cut-offs to ‘rule out’ (<30 mg/dL or <75 nmol/L) or ‘rule-in’ (>50 mg/dL or >125 nmol/L) risk",
+            "accessed": "2026-12-17"
+          },
+          "note": "Results depend on the assay. 30 mg/dL corresponds to about 75 nmol/L."
+        }
+      ]
+    },
+    {
+      "id": "oxidized-ldl",
+      "code": "OXIDIZED_LDL",
+      "name": {
+        "en": "Oxidized LDL",
+        "fr": "LDL oxydées"
+      },
+      "abbreviation": "oxLDL",
+      "category": "lipids",
+      "unit": "U/L",
+      "loinc": "54238-1",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 40
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Oxidized LDL (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/oxidized-ldl/"
+            ],
+            "quote": "FM Optimal Below 40 U/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "total-cholesterol",
+      "code": "CHOLESTEROL_TOTAL",
+      "name": {
+        "en": "Total cholesterol",
+        "fr": "Cholestérol total"
+      },
+      "abbreviation": "TC",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "loinc": "2093-3",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 200
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "NCEP Adult Treatment Panel III (NHLBI), At-a-Glance Quick Desk Reference, 2001",
+            "urls": [
+              "https://www.nhlbi.nih.gov/files/docs/guidelines/atglance.pdf"
+            ],
+            "quote": "Total Cholesterol <200 Desirable",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "triglycerides",
+      "code": "TRIGLYCERIDES",
+      "name": {
+        "en": "Triglycerides",
+        "fr": "Triglycérides"
+      },
+      "abbreviation": "TG",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "loinc": "2571-8",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 80
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Triglycerides (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/triglycerides/"
+            ],
+            "quote": "FM Optimal Below 80 mg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cgm-glucose",
+      "code": "GLUCOSE_CGM",
+      "name": {
+        "en": "Glucose (continuous monitoring)",
+        "fr": "Glycémie (capteur continu)"
+      },
+      "abbreviation": "CGM",
+      "category": "metabolic",
+      "unit": "mg/dL",
+      "loinc": "99504-3",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 70,
+            "max": 140
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Time in Tight Range consensus 70-140 mg/dL (International Consensus on Time in Range, Diabetes Care 2019; TITR review Dom 2024)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6467165/",
+              "https://onlinelibrary.wiley.com/doi/10.1111/dom.16033"
+            ],
+            "quote": "occasionally 70–140 mg/dL [3.9–7.8 mmol/L]",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fasting-glucose",
+      "code": "GLUCOSE_FASTING",
+      "name": {
+        "en": "Fasting glucose",
+        "fr": "Glycémie à jeun"
+      },
+      "abbreviation": "FPG",
+      "category": "metabolic",
+      "unit": "mg/dL",
+      "loinc": "1558-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 72,
+            "max": 85
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Fasting Glucose (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/fasting-glucose/"
+            ],
+            "quote": "FM Optimal 72 to 85 mg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hba1c",
+      "code": "HBA1C",
+      "name": {
+        "en": "Glycated hemoglobin",
+        "fr": "Hémoglobine glyquée"
+      },
+      "abbreviation": "HbA1c",
+      "category": "metabolic",
+      "unit": "%",
+      "loinc": "4548-4",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 5,
+            "max": 5.4
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Rupa Health, Optimal Ranges (Labcorp column)",
+            "urls": [
+              "https://www.rupahealth.com/optimal-ranges"
+            ],
+            "quote": "Hemoglobin A1C % Labcorp Below Optimal: < 5.00 Above Optimal: > 5.40",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "homa-ir",
+      "code": "HOMA_INDEX",
+      "name": {
+        "en": "Insulin resistance index",
+        "fr": "Indice d'insulinorésistance"
+      },
+      "abbreviation": "HOMA-IR",
+      "category": "metabolic",
+      "unit": "ratio",
+      "loinc": "47214-2",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 1
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: HOMA-IR (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/homa-ir/"
+            ],
+            "quote": "FM Optimal < 1.0",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fasting-insulin",
+      "code": "INSULIN_FASTING",
+      "name": {
+        "en": "Fasting insulin",
+        "fr": "Insuline à jeun"
+      },
+      "abbreviation": "Insulin",
+      "category": "metabolic",
+      "unit": "µIU/mL",
+      "loinc": "20448-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 2,
+            "max": 6
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Fasting Insulin (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/fasting-insulin/"
+            ],
+            "quote": "FM Optimal 2 – 6 µIU/mL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uric-acid",
+      "code": "URIC_ACID",
+      "name": {
+        "en": "Uric acid",
+        "fr": "Acide urique"
+      },
+      "abbreviation": "UA",
+      "category": "metabolic",
+      "unit": "mg/dL",
+      "loinc": "3084-1",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 5.5
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Uric Acid (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/uric-acid/"
+            ],
+            "quote": "FM Optimal Below 5.5 mg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crp",
+      "code": "CRP",
+      "name": {
+        "en": "C-reactive protein",
+        "fr": "Protéine C-réactive"
+      },
+      "abbreviation": "CRP",
+      "category": "inflammation",
+      "unit": "mg/L",
+      "loinc": "1988-5",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 1
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Pearson et al. 2003, AHA/CDC scientific statement on markers of inflammation and cardiovascular disease, Circulation",
+            "urls": [
+              "https://www.ahajournals.org/doi/10.1161/01.CIR.0000052939.59093.45",
+              "https://pubmed.ncbi.nlm.nih.gov/12551878/"
+            ],
+            "quote": "The cutpoints of low risk (<1.0 mg/L), average risk (1.0 to 3.0 mg/L), and high risk (>3.0 mg/L)",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard CRP assays are not precise at this level: measure hs-CRP to apply this range."
+        }
+      ]
+    },
+    {
+      "id": "hs-crp",
+      "code": "CRP_HS",
+      "name": {
+        "en": "High-sensitivity C-reactive protein",
+        "fr": "Protéine C-réactive ultrasensible"
+      },
+      "abbreviation": "hs-CRP",
+      "category": "inflammation",
+      "unit": "mg/L",
+      "loinc": "30522-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 1
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "AHA/CDC consensus (Pearson 2003) (<1.0)",
+            "urls": [
+              "https://www.ahajournals.org/doi/10.1161/01.CIR.0000052939.59093.45",
+              "https://pubmed.ncbi.nlm.nih.gov/12551878/"
+            ],
+            "quote": "The cutpoints of low risk (<1.0 mg/L), average risk (1.0 to 3.0 mg/L), and high risk (>3.0 mg/L)",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "albumin",
+      "code": "ALBUMIN",
+      "name": {
+        "en": "Albumin",
+        "fr": "Albumine"
+      },
+      "abbreviation": "ALB",
+      "category": "liver",
+      "unit": "g/dL",
+      "loinc": "1751-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 4.5,
+            "max": 5
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "OptimalDX, Protein Biomarkers: Albumin (ODX functional optimal range)",
+            "urls": [
+              "https://www.optimaldx.com/research-blog/protein-biomarkers-albumin"
+            ],
+            "quote": "The ODX Range: 4.50 – 5.00 g/dL (45.00 – 50.00 g/L)",
+            "accessed": "2026-12-17"
+          },
+          "note": "Higher albumin within the reference range tracks lower mortality in older adults; low albumin is also a marker of inflammation."
+        }
+      ]
+    },
+    {
+      "id": "alp",
+      "code": "ALP",
+      "name": {
+        "en": "Alkaline phosphatase",
+        "fr": "Phosphatases alcalines"
+      },
+      "abbreviation": "ALP",
+      "category": "liver",
+      "unit": "U/L",
+      "loinc": "6768-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 80
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: ALP (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/alp/"
+            ],
+            "quote": "FM Optimal Below 80 U/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alt",
+      "code": "ALT",
+      "name": {
+        "en": "Alanine aminotransferase",
+        "fr": "Alanine aminotransférase (ALAT)"
+      },
+      "abbreviation": "ALT",
+      "category": "liver",
+      "unit": "U/L",
+      "loinc": "1742-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 25
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: ALT (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/alt/"
+            ],
+            "quote": "FM Optimal Below 25 U/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ast",
+      "code": "AST",
+      "name": {
+        "en": "Aspartate aminotransferase",
+        "fr": "Aspartate aminotransférase (ASAT)"
+      },
+      "abbreviation": "AST",
+      "category": "liver",
+      "unit": "U/L",
+      "loinc": "1920-8",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 25
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: AST (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/ast/"
+            ],
+            "quote": "FM Optimal Below 25 U/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creatine-kinase",
+      "code": "CREATINE_KINASE",
+      "name": {
+        "en": "Creatine kinase",
+        "fr": "Créatine kinase"
+      },
+      "abbreviation": "CK",
+      "category": "liver",
+      "unit": "U/L",
+      "loinc": "2157-6",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 39,
+            "max": 308
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Creatine Kinase (CK), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/8336"
+            ],
+            "quote": ">3 months: 39-308 U/L",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 26,
+            "max": 192
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Creatine Kinase (CK), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/8336"
+            ],
+            "quote": ">3 months: 26-192 U/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "direct-bilirubin",
+      "code": "DIRECT_BILIRUBIN",
+      "name": {
+        "en": "Direct bilirubin",
+        "fr": "Bilirubine conjuguée"
+      },
+      "abbreviation": "DBIL",
+      "category": "liver",
+      "unit": "mg/dL",
+      "loinc": "1968-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0,
+            "max": 0.3
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Bilirubin, Direct, Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/81787/bilirubin-direct-serum"
+            ],
+            "quote": "> or =12 months: 0.0-0.3 mg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ggt",
+      "code": "GGT",
+      "name": {
+        "en": "Gamma-glutamyl transferase",
+        "fr": "Gamma-glutamyl transférase"
+      },
+      "abbreviation": "GGT",
+      "category": "liver",
+      "unit": "U/L",
+      "loinc": "2324-2",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 25
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: GGT (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/ggt/"
+            ],
+            "quote": "FM Optimal Below 25 U/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lipase",
+      "code": "LIPASE",
+      "name": {
+        "en": "Lipase",
+        "fr": "Lipase"
+      },
+      "abbreviation": "LPS",
+      "category": "liver",
+      "unit": "U/L",
+      "loinc": "3040-3",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 13,
+            "max": 60
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Lipase, Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/8328"
+            ],
+            "quote": "13-60 U/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "total-bilirubin",
+      "code": "TOTAL_BILIRUBIN",
+      "name": {
+        "en": "Total bilirubin",
+        "fr": "Bilirubine totale"
+      },
+      "abbreviation": "TBIL",
+      "category": "liver",
+      "unit": "mg/dL",
+      "loinc": "1975-2",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.5,
+            "max": 1
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Total Bilirubin (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/total-bilirubin/"
+            ],
+            "quote": "FM Optimal 0.5 to 1.0 mg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "total-protein",
+      "code": "TOTAL_PROTEIN",
+      "name": {
+        "en": "Total protein",
+        "fr": "Protéines totales"
+      },
+      "abbreviation": "TP",
+      "category": "liver",
+      "unit": "g/dL",
+      "loinc": "2885-2",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 6.3,
+            "max": 7.9
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Comprehensive Metabolic Panel, Serum (CMAMA) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/113631"
+            ],
+            "quote": "> or =1 year: 6.3-7.9 g/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blood-urea-nitrogen",
+      "code": "UREA",
+      "name": {
+        "en": "Blood urea nitrogen",
+        "fr": "Azote uréique sanguin (urée)"
+      },
+      "abbreviation": "BUN",
+      "category": "kidney",
+      "unit": "mg/dL",
+      "loinc": "3094-0",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 10,
+            "max": 16
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: BUN (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/bun/"
+            ],
+            "quote": "FM Optimal 10 to 16 mg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creatinine",
+      "code": "CREATININE",
+      "name": {
+        "en": "Creatinine",
+        "fr": "Créatinine"
+      },
+      "abbreviation": "CREA",
+      "category": "kidney",
+      "unit": "mg/dL",
+      "loinc": "2160-0",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.8,
+            "max": 1.1
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Creatinine (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/creatinine/"
+            ],
+            "quote": "FM Optimal (M) 0.8 to 1.1 mg/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.59,
+            "max": 1.04
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Creatinine with eGFR, Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/48216/creatinine-with-estimated-glomerular-filtration-rate-egfr-serum"
+            ],
+            "quote": "> or =16 years: 0.59-1.04 mg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "The source gives no functional optimal range for women."
+        }
+      ]
+    },
+    {
+      "id": "egfr",
+      "code": "EGFR",
+      "name": {
+        "en": "Estimated glomerular filtration rate",
+        "fr": "Débit de filtration glomérulaire estimé"
+      },
+      "abbreviation": "eGFR",
+      "category": "kidney",
+      "unit": "mL/min/1.73m²",
+      "loinc": "98979-8",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 90,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (GFR category G1)",
+            "urls": [
+              "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+            ],
+            "quote": "G1 ≥90",
+            "accessed": "2026-12-17"
+          },
+          "note": "No upper bound: 120 is a reporting cap used by some labs, not a risk threshold."
+        }
+      ]
+    },
+    {
+      "id": "free-t3",
+      "code": "T3_FREE",
+      "name": {
+        "en": "Free triiodothyronine",
+        "fr": "Triiodothyronine libre"
+      },
+      "abbreviation": "FT3",
+      "category": "thyroid",
+      "unit": "pg/mL",
+      "loinc": "3051-0",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 3.2,
+            "max": 4.2
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Free T3 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/free-t3/"
+            ],
+            "quote": "FM Optimal 3.2 to 4.2 pg/mL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-t4",
+      "code": "T4_FREE",
+      "name": {
+        "en": "Free thyroxine",
+        "fr": "Thyroxine libre"
+      },
+      "abbreviation": "FT4",
+      "category": "thyroid",
+      "unit": "ng/dL",
+      "loinc": "3024-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1.1,
+            "max": 1.8
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Free T4 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/free-t4/"
+            ],
+            "quote": "FM Optimal 1.1 to 1.8 ng/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tsh",
+      "code": "TSH",
+      "name": {
+        "en": "Thyroid-stimulating hormone",
+        "fr": "Thyréostimuline"
+      },
+      "abbreviation": "TSH",
+      "category": "thyroid",
+      "unit": "mIU/L",
+      "loinc": "3016-3",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1,
+            "max": 2
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: TSH (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/tsh/"
+            ],
+            "quote": "FM Optimal 1.0 to 2.0 mIU/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bioavailable-testosterone",
+      "code": "TESTOSTERONE_BIOAVAILABLE",
+      "name": {
+        "en": "Bioavailable testosterone",
+        "fr": "Testostérone biodisponible"
+      },
+      "abbreviation": "BAT",
+      "category": "sex-hormones",
+      "unit": "ng/dL",
+      "loinc": "2990-0",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": 20,
+            "max": 29
+          },
+          "optimal": {
+            "min": 83,
+            "max": 257
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/80065"
+            ],
+            "quote": "20-29 years: 83-257 ng/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 30,
+            "max": 39
+          },
+          "optimal": {
+            "min": 72,
+            "max": 235
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/80065"
+            ],
+            "quote": "30-39 years: 72-235 ng/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 40,
+            "max": 49
+          },
+          "optimal": {
+            "min": 61,
+            "max": 213
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/80065"
+            ],
+            "quote": "40-49 years: 61-213 ng/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 50,
+            "max": 59
+          },
+          "optimal": {
+            "min": 50,
+            "max": 190
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/80065"
+            ],
+            "quote": "50-59 years: 50-190 ng/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 60,
+            "max": 69
+          },
+          "optimal": {
+            "min": 40,
+            "max": 168
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/80065"
+            ],
+            "quote": "60-69 years: 40-168 ng/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 20,
+            "max": 50
+          },
+          "optimal": {
+            "min": 0.8,
+            "max": 10
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Testosterone, Total and Bioavailable, Serum (TTBS) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/80065"
+            ],
+            "quote": "20-50 years (not on oral estrogen): 0.80-10 ng/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Women not on oral estrogen. On oral estrogen: 0.80-4.0 ng/dL."
+        }
+      ]
+    },
+    {
+      "id": "estrone",
+      "code": "ESTRONE",
+      "name": {
+        "en": "Estrone",
+        "fr": "Estrone"
+      },
+      "abbreviation": "E1",
+      "category": "sex-hormones",
+      "unit": "pg/mL",
+      "loinc": "2258-2",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 10,
+            "max": 60
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Estrone, Serum (adult reference values), Tanner stage V",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/81418/estrone-serum"
+            ],
+            "quote": "10-60 pg/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 17,
+            "max": 200
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Estrone, Serum (adult reference values), Tanner stage V",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/81418/estrone-serum"
+            ],
+            "quote": "17-200 pg/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Premenopausal."
+        }
+      ]
+    },
+    {
+      "id": "estradiol",
+      "code": "ESTRADIOL",
+      "name": {
+        "en": "Estradiol",
+        "fr": "Estradiol"
+      },
+      "abbreviation": "E2",
+      "category": "sex-hormones",
+      "unit": "pg/mL",
+      "loinc": "2243-4",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 20,
+            "max": 40
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Estradiol (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/estradiol/"
+            ],
+            "quote": "FM Optimal (M) 20 to 40 pg/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 27,
+            "max": 161
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Estradiol (standard range, follicular phase)",
+            "urls": [
+              "https://lamkinclinic.com/estradiol/"
+            ],
+            "quote": "Standard (W, follicular) 27 to 161 pg/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Follicular phase."
+        }
+      ]
+    },
+    {
+      "id": "fsh",
+      "code": "FSH",
+      "name": {
+        "en": "Follicle-stimulating hormone",
+        "fr": "Hormone folliculo-stimulante"
+      },
+      "abbreviation": "FSH",
+      "category": "sex-hormones",
+      "unit": "mIU/mL",
+      "loinc": "15067-2",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1.2,
+            "max": 15.8
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Follicle-Stimulating Hormone (FSH), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/602753"
+            ],
+            "quote": ">18 years: 1.2-15.8 IU/L",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 2.9,
+            "max": 14.6
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Follicle-Stimulating Hormone (FSH), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/602753"
+            ],
+            "quote": "Follicular: 2.9-14.6 IU/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "Premenopausal, follicular phase."
+        }
+      ]
+    },
+    {
+      "id": "free-testosterone",
+      "code": "TESTOSTERONE_FREE",
+      "name": {
+        "en": "Free testosterone",
+        "fr": "Testostérone libre"
+      },
+      "abbreviation": "FT",
+      "category": "sex-hormones",
+      "unit": "pg/mL",
+      "loinc": "2991-8",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": 18,
+            "max": 69
+          },
+          "optimal": {
+            "min": 46,
+            "max": 224
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Quest Diagnostics, Testosterone Free, Calculation (adult reference range, 18-69 years)",
+            "urls": [
+              "https://testdirectory.questdiagnostics.com/test/test-detail/18944/testosterone-free?cc=MASTER"
+            ],
+            "quote": "18-69 Years 46.0-224.0",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 18,
+            "max": 69
+          },
+          "optimal": {
+            "min": 0.2,
+            "max": 5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Quest Diagnostics, Testosterone Free, Calculation (adult reference range, 18-69 years)",
+            "urls": [
+              "https://testdirectory.questdiagnostics.com/test/test-detail/18944/testosterone-free?cc=MASTER"
+            ],
+            "quote": "18-69 Years 46.0-224.0 0.2-5.0",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lh",
+      "code": "LH",
+      "name": {
+        "en": "Luteinizing hormone",
+        "fr": "Hormone lutéinisante"
+      },
+      "abbreviation": "LH",
+      "category": "sex-hormones",
+      "unit": "mIU/mL",
+      "loinc": "10501-5",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1.3,
+            "max": 9.6
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Luteinizing Hormone (LH), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/602752"
+            ],
+            "quote": ">18 years: 1.3-9.6 IU/L",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1.9,
+            "max": 14.6
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Luteinizing Hormone (LH), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/602752"
+            ],
+            "quote": "Follicular: 1.9-14.6 IU/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "Premenopausal, follicular phase."
+        }
+      ]
+    },
+    {
+      "id": "progesterone",
+      "code": "PROGESTERONE",
+      "name": {
+        "en": "Progesterone",
+        "fr": "Progestérone"
+      },
+      "abbreviation": "P4",
+      "category": "sex-hormones",
+      "unit": "ng/mL",
+      "loinc": "2839-9",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 0.2
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Progesterone, Serum (adult reference values)",
+            "urls": [
+              "https://mayocliniclabs.com/test-catalog/overview/8141/progesterone-serum"
+            ],
+            "quote": "> or = 18 years: <0.20 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1.8,
+            "max": 24
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Progesterone, Serum (adult reference values)",
+            "urls": [
+              "https://mayocliniclabs.com/test-catalog/overview/8141/progesterone-serum"
+            ],
+            "quote": "-Luteal phase: 1.8-24 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Luteal phase."
+        }
+      ]
+    },
+    {
+      "id": "shbg",
+      "code": "SHBG",
+      "name": {
+        "en": "Sex hormone-binding globulin",
+        "fr": "Protéine porteuse des hormones sexuelles"
+      },
+      "abbreviation": "SHBG",
+      "category": "sex-hormones",
+      "unit": "nmol/L",
+      "loinc": "13967-5",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 20,
+            "max": 40
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: SHBG (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/shbg/"
+            ],
+            "quote": "FM Optimal (M) 20 to 40 nmol/L",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 40,
+            "max": 80
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: SHBG (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/shbg/"
+            ],
+            "quote": "FM Optimal (W) 40 to 80 nmol/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "total-testosterone",
+      "code": "TESTOSTERONE_TOTAL",
+      "name": {
+        "en": "Total testosterone",
+        "fr": "Testostérone totale"
+      },
+      "abbreviation": "TT",
+      "category": "sex-hormones",
+      "unit": "ng/dL",
+      "loinc": "2986-8",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 500,
+            "max": 900
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Total Testosterone (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/total-testosterone/"
+            ],
+            "quote": "FM Optimal (M) 500 to 900 ng/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 17,
+            "max": 50
+          },
+          "optimal": {
+            "min": 8.4,
+            "max": 48.1
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Testosterone test",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003707.htm"
+            ],
+            "quote": "Female age 17 to 50 years: 8.4 to 48.1 ng/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 51,
+            "max": null
+          },
+          "optimal": {
+            "min": 2.9,
+            "max": 40.1
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Testosterone test",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003707.htm"
+            ],
+            "quote": "Female age over 50 years: 2.9 to 40.1 ng/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cortisol",
+      "code": "CORTISOL",
+      "name": {
+        "en": "Cortisol",
+        "fr": "Cortisol"
+      },
+      "abbreviation": "Cortisol",
+      "category": "adrenal-growth",
+      "unit": "µg/dL",
+      "loinc": "2143-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 12,
+            "max": 20
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Cortisol (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/cortisol/"
+            ],
+            "quote": "FM Optimal (AM) 12 to 20 mcg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Morning draw (7 to 9 am)."
+        }
+      ]
+    },
+    {
+      "id": "dhea",
+      "code": "DHEA",
+      "name": {
+        "en": "Dehydroepiandrosterone",
+        "fr": "Déhydroépiandrostérone"
+      },
+      "abbreviation": "DHEA",
+      "category": "adrenal-growth",
+      "unit": "ng/mL",
+      "loinc": "2193-1",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": 19,
+            "max": 30
+          },
+          "optimal": {
+            "min": null,
+            "max": 13
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum"
+            ],
+            "quote": "19-30 years: <13 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "all",
+          "age": {
+            "min": 31,
+            "max": 40
+          },
+          "optimal": {
+            "min": null,
+            "max": 10
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum"
+            ],
+            "quote": "31-40 years: <10 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "all",
+          "age": {
+            "min": 41,
+            "max": 50
+          },
+          "optimal": {
+            "min": null,
+            "max": 8
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum"
+            ],
+            "quote": "41-50 years: <8.0 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "all",
+          "age": {
+            "min": 51,
+            "max": 60
+          },
+          "optimal": {
+            "min": null,
+            "max": 6
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum"
+            ],
+            "quote": "51-60 years: <6.0 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "all",
+          "age": {
+            "min": 61,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum"
+            ],
+            "quote": "> or =61 years: <5.0 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dhea-s",
+      "code": "DHEA_S",
+      "name": {
+        "en": "DHEA sulfate",
+        "fr": "Sulfate de DHEA"
+      },
+      "abbreviation": "DHEA-S",
+      "category": "adrenal-growth",
+      "unit": "µg/dL",
+      "loinc": "2191-5",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 300,
+            "max": 450
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: DHEA-S (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/dhea-s/"
+            ],
+            "quote": "FM Optimal (M) 300 to 450 mcg/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 150,
+            "max": 300
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: DHEA-S (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/dhea-s/"
+            ],
+            "quote": "FM Optimal (W) 150 to 300 mcg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igf-1",
+      "code": "IGF_1",
+      "name": {
+        "en": "Insulin-like growth factor 1",
+        "fr": "Facteur de croissance analogue à l'insuline 1"
+      },
+      "abbreviation": "IGF-1",
+      "category": "adrenal-growth",
+      "unit": "ng/mL",
+      "loinc": "2484-4",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 120,
+            "max": 200
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: IGF-1 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/igf-1/"
+            ],
+            "quote": "FM Optimal 120 to 200 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "One adult band in the source. IGF-1 falls with age, and both low and high levels are associated with higher mortality."
+        }
+      ]
+    },
+    {
+      "id": "vitamin-d",
+      "code": "VITAMIN_D",
+      "name": {
+        "en": "25-hydroxyvitamin D",
+        "fr": "25-hydroxyvitamine D"
+      },
+      "abbreviation": "25(OH)D",
+      "category": "vitamins",
+      "unit": "ng/mL",
+      "loinc": "62292-8",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 40,
+            "max": 60
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Holick 2011/2024 Endocrine Society (preferred 40-60 ng/mL); SBEM/SPBC 2020 (ideal 30-60, do not exceed 60); Quest (40-60 optimal)",
+            "urls": [
+              "https://doi.org/10.1210/jc.2011-0385",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC10522078/",
+              "https://www.questdiagnostics.com/content/dam/corporate/unrestricted/documents/other/coverage-and-coding/Clinical_Focus_Vitamin_D_Aid_(002).pdf"
+            ],
+            "quote": "a minimum of 30 ng/mL with a range 40 ng/mL to 60 ng/mL as optimal",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vitamin-b12",
+      "code": "VITAMIN_B12",
+      "name": {
+        "en": "Vitamin B12",
+        "fr": "Vitamine B12"
+      },
+      "abbreviation": "B12",
+      "category": "vitamins",
+      "unit": "pg/mL",
+      "loinc": "2132-9",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 500,
+            "max": 900
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Vitamin B12 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/vitamin-b12/"
+            ],
+            "quote": "FM Optimal 500 to 900 pg/mL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vitamin-b6",
+      "code": "VITAMIN_B6",
+      "name": {
+        "en": "Vitamin B6",
+        "fr": "Vitamine B6"
+      },
+      "abbreviation": "B6",
+      "category": "vitamins",
+      "unit": "ng/mL",
+      "loinc": "30552-4",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 5,
+            "max": 50
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Vitamin B6 Profile, Plasma (pyridoxal 5-phosphate) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/42360"
+            ],
+            "quote": "5-50 mcg/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coq10",
+      "code": "COQ10",
+      "name": {
+        "en": "Coenzyme Q10",
+        "fr": "Coenzyme Q10"
+      },
+      "abbreviation": "CoQ10",
+      "category": "vitamins",
+      "unit": "µg/mL",
+      "loinc": "27923-2",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1.5,
+            "max": null
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: CoQ10 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/coq10/"
+            ],
+            "quote": "FM Optimal Above 1.5 mcg/mL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "folate",
+      "code": "FOLATE",
+      "name": {
+        "en": "Serum folate",
+        "fr": "Folates sériques"
+      },
+      "abbreviation": "Folate",
+      "category": "vitamins",
+      "unit": "ng/mL",
+      "loinc": "2284-8",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 10,
+            "max": null
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Folate (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/folate/"
+            ],
+            "quote": "Serum folate Above 10 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Serum folate reflects recent intake; the same source considers RBC folate the better tissue measure."
+        }
+      ]
+    },
+    {
+      "id": "homocysteine",
+      "code": "HOMOCYSTEINE",
+      "name": {
+        "en": "Homocysteine",
+        "fr": "Homocystéine"
+      },
+      "abbreviation": "Hcy",
+      "category": "vitamins",
+      "unit": "µmol/L",
+      "loinc": "13965-9",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 7
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Homocysteine (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/homocysteine/"
+            ],
+            "quote": "FM Optimal Below 7 µmol/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rbc-folate",
+      "code": "FOLATE_ERYTHROCYTE",
+      "name": {
+        "en": "Red blood cell folate",
+        "fr": "Folates érythrocytaires"
+      },
+      "abbreviation": "RBC folate",
+      "category": "vitamins",
+      "unit": "ng/mL",
+      "loinc": "2283-0",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 400,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "WHO red blood cell folate threshold for neural tube defect prevention, as applied in Am J Clin Nutr 2019;109(5):1452-1461",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/31005964/"
+            ],
+            "quote": "(RBC) folate concentration below the threshold 906 nmol/L or 400 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Threshold set for women of reproductive age."
+        }
+      ]
+    },
+    {
+      "id": "calcium",
+      "code": "CALCIUM",
+      "name": {
+        "en": "Calcium",
+        "fr": "Calcium"
+      },
+      "abbreviation": "Ca",
+      "category": "minerals",
+      "unit": "mg/dL",
+      "loinc": "17861-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 8.6,
+            "max": 9.9
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Rupa Health, Optimal Ranges (Access Medical Labs column)",
+            "urls": [
+              "https://www.rupahealth.com/optimal-ranges"
+            ],
+            "quote": "Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90",
+            "accessed": "2026-12-17"
+          },
+          "note": "Total calcium. Labcorp and Boston Heart columns give only the upper bound (> 9.90 mg/dL)."
+        }
+      ]
+    },
+    {
+      "id": "chloride",
+      "code": "CHLORIDE",
+      "name": {
+        "en": "Chloride",
+        "fr": "Chlorure"
+      },
+      "abbreviation": "Cl",
+      "category": "minerals",
+      "unit": "mmol/L",
+      "loinc": "2075-0",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 98,
+            "max": 107
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Comprehensive Metabolic Panel, Serum (CMAMA) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/113631"
+            ],
+            "quote": "> or =18 years: 98-107 mmol/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copper",
+      "code": "COPPER",
+      "name": {
+        "en": "Copper",
+        "fr": "Cuivre"
+      },
+      "abbreviation": "Cu",
+      "category": "minerals",
+      "unit": "µg/dL",
+      "loinc": "5631-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 80,
+            "max": 110
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Copper (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/copper/"
+            ],
+            "quote": "FM Optimal 80 to 110 mcg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iodine",
+      "code": "IODINE",
+      "name": {
+        "en": "Iodine",
+        "fr": "Iode"
+      },
+      "abbreviation": "I",
+      "category": "minerals",
+      "unit": "µg/L",
+      "loinc": "2495-0",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 100,
+            "max": 199
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "WHO 2013, urinary iodine concentration criteria for assessing iodine nutrition",
+            "urls": [
+              "https://who.int/data/nutrition/nlis/info/iodine-deficiency",
+              "https://who.int/publications/i/item/WHO-NMH-NHD-EPG-13.1"
+            ],
+            "quote": "100-199 μg/L Adequate",
+            "accessed": "2026-12-17"
+          },
+          "note": "Median urinary iodine of a population. Not a serum value and not an individual target."
+        }
+      ]
+    },
+    {
+      "id": "potassium",
+      "code": "POTASSIUM",
+      "name": {
+        "en": "Potassium",
+        "fr": "Potassium"
+      },
+      "abbreviation": "K",
+      "category": "minerals",
+      "unit": "mmol/L",
+      "loinc": "2823-3",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 4,
+            "max": 4.5
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "CKD Prognosis Consortium meta-analysis (lowest all-cause mortality 4.0-4.5 mmol/L; PMC5930249)",
+            "urls": [
+              "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5930249/"
+            ],
+            "quote": "the lowest risk at serum potassium of 4–4.5 mmol/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "magnesium",
+      "code": "MAGNESIUM",
+      "name": {
+        "en": "Magnesium",
+        "fr": "Magnésium"
+      },
+      "abbreviation": "Mg",
+      "category": "minerals",
+      "unit": "mg/dL",
+      "loinc": "19123-9",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 2.07,
+            "max": 2.3
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "MaGNet 2022 (0.85-0.95 mmol/L = 2.07-2.31 mg/dL; Rosanoff et al., Eur J Nutr); Rotterdam Study (lowest risk 1.97-2.14 mg/dL; Kieboom 2016 JAHA)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC9186275/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC4859391/"
+            ],
+            "quote": "evidence-based serum magnesium reference range of 0.85–0.95 mmol/L (2.07–2.3 mg/dL or 1.7–1.9 mEq/L)",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sodium",
+      "code": "SODIUM",
+      "name": {
+        "en": "Sodium",
+        "fr": "Sodium"
+      },
+      "abbreviation": "Na",
+      "category": "minerals",
+      "unit": "mmol/L",
+      "loinc": "2951-2",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 138,
+            "max": 142
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)",
+            "urls": [
+              "https://www.rupahealth.com/optimal-ranges"
+            ],
+            "quote": "Sodium mmol/L Labcorp Below Optimal: < 138.00 Above Optimal: > 142.00",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phosphorus",
+      "code": "PHOSPHORUS",
+      "name": {
+        "en": "Phosphorus",
+        "fr": "Phosphore"
+      },
+      "abbreviation": "P",
+      "category": "minerals",
+      "unit": "mg/dL",
+      "loinc": "2777-1",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 3.13,
+            "max": 3.87
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Hayward et al. 2017, PLoS One: U-shaped relationship between serum phosphate and cardiovascular risk (lowest event frequency at phosphate 1.01-1.25 mmol/L)",
+            "urls": [
+              "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0184774"
+            ],
+            "quote": "Fig 1 shows that the lowest outcome frequency was associated with mid-range normophosphatemia (phosphate 1·01–1·25 mmol/l, green line).",
+            "accessed": "2026-12-17"
+          },
+          "note": "1.01–1.25 mmol/L × 3.097 = 3.13–3.87 mg/dL. Outcome was a composite of myocardial infarction, acute coronary syndrome or revascularisation in a UK primary care cohort (n = 113,993); both low and high extremes carried higher risk."
+        }
+      ]
+    },
+    {
+      "id": "selenium",
+      "code": "SELENIUM",
+      "name": {
+        "en": "Selenium",
+        "fr": "Sélénium"
+      },
+      "abbreviation": "Se",
+      "category": "minerals",
+      "unit": "µg/dL",
+      "loinc": "5724-0",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 11,
+            "max": 15
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Selenium (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/selenium/"
+            ],
+            "quote": "FM Optimal 110 to 150 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "110-150 ng/mL = 11-15 µg/dL."
+        }
+      ]
+    },
+    {
+      "id": "zinc",
+      "code": "ZINC",
+      "name": {
+        "en": "Zinc",
+        "fr": "Zinc"
+      },
+      "abbreviation": "Zn",
+      "category": "minerals",
+      "unit": "µg/dL",
+      "loinc": "5763-8",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 80,
+            "max": 110
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Zinc (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/zinc/"
+            ],
+            "quote": "FM Optimal 80 to 110 mcg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "serum-iron",
+      "code": "IRON",
+      "name": {
+        "en": "Serum iron",
+        "fr": "Fer sérique"
+      },
+      "abbreviation": "Fe",
+      "category": "iron",
+      "unit": "µg/dL",
+      "loinc": "2498-4",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 70,
+            "max": 130
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Iron (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/iron/"
+            ],
+            "quote": "FM Optimal 70 to 130 mcg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferritin",
+      "code": "FERRITIN",
+      "name": {
+        "en": "Ferritin",
+        "fr": "Ferritine"
+      },
+      "abbreviation": "Ferritin",
+      "category": "iron",
+      "unit": "ng/mL",
+      "loinc": "2276-4",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 70,
+            "max": 150
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/ferritin/"
+            ],
+            "quote": "FM Optimal (M) 70 to 150 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 50,
+            "max": 100
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/ferritin/"
+            ],
+            "quote": "FM Optimal (W) 50 to 100 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transferrin",
+      "code": "TRANSFERRIN",
+      "name": {
+        "en": "Transferrin",
+        "fr": "Transferrine"
+      },
+      "abbreviation": "Tf",
+      "category": "iron",
+      "unit": "mg/dL",
+      "loinc": "3034-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 200,
+            "max": 360
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Transferrin, Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/34623"
+            ],
+            "quote": "200-360 mg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tibc",
+      "code": "TIBC",
+      "name": {
+        "en": "Total iron-binding capacity",
+        "fr": "Capacité totale de fixation du fer"
+      },
+      "abbreviation": "TIBC",
+      "category": "iron",
+      "unit": "µg/dL",
+      "loinc": "2500-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 250,
+            "max": 370
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: TIBC (standard range)",
+            "urls": [
+              "https://lamkinclinic.com/tibc/"
+            ],
+            "quote": "Standard Range 250 to 370 mcg/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arachidonic-acid",
+      "code": "AA",
+      "name": {
+        "en": "Arachidonic acid (RBC)",
+        "fr": "Acide arachidonique (érythrocytaire)"
+      },
+      "abbreviation": "AA",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "90916-8",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 5,
+            "max": 14.8
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)",
+            "urls": [
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "Arachidonic (AA, 20:4n6) 10.34% 5.0 – 14.8%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."
+        }
+      ]
+    },
+    {
+      "id": "ala",
+      "code": "ALA",
+      "name": {
+        "en": "Alpha-linolenic acid (RBC)",
+        "fr": "Acide alpha-linolénique (érythrocytaire)"
+      },
+      "abbreviation": "ALA",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "75113-1",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.1,
+            "max": 1.9
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)",
+            "urls": [
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "Alpha-Linolenic (18:3n3) 0.43% 0.10 – 1.90%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75113-1 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."
+        }
+      ]
+    },
+    {
+      "id": "dha",
+      "code": "DHA",
+      "name": {
+        "en": "Docosahexaenoic acid (RBC)",
+        "fr": "Acide docosahexaénoïque (érythrocytaire)"
+      },
+      "abbreviation": "DHA",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "90914-3",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1,
+            "max": 6.5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)",
+            "urls": [
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "Docosahexaenoic (DHA, 22:6n3) 3.35% 1.00 – 6.50%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."
+        }
+      ]
+    },
+    {
+      "id": "epa",
+      "code": "EPA",
+      "name": {
+        "en": "Eicosapentaenoic acid (RBC)",
+        "fr": "Acide eicosapentaénoïque (érythrocytaire)"
+      },
+      "abbreviation": "EPA",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "90912-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.14,
+            "max": 6.92
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)",
+            "urls": [
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "Eicosapentaenoic (EPA, 20:5n3) 0.85% 0.14 – 6.92%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."
+        }
+      ]
+    },
+    {
+      "id": "gla",
+      "code": "GLA",
+      "name": {
+        "en": "Gamma-linolenic acid (RBC)",
+        "fr": "Acide gamma-linolénique (érythrocytaire)"
+      },
+      "abbreviation": "GLA",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "75119-8",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.05,
+            "max": 0.72
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)",
+            "urls": [
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "Gamma-Linolenic (18:3n6) 0.44% 0.05 – 0.72%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75119-8 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."
+        }
+      ]
+    },
+    {
+      "id": "linoleic-acid",
+      "code": "LA",
+      "name": {
+        "en": "Linoleic acid (RBC)",
+        "fr": "Acide linoléique (érythrocytaire)"
+      },
+      "abbreviation": "LA",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "90917-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 14,
+            "max": 31.3
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)",
+            "urls": [
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "Linoleic (18:2n6) 22.00% 14.0 – 31.3%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."
+        }
+      ]
+    },
+    {
+      "id": "omega-6-3-ratio",
+      "code": "OMEGA_6_3_RATIO",
+      "name": {
+        "en": "Omega-6 to omega-3 ratio",
+        "fr": "Rapport oméga-6 / oméga-3"
+      },
+      "abbreviation": "n-6:n-3",
+      "category": "fatty-acids",
+      "unit": "ratio",
+      "loinc": "90910-1",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 4
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Simopoulos 2002 (Omega-6:3 ratio) (<4:1 optimal)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/12442909/"
+            ],
+            "quote": "a ratio of 4/1 was associated with a 70% decrease in total mortality",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "omega-3-index",
+      "code": "OMEGA_3_INDEX",
+      "name": {
+        "en": "Omega-3 Index",
+        "fr": "Index oméga-3"
+      },
+      "abbreviation": "O3I",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "90911-9",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 8,
+            "max": 12
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Harris & von Schacky (Omega-3 Index risk zones); OmegaQuant Analytics desirable range",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/18541601/",
+              "https://pubmed.ncbi.nlm.nih.gov/15208005/",
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "An Omega-3 Index of > or = 8% was associated with the greatest cardioprotection / Desirable Range: 8% – 12%",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "basophils",
+      "code": "BASOPHILS",
+      "name": {
+        "en": "Basophils",
+        "fr": "Polynucléaires basophiles"
+      },
+      "abbreviation": "BASO",
+      "category": "blood-count",
+      "unit": "10^3/µL",
+      "loinc": "704-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.01,
+            "max": 0.08
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 0.01-0.08 x 10(9)/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eosinophils",
+      "code": "EOSINOPHILS",
+      "name": {
+        "en": "Eosinophils",
+        "fr": "Polynucléaires éosinophiles"
+      },
+      "abbreviation": "EOS",
+      "category": "blood-count",
+      "unit": "10^3/µL",
+      "loinc": "711-2",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.03,
+            "max": 0.48
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 0.03-0.48 x 10(9)/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hemoglobin",
+      "code": "HEMOGLOBIN",
+      "name": {
+        "en": "Hemoglobin",
+        "fr": "Hémoglobine"
+      },
+      "abbreviation": "Hb",
+      "category": "blood-count",
+      "unit": "g/dL",
+      "loinc": "718-7",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": 18,
+            "max": 64
+          },
+          "optimal": {
+            "min": 13.2,
+            "max": 16.6
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 13.2-16.6 g/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 65,
+            "max": null
+          },
+          "optimal": {
+            "min": 14,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Ni et al. 2024, Front Public Health: hemoglobin levels and cause-specific and all-cause mortality among older adults (Shenzhen Healthy Ageing Research)",
+            "urls": [
+              "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2024.1435283/full"
+            ],
+            "quote": "we recommended ≥14.0 g/dL and 12–14.9 g/dL as the optimal range of Hb among Chinese male and female older adults, respectively.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Chinese adults aged 65 and older; mortality was higher below 14.0 g/dL in men and outside 12.0-14.9 g/dL in women."
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 18,
+            "max": 64
+          },
+          "optimal": {
+            "min": 11.6,
+            "max": 15
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 11.6-15.0 g/dL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 65,
+            "max": null
+          },
+          "optimal": {
+            "min": 12,
+            "max": 14.9
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Ni et al. 2024, Front Public Health: hemoglobin levels and cause-specific and all-cause mortality among older adults (Shenzhen Healthy Ageing Research)",
+            "urls": [
+              "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2024.1435283/full"
+            ],
+            "quote": "we recommended ≥14.0 g/dL and 12–14.9 g/dL as the optimal range of Hb among Chinese male and female older adults, respectively.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Chinese adults aged 65 and older; mortality was higher below 14.0 g/dL in men and outside 12.0-14.9 g/dL in women."
+        }
+      ]
+    },
+    {
+      "id": "hematocrit",
+      "code": "HEMATOCRIT",
+      "name": {
+        "en": "Hematocrit",
+        "fr": "Hématocrite"
+      },
+      "abbreviation": "Hct",
+      "category": "blood-count",
+      "unit": "%",
+      "loinc": "4544-3",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 38.3,
+            "max": 48.6
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 38.3-48.6%",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 35.5,
+            "max": 44.9
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 35.5-44.9%",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lymphocytes",
+      "code": "LYMPHOCYTES",
+      "name": {
+        "en": "Lymphocytes",
+        "fr": "Lymphocytes"
+      },
+      "abbreviation": "LYMPH",
+      "category": "blood-count",
+      "unit": "10^3/µL",
+      "loinc": "731-0",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.95,
+            "max": 3.07
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 0.95-3.07 x 10(9)/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mch",
+      "code": "MCH",
+      "name": {
+        "en": "Mean corpuscular hemoglobin",
+        "fr": "Teneur corpusculaire moyenne en hémoglobine"
+      },
+      "abbreviation": "MCH",
+      "category": "blood-count",
+      "unit": "pg",
+      "loinc": "785-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 27,
+            "max": 32
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Complete blood count",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003642.htm"
+            ],
+            "quote": "MCH: 27 to 32 pg/cell",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mchc",
+      "code": "MCHC",
+      "name": {
+        "en": "Mean corpuscular hemoglobin concentration",
+        "fr": "Concentration corpusculaire moyenne en hémoglobine"
+      },
+      "abbreviation": "MCHC",
+      "category": "blood-count",
+      "unit": "g/dL",
+      "loinc": "786-4",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 32,
+            "max": 36
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Complete blood count",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003642.htm"
+            ],
+            "quote": "MCHC: 32 to 36 gm/dL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mcv",
+      "code": "MCV",
+      "name": {
+        "en": "Mean corpuscular volume",
+        "fr": "Volume globulaire moyen"
+      },
+      "abbreviation": "MCV",
+      "category": "blood-count",
+      "unit": "fL",
+      "loinc": "787-2",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 78.2,
+            "max": 97.9
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 78.2-97.9 fL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "monocytes",
+      "code": "MONOCYTES",
+      "name": {
+        "en": "Monocytes",
+        "fr": "Monocytes"
+      },
+      "abbreviation": "MONO",
+      "category": "blood-count",
+      "unit": "10^3/µL",
+      "loinc": "742-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.26,
+            "max": 0.81
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 0.26-0.81 x 10(9)/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "neutrophils",
+      "code": "NEUTROPHILS",
+      "name": {
+        "en": "Neutrophils",
+        "fr": "Polynucléaires neutrophiles"
+      },
+      "abbreviation": "NEUT",
+      "category": "blood-count",
+      "unit": "10^3/µL",
+      "loinc": "751-8",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1.56,
+            "max": 6.45
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 1.56-6.45 x 10(9)/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "platelets",
+      "code": "PLATELETS",
+      "name": {
+        "en": "Platelets",
+        "fr": "Plaquettes"
+      },
+      "abbreviation": "PLT",
+      "category": "blood-count",
+      "unit": "10^3/µL",
+      "loinc": "777-3",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 200,
+            "max": 300
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)",
+            "urls": [
+              "https://www.rupahealth.com/optimal-ranges"
+            ],
+            "quote": "Platelets x10E3/µL Labcorp Below Optimal: < 200.00 Above Optimal: > 300.00",
+            "accessed": "2026-12-17"
+          },
+          "note": "Outcome data show a U-shaped mortality curve; the lowest risk sits near the middle of the reference interval rather than at its edges."
+        }
+      ]
+    },
+    {
+      "id": "red-blood-cells",
+      "code": "RBC",
+      "name": {
+        "en": "Red blood cells",
+        "fr": "Globules rouges (hématies)"
+      },
+      "abbreviation": "RBC",
+      "category": "blood-count",
+      "unit": "10^6/µL",
+      "loinc": "789-8",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 4.35,
+            "max": 5.65
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 4.35-5.65 x 10(12)/L",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 3.92,
+            "max": 5.13
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/9109"
+            ],
+            "quote": "> or =18 years: 3.92-5.13 x 10(12)/L",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rdw",
+      "code": "RDW",
+      "name": {
+        "en": "Red cell distribution width",
+        "fr": "Indice de distribution des globules rouges"
+      },
+      "abbreviation": "RDW",
+      "category": "blood-count",
+      "unit": "%",
+      "loinc": "788-0",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 13.6
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Tonelli et al. 2019, PLoS One: red cell distribution width and clinical outcomes in 3.16 million Alberta adults",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/30865651/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6415845/"
+            ],
+            "quote": "Minimum value 8.0 11.4 11.9 12.6 13.1 13.7",
+            "accessed": "2026-12-17"
+          },
+          "note": "13.7% is the lower edge of the 75th-95th percentile group, whose mortality was higher (HR 1.42) than the 25th-75th percentile group. RDW below the 25th percentile (12.6%) carried the lowest risk."
+        }
+      ]
+    },
+    {
+      "id": "white-blood-cells",
+      "code": "WBC",
+      "name": {
+        "en": "White blood cells",
+        "fr": "Globules blancs (leucocytes)"
+      },
+      "abbreviation": "WBC",
+      "category": "blood-count",
+      "unit": "10^3/µL",
+      "loinc": "6690-2",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 3.5,
+            "max": 6
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Baltimore Longitudinal Study of Aging (lowest mortality 3.5-6.0 x10^3/uL; PMC2646088)",
+            "urls": [
+              "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2646088/"
+            ],
+            "quote": "Participants with baseline WBC <3,500 cells/mm 3 and WBC >6,000 cells/mm 3 had higher mortality than those with 3,500 to 6,000 WBC/mm 3",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psa-free-ratio",
+      "code": "PSA_FREE_RATIO",
+      "name": {
+        "en": "Free-to-total PSA ratio",
+        "fr": "Rapport PSA libre / PSA total"
+      },
+      "abbreviation": "%fPSA",
+      "category": "prostate",
+      "unit": "%",
+      "loinc": "12841-3",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 25,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Catalona et al. 1998, JAMA: use of the percentage of free PSA to enhance differentiation of prostate cancer from benign disease",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/9605898/"
+            ],
+            "quote": "perform a biopsy for all patients at or below a cutoff of 25% free PSA",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psa-free",
+      "code": "PSA_FREE",
+      "name": {
+        "en": "Free PSA",
+        "fr": "PSA libre"
+      },
+      "abbreviation": "fPSA",
+      "category": "prostate",
+      "unit": "ng/mL",
+      "loinc": "10886-0",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": 40,
+            "max": 49
+          },
+          "optimal": {
+            "min": null,
+            "max": 0.5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Oesterling et al. 1995, J Urol: age-specific reference ranges for free, complexed and total PSA (95th percentile)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/7543605/"
+            ],
+            "quote": "0.5, 1.0 and 2.0 ng./ml. for men 40 to 49 years old",
+            "accessed": "2026-12-17"
+          },
+          "note": "The first value of each triplet in the source is free PSA."
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 50,
+            "max": 59
+          },
+          "optimal": {
+            "min": null,
+            "max": 0.7
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Oesterling et al. 1995, J Urol: age-specific reference ranges for free, complexed and total PSA (95th percentile)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/7543605/"
+            ],
+            "quote": "0.7, 1.5 and 3.0 ng./ml. for men 50 to 59 years old",
+            "accessed": "2026-12-17"
+          },
+          "note": "The first value of each triplet in the source is free PSA."
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 60,
+            "max": 69
+          },
+          "optimal": {
+            "min": null,
+            "max": 1
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Oesterling et al. 1995, J Urol: age-specific reference ranges for free, complexed and total PSA (95th percentile)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/7543605/"
+            ],
+            "quote": "1.0, 2.0 and 4.0 ng./ml. for men 60 to 69 years old",
+            "accessed": "2026-12-17"
+          },
+          "note": "The first value of each triplet in the source is free PSA."
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 70,
+            "max": 79
+          },
+          "optimal": {
+            "min": null,
+            "max": 1.2
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Oesterling et al. 1995, J Urol: age-specific reference ranges for free, complexed and total PSA (95th percentile)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/7543605/"
+            ],
+            "quote": "1.2, 3.0 and 5.5 ng./ml. for men 70 to 79 years old",
+            "accessed": "2026-12-17"
+          },
+          "note": "The first value of each triplet in the source is free PSA."
+        }
+      ]
+    },
+    {
+      "id": "psa-total",
+      "code": "PSA",
+      "name": {
+        "en": "Total prostate-specific antigen",
+        "fr": "Antigène prostatique spécifique total"
+      },
+      "abbreviation": "PSA",
+      "category": "prostate",
+      "unit": "ng/mL",
+      "loinc": "2857-1",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": 40,
+            "max": 49
+          },
+          "optimal": {
+            "min": null,
+            "max": 2.5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Oesterling et al. 1993, JAMA: age-specific reference ranges for serum PSA (Olmsted County, 95th percentile)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/7688054/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/"
+            ],
+            "quote": "40 to 49 years is 0.0 to 2.5 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 50,
+            "max": 59
+          },
+          "optimal": {
+            "min": null,
+            "max": 3.5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Oesterling et al. 1993, JAMA: age-specific reference ranges for serum PSA (Olmsted County, 95th percentile)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/7688054/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/"
+            ],
+            "quote": "50 to 59 years, 0.0 to 3.5 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 60,
+            "max": 69
+          },
+          "optimal": {
+            "min": null,
+            "max": 4.5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Oesterling et al. 1993, JAMA: age-specific reference ranges for serum PSA (Olmsted County, 95th percentile)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/7688054/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/"
+            ],
+            "quote": "60 to 69 years, 0.0 to 4.5 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 70,
+            "max": 79
+          },
+          "optimal": {
+            "min": null,
+            "max": 6.5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Oesterling et al. 1993, JAMA: age-specific reference ranges for serum PSA (Olmsted County, 95th percentile)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/7688054/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/"
+            ],
+            "quote": "70 to 79 years, 0.0 to 6.5 ng/mL",
+            "accessed": "2026-12-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenic",
+      "code": "ARSENIC",
+      "name": {
+        "en": "Arsenic (whole blood)",
+        "fr": "Arsenic (sang total)"
+      },
+      "abbreviation": "As",
+      "category": "toxic-metals",
+      "unit": "µg/L",
+      "loinc": "5583-0",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 13
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Heavy Metals Screen with Demographics, Blood (HMDB) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/39183"
+            ],
+            "quote": "<13 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "ng/mL = µg/L. Blood arsenic only reflects exposure within about 2 days; urine is the preferred specimen."
+        }
+      ]
+    },
+    {
+      "id": "mercury",
+      "code": "MERCURY",
+      "name": {
+        "en": "Mercury (whole blood)",
+        "fr": "Mercure (sang total)"
+      },
+      "abbreviation": "Hg",
+      "category": "toxic-metals",
+      "unit": "µg/L",
+      "loinc": "5685-3",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 10
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Heavy Metals Screen with Demographics, Blood (HMDB) (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/39183"
+            ],
+            "quote": "<10 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "ng/mL = µg/L."
+        }
+      ]
+    },
+    {
+      "id": "nickel",
+      "code": "NICKEL",
+      "name": {
+        "en": "Nickel (blood)",
+        "fr": "Nickel (sang)"
+      },
+      "abbreviation": "Ni",
+      "category": "toxic-metals",
+      "unit": "µg/L",
+      "loinc": "5702-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 2
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Nickel, Serum (adult reference values)",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/8622"
+            ],
+            "quote": "<2.0 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Serum. ng/mL = µg/L."
+        }
+      ]
+    },
+    {
+      "id": "lead",
+      "code": "LEAD",
+      "name": {
+        "en": "Lead (whole blood)",
+        "fr": "Plomb (sang total)"
+      },
+      "abbreviation": "Pb",
+      "category": "toxic-metals",
+      "unit": "µg/L",
+      "loinc": "77307-7",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 35
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mayo Clinic Laboratories, Heavy Metals Screen with Demographics, Blood (HMDB); Lanphear et al. 2018, Lancet Public Health",
+            "urls": [
+              "https://www.mayocliniclabs.com/test-catalog/overview/39183",
+              "https://pubmed.ncbi.nlm.nih.gov/29544878/"
+            ],
+            "quote": "<3.5 mcg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "3.5 µg/dL = 35 µg/L, the adult blood lead reference value. Mortality rises across the whole range from 1 µg/dL (Lanphear et al. 2018): lower is better."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+id: ldl-cholesterol
+code: LDL
+name: { en: "LDL cholesterol", fr: "Cholestérol LDL" }
+abbreviation: "LDL-C"
+category: lipids
+unit: "mg/dL"
+loinc: "2089-1"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 70 }
+    basis: longevity
+    source:
+      citation: "AHA/ACC 2018 (LDL <70 mg/dL for very high risk); Attia (LDL <30 associated with very low ASCVD risk)"
+      urls:
+        - https://www.ahajournals.org/doi/10.1161/CIR.0000000000000625
+        - https://peterattiamd.com/early-and-aggressive-lowering-of-apob/
+      quote: "use a LDL-C threshold of 70 mg/dL (1.8 mmol/L) / LDL cholesterol below 30 or an ApoB below 40 milligrams per deciliter"
+      accessed: "2026-12-17"
+    note: "No lower bound: the sources consider very low LDL-C safe."

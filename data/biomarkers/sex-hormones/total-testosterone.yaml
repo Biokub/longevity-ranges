@@ -1,0 +1,38 @@
+id: total-testosterone
+code: TESTOSTERONE_TOTAL
+name: { en: "Total testosterone", fr: "Testostérone totale" }
+abbreviation: "TT"
+category: sex-hormones
+unit: "ng/dL"
+loinc: "2986-8"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 500, max: 900 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Total Testosterone (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/total-testosterone/
+      quote: "FM Optimal (M) 500 to 900 ng/dL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: 17, max: 50 }
+    optimal: { min: 8.4, max: 48.1 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Testosterone test"
+      urls:
+        - https://medlineplus.gov/ency/article/003707.htm
+      quote: "Female age 17 to 50 years: 8.4 to 48.1 ng/dL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: 51, max: null }
+    optimal: { min: 2.9, max: 40.1 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Testosterone test"
+      urls:
+        - https://medlineplus.gov/ency/article/003707.htm
+      quote: "Female age over 50 years: 2.9 to 40.1 ng/dL"
+      accessed: "2026-12-17"

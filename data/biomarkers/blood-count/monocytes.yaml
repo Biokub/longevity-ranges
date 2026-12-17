@@ -1,0 +1,18 @@
+id: monocytes
+code: MONOCYTES
+name: { en: "Monocytes", fr: "Monocytes" }
+abbreviation: "MONO"
+category: blood-count
+unit: "10^3/µL"
+loinc: "742-7"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 0.26, max: 0.81 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/9109
+      quote: "> or =18 years: 0.26-0.81 x 10(9)/L"
+      accessed: "2026-12-17"

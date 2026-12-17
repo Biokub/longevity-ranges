@@ -1,0 +1,18 @@
+id: tsh
+code: TSH
+name: { en: "Thyroid-stimulating hormone", fr: "Thyréostimuline" }
+abbreviation: "TSH"
+category: thyroid
+unit: "mIU/L"
+loinc: "3016-3"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 1, max: 2 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: TSH (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/tsh/
+      quote: "FM Optimal 1.0 to 2.0 mIU/L"
+      accessed: "2026-12-17"

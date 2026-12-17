@@ -1,0 +1,18 @@
+id: serum-iron
+code: IRON
+name: { en: "Serum iron", fr: "Fer sérique" }
+abbreviation: "Fe"
+category: iron
+unit: "µg/dL"
+loinc: "2498-4"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 70, max: 130 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Iron (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/iron/
+      quote: "FM Optimal 70 to 130 mcg/dL"
+      accessed: "2026-12-17"

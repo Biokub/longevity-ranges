@@ -1,0 +1,19 @@
+id: phosphorus
+code: PHOSPHORUS
+name: { en: "Phosphorus", fr: "Phosphore" }
+abbreviation: "P"
+category: minerals
+unit: "mg/dL"
+loinc: "2777-1"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 3.13, max: 3.87 }
+    basis: longevity
+    source:
+      citation: "Hayward et al. 2017, PLoS One: U-shaped relationship between serum phosphate and cardiovascular risk (lowest event frequency at phosphate 1.01-1.25 mmol/L)"
+      urls:
+        - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0184774
+      quote: "Fig 1 shows that the lowest outcome frequency was associated with mid-range normophosphatemia (phosphate 1·01–1·25 mmol/l, green line)."
+      accessed: "2026-12-17"
+    note: "1.01–1.25 mmol/L × 3.097 = 3.13–3.87 mg/dL. Outcome was a composite of myocardial infarction, acute coronary syndrome or revascularisation in a UK primary care cohort (n = 113,993); both low and high extremes carried higher risk."

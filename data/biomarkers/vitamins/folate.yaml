@@ -1,0 +1,19 @@
+id: folate
+code: FOLATE
+name: { en: "Serum folate", fr: "Folates sériques" }
+abbreviation: "Folate"
+category: vitamins
+unit: "ng/mL"
+loinc: "2284-8"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 10, max: null }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Folate (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/folate/
+      quote: "Serum folate Above 10 ng/mL"
+      accessed: "2026-12-17"
+    note: "Serum folate reflects recent intake; the same source considers RBC folate the better tissue measure."

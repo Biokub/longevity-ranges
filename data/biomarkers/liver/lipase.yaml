@@ -1,0 +1,18 @@
+id: lipase
+code: LIPASE
+name: { en: "Lipase", fr: "Lipase" }
+abbreviation: "LPS"
+category: liver
+unit: "U/L"
+loinc: "3040-3"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 13, max: 60 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Lipase, Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/8328
+      quote: "13-60 U/L"
+      accessed: "2026-12-17"

@@ -1,0 +1,20 @@
+id: apoa1
+code: APO_A1
+name: { en: "Apolipoprotein A1", fr: "Apolipoprotéine A1" }
+abbreviation: "ApoA1"
+category: lipids
+unit: "mg/dL"
+loinc: "1869-7"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 140, max: 190 }
+    basis: longevity
+    source:
+      citation: "Faaborg-Andersen et al. 2023, Eur J Prev Cardiol: U-shaped ApoA1 mortality in UK Biobank (upper bound); Lamkin Clinic functional optimal range (lower bound)"
+      urls:
+        - https://academic.oup.com/eurjpc/article-abstract/30/4/293/6815667
+        - https://lamkinclinic.com/apolipoprotein-a1/
+      quote: "Individuals in the highest decile of ApoA1 levels (1.91-2.50 g/L) demonstrated higher cardiovascular / FM Optimal Above 140 mg/dL"
+      accessed: "2026-12-17"
+    note: "1.91 g/L = 191 mg/dL. The lowest-risk decile in the study was 167-175 mg/dL."

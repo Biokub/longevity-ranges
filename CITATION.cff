@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Longevity Ranges: an open reference of optimal biomarker ranges for longevity"
+type: dataset
+authors:
+  - name: Biokub
+    website: "https://biokub.com"
+repository-code: "https://github.com/Biokub/longevity-ranges"
+url: "https://github.com/Biokub/longevity-ranges"
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-12-17
+keywords:
+  - longevity
+  - biomarkers
+  - optimal ranges
+  - blood test
+  - LOINC

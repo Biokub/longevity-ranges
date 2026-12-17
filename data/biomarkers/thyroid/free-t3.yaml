@@ -1,0 +1,18 @@
+id: free-t3
+code: T3_FREE
+name: { en: "Free triiodothyronine", fr: "Triiodothyronine libre" }
+abbreviation: "FT3"
+category: thyroid
+unit: "pg/mL"
+loinc: "3051-0"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 3.2, max: 4.2 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Free T3 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/free-t3/
+      quote: "FM Optimal 3.2 to 4.2 pg/mL"
+      accessed: "2026-12-17"

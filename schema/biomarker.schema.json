@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Biokub/longevity-ranges/schema/biomarker.schema.json",
+  "title": "Biomarker",
+  "description": "One biomarker and its optimal longevity ranges.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "code",
+    "name",
+    "abbreviation",
+    "category",
+    "unit",
+    "ranges"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable kebab-case identifier. Matches the file name."
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$",
+      "description": "UPPER_SNAKE code, compatible with Biokub's metricType."
+    },
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "fr"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "abbreviation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unit every range of this biomarker is expressed in."
+    },
+    "loinc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{1,7}-[0-9]$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "ranges": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/range"
+      }
+    }
+  },
+  "$defs": {
+    "bound": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sex",
+        "age",
+        "optimal",
+        "basis",
+        "source"
+      ],
+      "properties": {
+        "sex": {
+          "enum": [
+            "all",
+            "male",
+            "female"
+          ],
+          "description": "A male or female row overrides the 'all' row for that sex."
+        },
+        "age": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "$ref": "#/$defs/bound",
+              "description": "Inclusive, in years. null = no lower bound."
+            },
+            "max": {
+              "$ref": "#/$defs/bound",
+              "description": "Inclusive, in years. null = no upper bound."
+            }
+          }
+        },
+        "optimal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "$ref": "#/$defs/bound"
+            },
+            "max": {
+              "$ref": "#/$defs/bound"
+            }
+          }
+        },
+        "basis": {
+          "enum": [
+            "longevity",
+            "functional",
+            "lab-reference"
+          ],
+          "description": "longevity: target backed by outcome data or risk-based guidelines. functional: functional-medicine optimal range. lab-reference: standard laboratory reference interval, used where no longevity-specific target is established."
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "citation",
+            "urls",
+            "quote",
+            "accessed"
+          ],
+          "properties": {
+            "citation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "urls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "minItems": 1
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Short verbatim excerpt from the source that states the values used."
+            },
+            "accessed": {
+              "type": "string",
+              "format": "date",
+              "description": "Date the source was last checked (YYYY-MM-DD). Web pages change."
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

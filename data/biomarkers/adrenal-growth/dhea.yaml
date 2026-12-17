@@ -1,0 +1,58 @@
+id: dhea
+code: DHEA
+name: { en: "Dehydroepiandrosterone", fr: "Déhydroépiandrostérone" }
+abbreviation: "DHEA"
+category: adrenal-growth
+unit: "ng/mL"
+loinc: "2193-1"
+ranges:
+  - sex: all
+    age: { min: 19, max: 30 }
+    optimal: { min: null, max: 13 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum
+      quote: "19-30 years: <13 ng/mL"
+      accessed: "2026-12-17"
+  - sex: all
+    age: { min: 31, max: 40 }
+    optimal: { min: null, max: 10 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum
+      quote: "31-40 years: <10 ng/mL"
+      accessed: "2026-12-17"
+  - sex: all
+    age: { min: 41, max: 50 }
+    optimal: { min: null, max: 8 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum
+      quote: "41-50 years: <8.0 ng/mL"
+      accessed: "2026-12-17"
+  - sex: all
+    age: { min: 51, max: 60 }
+    optimal: { min: null, max: 6 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum
+      quote: "51-60 years: <6.0 ng/mL"
+      accessed: "2026-12-17"
+  - sex: all
+    age: { min: 61, max: null }
+    optimal: { min: null, max: 5 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum
+      quote: "> or =61 years: <5.0 ng/mL"
+      accessed: "2026-12-17"

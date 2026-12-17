@@ -1,0 +1,35 @@
+{
+  "name": "longevity-ranges",
+  "version": "1.0.0",
+  "description": "Open reference of optimal biomarker ranges for longevity, with sources.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "check": "tsx scripts/check.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Biokub/longevity-ranges.git"
+  },
+  "keywords": [
+    "longevity",
+    "biomarkers",
+    "optimal-ranges",
+    "blood-test",
+    "healthspan",
+    "open-data"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "yaml": "^2.9.1"
+  }
+}

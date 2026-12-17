@@ -1,0 +1,18 @@
+id: hba1c
+code: HBA1C
+name: { en: "Glycated hemoglobin", fr: "Hémoglobine glyquée" }
+abbreviation: "HbA1c"
+category: metabolic
+unit: "%"
+loinc: "4548-4"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 5, max: 5.4 }
+    basis: functional
+    source:
+      citation: "Rupa Health, Optimal Ranges (Labcorp column)"
+      urls:
+        - https://www.rupahealth.com/optimal-ranges
+      quote: "Hemoglobin A1C % Labcorp Below Optimal: < 5.00 Above Optimal: > 5.40"
+      accessed: "2026-12-17"

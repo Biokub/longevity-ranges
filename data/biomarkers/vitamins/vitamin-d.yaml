@@ -1,0 +1,20 @@
+id: vitamin-d
+code: VITAMIN_D
+name: { en: "25-hydroxyvitamin D", fr: "25-hydroxyvitamine D" }
+abbreviation: "25(OH)D"
+category: vitamins
+unit: "ng/mL"
+loinc: "62292-8"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 40, max: 60 }
+    basis: longevity
+    source:
+      citation: "Holick 2011/2024 Endocrine Society (preferred 40-60 ng/mL); SBEM/SPBC 2020 (ideal 30-60, do not exceed 60); Quest (40-60 optimal)"
+      urls:
+        - https://doi.org/10.1210/jc.2011-0385
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC10522078/
+        - https://www.questdiagnostics.com/content/dam/corporate/unrestricted/documents/other/coverage-and-coding/Clinical_Focus_Vitamin_D_Aid_(002).pdf
+      quote: "a minimum of 30 ng/mL with a range 40 ng/mL to 60 ng/mL as optimal"
+      accessed: "2026-12-17"

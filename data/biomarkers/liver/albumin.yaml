@@ -1,0 +1,19 @@
+id: albumin
+code: ALBUMIN
+name: { en: "Albumin", fr: "Albumine" }
+abbreviation: "ALB"
+category: liver
+unit: "g/dL"
+loinc: "1751-7"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 4.5, max: 5 }
+    basis: functional
+    source:
+      citation: "OptimalDX, Protein Biomarkers: Albumin (ODX functional optimal range)"
+      urls:
+        - https://www.optimaldx.com/research-blog/protein-biomarkers-albumin
+      quote: "The ODX Range: 4.50 – 5.00 g/dL (45.00 – 50.00 g/L)"
+      accessed: "2026-12-17"
+    note: "Higher albumin within the reference range tracks lower mortality in older adults; low albumin is also a marker of inflammation."

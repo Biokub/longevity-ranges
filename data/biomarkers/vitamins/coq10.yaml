@@ -1,0 +1,18 @@
+id: coq10
+code: COQ10
+name: { en: "Coenzyme Q10", fr: "Coenzyme Q10" }
+abbreviation: "CoQ10"
+category: vitamins
+unit: "µg/mL"
+loinc: "27923-2"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 1.5, max: null }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: CoQ10 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/coq10/
+      quote: "FM Optimal Above 1.5 mcg/mL"
+      accessed: "2026-12-17"

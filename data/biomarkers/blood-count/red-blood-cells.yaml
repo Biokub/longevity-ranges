@@ -1,0 +1,28 @@
+id: red-blood-cells
+code: RBC
+name: { en: "Red blood cells", fr: "Globules rouges (hématies)" }
+abbreviation: "RBC"
+category: blood-count
+unit: "10^6/µL"
+loinc: "789-8"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 4.35, max: 5.65 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/9109
+      quote: "> or =18 years: 4.35-5.65 x 10(12)/L"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 3.92, max: 5.13 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/9109
+      quote: "> or =18 years: 3.92-5.13 x 10(12)/L"
+      accessed: "2026-12-17"

@@ -1,0 +1,20 @@
+id: iodine
+code: IODINE
+name: { en: "Iodine", fr: "Iode" }
+abbreviation: "I"
+category: minerals
+unit: "µg/L"
+loinc: "2495-0"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 100, max: 199 }
+    basis: functional
+    source:
+      citation: "WHO 2013, urinary iodine concentration criteria for assessing iodine nutrition"
+      urls:
+        - https://who.int/data/nutrition/nlis/info/iodine-deficiency
+        - https://who.int/publications/i/item/WHO-NMH-NHD-EPG-13.1
+      quote: "100-199 μg/L Adequate"
+      accessed: "2026-12-17"
+    note: "Median urinary iodine of a population. Not a serum value and not an individual target."

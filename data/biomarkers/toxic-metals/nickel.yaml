@@ -1,0 +1,19 @@
+id: nickel
+code: NICKEL
+name: { en: "Nickel (blood)", fr: "Nickel (sang)" }
+abbreviation: "Ni"
+category: toxic-metals
+unit: "µg/L"
+loinc: "5702-6"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 2 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Nickel, Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/8622
+      quote: "<2.0 ng/mL"
+      accessed: "2026-12-17"
+    note: "Serum. ng/mL = µg/L."

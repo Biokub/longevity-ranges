@@ -1,0 +1,19 @@
+id: mercury
+code: MERCURY
+name: { en: "Mercury (whole blood)", fr: "Mercure (sang total)" }
+abbreviation: "Hg"
+category: toxic-metals
+unit: "µg/L"
+loinc: "5685-3"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 10 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Heavy Metals Screen with Demographics, Blood (HMDB) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/39183
+      quote: "<10 ng/mL"
+      accessed: "2026-12-17"
+    note: "ng/mL = µg/L."

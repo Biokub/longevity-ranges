@@ -1,0 +1,18 @@
+id: alp
+code: ALP
+name: { en: "Alkaline phosphatase", fr: "Phosphatases alcalines" }
+abbreviation: "ALP"
+category: liver
+unit: "U/L"
+loinc: "6768-6"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 80 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: ALP (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/alp/
+      quote: "FM Optimal Below 80 U/L"
+      accessed: "2026-12-17"

@@ -1,0 +1,18 @@
+id: vitamin-b12
+code: VITAMIN_B12
+name: { en: "Vitamin B12", fr: "Vitamine B12" }
+abbreviation: "B12"
+category: vitamins
+unit: "pg/mL"
+loinc: "2132-9"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 500, max: 900 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Vitamin B12 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/vitamin-b12/
+      quote: "FM Optimal 500 to 900 pg/mL"
+      accessed: "2026-12-17"

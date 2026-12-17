@@ -1,0 +1,18 @@
+id: transferrin
+code: TRANSFERRIN
+name: { en: "Transferrin", fr: "Transferrine" }
+abbreviation: "Tf"
+category: iron
+unit: "mg/dL"
+loinc: "3034-6"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 200, max: 360 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Transferrin, Serum (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/34623
+      quote: "200-360 mg/dL"
+      accessed: "2026-12-17"

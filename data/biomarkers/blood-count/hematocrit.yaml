@@ -1,0 +1,28 @@
+id: hematocrit
+code: HEMATOCRIT
+name: { en: "Hematocrit", fr: "Hématocrite" }
+abbreviation: "Hct"
+category: blood-count
+unit: "%"
+loinc: "4544-3"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 38.3, max: 48.6 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/9109
+      quote: "> or =18 years: 38.3-48.6%"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 35.5, max: 44.9 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/9109
+      quote: "> or =18 years: 35.5-44.9%"
+      accessed: "2026-12-17"

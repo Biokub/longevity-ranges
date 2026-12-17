@@ -1,0 +1,18 @@
+id: vitamin-b6
+code: VITAMIN_B6
+name: { en: "Vitamin B6", fr: "Vitamine B6" }
+abbreviation: "B6"
+category: vitamins
+unit: "ng/mL"
+loinc: "30552-4"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 5, max: 50 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Vitamin B6 Profile, Plasma (pyridoxal 5-phosphate) (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/42360
+      quote: "5-50 mcg/L"
+      accessed: "2026-12-17"

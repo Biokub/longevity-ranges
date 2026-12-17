@@ -1,0 +1,20 @@
+id: lead
+code: LEAD
+name: { en: "Lead (whole blood)", fr: "Plomb (sang total)" }
+abbreviation: "Pb"
+category: toxic-metals
+unit: "µg/L"
+loinc: "77307-7"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 35 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Heavy Metals Screen with Demographics, Blood (HMDB); Lanphear et al. 2018, Lancet Public Health"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/39183
+        - https://pubmed.ncbi.nlm.nih.gov/29544878/
+      quote: "<3.5 mcg/dL"
+      accessed: "2026-12-17"
+    note: "3.5 µg/dL = 35 µg/L, the adult blood lead reference value. Mortality rises across the whole range from 1 µg/dL (Lanphear et al. 2018): lower is better."

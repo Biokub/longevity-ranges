@@ -1,0 +1,18 @@
+id: ast
+code: AST
+name: { en: "Aspartate aminotransferase", fr: "Aspartate aminotransférase (ASAT)" }
+abbreviation: "AST"
+category: liver
+unit: "U/L"
+loinc: "1920-8"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 25 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: AST (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/ast/
+      quote: "FM Optimal Below 25 U/L"
+      accessed: "2026-12-17"

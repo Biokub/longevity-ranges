@@ -1,0 +1,19 @@
+id: igf-1
+code: IGF_1
+name: { en: "Insulin-like growth factor 1", fr: "Facteur de croissance analogue à l'insuline 1" }
+abbreviation: "IGF-1"
+category: adrenal-growth
+unit: "ng/mL"
+loinc: "2484-4"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 120, max: 200 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: IGF-1 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/igf-1/
+      quote: "FM Optimal 120 to 200 ng/mL"
+      accessed: "2026-12-17"
+    note: "One adult band in the source. IGF-1 falls with age, and both low and high levels are associated with higher mortality."

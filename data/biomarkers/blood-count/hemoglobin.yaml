@@ -1,0 +1,50 @@
+id: hemoglobin
+code: HEMOGLOBIN
+name: { en: "Hemoglobin", fr: "Hémoglobine" }
+abbreviation: "Hb"
+category: blood-count
+unit: "g/dL"
+loinc: "718-7"
+ranges:
+  - sex: male
+    age: { min: 18, max: 64 }
+    optimal: { min: 13.2, max: 16.6 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/9109
+      quote: "> or =18 years: 13.2-16.6 g/dL"
+      accessed: "2026-12-17"
+  - sex: male
+    age: { min: 65, max: null }
+    optimal: { min: 14, max: null }
+    basis: longevity
+    source:
+      citation: "Ni et al. 2024, Front Public Health: hemoglobin levels and cause-specific and all-cause mortality among older adults (Shenzhen Healthy Ageing Research)"
+      urls:
+        - https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2024.1435283/full
+      quote: "we recommended ≥14.0 g/dL and 12–14.9 g/dL as the optimal range of Hb among Chinese male and female older adults, respectively."
+      accessed: "2026-12-17"
+    note: "Chinese adults aged 65 and older; mortality was higher below 14.0 g/dL in men and outside 12.0-14.9 g/dL in women."
+  - sex: female
+    age: { min: 18, max: 64 }
+    optimal: { min: 11.6, max: 15 }
+    basis: lab-reference
+    source:
+      citation: "Mayo Clinic Laboratories, Complete Blood Cell Count (CBC) with Differential, Blood (adult reference values)"
+      urls:
+        - https://www.mayocliniclabs.com/test-catalog/overview/9109
+      quote: "> or =18 years: 11.6-15.0 g/dL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: 65, max: null }
+    optimal: { min: 12, max: 14.9 }
+    basis: longevity
+    source:
+      citation: "Ni et al. 2024, Front Public Health: hemoglobin levels and cause-specific and all-cause mortality among older adults (Shenzhen Healthy Ageing Research)"
+      urls:
+        - https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2024.1435283/full
+      quote: "we recommended ≥14.0 g/dL and 12–14.9 g/dL as the optimal range of Hb among Chinese male and female older adults, respectively."
+      accessed: "2026-12-17"
+    note: "Chinese adults aged 65 and older; mortality was higher below 14.0 g/dL in men and outside 12.0-14.9 g/dL in women."

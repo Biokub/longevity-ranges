@@ -1,0 +1,18 @@
+id: total-bilirubin
+code: TOTAL_BILIRUBIN
+name: { en: "Total bilirubin", fr: "Bilirubine totale" }
+abbreviation: "TBIL"
+category: liver
+unit: "mg/dL"
+loinc: "1975-2"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 0.5, max: 1 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Total Bilirubin (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/total-bilirubin/
+      quote: "FM Optimal 0.5 to 1.0 mg/dL"
+      accessed: "2026-12-17"

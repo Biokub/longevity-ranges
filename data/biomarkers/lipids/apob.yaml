@@ -1,0 +1,20 @@
+id: apob
+code: APO_B
+name: { en: "Apolipoprotein B", fr: "Apolipoprotéine B" }
+abbreviation: "ApoB"
+category: lipids
+unit: "mg/dL"
+loinc: "1884-6"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 60 }
+    basis: longevity
+    source:
+      citation: "Peter Attia (Outlive / AMA #43) 2022 (ceiling ~60 mg/dL, target 30-40; lower is better, no biological floor)"
+      urls:
+        - https://peterattiamd.com/early-and-aggressive-lowering-of-apob/
+        - https://peterattiamd.com/ama43/
+      quote: "Peter views the “ceiling” to be ~60 milligrams per deciliter"
+      accessed: "2026-12-17"
+    note: "No lower bound: the source recommends going as low as possible."

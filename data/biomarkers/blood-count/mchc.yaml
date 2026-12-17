@@ -1,0 +1,18 @@
+id: mchc
+code: MCHC
+name: { en: "Mean corpuscular hemoglobin concentration", fr: "Concentration corpusculaire moyenne en hémoglobine" }
+abbreviation: "MCHC"
+category: blood-count
+unit: "g/dL"
+loinc: "786-4"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 32, max: 36 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Complete blood count"
+      urls:
+        - https://medlineplus.gov/ency/article/003642.htm
+      quote: "MCHC: 32 to 36 gm/dL"
+      accessed: "2026-12-17"

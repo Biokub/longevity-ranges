@@ -1,0 +1,18 @@
+id: alt
+code: ALT
+name: { en: "Alanine aminotransferase", fr: "Alanine aminotransférase (ALAT)" }
+abbreviation: "ALT"
+category: liver
+unit: "U/L"
+loinc: "1742-6"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 25 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: ALT (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/alt/
+      quote: "FM Optimal Below 25 U/L"
+      accessed: "2026-12-17"

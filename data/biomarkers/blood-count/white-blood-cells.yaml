@@ -1,0 +1,18 @@
+id: white-blood-cells
+code: WBC
+name: { en: "White blood cells", fr: "Globules blancs (leucocytes)" }
+abbreviation: "WBC"
+category: blood-count
+unit: "10^3/µL"
+loinc: "6690-2"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 3.5, max: 6 }
+    basis: longevity
+    source:
+      citation: "Baltimore Longitudinal Study of Aging (lowest mortality 3.5-6.0 x10^3/uL; PMC2646088)"
+      urls:
+        - https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2646088/
+      quote: "Participants with baseline WBC <3,500 cells/mm 3 and WBC >6,000 cells/mm 3 had higher mortality than those with 3,500 to 6,000 WBC/mm 3"
+      accessed: "2026-12-17"

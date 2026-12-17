@@ -1,0 +1,18 @@
+id: blood-urea-nitrogen
+code: UREA
+name: { en: "Blood urea nitrogen", fr: "Azote uréique sanguin (urée)" }
+abbreviation: "BUN"
+category: kidney
+unit: "mg/dL"
+loinc: "3094-0"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 10, max: 16 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: BUN (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/bun/
+      quote: "FM Optimal 10 to 16 mg/dL"
+      accessed: "2026-12-17"

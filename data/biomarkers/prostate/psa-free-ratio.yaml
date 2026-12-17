@@ -1,0 +1,18 @@
+id: psa-free-ratio
+code: PSA_FREE_RATIO
+name: { en: "Free-to-total PSA ratio", fr: "Rapport PSA libre / PSA total" }
+abbreviation: "%fPSA"
+category: prostate
+unit: "%"
+loinc: "12841-3"
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 25, max: null }
+    basis: longevity
+    source:
+      citation: "Catalona et al. 1998, JAMA: use of the percentage of free PSA to enhance differentiation of prostate cancer from benign disease"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/9605898/
+      quote: "perform a biopsy for all patients at or below a cutoff of 25% free PSA"
+      accessed: "2026-12-17"

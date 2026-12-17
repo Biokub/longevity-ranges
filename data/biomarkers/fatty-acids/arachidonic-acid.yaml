@@ -1,0 +1,19 @@
+id: arachidonic-acid
+code: AA
+name: { en: "Arachidonic acid (RBC)", fr: "Acide arachidonique (érythrocytaire)" }
+abbreviation: "AA"
+category: fatty-acids
+unit: "%"
+loinc: "90916-8"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 5, max: 14.8 }
+    basis: lab-reference
+    source:
+      citation: "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)"
+      urls:
+        - https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf
+      quote: "Arachidonic (AA, 20:4n6) 10.34% 5.0 – 14.8%"
+      accessed: "2026-12-17"
+    note: "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."

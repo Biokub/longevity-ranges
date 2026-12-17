@@ -1,0 +1,20 @@
+id: rdw
+code: RDW
+name: { en: "Red cell distribution width", fr: "Indice de distribution des globules rouges" }
+abbreviation: "RDW"
+category: blood-count
+unit: "%"
+loinc: "788-0"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 13.6 }
+    basis: longevity
+    source:
+      citation: "Tonelli et al. 2019, PLoS One: red cell distribution width and clinical outcomes in 3.16 million Alberta adults"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/30865651/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC6415845/
+      quote: "Minimum value 8.0 11.4 11.9 12.6 13.1 13.7"
+      accessed: "2026-12-17"
+    note: "13.7% is the lower edge of the 75th-95th percentile group, whose mortality was higher (HR 1.42) than the 25th-75th percentile group. RDW below the 25th percentile (12.6%) carried the lowest risk."

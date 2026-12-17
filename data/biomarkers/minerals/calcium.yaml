@@ -1,0 +1,19 @@
+id: calcium
+code: CALCIUM
+name: { en: "Calcium", fr: "Calcium" }
+abbreviation: "Ca"
+category: minerals
+unit: "mg/dL"
+loinc: "17861-6"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 8.6, max: 9.9 }
+    basis: functional
+    source:
+      citation: "Rupa Health, Optimal Ranges (Access Medical Labs column)"
+      urls:
+        - https://www.rupahealth.com/optimal-ranges
+      quote: "Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90"
+      accessed: "2026-12-17"
+    note: "Total calcium. Labcorp and Boston Heart columns give only the upper bound (> 9.90 mg/dL)."
