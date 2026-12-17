@@ -6,13 +6,25 @@ category: liver
 unit: "U/L"
 loinc: "1742-6"
 ranges:
-  - sex: all
+  - sex: male
     age: { min: null, max: null }
-    optimal: { min: null, max: 25 }
-    basis: functional
+    optimal: { min: null, max: 30 }
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: ALT (functional medicine optimal range)"
+      citation: "Männistö et al. 2024, JHEP Rep (general population cohort; ALT thresholds for steatotic liver disease)"
       urls:
-        - https://lamkinclinic.com/alt/
-      quote: "FM Optimal Below 25 U/L"
+        - https://pubmed.ncbi.nlm.nih.gov/39430577/
+      quote: "SLD was identified by alanine aminotransferase (ALT) levels >20 U/L in women and >30 U/L in men (primary analysis)"
       accessed: "2026-12-17"
+    note: "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established."
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: null, max: 20 }
+    basis: longevity
+    source:
+      citation: "Männistö et al. 2024, JHEP Rep (general population cohort; ALT thresholds for steatotic liver disease)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/39430577/
+      quote: "SLD was identified by alanine aminotransferase (ALT) levels >20 U/L in women and >30 U/L in men (primary analysis)"
+      accessed: "2026-12-17"
+    note: "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established."

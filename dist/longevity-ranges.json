@@ -3253,24 +3253,47 @@
       "loinc": "1742-6",
       "ranges": [
         {
-          "sex": "all",
+          "sex": "male",
           "age": {
             "min": null,
             "max": null
           },
           "optimal": {
             "min": null,
-            "max": 25
+            "max": 30
           },
-          "basis": "functional",
+          "basis": "longevity",
           "source": {
-            "citation": "Lamkin Clinic, Lab Reference Library: ALT (functional medicine optimal range)",
+            "citation": "Männistö et al. 2024, JHEP Rep (general population cohort; ALT thresholds for steatotic liver disease)",
             "urls": [
-              "https://lamkinclinic.com/alt/"
+              "https://pubmed.ncbi.nlm.nih.gov/39430577/"
             ],
-            "quote": "FM Optimal Below 25 U/L",
+            "quote": "SLD was identified by alanine aminotransferase (ALT) levels >20 U/L in women and >30 U/L in men (primary analysis)",
             "accessed": "2026-12-17"
           },
+          "note": "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 20
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Männistö et al. 2024, JHEP Rep (general population cohort; ALT thresholds for steatotic liver disease)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/39430577/"
+            ],
+            "quote": "SLD was identified by alanine aminotransferase (ALT) levels >20 U/L in women and >30 U/L in men (primary analysis)",
+            "accessed": "2026-12-17"
+          },
+          "note": "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established.",
           "ancestry": "all"
         }
       ]
@@ -6398,19 +6421,19 @@
             "max": null
           },
           "optimal": {
-            "min": 11,
+            "min": 13,
             "max": 15
           },
-          "basis": "functional",
+          "basis": "longevity",
           "source": {
-            "citation": "Lamkin Clinic, Lab Reference Library: Selenium (functional medicine optimal range)",
+            "citation": "Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality)",
             "urls": [
-              "https://lamkinclinic.com/selenium/"
+              "https://pubmed.ncbi.nlm.nih.gov/18299496/"
             ],
-            "quote": "FM Optimal 110 to 150 ng/mL",
+            "quote": "However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL).",
             "accessed": "2026-12-17"
           },
-          "note": "110-150 ng/mL = 11-15 µg/dL.",
+          "note": "130–150 ng/mL = 13–15 µg/dL.",
           "ancestry": "all"
         }
       ]
