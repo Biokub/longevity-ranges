@@ -1635,6 +1635,373 @@
       ]
     },
     {
+      "id": "vo2max",
+      "code": "VO2MAX",
+      "name": {
+        "en": "VO2max",
+        "fr": "VO2max (consommation maximale d'oxygène)"
+      },
+      "abbreviation": "VO2max",
+      "category": "fitness",
+      "unit": "mL/kg/min",
+      "loinc": "94122-9",
+      "description": "Maximal oxygen uptake, the gold-standard measure of cardiorespiratory fitness. Non-blood longevity metric, not a lab biomarker.",
+      "ranges": [
+        {
+          "sex": "female",
+          "age": {
+            "min": 18,
+            "max": 19
+          },
+          "optimal": {
+            "min": 52.5,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Women 18-19 <10.0 10-11.0 11.1-12.9 13-14.9 ≥15.0; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 20,
+            "max": 29
+          },
+          "optimal": {
+            "min": 50.05,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Women 20-29 <8.0 8.0-9.9 10-11.4 11.5-14.2 ≥14.3; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 30,
+            "max": 39
+          },
+          "optimal": {
+            "min": 47.95,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Women 30-39 <7.7 7.7-9.3 9.4-10.8 10.9-13.6 ≥13.7; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 40,
+            "max": 49
+          },
+          "optimal": {
+            "min": 46.55,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Women 40-49 <7.4 7.4-8.9 9.0-10.3 10.4-13.2 ≥13.3; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 50,
+            "max": 59
+          },
+          "optimal": {
+            "min": 45.5,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Women 50-59 <7.0 7.0-8.0 8.1-9.9 10.0-12.9 ≥13.0; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 60,
+            "max": 69
+          },
+          "optimal": {
+            "min": 38.85,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Women 60-69 <6.0 6.0-6.9 7.0-8.4 8.5-11.0 ≥11.1; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 70,
+            "max": 79
+          },
+          "optimal": {
+            "min": 35,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Women 70-79 <5.0 5.0-5.9 6.0-6.9 7.0-9.9 ≥10.0; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 80,
+            "max": null
+          },
+          "optimal": {
+            "min": 29.4,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Women ≥80 <4.4 4.4-5.4 5.5-6.2 6.3-8.3 ≥8.4; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 18,
+            "max": 19
+          },
+          "optimal": {
+            "min": 57.05,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Men 18-19 <10.8 10.8-12.9 13.0-13.9 14-16.2 ≥16.3; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 20,
+            "max": 29
+          },
+          "optimal": {
+            "min": 54.95,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Men 20-29 <10.3 10.3-11.9 12.0-13.6 13.7-15.6 ≥15.7; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 30,
+            "max": 39
+          },
+          "optimal": {
+            "min": 52.5,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Men 30-39 <10.0 10-11.1 11.2-12.9 13.0-14.9 ≥15.0; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 40,
+            "max": 49
+          },
+          "optimal": {
+            "min": 51.45,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Men 40-49 <9.8 9.8-10.9 11.0-12.4 12.5-14.6 ≥14.7; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 50,
+            "max": 59
+          },
+          "optimal": {
+            "min": 49,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Men 50-59 <8.2 8.2-9.9 10.0-11.3 11.4-13.9 ≥14.0; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 60,
+            "max": 69
+          },
+          "optimal": {
+            "min": 45.5,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Men 60-69 <7.0 7.0-8.4 8.5-9.9 10.0-12.9 ≥13.0; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 70,
+            "max": 79
+          },
+          "optimal": {
+            "min": 40.25,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Men 70-79 <6.0 6.0-6.9 7.0-8.4 8.5-11.4 ≥11.5; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 80,
+            "max": null
+          },
+          "optimal": {
+            "min": 35,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/"
+            ],
+            "quote": "Men ≥80 <5.1 5.1-6.2 6.3-7.2 7.3-9.9 ≥10.0; Ranges are given in metabolic equivalents, with 1 metabolic equivalent equaling 3.5 mL/kg per minute of oxygen consumption.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "albumin",
       "code": "ALBUMIN",
       "name": {
