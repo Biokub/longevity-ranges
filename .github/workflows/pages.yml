@@ -2,7 +2,7 @@ name: Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/explorer-dashboard]
   workflow_dispatch:
 
 permissions:
