@@ -16,6 +16,7 @@ export interface Source {
 }
 export interface Range {
   sex: Sex;
+  ancestry: string;
   age: { min: Bound; max: Bound };
   optimal: { min: Bound; max: Bound };
   basis: Basis;
@@ -67,6 +68,11 @@ export interface Calculation {
 export interface Category {
   id: string;
   name: { en: string; fr: string };
+}
+export interface Population {
+  id: string;
+  name: { en: string; fr: string };
+  definition: string;
 }
 
 export const REPO = "Biokub/longevity-ranges";
@@ -207,12 +213,15 @@ function validateFormula(expr: string, allowed: Set<string>): string | null {
 
 export function load(): {
   categories: Category[];
+  populations: Population[];
   biomarkers: Biomarker[];
   calculations: Calculation[];
 } {
   const errors: string[] = [];
   const categories = parse(readFileSync("data/categories.yaml", "utf8")) as Category[];
+  const populations = parse(readFileSync("data/populations.yaml", "utf8")) as Population[];
   const catIds = new Set(categories.map((c) => c.id));
+  const popIds = new Set(populations.map((p) => p.id));
 
   const ajv = new Ajv2020({ allErrors: true, strict: true });
   addFormats.default(ajv);
@@ -230,19 +239,23 @@ export function load(): {
   const checkRanges = (ranges: Range[], err: (msg: string) => void) => {
     ranges.forEach((r, i) => {
       const at = `ranges[${i}]`;
+      r.ancestry ??= "all";
+      if (!popIds.has(r.ancestry)) err(`${at}: unknown ancestry "${r.ancestry}" (see data/populations.yaml)`);
+      if (r.ancestry !== "all" && !r.note) err(`${at}: ancestry-specific range needs a note with context`);
       const { min, max } = r.optimal;
       if (min === null && max === null) err(`${at}: optimal needs at least one bound`);
       if (min !== null && max !== null && min > max) err(`${at}: optimal.min > optimal.max`);
       if (r.age.min !== null && r.age.max !== null && r.age.min > r.age.max) err(`${at}: age.min > age.max`);
     });
-    // Age bands must not overlap for the same sex.
-    for (const sex of ["all", "male", "female"] as const) {
+    // Age bands must not overlap for the same ancestry and sex.
+    for (const key of new Set(ranges.map((r) => `${r.ancestry ?? "all"}|${r.sex}`))) {
+      const [ancestry, sex] = key.split("|");
       const bands = ranges
-        .filter((r) => r.sex === sex)
+        .filter((r) => (r.ancestry ?? "all") === ancestry && r.sex === sex)
         .map((r) => [r.age.min ?? 0, r.age.max ?? Infinity]);
       bands.sort((x, y) => x[0] - y[0]);
       for (let i = 1; i < bands.length; i++) {
-        if (bands[i][0] <= bands[i - 1][1]) err(`overlapping age bands for sex "${sex}"`);
+        if (bands[i][0] <= bands[i - 1][1]) err(`overlapping age bands for ancestry "${ancestry}", sex "${sex}"`);
       }
     }
   };
@@ -334,14 +347,19 @@ export function load(): {
       order.get(a.category)! - order.get(b.category)! ||
       a.abbreviation.localeCompare(b.abbreviation, "en", { sensitivity: "base" }),
   );
-  return { categories, biomarkers, calculations };
+  return { categories, populations, biomarkers, calculations };
 }
 
 // ─── Outputs ──────────────────────────────────────────────────────────────
 
 const pkgVersion = () => JSON.parse(readFileSync("package.json", "utf8")).version as string;
 
-export function toJson(categories: Category[], biomarkers: Biomarker[], calculations: Calculation[]): string {
+export function toJson(
+  categories: Category[],
+  populations: Population[],
+  biomarkers: Biomarker[],
+  calculations: Calculation[],
+): string {
   const doc = {
     name: "longevity-ranges",
     version: pkgVersion(),
@@ -349,6 +367,7 @@ export function toJson(categories: Category[], biomarkers: Biomarker[], calculat
     license: "CC-BY-4.0",
     disclaimer: DISCLAIMER,
     categories,
+    populations,
     biomarkers: biomarkers.map((b) => ({
       ...b,
       loinc: b.loinc ?? null,
@@ -372,7 +391,7 @@ const csvCell = (v: unknown) => {
 export function toCsv(biomarkers: Biomarker[]): string {
   const header = [
     "id", "code", "name_en", "name_fr", "abbreviation", "category", "unit", "si_unit",
-    "sex", "age_min", "age_max", "optimal_min", "optimal_max", "optimal_si_min", "optimal_si_max",
+    "sex", "ancestry", "age_min", "age_max", "optimal_min", "optimal_max", "optimal_si_min", "optimal_si_max",
     "basis", "citation", "urls", "quote", "accessed",
   ];
   const lines = [header.join(",")];
@@ -381,7 +400,7 @@ export function toCsv(biomarkers: Biomarker[]): string {
       lines.push(
         [
           b.id, b.code, b.name.en, b.name.fr, b.abbreviation, b.category, b.unit, b.si?.unit ?? null,
-          r.sex, r.age.min, r.age.max, r.optimal.min, r.optimal.max,
+          r.sex, r.ancestry, r.age.min, r.age.max, r.optimal.min, r.optimal.max,
           b.si ? toSiValue(b.si, r.optimal.min) : null, b.si ? toSiValue(b.si, r.optimal.max) : null,
           r.basis, r.source.citation, r.source.urls.join(" "), r.source.quote ?? null, r.source.accessed ?? null,
         ].map(csvCell).join(","),
@@ -394,7 +413,7 @@ export function toCsv(biomarkers: Biomarker[]): string {
 export function toCalculationsCsv(calculations: Calculation[]): string {
   const header = [
     "id", "code", "name_en", "name_fr", "abbreviation", "category", "unit", "inputs", "formula",
-    "sex", "age_min", "age_max", "optimal_min", "optimal_max",
+    "sex", "ancestry", "age_min", "age_max", "optimal_min", "optimal_max",
     "basis", "citation", "urls", "quote", "accessed",
     "formula_citation", "formula_urls", "formula_quote", "formula_accessed",
   ];
@@ -405,7 +424,7 @@ export function toCalculationsCsv(calculations: Calculation[]): string {
         [
           c.id, c.code, c.name.en, c.name.fr, c.abbreviation, c.category, c.unit,
           c.inputs.map((i) => `${i.as}=${i.ref} (${i.unit})`).join("; "), c.formula,
-          r.sex, r.age.min, r.age.max, r.optimal.min, r.optimal.max,
+          r.sex, r.ancestry, r.age.min, r.age.max, r.optimal.min, r.optimal.max,
           r.basis, r.source.citation, r.source.urls.join(" "), r.source.quote ?? null, r.source.accessed ?? null,
           c.formula_source.citation, c.formula_source.urls.join(" "), c.formula_source.quote, c.formula_source.accessed,
         ].map(csvCell).join(","),
@@ -431,12 +450,17 @@ export function formatOptimal({ min, max }: Range["optimal"]): string {
   return `${min}&nbsp;–&#8288;&nbsp;${max}`; // word joiner: no line break after the dash
 }
 
-export function formatAppliesTo(r: Range): string {
+export function formatAppliesTo(r: Range, populations?: Map<string, Population>): string {
   const who = { all: "All adults", male: "Men", female: "Women" }[r.sex];
   const { min, max } = r.age;
-  if (min === null && max === null) return who;
-  const age = max === null ? `${min}+&nbsp;y` : min === null ? `≤&nbsp;${max}&nbsp;y` : `${min}–${max}&nbsp;y`;
-  return `${r.sex === "all" ? "All" : who}, ${age}`;
+  let base: string;
+  if (min === null && max === null) base = who;
+  else {
+    const age = max === null ? `${min}+&nbsp;y` : min === null ? `≤&nbsp;${max}&nbsp;y` : `${min}–${max}&nbsp;y`;
+    base = `${r.sex === "all" ? "All" : who}, ${age}`;
+  }
+  const ancestry = r.ancestry && r.ancestry !== "all" ? populations?.get(r.ancestry)?.name.en ?? r.ancestry : null;
+  return ancestry ? `${ancestry} · ${base}` : base;
 }
 
 function urlLabel(url: string): string {
@@ -468,9 +492,11 @@ function collectRefs(biomarkers: Biomarker[], calculations: Calculation[]): { re
 
 export function readmeBlocks(
   categories: Category[],
+  populations: Population[],
   biomarkers: Biomarker[],
   calculations: Calculation[],
 ): Record<string, string> {
+  const popMap = new Map(populations.map((p) => [p.id, p]));
   const allRanges = [...biomarkers.flatMap((b) => b.ranges), ...calculations.flatMap((c) => c.ranges)];
   const rangeCount = allRanges.length;
   const { refs, refOf } = collectRefs(biomarkers, calculations);
@@ -511,7 +537,7 @@ export function readmeBlocks(
           const loinc = b.loinc ? `<br><sub>[${b.loinc}](https://loinc.org/${b.loinc}/)</sub>` : "";
           const name = i === 0 ? `**${md(b.abbreviation)}**<br><sub>${md(b.name.en)}</sub>${loinc}` : "";
           const unit = `${md(b.unit)}${b.si ? `<br><sub>SI: ${md(b.si.unit)}</sub>` : ""}`;
-          return `| ${name} | **${formatOptimal(r.optimal)}** | ${unit} | ${formatAppliesTo(r)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
+          return `| ${name} | **${formatOptimal(r.optimal)}** | ${unit} | ${formatAppliesTo(r, popMap)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
         }),
       );
       return [
@@ -540,7 +566,7 @@ export function readmeBlocks(
               i === 0
                 ? `\`${md(c.formula)}\`<br><sub>${md(inputs)} · [${refOf(c.formula_source)}](#ref-${refOf(c.formula_source)})</sub>`
                 : "";
-            return `| ${name} | ${formula} | **${formatOptimal(r.optimal)}** | ${md(c.unit)} | ${formatAppliesTo(r)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
+            return `| ${name} | ${formula} | **${formatOptimal(r.optimal)}** | ${md(c.unit)} | ${formatAppliesTo(r, popMap)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
           }),
         ),
       ].join("\n")
@@ -557,6 +583,7 @@ export function readmeBlocks(
   const noLoinc = biomarkers.filter((b) => !b.loinc);
   const withSi = biomarkers.filter((b) => b.si).length;
   const list = (bs: { id: string }[]) => bs.map((b) => `\`${b.id}\``).join(", ");
+  const ancestryRows = allRanges.filter((r) => r.ancestry !== "all").length;
   const gaps = [
     `- **Basis mix:** ${count("longevity")} ranges 🟢 longevity, ${count("functional")} 🔵 functional, ${count("lab-reference")} ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.`,
     noLinkRanges
@@ -565,6 +592,7 @@ export function readmeBlocks(
     `- **LOINC:** ${biomarkers.length - noLoinc.length} of ${biomarkers.length} biomarkers carry a LOINC code.${noLoinc.length ? ` Missing: ${list(noLoinc)}.` : ""}${noLoinc.some((b) => b.id === "ala" || b.id === "gla") ? " Alpha-linolenic and gamma-linolenic acid as % of total blood fatty acids have no matching LOINC term (LOINC only has entitic-substance RBC and serum/plasma molar terms)." : ""}`,
     `- **Units:** ${withSi} of ${biomarkers.length} biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.`,
     `- **Calculations:** ${calculations.length} derived calculation${calculations.length === 1 ? "" : "s"} with a sourced formula.`,
+    `- **Ancestry:** ${ancestryRows} ancestry-specific range${ancestryRows === 1 ? "" : "s"} among ${populations.length} declared populations (see data/populations.yaml).`,
   ].join("\n");
 
   return { badges, index, tables, calculations: calculationsBlock, references, gaps };
@@ -581,17 +609,17 @@ export function applyBlocks(readme: string, blocks: Record<string, string>): str
 }
 
 export function render() {
-  const { categories, biomarkers, calculations } = load();
+  const { categories, populations, biomarkers, calculations } = load();
   return {
     biomarkers,
     calculations,
     files: {
-      [JSON_PATH]: toJson(categories, biomarkers, calculations),
+      [JSON_PATH]: toJson(categories, populations, biomarkers, calculations),
       [CSV_PATH]: toCsv(biomarkers),
       [CALC_CSV_PATH]: toCalculationsCsv(calculations),
       [README_PATH]: applyBlocks(
         readFileSync(README_PATH, "utf8"),
-        readmeBlocks(categories, biomarkers, calculations),
+        readmeBlocks(categories, populations, biomarkers, calculations),
       ),
     } as Record<string, string>,
   };

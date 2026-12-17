@@ -12,7 +12,7 @@ Thanks for helping improve this reference. The one rule: **every number needs a 
 
 ## File format
 
-One YAML file per biomarker, in `data/biomarkers/<category>/<id>.yaml`. Categories are listed in `data/categories.yaml`. Derived metrics use `data/calculations/<category>/<id>.yaml`.
+One YAML file per biomarker, in `data/biomarkers/<category>/<id>.yaml`. Categories are listed in `data/categories.yaml`. Derived metrics use `data/calculations/<category>/<id>.yaml`; accepted population ids are in `data/populations.yaml`.
 
 ```yaml
 id: apob                      # kebab-case, must match the file name
@@ -33,6 +33,7 @@ si:                           # optional: SI conversion, factor or named formula
 loinc: "1884-6"               # or null; must match specimen and unit
 ranges:
   - sex: all                  # all | male | female
+    ancestry: all             # optional; id from data/populations.yaml (default all)
     age: { min: null, max: null }     # inclusive years, null = open
     optimal: { min: null, max: 60 }   # null = open-ended bound
     basis: longevity          # longevity | functional | lab-reference
@@ -44,6 +45,8 @@ ranges:
       accessed: "2026-12-17"  # required: date you checked the source
     note: "Optional context, e.g. fasting sample, follicular phase."
 ```
+
+An ancestry-specific range (`ancestry` other than `all`) overrides the default row and must carry a `note` explaining the population context. Only add a numeric ancestry-specific range when the cited source states that population's threshold explicitly.
 
 Derived calculations use the same `ranges` block plus a formula and its inputs:
 

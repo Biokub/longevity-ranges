@@ -111,6 +111,40 @@
       }
     }
   ],
+  "populations": [
+    {
+      "id": "all",
+      "name": {
+        "en": "All ancestries",
+        "fr": "Toutes ascendances"
+      },
+      "definition": "Default row, applied when no ancestry-specific row matches."
+    },
+    {
+      "id": "african-ancestry",
+      "name": {
+        "en": "African ancestry",
+        "fr": "Ascendance africaine"
+      },
+      "definition": "People of African ancestry, self-reported or genetic."
+    },
+    {
+      "id": "south-asian",
+      "name": {
+        "en": "South Asian ancestry",
+        "fr": "Ascendance sud-asiatique"
+      },
+      "definition": "People of South Asian ancestry, self-reported or genetic."
+    },
+    {
+      "id": "east-asian",
+      "name": {
+        "en": "East Asian ancestry",
+        "fr": "Ascendance est-asiatique"
+      },
+      "definition": "People of East Asian ancestry, self-reported or genetic."
+    }
+  ],
   "biomarkers": [
     {
       "id": "apoa1",
@@ -144,7 +178,8 @@
             "quote": "Individuals in the highest decile of ApoA1 levels (1.91-2.50 g/L) demonstrated higher cardiovascular / FM Optimal Above 140 mg/dL",
             "accessed": "2026-12-17"
           },
-          "note": "1.91 g/L = 191 mg/dL. The lowest-risk decile in the study was 167-175 mg/dL."
+          "note": "1.91 g/L = 191 mg/dL. The lowest-risk decile in the study was 167-175 mg/dL.",
+          "ancestry": "all"
         }
       ]
     },
@@ -180,7 +215,8 @@
             "quote": "Peter views the “ceiling” to be ~60 milligrams per deciliter",
             "accessed": "2026-12-17"
           },
-          "note": "No lower bound: the source recommends going as low as possible."
+          "note": "No lower bound: the source recommends going as low as possible.",
+          "ancestry": "all"
         }
       ]
     },
@@ -229,6 +265,7 @@
             "quote": "very-high HDL-cholesterol (≥ 80 mg/dL in men) are associated with a higher risk / 50-60 mg/dL in males",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 1.29,
             "max": 2.07
@@ -255,6 +292,7 @@
             "quote": "58-74 mg/dL in females / 3.0-3.49 mmol/L (116-134 mg/dL)",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 1.5,
             "max": 2.98
@@ -307,6 +345,7 @@
             "accessed": "2026-12-17"
           },
           "note": "No lower bound: the sources consider very low LDL-C safe.",
+          "ancestry": "all",
           "optimal_si": {
             "min": null,
             "max": 1.81
@@ -346,7 +385,8 @@
             "quote": "Lp(a) cut-offs to ‘rule out’ (<30 mg/dL or <75 nmol/L) or ‘rule-in’ (>50 mg/dL or >125 nmol/L) risk",
             "accessed": "2026-12-17"
           },
-          "note": "Results depend on the assay. 30 mg/dL corresponds to about 75 nmol/L."
+          "note": "Results depend on the assay. 30 mg/dL corresponds to about 75 nmol/L. Lp(a) concentration varies by ancestry (higher in people of African and South Asian ancestry); the EAS applies the same cut-offs to all ancestries, so no ancestry-specific range is given.",
+          "ancestry": "all"
         }
       ]
     },
@@ -380,7 +420,8 @@
             ],
             "quote": "FM Optimal Below 40 U/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -427,6 +468,7 @@
             "quote": "Total Cholesterol <200 Desirable",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": null,
             "max": 5.18
@@ -477,6 +519,7 @@
             "quote": "FM Optimal Below 80 mg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": null,
             "max": 0.904
@@ -528,6 +571,7 @@
             "quote": "occasionally 70–140 mg/dL [3.9–7.8 mmol/L]",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 3.89,
             "max": 7.77
@@ -578,6 +622,7 @@
             "quote": "FM Optimal 72 to 85 mg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 4,
             "max": 4.72
@@ -628,6 +673,7 @@
             "quote": "Hemoglobin A1C % Labcorp Below Optimal: < 5.00 Above Optimal: > 5.40",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 31.1,
             "max": 35.5
@@ -678,6 +724,7 @@
             "quote": "FM Optimal 2 – 6 µIU/mL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 2,
             "max": 6
@@ -728,6 +775,7 @@
             "quote": "FM Optimal Below 5.5 mg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": null,
             "max": 0.325
@@ -767,7 +815,8 @@
             "quote": "The cutpoints of low risk (<1.0 mg/L), average risk (1.0 to 3.0 mg/L), and high risk (>3.0 mg/L)",
             "accessed": "2026-12-17"
           },
-          "note": "Standard CRP assays are not precise at this level: measure hs-CRP to apply this range."
+          "note": "Standard CRP assays are not precise at this level: measure hs-CRP to apply this range.",
+          "ancestry": "all"
         }
       ]
     },
@@ -802,7 +851,8 @@
             ],
             "quote": "The cutpoints of low risk (<1.0 mg/L), average risk (1.0 to 3.0 mg/L), and high risk (>3.0 mg/L)",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -850,6 +900,7 @@
             "accessed": "2026-12-17"
           },
           "note": "Higher albumin within the reference range tracks lower mortality in older adults; low albumin is also a marker of inflammation.",
+          "ancestry": "all",
           "optimal_si": {
             "min": 45,
             "max": 50
@@ -887,7 +938,8 @@
             ],
             "quote": "FM Optimal Below 80 U/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -921,7 +973,8 @@
             ],
             "quote": "FM Optimal Below 25 U/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -955,7 +1008,8 @@
             ],
             "quote": "FM Optimal Below 25 U/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -989,7 +1043,8 @@
             ],
             "quote": ">3 months: 39-308 U/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "female",
@@ -1009,7 +1064,8 @@
             ],
             "quote": ">3 months: 26-192 U/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -1056,6 +1112,7 @@
             "quote": "> or =12 months: 0.0-0.3 mg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 0,
             "max": 5.13
@@ -1093,7 +1150,8 @@
             ],
             "quote": "FM Optimal Below 25 U/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -1127,7 +1185,8 @@
             ],
             "quote": "13-60 U/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -1174,6 +1233,7 @@
             "quote": "FM Optimal 0.5 to 1.0 mg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 8.55,
             "max": 17.1
@@ -1211,7 +1271,8 @@
             ],
             "quote": "> or =1 year: 6.3-7.9 g/dL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -1258,6 +1319,7 @@
             "quote": "FM Optimal 10 to 16 mg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 3.57,
             "max": 5.71
@@ -1308,6 +1370,7 @@
             "quote": "FM Optimal (M) 0.8 to 1.1 mg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 70.7,
             "max": 97.2
@@ -1333,6 +1396,7 @@
             "accessed": "2026-12-17"
           },
           "note": "The source gives no functional optimal range for women.",
+          "ancestry": "all",
           "optimal_si": {
             "min": 52.2,
             "max": 91.9
@@ -1371,7 +1435,8 @@
             "quote": "G1 ≥90",
             "accessed": "2026-12-17"
           },
-          "note": "No upper bound: 120 is a reporting cap used by some labs, not a risk threshold."
+          "note": "No upper bound: 120 is a reporting cap used by some labs, not a risk threshold. CKD-EPI 2021 is race-free; no ancestry-specific adjustment is applied.",
+          "ancestry": "all"
         }
       ]
     },
@@ -1405,7 +1470,8 @@
             ],
             "quote": "FM Optimal 3.2 to 4.2 pg/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -1452,6 +1518,7 @@
             "quote": "FM Optimal 1.1 to 1.8 ng/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 14.2,
             "max": 23.2
@@ -1489,7 +1556,8 @@
             ],
             "quote": "FM Optimal 1.0 to 2.0 mIU/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -1523,7 +1591,8 @@
             ],
             "quote": "20-29 years: 83-257 ng/dL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -1543,7 +1612,8 @@
             ],
             "quote": "30-39 years: 72-235 ng/dL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -1563,7 +1633,8 @@
             ],
             "quote": "40-49 years: 61-213 ng/dL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -1583,7 +1654,8 @@
             ],
             "quote": "50-59 years: 50-190 ng/dL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -1603,7 +1675,8 @@
             ],
             "quote": "60-69 years: 40-168 ng/dL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "female",
@@ -1624,7 +1697,8 @@
             "quote": "20-50 years (not on oral estrogen): 0.80-10 ng/dL",
             "accessed": "2026-12-17"
           },
-          "note": "Women not on oral estrogen. On oral estrogen: 0.80-4.0 ng/dL."
+          "note": "Women not on oral estrogen. On oral estrogen: 0.80-4.0 ng/dL.",
+          "ancestry": "all"
         }
       ]
     },
@@ -1671,6 +1745,7 @@
             "quote": "10-60 pg/mL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 37,
             "max": 222
@@ -1696,6 +1771,7 @@
             "accessed": "2026-12-17"
           },
           "note": "Premenopausal.",
+          "ancestry": "all",
           "optimal_si": {
             "min": 62.9,
             "max": 740
@@ -1746,6 +1822,7 @@
             "quote": "FM Optimal (M) 20 to 40 pg/mL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 73.4,
             "max": 147
@@ -1771,6 +1848,7 @@
             "accessed": "2026-12-17"
           },
           "note": "Follicular phase.",
+          "ancestry": "all",
           "optimal_si": {
             "min": 99.1,
             "max": 591
@@ -1821,6 +1899,7 @@
             "quote": ">18 years: 1.2-15.8 IU/L",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 1.2,
             "max": 15.8
@@ -1846,6 +1925,7 @@
             "accessed": "2026-12-17"
           },
           "note": "Premenopausal, follicular phase.",
+          "ancestry": "all",
           "optimal_si": {
             "min": 2.9,
             "max": 14.6
@@ -1883,7 +1963,8 @@
             ],
             "quote": "18-69 Years 46.0-224.0",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "female",
@@ -1903,7 +1984,8 @@
             ],
             "quote": "18-69 Years 46.0-224.0 0.2-5.0",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -1950,6 +2032,7 @@
             "quote": ">18 years: 1.3-9.6 IU/L",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 1.3,
             "max": 9.6
@@ -1975,6 +2058,7 @@
             "accessed": "2026-12-17"
           },
           "note": "Premenopausal, follicular phase.",
+          "ancestry": "all",
           "optimal_si": {
             "min": 1.9,
             "max": 14.6
@@ -2025,6 +2109,7 @@
             "quote": "> or = 18 years: <0.20 ng/mL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": null,
             "max": 0.636
@@ -2050,6 +2135,7 @@
             "accessed": "2026-12-17"
           },
           "note": "Luteal phase.",
+          "ancestry": "all",
           "optimal_si": {
             "min": 5.72,
             "max": 76.3
@@ -2087,7 +2173,8 @@
             ],
             "quote": "FM Optimal (M) 20 to 40 nmol/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "female",
@@ -2107,7 +2194,8 @@
             ],
             "quote": "FM Optimal (W) 40 to 80 nmol/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -2154,6 +2242,7 @@
             "quote": "FM Optimal (M) 500 to 900 ng/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 17.4,
             "max": 31.2
@@ -2178,6 +2267,7 @@
             "quote": "Female age 17 to 50 years: 8.4 to 48.1 ng/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 0.291,
             "max": 1.67
@@ -2202,6 +2292,7 @@
             "quote": "Female age over 50 years: 2.9 to 40.1 ng/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 0.101,
             "max": 1.39
@@ -2253,6 +2344,7 @@
             "accessed": "2026-12-17"
           },
           "note": "Morning draw (7 to 9 am).",
+          "ancestry": "all",
           "optimal_si": {
             "min": 331,
             "max": 552
@@ -2290,7 +2382,8 @@
             ],
             "quote": "19-30 years: <13 ng/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "all",
@@ -2310,7 +2403,8 @@
             ],
             "quote": "31-40 years: <10 ng/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "all",
@@ -2330,7 +2424,8 @@
             ],
             "quote": "41-50 years: <8.0 ng/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "all",
@@ -2350,7 +2445,8 @@
             ],
             "quote": "51-60 years: <6.0 ng/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "all",
@@ -2370,7 +2466,8 @@
             ],
             "quote": "> or =61 years: <5.0 ng/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -2417,6 +2514,7 @@
             "quote": "FM Optimal (M) 300 to 450 mcg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 7.8,
             "max": 11.7
@@ -2441,6 +2539,7 @@
             "quote": "FM Optimal (W) 150 to 300 mcg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 3.9,
             "max": 7.8
@@ -2479,7 +2578,8 @@
             "quote": "FM Optimal 120 to 200 ng/mL",
             "accessed": "2026-12-17"
           },
-          "note": "One adult band in the source. IGF-1 falls with age, and both low and high levels are associated with higher mortality."
+          "note": "One adult band in the source. IGF-1 falls with age, and both low and high levels are associated with higher mortality.",
+          "ancestry": "all"
         }
       ]
     },
@@ -2515,7 +2615,8 @@
             ],
             "quote": "a minimum of 30 ng/mL with a range 40 ng/mL to 60 ng/mL as optimal",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -2549,7 +2650,8 @@
             ],
             "quote": "FM Optimal 500 to 900 pg/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -2596,6 +2698,7 @@
             "quote": "5-50 mcg/L",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 20.2,
             "max": 202
@@ -2633,7 +2736,8 @@
             ],
             "quote": "FM Optimal Above 1.5 mcg/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -2681,6 +2785,7 @@
             "accessed": "2026-12-17"
           },
           "note": "Serum folate reflects recent intake; the same source considers RBC folate the better tissue measure.",
+          "ancestry": "all",
           "optimal_si": {
             "min": 22.7,
             "max": null
@@ -2718,7 +2823,8 @@
             ],
             "quote": "FM Optimal Below 7 µmol/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -2766,6 +2872,7 @@
             "accessed": "2026-12-17"
           },
           "note": "Threshold set for women of reproductive age.",
+          "ancestry": "all",
           "optimal_si": {
             "min": 906,
             "max": null
@@ -2817,6 +2924,7 @@
             "accessed": "2026-12-17"
           },
           "note": "Total calcium. Labcorp and Boston Heart columns give only the upper bound (> 9.90 mg/dL).",
+          "ancestry": "all",
           "optimal_si": {
             "min": 2.15,
             "max": 2.48
@@ -2854,7 +2962,8 @@
             ],
             "quote": "> or =18 years: 98-107 mmol/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -2888,7 +2997,8 @@
             ],
             "quote": "FM Optimal 80 to 110 mcg/dL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -2924,7 +3034,8 @@
             "quote": "100-199 μg/L Adequate",
             "accessed": "2026-12-17"
           },
-          "note": "Median urinary iodine of a population. Not a serum value and not an individual target."
+          "note": "Median urinary iodine of a population. Not a serum value and not an individual target.",
+          "ancestry": "all"
         }
       ]
     },
@@ -2958,7 +3069,8 @@
             ],
             "quote": "the lowest risk at serum potassium of 4–4.5 mmol/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -3006,6 +3118,7 @@
             "quote": "evidence-based serum magnesium reference range of 0.85–0.95 mmol/L (2.07–2.3 mg/dL or 1.7–1.9 mEq/L)",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 0.852,
             "max": 0.946
@@ -3043,7 +3156,8 @@
             ],
             "quote": "Sodium mmol/L Labcorp Below Optimal: < 138.00 Above Optimal: > 142.00",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -3091,6 +3205,7 @@
             "accessed": "2026-12-17"
           },
           "note": "1.01–1.25 mmol/L × 3.097 = 3.13–3.87 mg/dL. Outcome was a composite of myocardial infarction, acute coronary syndrome or revascularisation in a UK primary care cohort (n = 113,993); both low and high extremes carried higher risk.",
+          "ancestry": "all",
           "optimal_si": {
             "min": 1.01,
             "max": 1.25
@@ -3129,7 +3244,8 @@
             "quote": "FM Optimal 110 to 150 ng/mL",
             "accessed": "2026-12-17"
           },
-          "note": "110-150 ng/mL = 11-15 µg/dL."
+          "note": "110-150 ng/mL = 11-15 µg/dL.",
+          "ancestry": "all"
         }
       ]
     },
@@ -3176,6 +3292,7 @@
             "quote": "FM Optimal 80 to 110 mcg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 12.2,
             "max": 16.8
@@ -3226,6 +3343,7 @@
             "quote": "FM Optimal 70 to 130 mcg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 12.5,
             "max": 23.3
@@ -3276,6 +3394,7 @@
             "quote": "FM Optimal (M) 70 to 150 ng/mL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 70,
             "max": 150
@@ -3300,6 +3419,7 @@
             "quote": "FM Optimal (W) 50 to 100 ng/mL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 50,
             "max": 100
@@ -3350,6 +3470,7 @@
             "quote": "200-360 mg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 2,
             "max": 3.6
@@ -3400,6 +3521,7 @@
             "quote": "Standard Range 250 to 370 mcg/dL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all",
           "optimal_si": {
             "min": 44.8,
             "max": 66.2
@@ -3438,7 +3560,8 @@
             "quote": "Arachidonic (AA, 20:4n6) 10.34% 5.0 – 14.8%",
             "accessed": "2026-12-17"
           },
-          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid.",
+          "ancestry": "all"
         }
       ]
     },
@@ -3473,7 +3596,8 @@
             "quote": "Alpha-Linolenic (18:3n3) 0.43% 0.10 – 1.90%",
             "accessed": "2026-12-17"
           },
-          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75113-1 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75113-1 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids.",
+          "ancestry": "all"
         }
       ]
     },
@@ -3508,7 +3632,8 @@
             "quote": "Docosahexaenoic (DHA, 22:6n3) 3.35% 1.00 – 6.50%",
             "accessed": "2026-12-17"
           },
-          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid.",
+          "ancestry": "all"
         }
       ]
     },
@@ -3543,7 +3668,8 @@
             "quote": "Eicosapentaenoic (EPA, 20:5n3) 0.85% 0.14 – 6.92%",
             "accessed": "2026-12-17"
           },
-          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid.",
+          "ancestry": "all"
         }
       ]
     },
@@ -3578,7 +3704,8 @@
             "quote": "Gamma-Linolenic (18:3n6) 0.44% 0.05 – 0.72%",
             "accessed": "2026-12-17"
           },
-          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75119-8 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75119-8 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids.",
+          "ancestry": "all"
         }
       ]
     },
@@ -3613,7 +3740,8 @@
             "quote": "Linoleic (18:2n6) 22.00% 14.0 – 31.3%",
             "accessed": "2026-12-17"
           },
-          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid.",
+          "ancestry": "all"
         }
       ]
     },
@@ -3647,7 +3775,8 @@
             ],
             "quote": "a ratio of 4/1 was associated with a 70% decrease in total mortality",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -3683,7 +3812,8 @@
             ],
             "quote": "An Omega-3 Index of > or = 8% was associated with the greatest cardioprotection / Desirable Range: 8% – 12%",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -3717,7 +3847,8 @@
             ],
             "quote": "> or =18 years: 0.01-0.08 x 10(9)/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -3751,7 +3882,8 @@
             ],
             "quote": "> or =18 years: 0.03-0.48 x 10(9)/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -3785,7 +3917,8 @@
             ],
             "quote": "> or =18 years: 13.2-16.6 g/dL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -3806,7 +3939,8 @@
             "quote": "we recommended ≥14.0 g/dL and 12–14.9 g/dL as the optimal range of Hb among Chinese male and female older adults, respectively.",
             "accessed": "2026-12-17"
           },
-          "note": "Chinese adults aged 65 and older; mortality was higher below 14.0 g/dL in men and outside 12.0-14.9 g/dL in women."
+          "note": "Chinese adults aged 65 and older; mortality was higher below 14.0 g/dL in men and outside 12.0-14.9 g/dL in women.",
+          "ancestry": "all"
         },
         {
           "sex": "female",
@@ -3826,7 +3960,8 @@
             ],
             "quote": "> or =18 years: 11.6-15.0 g/dL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "female",
@@ -3847,7 +3982,8 @@
             "quote": "we recommended ≥14.0 g/dL and 12–14.9 g/dL as the optimal range of Hb among Chinese male and female older adults, respectively.",
             "accessed": "2026-12-17"
           },
-          "note": "Chinese adults aged 65 and older; mortality was higher below 14.0 g/dL in men and outside 12.0-14.9 g/dL in women."
+          "note": "Chinese adults aged 65 and older; mortality was higher below 14.0 g/dL in men and outside 12.0-14.9 g/dL in women.",
+          "ancestry": "all"
         }
       ]
     },
@@ -3881,7 +4017,8 @@
             ],
             "quote": "> or =18 years: 38.3-48.6%",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "female",
@@ -3901,7 +4038,8 @@
             ],
             "quote": "> or =18 years: 35.5-44.9%",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -3935,7 +4073,8 @@
             ],
             "quote": "> or =18 years: 0.95-3.07 x 10(9)/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -3969,7 +4108,8 @@
             ],
             "quote": "MCH: 27 to 32 pg/cell",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -4003,7 +4143,8 @@
             ],
             "quote": "MCHC: 32 to 36 gm/dL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -4037,7 +4178,8 @@
             ],
             "quote": "> or =18 years: 78.2-97.9 fL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -4071,7 +4213,8 @@
             ],
             "quote": "> or =18 years: 0.26-0.81 x 10(9)/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -4105,7 +4248,8 @@
             ],
             "quote": "> or =18 years: 1.56-6.45 x 10(9)/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -4140,7 +4284,8 @@
             "quote": "Platelets x10E3/µL Labcorp Below Optimal: < 200.00 Above Optimal: > 300.00",
             "accessed": "2026-12-17"
           },
-          "note": "Outcome data show a U-shaped mortality curve; the lowest risk sits near the middle of the reference interval rather than at its edges."
+          "note": "Outcome data show a U-shaped mortality curve; the lowest risk sits near the middle of the reference interval rather than at its edges.",
+          "ancestry": "all"
         }
       ]
     },
@@ -4174,7 +4319,8 @@
             ],
             "quote": "> or =18 years: 4.35-5.65 x 10(12)/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "female",
@@ -4194,7 +4340,8 @@
             ],
             "quote": "> or =18 years: 3.92-5.13 x 10(12)/L",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -4230,7 +4377,8 @@
             "quote": "Minimum value 8.0 11.4 11.9 12.6 13.1 13.7",
             "accessed": "2026-12-17"
           },
-          "note": "13.7% is the lower edge of the 75th-95th percentile group, whose mortality was higher (HR 1.42) than the 25th-75th percentile group. RDW below the 25th percentile (12.6%) carried the lowest risk."
+          "note": "13.7% is the lower edge of the 75th-95th percentile group, whose mortality was higher (HR 1.42) than the 25th-75th percentile group. RDW below the 25th percentile (12.6%) carried the lowest risk.",
+          "ancestry": "all"
         }
       ]
     },
@@ -4264,7 +4412,8 @@
             ],
             "quote": "Participants with baseline WBC <3,500 cells/mm 3 and WBC >6,000 cells/mm 3 had higher mortality than those with 3,500 to 6,000 WBC/mm 3",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -4298,7 +4447,8 @@
             ],
             "quote": "perform a biopsy for all patients at or below a cutoff of 25% free PSA",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -4333,7 +4483,8 @@
             "quote": "0.5, 1.0 and 2.0 ng./ml. for men 40 to 49 years old",
             "accessed": "2026-12-17"
           },
-          "note": "The first value of each triplet in the source is free PSA."
+          "note": "The first value of each triplet in the source is free PSA.",
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -4354,7 +4505,8 @@
             "quote": "0.7, 1.5 and 3.0 ng./ml. for men 50 to 59 years old",
             "accessed": "2026-12-17"
           },
-          "note": "The first value of each triplet in the source is free PSA."
+          "note": "The first value of each triplet in the source is free PSA.",
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -4375,7 +4527,8 @@
             "quote": "1.0, 2.0 and 4.0 ng./ml. for men 60 to 69 years old",
             "accessed": "2026-12-17"
           },
-          "note": "The first value of each triplet in the source is free PSA."
+          "note": "The first value of each triplet in the source is free PSA.",
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -4396,7 +4549,8 @@
             "quote": "1.2, 3.0 and 5.5 ng./ml. for men 70 to 79 years old",
             "accessed": "2026-12-17"
           },
-          "note": "The first value of each triplet in the source is free PSA."
+          "note": "The first value of each triplet in the source is free PSA.",
+          "ancestry": "all"
         }
       ]
     },
@@ -4431,7 +4585,8 @@
             ],
             "quote": "40 to 49 years is 0.0 to 2.5 ng/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -4452,7 +4607,8 @@
             ],
             "quote": "50 to 59 years, 0.0 to 3.5 ng/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -4473,7 +4629,8 @@
             ],
             "quote": "60 to 69 years, 0.0 to 4.5 ng/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         },
         {
           "sex": "male",
@@ -4494,7 +4651,8 @@
             ],
             "quote": "70 to 79 years, 0.0 to 6.5 ng/mL",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ]
     },
@@ -4542,6 +4700,7 @@
             "accessed": "2026-12-17"
           },
           "note": "ng/mL = µg/L. Blood arsenic only reflects exposure within about 2 days; urine is the preferred specimen.",
+          "ancestry": "all",
           "optimal_si": {
             "min": null,
             "max": 0.173
@@ -4593,6 +4752,7 @@
             "accessed": "2026-12-17"
           },
           "note": "ng/mL = µg/L.",
+          "ancestry": "all",
           "optimal_si": {
             "min": null,
             "max": 0.05
@@ -4631,7 +4791,8 @@
             "quote": "<2.0 ng/mL",
             "accessed": "2026-12-17"
           },
-          "note": "Serum. ng/mL = µg/L."
+          "note": "Serum. ng/mL = µg/L.",
+          "ancestry": "all"
         }
       ]
     },
@@ -4667,7 +4828,8 @@
             "quote": "<3.5 mcg/dL",
             "accessed": "2026-12-17"
           },
-          "note": "3.5 µg/dL = 35 µg/L, the adult blood lead reference value. Mortality rises across the whole range from 1 µg/dL (Lanphear et al. 2018): lower is better."
+          "note": "3.5 µg/dL = 35 µg/L, the adult blood lead reference value. Mortality rises across the whole range from 1 µg/dL (Lanphear et al. 2018): lower is better.",
+          "ancestry": "all"
         }
       ]
     }
@@ -4726,7 +4888,8 @@
             ],
             "quote": "FM Optimal < 1.0",
             "accessed": "2026-12-17"
-          }
+          },
+          "ancestry": "all"
         }
       ],
       "interpretation": {
