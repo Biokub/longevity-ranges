@@ -1,0 +1,31 @@
+id: hs-cardiac-troponin-t
+code: HS_CTNT
+name: { en: "High-sensitivity cardiac troponin T", fr: "Troponine cardiaque T haute sensibilité" }
+abbreviation: "hs-cTnT"
+category: lipids
+unit: "ng/L"
+loinc: "67151-1"
+description: "Cardiac troponin T measured with a high-sensitivity assay; elevation indicates myocardial injury."
+ranges:
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: null, max: 14 }
+    basis: lab-reference
+    source:
+      citation: "Vanderbilt University Medical Center, High Sensitivity Troponin Fact Sheet and Suspected ACS Evaluation Pathway (2024)"
+      urls:
+        - https://www.testmenu.com/vanderbiltmedicallabs/TestDirectory/SiteFile?fileName=sidebar%5CHighSensTroponinFactSheetSuspectedACSEvalPath.pdf
+      quote: "Sex-specific upper limits of normal (99th percentile) ° 14 ng/L for adults assigned female at birth ° 22 ng/L for adults assigned male at birth"
+      accessed: "2026-12-17"
+    note: "99th-percentile upper reference limit for the Roche hs-cTnT assay; values above indicate myocardial injury. This is not a longevity target."
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: null, max: 22 }
+    basis: lab-reference
+    source:
+      citation: "Vanderbilt University Medical Center, High Sensitivity Troponin Fact Sheet and Suspected ACS Evaluation Pathway (2024)"
+      urls:
+        - https://www.testmenu.com/vanderbiltmedicallabs/TestDirectory/SiteFile?fileName=sidebar%5CHighSensTroponinFactSheetSuspectedACSEvalPath.pdf
+      quote: "Sex-specific upper limits of normal (99th percentile) ° 14 ng/L for adults assigned female at birth ° 22 ng/L for adults assigned male at birth"
+      accessed: "2026-12-17"
+    note: "99th-percentile upper reference limit for the Roche hs-cTnT assay; values above indicate myocardial injury. This is not a longevity target."

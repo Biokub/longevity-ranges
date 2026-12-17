@@ -1,0 +1,19 @@
+id: dpa
+code: DPA
+name: { en: "Docosapentaenoic acid (RBC)", fr: "Acide docosapentaénoïque (érythrocytaire)" }
+abbreviation: "DPA"
+category: fatty-acids
+unit: "%"
+loinc: "78347-2"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 0.53, max: 2.81 }
+    basis: lab-reference
+    source:
+      citation: "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)"
+      urls:
+        - https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf
+      quote: "Docosapentaenoic-n3 (22:5n3) 0.99% 0.53 – 2.81%"
+      accessed: "2026-12-17"
+    note: "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 78347-2 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."

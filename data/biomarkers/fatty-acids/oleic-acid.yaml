@@ -1,0 +1,19 @@
+id: oleic-acid
+code: OLEIC_ACID
+name: { en: "Oleic acid (RBC)", fr: "Acide oléique (érythrocytaire)" }
+abbreviation: "Oleic"
+category: fatty-acids
+unit: "%"
+loinc: "75102-4"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 14.2, max: 29.5 }
+    basis: lab-reference
+    source:
+      citation: "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)"
+      urls:
+        - https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf
+      quote: "Oleic (18:1n9) 20.85% 14.2 – 29.5%"
+      accessed: "2026-12-17"
+    note: "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75102-4 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."

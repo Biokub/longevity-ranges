@@ -1,0 +1,20 @@
+id: d-dimer
+code: D_DIMER
+name: { en: "D-dimer", fr: "D-dimère" }
+abbreviation: "D-dimer"
+category: inflammation
+unit: "µg/mL FEU"
+loinc: "48067-3"
+description: "Fibrin degradation product released during clot formation and breakdown, used to exclude venous thromboembolism."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 0.5 }
+    basis: lab-reference
+    source:
+      citation: "University of Washington Department of Laboratory Medicine, D-Dimer Quantitative Test Guide"
+      urls:
+        - https://dlmp.uw.edu/test-guide/view/DDI
+      quote: "Quantitative D-Dimer levels less than 0.5 mcg/mL FEU can be used to exclude a diagnosis of pulmonary embolism or proximal DVT in the setting of low and moderate pretest probability."
+      accessed: "2026-12-17"
+    note: "VTE exclusion threshold in low or moderate pretest probability; not a longevity target. Units are fibrinogen equivalent units (FEU); age-adjusted cutoffs are often used in older adults."

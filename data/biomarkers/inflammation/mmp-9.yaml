@@ -1,0 +1,20 @@
+id: mmp-9
+code: MMP9
+name: { en: "Matrix metalloproteinase-9", fr: "Métalloprotéinase matricielle 9 (MMP-9)" }
+abbreviation: "MMP-9"
+category: inflammation
+unit: "ng/mL"
+loinc: "60243-3"
+description: "Matrix metalloproteinase-9 (gelatinase B), an extracellular matrix-remodeling enzyme involved in inflammation and tissue breakdown."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 250 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic Lab Reference Library, MMP-9 (Matrix Metalloproteinase 9)"
+      urls:
+        - https://lamkinclinic.com/mmp-9/
+      quote: "Below 250 ng/mL Optimal: MMP/TIMP balance maintained; blood-brain barrier integrity supported"
+      accessed: "2026-12-17"
+    note: "Functional-medicine optimal from a CIRS/biotoxin-illness clinic page; interpret in clinical context. MMP-9 rises with infection, autoimmune disease, cancer and vigorous exercise."

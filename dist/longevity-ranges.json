@@ -249,6 +249,43 @@
       ]
     },
     {
+      "id": "galectin-3",
+      "code": "GALECTIN3",
+      "name": {
+        "en": "Galectin-3",
+        "fr": "Galectine-3"
+      },
+      "abbreviation": "Galectin-3",
+      "category": "lipids",
+      "unit": "ng/mL",
+      "loinc": "62419-7",
+      "description": "Galectin-3 is a beta-galactoside-binding lectin associated with cardiac fibrosis and heart failure risk.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 17.8
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "ARUP Laboratories Test Directory, Galectin-3, Serum (test 2007138)",
+            "urls": [
+              "https://ltd.aruplab.com/Tests/Pub/2007138"
+            ],
+            "quote": "Low risk: less than or equal to 17.8 ng/mL Intermediate risk: 17.9-25.9 ng/mL; Higher risk: Greater than 25.9 ng/mL.",
+            "accessed": "2026-12-17"
+          },
+          "note": "ARUP reports a reference interval of ≤22.1 ng/mL and stratifies heart-failure risk: low risk ≤17.8 ng/mL, intermediate 17.9-25.9 ng/mL, higher risk >25.9 ng/mL. Not a longevity target.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "hdl-cholesterol",
       "code": "HDL",
       "name": {
@@ -329,6 +366,65 @@
       ]
     },
     {
+      "id": "hs-cardiac-troponin-t",
+      "code": "HS_CTNT",
+      "name": {
+        "en": "High-sensitivity cardiac troponin T",
+        "fr": "Troponine cardiaque T haute sensibilité"
+      },
+      "abbreviation": "hs-cTnT",
+      "category": "lipids",
+      "unit": "ng/L",
+      "loinc": "67151-1",
+      "description": "Cardiac troponin T measured with a high-sensitivity assay; elevation indicates myocardial injury.",
+      "ranges": [
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 14
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Vanderbilt University Medical Center, High Sensitivity Troponin Fact Sheet and Suspected ACS Evaluation Pathway (2024)",
+            "urls": [
+              "https://www.testmenu.com/vanderbiltmedicallabs/TestDirectory/SiteFile?fileName=sidebar%5CHighSensTroponinFactSheetSuspectedACSEvalPath.pdf"
+            ],
+            "quote": "Sex-specific upper limits of normal (99th percentile) ° 14 ng/L for adults assigned female at birth ° 22 ng/L for adults assigned male at birth",
+            "accessed": "2026-12-17"
+          },
+          "note": "99th-percentile upper reference limit for the Roche hs-cTnT assay; values above indicate myocardial injury. This is not a longevity target.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 22
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Vanderbilt University Medical Center, High Sensitivity Troponin Fact Sheet and Suspected ACS Evaluation Pathway (2024)",
+            "urls": [
+              "https://www.testmenu.com/vanderbiltmedicallabs/TestDirectory/SiteFile?fileName=sidebar%5CHighSensTroponinFactSheetSuspectedACSEvalPath.pdf"
+            ],
+            "quote": "Sex-specific upper limits of normal (99th percentile) ° 14 ng/L for adults assigned female at birth ° 22 ng/L for adults assigned male at birth",
+            "accessed": "2026-12-17"
+          },
+          "note": "99th-percentile upper reference limit for the Roche hs-cTnT assay; values above indicate myocardial injury. This is not a longevity target.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "ldl-cholesterol",
       "code": "LDL",
       "name": {
@@ -378,6 +474,43 @@
             "min": null,
             "max": 1.81
           }
+        }
+      ]
+    },
+    {
+      "id": "ldl-particle-number",
+      "code": "LDL_P",
+      "name": {
+        "en": "LDL particle number",
+        "fr": "Nombre de particules LDL"
+      },
+      "abbreviation": "LDL-P",
+      "category": "lipids",
+      "unit": "nmol/L",
+      "loinc": "54434-6",
+      "description": "Number of LDL particles measured by NMR, a direct measure of atherogenic particle burden.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 1000
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Labcorp, LDL-P Information (test 123828, NMR risk categories)",
+            "urls": [
+              "https://www.labcorp.com/tests/123828/ldl-p"
+            ],
+            "quote": "Reference Range See table. Level Range (nmol/L) Low <1000 Moderate 1000−1299 Borderline high 1300−1599 High 1600−2000 Very high >2000",
+            "accessed": "2026-12-17"
+          },
+          "note": "Labcorp's lowest-risk NMR category is strictly below 1000 nmol/L; this is a risk stratum, not a healthy-population reference interval. LDL-P is method-specific (NMR).",
+          "ancestry": "all"
         }
       ]
     },
@@ -451,6 +584,43 @@
             "accessed": "2026-12-17"
           },
           "note": "Results depend on the assay. 30 mg/dL corresponds to about 75 nmol/L. Lp(a) concentration varies by ancestry (higher in people of African and South Asian ancestry); the EAS applies the same cut-offs to all ancestries, so no ancestry-specific range is given.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "nt-probnp",
+      "code": "NT_PROBNP",
+      "name": {
+        "en": "N-terminal pro-B-type natriuretic peptide",
+        "fr": "Peptide natriurétique pro-B N-terminal (NT-proBNP)"
+      },
+      "abbreviation": "NT-proBNP",
+      "category": "lipids",
+      "unit": "pg/mL",
+      "loinc": "33762-6",
+      "description": "Natriuretic peptide released by ventricular stretch, used in heart failure diagnosis and cardiovascular risk assessment.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 125
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Echouffo-Tcheugui et al., Am J Med 2022 (ARIC study; citing ESC heart failure guidelines)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC10208080/"
+            ],
+            "quote": "The European Society of Cardiology guidelines recommend an upper limit of normal of 125 pg/mL for NT-proBNP in the non-acute setting to exclude heart failure",
+            "accessed": "2026-12-17"
+          },
+          "note": "ESC upper limit of normal in the non-acute setting to exclude heart failure; NT-proBNP rises with age and renal impairment, and cardiovascular risk increases across the range below 125 pg/mL.",
           "ancestry": "all"
         }
       ]
@@ -662,6 +832,43 @@
             "accessed": "2026-12-17"
           },
           "note": "Risk-stratification threshold from a functional medicine guide; fasting sample and assay vary. Dietary intake affects results.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "vldl-cholesterol",
+      "code": "VLDL",
+      "name": {
+        "en": "VLDL cholesterol",
+        "fr": "Cholestérol VLDL"
+      },
+      "abbreviation": "VLDL-C",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "loinc": "13458-5",
+      "description": "Cholesterol carried by very-low-density lipoproteins, which are rich in triglycerides.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 30
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Ascension HealthHub, VLDL Cholesterol (reviewed 2025)",
+            "urls": [
+              "https://cmhl.ascension.org/hematology/diagnosis/vldl-cholesterol"
+            ],
+            "quote": "Normal levels of VLDL are less than or equal to 30 mg/dL.",
+            "accessed": "2026-12-17"
+          },
+          "note": "VLDL cholesterol is usually estimated as triglycerides/5 on a fasting lipid panel; values above 30 mg/dL are associated with cardiovascular risk.",
           "ancestry": "all"
         }
       ]
@@ -1113,6 +1320,43 @@
       ]
     },
     {
+      "id": "adma",
+      "code": "ADMA",
+      "name": {
+        "en": "Asymmetric dimethylarginine",
+        "fr": "Diméthylarginine asymétrique (ADMA)"
+      },
+      "abbreviation": "ADMA",
+      "category": "inflammation",
+      "unit": "µmol/L",
+      "loinc": "80981-4",
+      "description": "Endogenous inhibitor of nitric oxide synthase and marker of endothelial dysfunction and oxidative stress.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.3,
+            "max": 1.03
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Németh et al., PLoS One 2017; systematic review and meta-analysis of plasma ADMA reference ranges",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC5426758/"
+            ],
+            "quote": "Overall, with both methods combined, ADMA had a reference range of 0.30 (0.27–0.34)– 1.03 (0.87–1.20) (mean: 0.66 [0.56–0.75]).",
+            "accessed": "2026-12-17"
+          },
+          "note": "Method-dependent reference interval (HPLC vs ELISA) from healthy adults; plasma ADMA is an endothelial dysfunction marker, and higher levels are associated with cardiovascular risk.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "crp",
       "code": "CRP",
       "name": {
@@ -1145,6 +1389,43 @@
             "accessed": "2026-12-17"
           },
           "note": "Standard CRP assays are not precise at this level: measure hs-CRP to apply this range.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "d-dimer",
+      "code": "D_DIMER",
+      "name": {
+        "en": "D-dimer",
+        "fr": "D-dimère"
+      },
+      "abbreviation": "D-dimer",
+      "category": "inflammation",
+      "unit": "µg/mL FEU",
+      "loinc": "48067-3",
+      "description": "Fibrin degradation product released during clot formation and breakdown, used to exclude venous thromboembolism.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 0.5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "University of Washington Department of Laboratory Medicine, D-Dimer Quantitative Test Guide",
+            "urls": [
+              "https://dlmp.uw.edu/test-guide/view/DDI"
+            ],
+            "quote": "Quantitative D-Dimer levels less than 0.5 mcg/mL FEU can be used to exclude a diagnosis of pulmonary embolism or proximal DVT in the setting of low and moderate pretest probability.",
+            "accessed": "2026-12-17"
+          },
+          "note": "VTE exclusion threshold in low or moderate pretest probability; not a longevity target. Units are fibrinogen equivalent units (FEU); age-adjusted cutoffs are often used in older adults.",
           "ancestry": "all"
         }
       ]
@@ -1245,6 +1526,43 @@
       ]
     },
     {
+      "id": "glyca",
+      "code": "GLYCA",
+      "name": {
+        "en": "GlycA",
+        "fr": "GlycA"
+      },
+      "abbreviation": "GlycA",
+      "category": "inflammation",
+      "unit": "µmol/L",
+      "loinc": "82730-3",
+      "description": "Composite NMR signal from acute-phase glycoproteins, a marker of systemic inflammation.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 400
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Labcorp, GlycA Information (test 123850, NMR assay)",
+            "urls": [
+              "https://www.labcorp.com/tests/123850/glyca"
+            ],
+            "quote": "Reference Range GlycA Medical decision limit: • Low <400 μmol/L • High ≥400 μmol/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "Labcorp medical decision limit for the NMR GlycA assay; assay-specific and not a longevity-specific target.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "hs-crp",
       "code": "CRP_HS",
       "name": {
@@ -1318,6 +1636,43 @@
       ]
     },
     {
+      "id": "mmp-9",
+      "code": "MMP9",
+      "name": {
+        "en": "Matrix metalloproteinase-9",
+        "fr": "Métalloprotéinase matricielle 9 (MMP-9)"
+      },
+      "abbreviation": "MMP-9",
+      "category": "inflammation",
+      "unit": "ng/mL",
+      "loinc": "60243-3",
+      "description": "Matrix metalloproteinase-9 (gelatinase B), an extracellular matrix-remodeling enzyme involved in inflammation and tissue breakdown.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 250
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic Lab Reference Library, MMP-9 (Matrix Metalloproteinase 9)",
+            "urls": [
+              "https://lamkinclinic.com/mmp-9/"
+            ],
+            "quote": "Below 250 ng/mL Optimal: MMP/TIMP balance maintained; blood-brain barrier integrity supported",
+            "accessed": "2026-12-17"
+          },
+          "note": "Functional-medicine optimal from a CIRS/biotoxin-illness clinic page; interpret in clinical context. MMP-9 rises with infection, autoimmune disease, cancer and vigorous exercise.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "myeloperoxidase",
       "code": "MPO",
       "name": {
@@ -1350,6 +1705,65 @@
             "accessed": "2026-12-17"
           },
           "note": "Assay-dependent; elevated values can reflect acute inflammation as well as chronic vascular risk.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "supar",
+      "code": "SUPAR",
+      "name": {
+        "en": "Soluble urokinase plasminogen activator receptor",
+        "fr": "Récepteur soluble de l'activateur du plasminogène de type urokinase (suPAR)"
+      },
+      "abbreviation": "suPAR",
+      "category": "inflammation",
+      "unit": "ng/mL",
+      "loinc": "101443-0",
+      "description": "Soluble form of the urokinase plasminogen activator receptor, a marker of immune activation and inflammation.",
+      "ranges": [
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1.59,
+            "max": 4.65
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Bruun et al., Pract Lab Med 2024; establishing suPAR reference intervals in Northern European adults",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC10884968/"
+            ],
+            "quote": "The reference interval for females was 1.59–4.65 ng/mL (95% CIs 1.48–1.70 and 4.09–5.48, respectively) and for males, 1.56–3.59 ng/mL (95% CIs 1.47–1.65 and 3.31–3.93, respectively).",
+            "accessed": "2026-12-17"
+          },
+          "note": "Reference interval from healthy Danish blood donors using the suPARnostic PETIA (lithium-heparin plasma); the study recommends sex-partitioned intervals.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1.56,
+            "max": 3.59
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Bruun et al., Pract Lab Med 2024; establishing suPAR reference intervals in Northern European adults",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC10884968/"
+            ],
+            "quote": "The reference interval for females was 1.59–4.65 ng/mL (95% CIs 1.48–1.70 and 4.09–5.48, respectively) and for males, 1.56–3.59 ng/mL (95% CIs 1.47–1.65 and 3.31–3.93, respectively).",
+            "accessed": "2026-12-17"
+          },
+          "note": "Reference interval from healthy Danish blood donors using the suPARnostic PETIA (lithium-heparin plasma); the study recommends sex-partitioned intervals.",
           "ancestry": "all"
         }
       ]
@@ -3670,6 +4084,43 @@
       ]
     },
     {
+      "id": "trab",
+      "code": "TRAB",
+      "name": {
+        "en": "TSH receptor antibodies",
+        "fr": "Anticorps anti-récepteur de la TSH (anti-TRAb)"
+      },
+      "abbreviation": "TRAb",
+      "category": "thyroid",
+      "unit": "IU/L",
+      "loinc": "5385-0",
+      "description": "Autoantibodies that stimulate the TSH receptor, the main pathogenic marker of Graves' disease.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 1.75
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Cleveland Clinic, Thyroid Antibodies: What They Are, Types, Levels & Tests (2025)",
+            "urls": [
+              "https://my.clevelandclinic.org/health/diagnostics/thyroid-antibodies"
+            ],
+            "quote": "Thyroid-stimulating hormone receptor antibodies (TRAb) : < 1.75 IU/L or <3.3 IU/L depending on the type of test",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay-dependent; some methods use <3.3 IU/L as the upper limit. Interpret with TSH, free T4 and clinical context.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "tsh",
       "code": "TSH",
       "name": {
@@ -5262,6 +5713,43 @@
       ]
     },
     {
+      "id": "holotranscobalamin",
+      "code": "HOLOTRANSCOBALAMIN",
+      "name": {
+        "en": "Holotranscobalamin (active vitamin B12)",
+        "fr": "Holotranscobalamine (vitamine B12 active)"
+      },
+      "abbreviation": "HoloTC",
+      "category": "vitamins",
+      "unit": "pmol/L",
+      "loinc": "72160-5",
+      "description": "Vitamin B12 bound to transcobalamin, the fraction available for cellular uptake.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 70,
+            "max": null
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "North West London Pathology, Vitamin B12 (active) test information (interpretation per NICE NG239)",
+            "urls": [
+              "https://www.nwlpathology.nhs.uk/test/vitamin-b12/"
+            ],
+            "quote": ">70 pmol/L        vitamin B12 deficiency is unlikely",
+            "accessed": "2026-12-17"
+          },
+          "note": "NHS interpretive thresholds: <25 pmol/L confirms deficiency, 25–70 pmol/L is indeterminate, >70 pmol/L indicates deficiency is unlikely. Assay-dependent.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "vitamin-k2",
       "code": "VITAMIN_K2",
       "name": {
@@ -6257,6 +6745,42 @@
       ]
     },
     {
+      "id": "dgla",
+      "code": "DGLA",
+      "name": {
+        "en": "Dihomo-gamma-linolenic acid (RBC)",
+        "fr": "Acide dihomo-gamma-linolénique (érythrocytaire)"
+      },
+      "abbreviation": "DGLA",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "79704-3",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.5,
+            "max": 2.5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)",
+            "urls": [
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "Dihomo-γ-linolenic (20:3n6) 1.36% 0.50 – 2.50%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 79704-3 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "dha",
       "code": "DHA",
       "name": {
@@ -6288,6 +6812,42 @@
             "accessed": "2026-12-17"
           },
           "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "dpa",
+      "code": "DPA",
+      "name": {
+        "en": "Docosapentaenoic acid (RBC)",
+        "fr": "Acide docosapentaénoïque (érythrocytaire)"
+      },
+      "abbreviation": "DPA",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "78347-2",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.53,
+            "max": 2.81
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)",
+            "urls": [
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "Docosapentaenoic-n3 (22:5n3) 0.99% 0.53 – 2.81%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 78347-2 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids.",
           "ancestry": "all"
         }
       ]
@@ -6468,6 +7028,78 @@
             "quote": "An Omega-3 Index of > or = 8% was associated with the greatest cardioprotection / Desirable Range: 8% – 12%",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "oleic-acid",
+      "code": "OLEIC_ACID",
+      "name": {
+        "en": "Oleic acid (RBC)",
+        "fr": "Acide oléique (érythrocytaire)"
+      },
+      "abbreviation": "Oleic",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "75102-4",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 14.2,
+            "max": 29.5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)",
+            "urls": [
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "Oleic (18:1n9) 20.85% 14.2 – 29.5%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75102-4 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "palmitic-acid",
+      "code": "PALMITIC_ACID",
+      "name": {
+        "en": "Palmitic acid (RBC)",
+        "fr": "Acide palmitique (érythrocytaire)"
+      },
+      "abbreviation": "Palmitic",
+      "category": "fatty-acids",
+      "unit": "%",
+      "loinc": "75115-6",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 17.5,
+            "max": 27.1
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)",
+            "urls": [
+              "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+            ],
+            "quote": "Palmitic (16:0) 22.88% 17.5 – 27.1%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75115-6 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids.",
           "ancestry": "all"
         }
       ]

@@ -1,0 +1,20 @@
+id: nt-probnp
+code: NT_PROBNP
+name: { en: "N-terminal pro-B-type natriuretic peptide", fr: "Peptide natriurétique pro-B N-terminal (NT-proBNP)" }
+abbreviation: "NT-proBNP"
+category: lipids
+unit: "pg/mL"
+loinc: "33762-6"
+description: "Natriuretic peptide released by ventricular stretch, used in heart failure diagnosis and cardiovascular risk assessment."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 125 }
+    basis: lab-reference
+    source:
+      citation: "Echouffo-Tcheugui et al., Am J Med 2022 (ARIC study; citing ESC heart failure guidelines)"
+      urls:
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC10208080/
+      quote: "The European Society of Cardiology guidelines recommend an upper limit of normal of 125 pg/mL for NT-proBNP in the non-acute setting to exclude heart failure"
+      accessed: "2026-12-17"
+    note: "ESC upper limit of normal in the non-acute setting to exclude heart failure; NT-proBNP rises with age and renal impairment, and cardiovascular risk increases across the range below 125 pg/mL."
