@@ -393,6 +393,21 @@ The JSON carries `biomarkers`, derived `calculations`, and the declared `populat
 
 Pin a release tag instead of `main` (for example `@v1.0.0`) if you need stable values.
 
+The same files are published on npm as [`longevity-ranges`](https://www.npmjs.com/package/longevity-ranges):
+
+```bash
+npm install longevity-ranges
+```
+
+```js
+import data from "longevity-ranges/json" with { type: "json" };
+const { biomarkers } = data;
+// or: const { biomarkers } = require("longevity-ranges");
+// other files: "longevity-ranges/csv", "longevity-ranges/calculations.csv", "longevity-ranges/fhir.json"
+```
+
+Or fetch the JSON directly:
+
 ```js
 const url = "https://cdn.jsdelivr.net/gh/Biokub/longevity-ranges@main/dist/longevity-ranges.json";
 const { biomarkers } = await fetch(url).then((r) => r.json());

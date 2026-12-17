@@ -2,19 +2,38 @@
   "name": "longevity-ranges",
   "version": "1.0.0",
   "description": "Open reference of optimal biomarker ranges for longevity, with sources.",
-  "license": "MIT",
-  "private": true,
+  "license": "(MIT AND CC-BY-4.0)",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
+  "files": [
+    "dist/longevity-ranges.json",
+    "dist/longevity-ranges.csv",
+    "dist/longevity-ranges-calculations.csv",
+    "dist/longevity-ranges.fhir.json",
+    "LICENSE-DATA"
+  ],
+  "exports": {
+    ".": "./dist/longevity-ranges.json",
+    "./json": "./dist/longevity-ranges.json",
+    "./csv": "./dist/longevity-ranges.csv",
+    "./calculations.csv": "./dist/longevity-ranges-calculations.csv",
+    "./fhir.json": "./dist/longevity-ranges.fhir.json",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "build": "tsx scripts/build.ts",
-    "check": "tsx scripts/check.ts"
+    "check": "tsx scripts/check.ts",
+    "prepublishOnly": "npm run check"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Biokub/longevity-ranges.git"
+  },
+  "homepage": "https://github.com/Biokub/longevity-ranges#readme",
+  "bugs": {
+    "url": "https://github.com/Biokub/longevity-ranges/issues"
   },
   "keywords": [
     "longevity",
