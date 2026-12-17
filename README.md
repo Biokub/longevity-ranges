@@ -286,7 +286,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 
 ## Use the data
 
-The data is published as JSON and CSV, regenerated from the YAML sources on every change:
+The data is published as JSON, CSV and an experimental FHIR R4 export, regenerated from the YAML sources on every change:
 
 | Format | URL |
 | :-- | :-- |
@@ -294,8 +294,9 @@ The data is published as JSON and CSV, regenerated from the YAML sources on ever
 | JSON (CDN) | `https://cdn.jsdelivr.net/gh/Biokub/longevity-ranges@main/dist/longevity-ranges.json` |
 | CSV (biomarkers) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges.csv` |
 | CSV (calculations) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges-calculations.csv` |
+| FHIR R4 (experimental) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges.fhir.json` |
 
-The JSON carries `biomarkers`, derived `calculations`, and the declared `populations`.
+The JSON carries `biomarkers`, derived `calculations`, and the declared `populations`. The FHIR export is a lossy convenience mapping (`ObservationDefinition.qualifiedInterval`): `optimal` is not a laboratory reference interval, open bounds and the sex/ancestry override rules are not native FHIR concepts, and sources sit in custom extensions.
 
 Pin a release tag instead of `main` (for example `@v1.0.0`) if you need stable values.
 
