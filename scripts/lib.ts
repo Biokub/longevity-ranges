@@ -67,6 +67,7 @@ export interface Calculation {
 }
 export interface Category {
   id: string;
+  kind: "biomarker" | "metric";
   name: { en: string; fr: string };
 }
 export interface Population {
@@ -623,9 +624,17 @@ export function readmeBlocks(
   const { refs, refOf } = collectRefs(biomarkers, calculations);
   const inCat = (c: Category) => biomarkers.filter((b) => b.category === c.id);
   const count = (basis: Basis) => allRanges.filter((r) => r.basis === basis).length;
+  const bioCats = categories.filter((c) => c.kind === "biomarker" && inCat(c).length);
+  const metricCats = categories.filter((c) => c.kind === "metric" && inCat(c).length);
+  const bloodBiomarkers = biomarkers.filter((b) => categories.find((c) => c.id === b.category)?.kind === "biomarker");
+  const metrics = biomarkers.filter((b) => categories.find((c) => c.id === b.category)?.kind === "metric");
+  const bioRanges = bloodBiomarkers.flatMap((b) => b.ranges);
+  const metricRanges = metrics.flatMap((b) => b.ranges);
+  const calcRangeCount = calculations.reduce((n, c) => n + c.ranges.length, 0);
 
   const badges = [
-    `[![Biomarkers](https://img.shields.io/badge/biomarkers-${biomarkers.length}-2f855a)](#the-ranges)`,
+    `[![Biomarkers](https://img.shields.io/badge/biomarkers-${bloodBiomarkers.length}-2f855a)](#biomarkers)`,
+    `[![Longevity metrics](https://img.shields.io/badge/longevity%20metrics-${metrics.length}-6b46c1)](#longevity-metrics)`,
     `[![Ranges](https://img.shields.io/badge/ranges-${rangeCount}-2b6cb0)](#the-ranges)`,
     ...(calculations.length
       ? [`[![Calculations](https://img.shields.io/badge/calculations-${calculations.length}-805ad5)](#derived-calculations)`]
@@ -635,41 +644,68 @@ export function readmeBlocks(
     `[![CI](https://github.com/${REPO}/actions/workflows/ci.yml/badge.svg)](https://github.com/${REPO}/actions/workflows/ci.yml)`,
   ].join("\n");
 
+  const indexRows = (cats: Category[]) =>
+    cats.map((c) => {
+      const bs = inCat(c);
+      return `| [${md(c.name.en)}](#${slug(c.name.en)}) | ${bs.length} | ${bs.reduce((n, b) => n + b.ranges.length, 0)} |`;
+    });
   const index = [
+    "**Biomarkers**",
+    "",
     "| Category | Biomarkers | Ranges |",
     "| :-- | --: | --: |",
-    ...categories
-      .filter((c) => inCat(c).length)
-      .map((c) => {
-        const bs = inCat(c);
-        return `| [${md(c.name.en)}](#${slug(c.name.en)}) | ${bs.length} | ${bs.reduce((n, b) => n + b.ranges.length, 0)} |`;
-      }),
+    ...indexRows(bioCats),
+    `| **Subtotal biomarkers** | **${bloodBiomarkers.length}** | **${bioRanges.length}** |`,
+    "",
+    "**Longevity metrics**",
+    "",
+    "| Category | Longevity metrics | Ranges |",
+    "| :-- | --: | --: |",
+    ...indexRows(metricCats),
+    `| **Subtotal longevity metrics** | **${metrics.length}** | **${metricRanges.length}** |`,
     ...(calculations.length
-      ? [`| [Derived calculations](#derived-calculations) | — | ${calculations.reduce((n, c) => n + c.ranges.length, 0)} |`]
+      ? [
+          "",
+          "**Derived calculations**",
+          "",
+          "| Calculation set | Ranges |",
+          "| :-- | --: |",
+          `| [Derived calculations](#derived-calculations) | ${calcRangeCount} |`,
+        ]
       : []),
-    `| **Total** | **${biomarkers.length}** | **${allRanges.length}** |`,
+    "",
+    `**Total: ${biomarkers.length} entries (${bloodBiomarkers.length} biomarkers, ${metrics.length} longevity metrics), ${rangeCount} ranges.**`,
   ].join("\n");
 
-  const tables = categories
-    .filter((c) => inCat(c).length)
-    .map((c) => {
-      const rows = inCat(c).flatMap((b) =>
-        b.ranges.map((r, i) => {
-          const loinc = b.loinc ? `<br><sub>[${b.loinc}](https://loinc.org/${b.loinc}/)</sub>` : "";
-          const name = i === 0 ? `**${md(b.abbreviation)}**<br><sub>${md(b.name.en)}</sub>${loinc}` : "";
-          const unit = `${md(b.unit)}${b.si ? `<br><sub>SI: ${md(b.si.unit)}</sub>` : ""}`;
-          return `| ${name} | **${formatOptimal(r.optimal)}** | ${unit} | ${formatAppliesTo(r, popMap)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
-        }),
-      );
-      return [
-        `### ${c.name.en}`,
-        "",
-        "| Biomarker | Optimal | Unit | Applies to | Basis | Source |",
-        "| :-- | :-: | :-- | :-- | :-- | :-: |",
-        ...rows,
-      ].join("\n");
-    })
-    .join("\n\n");
+  const tableFor = (c: Category, label: "Biomarker" | "Metric") => {
+    const rows = inCat(c).flatMap((b) =>
+      b.ranges.map((r, i) => {
+        const loinc = b.loinc ? `<br><sub>[${b.loinc}](https://loinc.org/${b.loinc}/)</sub>` : "";
+        const name = i === 0 ? `**${md(b.abbreviation)}**<br><sub>${md(b.name.en)}</sub>${loinc}` : "";
+        const unit = `${md(b.unit)}${b.si ? `<br><sub>SI: ${md(b.si.unit)}</sub>` : ""}`;
+        return `| ${name} | **${formatOptimal(r.optimal)}** | ${unit} | ${formatAppliesTo(r, popMap)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
+      }),
+    );
+    return [
+      `#### ${c.name.en}`,
+      "",
+      `| ${label} | Optimal | Unit | Applies to | Basis | Source |`,
+      "| :-- | :-: | :-- | :-- | :-- | :-: |",
+      ...rows,
+    ].join("\n");
+  };
+
+  const tables = [
+    "### Biomarkers",
+    "",
+    bioCats.map((c) => tableFor(c, "Biomarker")).join("\n\n"),
+    "",
+    "### Longevity metrics",
+    "",
+    "Non-blood measures, not diagnostic laboratory tests.",
+    "",
+    metricCats.map((c) => tableFor(c, "Metric")).join("\n\n"),
+  ].join("\n");
 
   const calculationsBlock = calculations.length
     ? [
@@ -702,7 +738,9 @@ export function readmeBlocks(
 
   const noLinkRanges = allRanges.filter((r) => r.source.urls.length === 0).length;
   const noLoinc = biomarkers.filter((b) => !b.loinc);
-  const withSi = biomarkers.filter((b) => b.si).length;
+  const bioNoLoinc = bloodBiomarkers.filter((b) => !b.loinc);
+  const metricNoLoinc = metrics.filter((b) => !b.loinc);
+  const withSi = bloodBiomarkers.filter((b) => b.si).length;
   const list = (bs: { id: string }[]) => bs.map((b) => `\`${b.id}\``).join(", ");
   const ancestryRows = allRanges.filter((r) => r.ancestry !== "all").length;
   const gaps = [
@@ -710,8 +748,8 @@ export function readmeBlocks(
     noLinkRanges
       ? `- **Source links:** ${noLinkRanges} of ${rangeCount} ranges cite a source without a direct link yet.`
       : `- **Source links:** all ${rangeCount} ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.`,
-    `- **LOINC:** ${biomarkers.length - noLoinc.length} of ${biomarkers.length} biomarkers carry a LOINC code.${noLoinc.length ? ` Missing: ${list(noLoinc)}.` : ""}${noLoinc.some((b) => b.id === "ala" || b.id === "gla") ? " Alpha-linolenic and gamma-linolenic acid as % of total blood fatty acids have no matching LOINC term (LOINC only has entitic-substance RBC and serum/plasma molar terms)." : ""}`,
-    `- **Units:** ${withSi} of ${biomarkers.length} biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.`,
+    `- **LOINC:** ${bloodBiomarkers.length - bioNoLoinc.length} of ${bloodBiomarkers.length} biomarkers and ${metrics.length - metricNoLoinc.length} of ${metrics.length} longevity metrics carry a LOINC code.${noLoinc.length ? ` Missing: ${list(noLoinc)}.` : ""}${noLoinc.some((b) => b.id === "ala" || b.id === "gla") ? " Alpha-linolenic and gamma-linolenic acid as % of total blood fatty acids have no matching LOINC term (LOINC only has entitic-substance RBC and serum/plasma molar terms)." : ""}`,
+    `- **Units:** ${withSi} of ${bloodBiomarkers.length} biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.`,
     `- **Calculations:** ${calculations.length} derived calculation${calculations.length === 1 ? "" : "s"} with a sourced formula.`,
     `- **Ancestry:** ${ancestryRows} ancestry-specific range${ancestryRows === 1 ? "" : "s"} among ${populations.length} declared populations (see data/populations.yaml).`,
   ].join("\n");

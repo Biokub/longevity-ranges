@@ -6,7 +6,8 @@
 An open, machine-readable reference for clinicians, coaches, researchers and developers.
 
 <!-- generated:badges:start -->
-[![Biomarkers](https://img.shields.io/badge/biomarkers-161-2f855a)](#the-ranges)
+[![Biomarkers](https://img.shields.io/badge/biomarkers-144-2f855a)](#biomarkers)
+[![Longevity metrics](https://img.shields.io/badge/longevity%20metrics-17-6b46c1)](#longevity-metrics)
 [![Ranges](https://img.shields.io/badge/ranges-277-2b6cb0)](#the-ranges)
 [![Calculations](https://img.shields.io/badge/calculations-14-805ad5)](#derived-calculations)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
@@ -39,11 +40,11 @@ Every range carries a **basis**, so you can tell a longevity target from a plain
 
 **⚪ rows are not targets.** For a lab-reference marker the *Optimal* column holds the laboratory reference interval: the central 95 % of people tested, not the level linked to lowest risk. It is used where no outcome-based or functional target exists: diagnostic blood-count indices, cycle- and age-dependent hormones, screening PSA, enzyme assays, or toxic-metal exposure cutoffs. "Inside the range" therefore means "like most people tested", not "optimal"; and for toxic metals the cutoff is an exposure threshold, not a safe target, so lower is better. The basis label tells you which kind of number you are reading.
 
-Most entries are blood biomarkers. A small number of non-blood longevity metrics (body mass index, blood pressure, handgrip strength and VO2max) are included with the same source and range structure; they are not diagnostic lab tests.
+Blood biomarkers and non-blood longevity metrics are shown in separate sections. Blood biomarkers are laboratory tests; longevity metrics (body composition, bone health, vital signs, vascular and cardiac imaging, physical function and sleep) are non-blood measures included with the same source and range structure; they are not diagnostic lab tests.
 
-Each biomarker links to its **LOINC** code when one exists, the international identifier of the lab test, so results from any lab can be matched unambiguously.
+Each lab biomarker links to its **LOINC** code when one exists, the international identifier of the lab test, so results from any lab can be matched unambiguously.
 
-Ranges are expressed in **conventional US units** (mg/dL, ng/mL, …), one primary unit per biomarker. Where a validated conversion exists, the SI unit (mmol/L, µmol/L, …) is shown under the unit in the tables and the converted bounds are included in JSON and CSV. Cycle-dependent female hormones use the phase named in the source (follicular or luteal). Fatty acids are percentages of total red blood cell fatty acids.
+Ranges are expressed in **conventional US units** (mg/dL, ng/mL, …), one primary unit per entry. Where a validated conversion exists, the SI unit (mmol/L, µmol/L, …) is shown under the unit in the tables and the converted bounds are included in JSON and CSV. Cycle-dependent female hormones use the phase named in the source (follicular or luteal). Fatty acids are percentages of total red blood cell fatty acids.
 
 Where a source gives a distinct threshold for a defined population, a range carries an `ancestry` field (see [`data/populations.yaml`](data/populations.yaml)). An ancestry-specific row overrides the default `all` row; no ancestry-specific numeric range is added without a source that states it, and `note` fields carry context where distribution differs but the threshold does not (see Lp(a) and eGFR).
 
@@ -52,18 +53,14 @@ Where a source gives a distinct threshold for a defined population, a range carr
 ## The ranges
 
 <!-- generated:index:start -->
+**Biomarkers**
+
 | Category | Biomarkers | Ranges |
 | :-- | --: | --: |
 | [Lipids & cardiovascular](#lipids--cardiovascular) | 16 | 18 |
 | [Glucose & metabolic health](#glucose--metabolic-health) | 9 | 11 |
 | [Inflammation](#inflammation) | 12 | 14 |
 | [Longevity & aging](#longevity--aging) | 2 | 2 |
-| [Body composition](#body-composition) | 6 | 15 |
-| [Bone health](#bone-health) | 1 | 1 |
-| [Vital signs](#vital-signs) | 3 | 3 |
-| [Vascular & cardiac imaging](#vascular--cardiac-imaging) | 2 | 2 |
-| [Physical function](#physical-function) | 2 | 50 |
-| [Sleep](#sleep) | 3 | 3 |
 | [Liver, pancreas & enzymes](#liver-pancreas--enzymes) | 12 | 14 |
 | [Kidney](#kidney) | 5 | 6 |
 | [Thyroid](#thyroid) | 7 | 7 |
@@ -76,12 +73,33 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | [Complete blood count](#complete-blood-count) | 15 | 20 |
 | [Prostate](#prostate) | 3 | 9 |
 | [Toxic metals](#toxic-metals) | 5 | 5 |
-| [Derived calculations](#derived-calculations) | — | 14 |
-| **Total** | **161** | **277** |
+| **Subtotal biomarkers** | **144** | **189** |
+
+**Longevity metrics**
+
+| Category | Longevity metrics | Ranges |
+| :-- | --: | --: |
+| [Body composition](#body-composition) | 6 | 15 |
+| [Bone health](#bone-health) | 1 | 1 |
+| [Vital signs](#vital-signs) | 3 | 3 |
+| [Vascular & cardiac imaging](#vascular--cardiac-imaging) | 2 | 2 |
+| [Physical function](#physical-function) | 2 | 50 |
+| [Sleep](#sleep) | 3 | 3 |
+| **Subtotal longevity metrics** | **17** | **74** |
+
+**Derived calculations**
+
+| Calculation set | Ranges |
+| :-- | --: |
+| [Derived calculations](#derived-calculations) | 14 |
+
+**Total: 161 entries (144 biomarkers, 17 longevity metrics), 277 ranges.**
 <!-- generated:index:end -->
 
 <!-- generated:tables:start -->
-### Lipids & cardiovascular
+### Biomarkers
+
+#### Lipids & cardiovascular
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
@@ -104,7 +122,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | **TMAO**<br><sub>Trimethylamine N-oxide</sub><br><sub>[90360-9](https://loinc.org/90360-9/)</sub> | **≤&nbsp;6.2** | µmol/L | All adults | 🔵&nbsp;Functional | [15](#ref-15) |
 | **VLDL-C**<br><sub>VLDL cholesterol</sub><br><sub>[13458-5](https://loinc.org/13458-5/)</sub> | **≤&nbsp;30** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [16](#ref-16) |
 
-### Glucose & metabolic health
+#### Glucose & metabolic health
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
@@ -120,7 +138,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 |  | **0.5&nbsp;–&#8288;&nbsp;15.2** | ng/mL | Women | ⚪&nbsp;Lab&nbsp;reference | [24](#ref-24) |
 | **UA**<br><sub>Uric acid</sub><br><sub>[3084-1](https://loinc.org/3084-1/)</sub> | **≤&nbsp;5.5** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [25](#ref-25) |
 
-### Inflammation
+#### Inflammation
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
@@ -139,16 +157,224 @@ Where a source gives a distinct threshold for a defined population, a range carr
 |  | **1.56&nbsp;–&#8288;&nbsp;3.59** | ng/mL | Men | ⚪&nbsp;Lab&nbsp;reference | [36](#ref-36) |
 | **TNF-α**<br><sub>Tumor necrosis factor alpha</sub><br><sub>[3074-2](https://loinc.org/3074-2/)</sub> | **≤&nbsp;7.2** | pg/mL | All adults | ⚪&nbsp;Lab&nbsp;reference | [37](#ref-37) |
 
-### Longevity & aging
+#### Longevity & aging
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | **GDF-15**<br><sub>Growth differentiation factor 15</sub><br><sub>[92665-9](https://loinc.org/92665-9/)</sub> | **≤&nbsp;600** | pg/mL | All adults | 🔵&nbsp;Functional | [38](#ref-38) |
 | **Klotho**<br><sub>Soluble alpha-klotho</sub> | **≥&nbsp;700** | pg/mL | All adults | 🔵&nbsp;Functional | [39](#ref-39) |
 
-### Body composition
+#### Liver, pancreas & enzymes
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **ALB**<br><sub>Albumin</sub><br><sub>[1751-7](https://loinc.org/1751-7/)</sub> | **4.5&nbsp;–&#8288;&nbsp;5** | g/dL<br><sub>SI: g/L</sub> | All adults | 🔵&nbsp;Functional | [57](#ref-57) |
+| **ALP**<br><sub>Alkaline phosphatase</sub><br><sub>[6768-6](https://loinc.org/6768-6/)</sub> | **≤&nbsp;80** | U/L | All adults | 🔵&nbsp;Functional | [58](#ref-58) |
+| **ALT**<br><sub>Alanine aminotransferase</sub><br><sub>[1742-6](https://loinc.org/1742-6/)</sub> | **≤&nbsp;30** | U/L | Men | 🟢&nbsp;Longevity | [59](#ref-59) |
+|  | **≤&nbsp;20** | U/L | Women | 🟢&nbsp;Longevity | [59](#ref-59) |
+| **AST**<br><sub>Aspartate aminotransferase</sub><br><sub>[1920-8](https://loinc.org/1920-8/)</sub> | **≤&nbsp;25** | U/L | All adults | 🔵&nbsp;Functional | [60](#ref-60) |
+| **CK**<br><sub>Creatine kinase</sub><br><sub>[2157-6](https://loinc.org/2157-6/)</sub> | **39&nbsp;–&#8288;&nbsp;308** | U/L | Men | ⚪&nbsp;Lab&nbsp;reference | [61](#ref-61) |
+|  | **26&nbsp;–&#8288;&nbsp;192** | U/L | Women | ⚪&nbsp;Lab&nbsp;reference | [61](#ref-61) |
+| **DBIL**<br><sub>Direct bilirubin</sub><br><sub>[1968-7](https://loinc.org/1968-7/)</sub> | **≤&nbsp;0.3** | mg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [62](#ref-62) |
+| **GGT**<br><sub>Gamma-glutamyl transferase</sub><br><sub>[2324-2](https://loinc.org/2324-2/)</sub> | **≤&nbsp;25** | U/L | All adults | 🟢&nbsp;Longevity | [63](#ref-63) |
+| **Globulin**<br><sub>Globulin</sub><br><sub>[2336-6](https://loinc.org/2336-6/)</sub> | **2.4&nbsp;–&#8288;&nbsp;2.8** | g/dL | All adults | 🔵&nbsp;Functional | [64](#ref-64) |
+| **LDH**<br><sub>Lactate dehydrogenase</sub><br><sub>[2532-0](https://loinc.org/2532-0/)</sub> | **140&nbsp;–&#8288;&nbsp;200** | U/L | All adults | 🔵&nbsp;Functional | [65](#ref-65) |
+| **LPS**<br><sub>Lipase</sub><br><sub>[3040-3](https://loinc.org/3040-3/)</sub> | **13&nbsp;–&#8288;&nbsp;60** | U/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [66](#ref-66) |
+| **TBIL**<br><sub>Total bilirubin</sub><br><sub>[1975-2](https://loinc.org/1975-2/)</sub> | **0.5&nbsp;–&#8288;&nbsp;1** | mg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [67](#ref-67) |
+| **TP**<br><sub>Total protein</sub><br><sub>[2885-2](https://loinc.org/2885-2/)</sub> | **6.3&nbsp;–&#8288;&nbsp;7.9** | g/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [68](#ref-68) |
+
+#### Kidney
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **BUN**<br><sub>Blood urea nitrogen</sub><br><sub>[3094-0](https://loinc.org/3094-0/)</sub> | **10&nbsp;–&#8288;&nbsp;16** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [69](#ref-69) |
+| **CREA**<br><sub>Creatinine</sub><br><sub>[2160-0](https://loinc.org/2160-0/)</sub> | **0.8&nbsp;–&#8288;&nbsp;1.1** | mg/dL<br><sub>SI: µmol/L</sub> | Men | 🔵&nbsp;Functional | [70](#ref-70) |
+|  | **0.59&nbsp;–&#8288;&nbsp;1.04** | mg/dL<br><sub>SI: µmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [71](#ref-71) |
+| **Cystatin C**<br><sub>Cystatin C</sub><br><sub>[33863-2](https://loinc.org/33863-2/)</sub> | **≤&nbsp;0.9** | mg/L | All adults | 🔵&nbsp;Functional | [72](#ref-72) |
+| **eGFR**<br><sub>Estimated glomerular filtration rate</sub><br><sub>[98979-8](https://loinc.org/98979-8/)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [73](#ref-73) |
+| **uACR**<br><sub>Urine albumin-to-creatinine ratio</sub><br><sub>[9318-7](https://loinc.org/9318-7/)</sub> | **≤&nbsp;10** | mg/g | All adults | 🟢&nbsp;Longevity | [74](#ref-74) |
+
+#### Thyroid
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **FT3**<br><sub>Free triiodothyronine</sub><br><sub>[3051-0](https://loinc.org/3051-0/)</sub> | **3.2&nbsp;–&#8288;&nbsp;4.2** | pg/mL | All adults | 🔵&nbsp;Functional | [75](#ref-75) |
+| **FT4**<br><sub>Free thyroxine</sub><br><sub>[3024-7](https://loinc.org/3024-7/)</sub> | **1.05&nbsp;–&#8288;&nbsp;1.15** | ng/dL<br><sub>SI: pmol/L</sub> | All adults | 🟢&nbsp;Longevity | [76](#ref-76) |
+| **rT3**<br><sub>Reverse triiodothyronine</sub><br><sub>[3052-8](https://loinc.org/3052-8/)</sub> | **≤&nbsp;15** | ng/dL | All adults | 🔵&nbsp;Functional | [77](#ref-77) |
+| **TgAb**<br><sub>Thyroglobulin antibodies</sub><br><sub>[8098-6](https://loinc.org/8098-6/)</sub> | **≤&nbsp;2** | IU/mL | All adults | 🔵&nbsp;Functional | [78](#ref-78) |
+| **TPO-Ab**<br><sub>Thyroid peroxidase antibodies</sub><br><sub>[8099-4](https://loinc.org/8099-4/)</sub> | **≤&nbsp;9** | IU/mL | All adults | 🔵&nbsp;Functional | [79](#ref-79) |
+| **TRAb**<br><sub>TSH receptor antibodies</sub><br><sub>[5385-0](https://loinc.org/5385-0/)</sub> | **≤&nbsp;1.75** | IU/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [80](#ref-80) |
+| **TSH**<br><sub>Thyroid-stimulating hormone</sub><br><sub>[3016-3](https://loinc.org/3016-3/)</sub> | **1.9&nbsp;–&#8288;&nbsp;2.9** | mIU/L | All adults | 🟢&nbsp;Longevity | [76](#ref-76) |
+
+#### Sex hormones
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **BAT**<br><sub>Bioavailable testosterone</sub><br><sub>[2990-0](https://loinc.org/2990-0/)</sub> | **83&nbsp;–&#8288;&nbsp;257** | ng/dL | Men, 20–29&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
+|  | **72&nbsp;–&#8288;&nbsp;235** | ng/dL | Men, 30–39&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
+|  | **61&nbsp;–&#8288;&nbsp;213** | ng/dL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
+|  | **50&nbsp;–&#8288;&nbsp;190** | ng/dL | Men, 50–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
+|  | **40&nbsp;–&#8288;&nbsp;168** | ng/dL | Men, 60–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
+|  | **0.8&nbsp;–&#8288;&nbsp;10** | ng/dL | Women, 20–50&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
+| **DHT**<br><sub>Dihydrotestosterone</sub><br><sub>[1848-1](https://loinc.org/1848-1/)</sub> | **30&nbsp;–&#8288;&nbsp;50** | ng/dL | Men | 🔵&nbsp;Functional | [82](#ref-82) |
+|  | **≤&nbsp;19** | ng/dL | Women | ⚪&nbsp;Lab&nbsp;reference | [83](#ref-83) |
+| **E1**<br><sub>Estrone</sub><br><sub>[2258-2](https://loinc.org/2258-2/)</sub> | **10&nbsp;–&#8288;&nbsp;60** | pg/mL<br><sub>SI: pmol/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
+|  | **17&nbsp;–&#8288;&nbsp;200** | pg/mL<br><sub>SI: pmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
+| **E2**<br><sub>Estradiol</sub><br><sub>[2243-4](https://loinc.org/2243-4/)</sub> | **20&nbsp;–&#8288;&nbsp;40** | pg/mL<br><sub>SI: pmol/L</sub> | Men | 🔵&nbsp;Functional | [85](#ref-85) |
+|  | **27&nbsp;–&#8288;&nbsp;161** | pg/mL<br><sub>SI: pmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [86](#ref-86) |
+| **FSH**<br><sub>Follicle-stimulating hormone</sub><br><sub>[15067-2](https://loinc.org/15067-2/)</sub> | **1.2&nbsp;–&#8288;&nbsp;15.8** | mIU/mL<br><sub>SI: IU/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [87](#ref-87) |
+|  | **2.9&nbsp;–&#8288;&nbsp;14.6** | mIU/mL<br><sub>SI: IU/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [87](#ref-87) |
+| **FT**<br><sub>Free testosterone</sub><br><sub>[2991-8](https://loinc.org/2991-8/)</sub> | **46&nbsp;–&#8288;&nbsp;224** | pg/mL | Men, 18–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [88](#ref-88) |
+|  | **0.2&nbsp;–&#8288;&nbsp;5** | pg/mL | Women, 18–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [88](#ref-88) |
+| **LH**<br><sub>Luteinizing hormone</sub><br><sub>[10501-5](https://loinc.org/10501-5/)</sub> | **1.3&nbsp;–&#8288;&nbsp;9.6** | mIU/mL<br><sub>SI: IU/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [89](#ref-89) |
+|  | **1.9&nbsp;–&#8288;&nbsp;14.6** | mIU/mL<br><sub>SI: IU/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [89](#ref-89) |
+| **P4**<br><sub>Progesterone</sub><br><sub>[2839-9](https://loinc.org/2839-9/)</sub> | **≤&nbsp;0.2** | ng/mL<br><sub>SI: nmol/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [90](#ref-90) |
+|  | **1.8&nbsp;–&#8288;&nbsp;24** | ng/mL<br><sub>SI: nmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [90](#ref-90) |
+| **PRL**<br><sub>Prolactin</sub><br><sub>[2842-3](https://loinc.org/2842-3/)</sub> | **≤&nbsp;15** | ng/mL | Women | 🔵&nbsp;Functional | [91](#ref-91) |
+|  | **≤&nbsp;10** | ng/mL | Men | 🔵&nbsp;Functional | [91](#ref-91) |
+| **SHBG**<br><sub>Sex hormone-binding globulin</sub><br><sub>[13967-5](https://loinc.org/13967-5/)</sub> | **20&nbsp;–&#8288;&nbsp;40** | nmol/L | Men | 🔵&nbsp;Functional | [92](#ref-92) |
+|  | **40&nbsp;–&#8288;&nbsp;80** | nmol/L | Women | 🔵&nbsp;Functional | [92](#ref-92) |
+| **TT**<br><sub>Total testosterone</sub><br><sub>[2986-8](https://loinc.org/2986-8/)</sub> | **500&nbsp;–&#8288;&nbsp;900** | ng/dL<br><sub>SI: nmol/L</sub> | Men | 🔵&nbsp;Functional | [93](#ref-93) |
+|  | **8.4&nbsp;–&#8288;&nbsp;48.1** | ng/dL<br><sub>SI: nmol/L</sub> | Women, 17–50&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [94](#ref-94) |
+|  | **2.9&nbsp;–&#8288;&nbsp;40.1** | ng/dL<br><sub>SI: nmol/L</sub> | Women, 51+&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [94](#ref-94) |
+
+#### Adrenal & growth
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **Aldosterone**<br><sub>Aldosterone</sub><br><sub>[1763-2](https://loinc.org/1763-2/)</sub> | **7&nbsp;–&#8288;&nbsp;15.3** | ng/dL | All adults | 🔵&nbsp;Functional | [95](#ref-95) |
+| **Cortisol**<br><sub>Cortisol</sub><br><sub>[2143-6](https://loinc.org/2143-6/)</sub> | **12&nbsp;–&#8288;&nbsp;20** | µg/dL<br><sub>SI: nmol/L</sub> | All adults | 🔵&nbsp;Functional | [96](#ref-96) |
+| **DHEA**<br><sub>Dehydroepiandrosterone</sub><br><sub>[2193-1](https://loinc.org/2193-1/)</sub> | **≤&nbsp;13** | ng/mL | All, 19–30&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [97](#ref-97) |
+|  | **≤&nbsp;10** | ng/mL | All, 31–40&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [97](#ref-97) |
+|  | **≤&nbsp;8** | ng/mL | All, 41–50&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [97](#ref-97) |
+|  | **≤&nbsp;6** | ng/mL | All, 51–60&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [97](#ref-97) |
+|  | **≤&nbsp;5** | ng/mL | All, 61+&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [97](#ref-97) |
+| **DHEA-S**<br><sub>DHEA sulfate</sub><br><sub>[2191-5](https://loinc.org/2191-5/)</sub> | **300&nbsp;–&#8288;&nbsp;450** | µg/dL<br><sub>SI: µmol/L</sub> | Men | 🔵&nbsp;Functional | [98](#ref-98) |
+|  | **150&nbsp;–&#8288;&nbsp;300** | µg/dL<br><sub>SI: µmol/L</sub> | Women | 🔵&nbsp;Functional | [98](#ref-98) |
+| **IGF-1**<br><sub>Insulin-like growth factor 1</sub><br><sub>[2484-4](https://loinc.org/2484-4/)</sub> | **120&nbsp;–&#8288;&nbsp;200** | ng/mL | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
+| **IGFBP-3**<br><sub>Insulin-like growth factor-binding protein 3</sub><br><sub>[2483-6](https://loinc.org/2483-6/)</sub> | **5&nbsp;–&#8288;&nbsp;7.8** | mg/L | All, 18–25&nbsp;y | 🔵&nbsp;Functional | [100](#ref-100) |
+|  | **4.5&nbsp;–&#8288;&nbsp;7.5** | mg/L | All, 26–35&nbsp;y | 🔵&nbsp;Functional | [100](#ref-100) |
+|  | **4&nbsp;–&#8288;&nbsp;7** | mg/L | All, 36–50&nbsp;y | 🔵&nbsp;Functional | [100](#ref-100) |
+|  | **3.5&nbsp;–&#8288;&nbsp;5.9** | mg/L | All, 51–65&nbsp;y | 🔵&nbsp;Functional | [100](#ref-100) |
+
+#### Vitamins, methylation & antioxidants
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **25(OH)D**<br><sub>25-hydroxyvitamin D</sub><br><sub>[62292-8](https://loinc.org/62292-8/)</sub> | **30&nbsp;–&#8288;&nbsp;50** | ng/mL | All adults | 🟢&nbsp;Longevity | [101](#ref-101) |
+| **B1**<br><sub>Vitamin B1</sub><br><sub>[2998-3](https://loinc.org/2998-3/)</sub> | **4&nbsp;–&#8288;&nbsp;7** | µg/dL | All adults | 🔵&nbsp;Functional | [102](#ref-102) |
+| **B12**<br><sub>Vitamin B12</sub><br><sub>[2132-9](https://loinc.org/2132-9/)</sub> | **407&nbsp;–&#8288;&nbsp;949** | pg/mL<br><sub>SI: pmol/L</sub> | All adults | 🟢&nbsp;Longevity | [103](#ref-103) |
+| **B6**<br><sub>Vitamin B6</sub><br><sub>[30552-4](https://loinc.org/30552-4/)</sub> | **5&nbsp;–&#8288;&nbsp;50** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [104](#ref-104) |
+| **CoQ10**<br><sub>Coenzyme Q10</sub><br><sub>[27923-2](https://loinc.org/27923-2/)</sub> | **≥&nbsp;1.5** | µg/mL | All adults | 🔵&nbsp;Functional | [105](#ref-105) |
+| **Folate**<br><sub>Serum folate</sub><br><sub>[2284-8](https://loinc.org/2284-8/)</sub> | **≥&nbsp;10** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | 🔵&nbsp;Functional | [106](#ref-106) |
+| **Hcy**<br><sub>Homocysteine</sub><br><sub>[13965-9](https://loinc.org/13965-9/)</sub> | **≤&nbsp;10** | µmol/L | All adults | 🟢&nbsp;Longevity | [107](#ref-107) |
+| **HoloTC**<br><sub>Holotranscobalamin (active vitamin B12)</sub><br><sub>[72160-5](https://loinc.org/72160-5/)</sub> | **≥&nbsp;70** | pmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [108](#ref-108) |
+| **K2**<br><sub>Vitamin K2 (MK-7)</sub> | **≥&nbsp;1** | ng/mL | All adults | 🔵&nbsp;Functional | [109](#ref-109) |
+| **MMA**<br><sub>Methylmalonic acid</sub><br><sub>[13964-2](https://loinc.org/13964-2/)</sub> | **≤&nbsp;0.2** | µmol/L | All adults | 🔵&nbsp;Functional | [110](#ref-110) |
+| **RBC folate**<br><sub>Red blood cell folate</sub><br><sub>[2283-0](https://loinc.org/2283-0/)</sub> | **≥&nbsp;400** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | 🟢&nbsp;Longevity | [111](#ref-111) |
+
+#### Minerals & electrolytes
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **Ca**<br><sub>Calcium</sub><br><sub>[17861-6](https://loinc.org/17861-6/)</sub> | **8.6&nbsp;–&#8288;&nbsp;9.9** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [112](#ref-112) |
+| **Ceruloplasmin**<br><sub>Ceruloplasmin</sub><br><sub>[2064-4](https://loinc.org/2064-4/)</sub> | **20&nbsp;–&#8288;&nbsp;30** | mg/dL | All adults | 🔵&nbsp;Functional | [113](#ref-113) |
+| **Cl**<br><sub>Chloride</sub><br><sub>[2075-0](https://loinc.org/2075-0/)</sub> | **98&nbsp;–&#8288;&nbsp;107** | mmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [68](#ref-68) |
+| **CO2**<br><sub>Carbon dioxide (bicarbonate)</sub><br><sub>[2028-9](https://loinc.org/2028-9/)</sub> | **23&nbsp;–&#8288;&nbsp;30** | mmol/L | All adults | 🔵&nbsp;Functional | [114](#ref-114) |
+| **Cu**<br><sub>Copper</sub><br><sub>[5631-7](https://loinc.org/5631-7/)</sub> | **80&nbsp;–&#8288;&nbsp;110** | µg/dL | All adults | 🔵&nbsp;Functional | [115](#ref-115) |
+| **I**<br><sub>Iodine</sub><br><sub>[2495-0](https://loinc.org/2495-0/)</sub> | **100&nbsp;–&#8288;&nbsp;199** | µg/L | All adults | 🔵&nbsp;Functional | [116](#ref-116) |
+| **K**<br><sub>Potassium</sub><br><sub>[2823-3](https://loinc.org/2823-3/)</sub> | **4&nbsp;–&#8288;&nbsp;4.5** | mmol/L | All adults | 🟢&nbsp;Longevity | [117](#ref-117) |
+| **Mg**<br><sub>Magnesium</sub><br><sub>[19123-9](https://loinc.org/19123-9/)</sub> | **2.07&nbsp;–&#8288;&nbsp;2.3** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [118](#ref-118) |
+| **Na**<br><sub>Sodium</sub><br><sub>[2951-2](https://loinc.org/2951-2/)</sub> | **138&nbsp;–&#8288;&nbsp;142** | mmol/L | All adults | 🔵&nbsp;Functional | [95](#ref-95) |
+| **P**<br><sub>Phosphorus</sub><br><sub>[2777-1](https://loinc.org/2777-1/)</sub> | **3.13&nbsp;–&#8288;&nbsp;3.87** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [119](#ref-119) |
+| **PTH**<br><sub>Parathyroid hormone</sub><br><sub>[2731-8](https://loinc.org/2731-8/)</sub> | **27.9&nbsp;–&#8288;&nbsp;47** | pg/mL | All adults | 🔵&nbsp;Functional | [95](#ref-95) |
+| **RBC Mg**<br><sub>Red blood cell magnesium</sub><br><sub>[26746-8](https://loinc.org/26746-8/)</sub> | **5.5&nbsp;–&#8288;&nbsp;6.4** | mg/dL | All adults | 🔵&nbsp;Functional | [120](#ref-120) |
+| **Se**<br><sub>Selenium</sub><br><sub>[5724-0](https://loinc.org/5724-0/)</sub> | **13&nbsp;–&#8288;&nbsp;15** | µg/dL | All adults | 🟢&nbsp;Longevity | [121](#ref-121) |
+| **Zn**<br><sub>Zinc</sub><br><sub>[5763-8](https://loinc.org/5763-8/)</sub> | **80&nbsp;–&#8288;&nbsp;110** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [122](#ref-122) |
+
+#### Iron status
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **Fe**<br><sub>Serum iron</sub><br><sub>[2498-4](https://loinc.org/2498-4/)</sub> | **70&nbsp;–&#8288;&nbsp;130** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [123](#ref-123) |
+| **Ferritin**<br><sub>Ferritin</sub><br><sub>[2276-4](https://loinc.org/2276-4/)</sub> | **70&nbsp;–&#8288;&nbsp;150** | ng/mL<br><sub>SI: µg/L</sub> | Men | 🔵&nbsp;Functional | [124](#ref-124) |
+|  | **50&nbsp;–&#8288;&nbsp;100** | ng/mL<br><sub>SI: µg/L</sub> | Women | 🔵&nbsp;Functional | [124](#ref-124) |
+| **Tf**<br><sub>Transferrin</sub><br><sub>[3034-6](https://loinc.org/3034-6/)</sub> | **200&nbsp;–&#8288;&nbsp;360** | mg/dL<br><sub>SI: g/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [125](#ref-125) |
+| **TIBC**<br><sub>Total iron-binding capacity</sub><br><sub>[2500-7](https://loinc.org/2500-7/)</sub> | **250&nbsp;–&#8288;&nbsp;370** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [126](#ref-126) |
+
+#### Omega fatty acids
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **AA**<br><sub>Arachidonic acid (RBC)</sub><br><sub>[90916-8](https://loinc.org/90916-8/)</sub> | **5&nbsp;–&#8288;&nbsp;14.8** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
+| **ALA**<br><sub>Alpha-linolenic acid (RBC)</sub><br><sub>[75113-1](https://loinc.org/75113-1/)</sub> | **0.1&nbsp;–&#8288;&nbsp;1.9** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
+| **DGLA**<br><sub>Dihomo-gamma-linolenic acid (RBC)</sub><br><sub>[79704-3](https://loinc.org/79704-3/)</sub> | **0.5&nbsp;–&#8288;&nbsp;2.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
+| **DHA**<br><sub>Docosahexaenoic acid (RBC)</sub><br><sub>[90914-3](https://loinc.org/90914-3/)</sub> | **1&nbsp;–&#8288;&nbsp;6.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
+| **DPA**<br><sub>Docosapentaenoic acid (RBC)</sub><br><sub>[78347-2](https://loinc.org/78347-2/)</sub> | **0.53&nbsp;–&#8288;&nbsp;2.81** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
+| **EPA**<br><sub>Eicosapentaenoic acid (RBC)</sub><br><sub>[90912-7](https://loinc.org/90912-7/)</sub> | **0.14&nbsp;–&#8288;&nbsp;6.92** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
+| **GLA**<br><sub>Gamma-linolenic acid (RBC)</sub><br><sub>[75119-8](https://loinc.org/75119-8/)</sub> | **0.05&nbsp;–&#8288;&nbsp;0.72** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
+| **LA**<br><sub>Linoleic acid (RBC)</sub><br><sub>[90917-6](https://loinc.org/90917-6/)</sub> | **14&nbsp;–&#8288;&nbsp;31.3** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
+| **n-6:n-3**<br><sub>Omega-6 to omega-3 ratio</sub><br><sub>[90910-1](https://loinc.org/90910-1/)</sub> | **≤&nbsp;4** | ratio | All adults | 🟢&nbsp;Longevity | [128](#ref-128) |
+| **O3I**<br><sub>Omega-3 Index</sub><br><sub>[90911-9](https://loinc.org/90911-9/)</sub> | **8&nbsp;–&#8288;&nbsp;12** | % | All adults | 🟢&nbsp;Longevity | [129](#ref-129) |
+| **Oleic**<br><sub>Oleic acid (RBC)</sub><br><sub>[75102-4](https://loinc.org/75102-4/)</sub> | **14.2&nbsp;–&#8288;&nbsp;29.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
+| **Palmitic**<br><sub>Palmitic acid (RBC)</sub><br><sub>[75115-6](https://loinc.org/75115-6/)</sub> | **17.5&nbsp;–&#8288;&nbsp;27.1** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
+
+#### Complete blood count
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **BASO**<br><sub>Basophils</sub><br><sub>[704-7](https://loinc.org/704-7/)</sub> | **0.01&nbsp;–&#8288;&nbsp;0.08** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+| **EOS**<br><sub>Eosinophils</sub><br><sub>[711-2](https://loinc.org/711-2/)</sub> | **0.03&nbsp;–&#8288;&nbsp;0.48** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+| **Hb**<br><sub>Hemoglobin</sub><br><sub>[718-7](https://loinc.org/718-7/)</sub> | **13.2&nbsp;–&#8288;&nbsp;16.6** | g/dL | Men, 18–64&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+|  | **≥&nbsp;14** | g/dL | Men, 65+&nbsp;y | 🟢&nbsp;Longevity | [131](#ref-131) |
+|  | **11.6&nbsp;–&#8288;&nbsp;15** | g/dL | Women, 18–64&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+|  | **12&nbsp;–&#8288;&nbsp;14.9** | g/dL | Women, 65+&nbsp;y | 🟢&nbsp;Longevity | [131](#ref-131) |
+| **Hct**<br><sub>Hematocrit</sub><br><sub>[4544-3](https://loinc.org/4544-3/)</sub> | **38.3&nbsp;–&#8288;&nbsp;48.6** | % | Men | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+|  | **35.5&nbsp;–&#8288;&nbsp;44.9** | % | Women | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+| **LYMPH**<br><sub>Lymphocytes</sub><br><sub>[731-0](https://loinc.org/731-0/)</sub> | **0.95&nbsp;–&#8288;&nbsp;3.07** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+| **MCH**<br><sub>Mean corpuscular hemoglobin</sub><br><sub>[785-6](https://loinc.org/785-6/)</sub> | **27&nbsp;–&#8288;&nbsp;32** | pg | All adults | ⚪&nbsp;Lab&nbsp;reference | [132](#ref-132) |
+| **MCHC**<br><sub>Mean corpuscular hemoglobin concentration</sub><br><sub>[786-4](https://loinc.org/786-4/)</sub> | **32&nbsp;–&#8288;&nbsp;36** | g/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [132](#ref-132) |
+| **MCV**<br><sub>Mean corpuscular volume</sub><br><sub>[787-2](https://loinc.org/787-2/)</sub> | **78.2&nbsp;–&#8288;&nbsp;97.9** | fL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+| **MONO**<br><sub>Monocytes</sub><br><sub>[742-7](https://loinc.org/742-7/)</sub> | **0.26&nbsp;–&#8288;&nbsp;0.81** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+| **MPV**<br><sub>Mean platelet volume</sub><br><sub>[32623-1](https://loinc.org/32623-1/)</sub> | **7.67&nbsp;–&#8288;&nbsp;8.1** | fL | All adults | 🔵&nbsp;Functional | [95](#ref-95) |
+| **NEUT**<br><sub>Neutrophils</sub><br><sub>[751-8](https://loinc.org/751-8/)</sub> | **1.56&nbsp;–&#8288;&nbsp;6.45** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+| **PLT**<br><sub>Platelets</sub><br><sub>[777-3](https://loinc.org/777-3/)</sub> | **200&nbsp;–&#8288;&nbsp;300** | 10^3/µL | All adults | 🔵&nbsp;Functional | [95](#ref-95) |
+| **RBC**<br><sub>Red blood cells</sub><br><sub>[789-8](https://loinc.org/789-8/)</sub> | **4.35&nbsp;–&#8288;&nbsp;5.65** | 10^6/µL | Men | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+|  | **3.92&nbsp;–&#8288;&nbsp;5.13** | 10^6/µL | Women | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
+| **RDW**<br><sub>Red cell distribution width</sub><br><sub>[788-0](https://loinc.org/788-0/)</sub> | **≤&nbsp;13.6** | % | All adults | 🟢&nbsp;Longevity | [133](#ref-133) |
+| **WBC**<br><sub>White blood cells</sub><br><sub>[6690-2](https://loinc.org/6690-2/)</sub> | **3.5&nbsp;–&#8288;&nbsp;6** | 10^3/µL | All adults | 🟢&nbsp;Longevity | [134](#ref-134) |
+
+#### Prostate
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **%fPSA**<br><sub>Free-to-total PSA ratio</sub><br><sub>[12841-3](https://loinc.org/12841-3/)</sub> | **≥&nbsp;25** | % | Men | 🟢&nbsp;Longevity | [135](#ref-135) |
+| **fPSA**<br><sub>Free PSA</sub><br><sub>[10886-0](https://loinc.org/10886-0/)</sub> | **≤&nbsp;0.5** | ng/mL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+|  | **≤&nbsp;0.7** | ng/mL | Men, 50–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+|  | **≤&nbsp;1** | ng/mL | Men, 60–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+|  | **≤&nbsp;1.2** | ng/mL | Men, 70–79&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+| **PSA**<br><sub>Total prostate-specific antigen</sub><br><sub>[2857-1](https://loinc.org/2857-1/)</sub> | **≤&nbsp;2.5** | ng/mL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [137](#ref-137) |
+|  | **≤&nbsp;3.5** | ng/mL | Men, 50–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [137](#ref-137) |
+|  | **≤&nbsp;4.5** | ng/mL | Men, 60–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [137](#ref-137) |
+|  | **≤&nbsp;6.5** | ng/mL | Men, 70–79&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [137](#ref-137) |
+
+#### Toxic metals
+
+| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| :-- | :-: | :-- | :-- | :-- | :-: |
+| **Al**<br><sub>Aluminum (serum)</sub><br><sub>[5574-9](https://loinc.org/5574-9/)</sub> | **≤&nbsp;15** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [138](#ref-138) |
+| **As**<br><sub>Arsenic (whole blood)</sub><br><sub>[5583-0](https://loinc.org/5583-0/)</sub> | **≤&nbsp;13** | µg/L<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [139](#ref-139) |
+| **Hg**<br><sub>Mercury (whole blood)</sub><br><sub>[5685-3](https://loinc.org/5685-3/)</sub> | **≤&nbsp;10** | µg/L<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [139](#ref-139) |
+| **Ni**<br><sub>Nickel (blood)</sub><br><sub>[5702-6](https://loinc.org/5702-6/)</sub> | **≤&nbsp;2** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [140](#ref-140) |
+| **Pb**<br><sub>Lead (whole blood)</sub><br><sub>[77307-7](https://loinc.org/77307-7/)</sub> | **≤&nbsp;35** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [141](#ref-141) |
+
+### Longevity metrics
+
+Non-blood measures, not diagnostic laboratory tests.
+
+#### Body composition
+
+| Metric | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | **BF%**<br><sub>Body fat percentage (DXA)</sub><br><sub>[41982-0](https://loinc.org/41982-0/)</sub> | **8&nbsp;–&#8288;&nbsp;19.9** | % | Men, 20–39&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [40](#ref-40) |
 |  | **21&nbsp;–&#8288;&nbsp;32.9** | % | Women, 20–39&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [40](#ref-40) |
@@ -166,30 +392,30 @@ Where a source gives a distinct threshold for a defined population, a range carr
 |  | **≤&nbsp;0.85** | ratio | Women, 18+&nbsp;y | 🟢&nbsp;Longevity | [44](#ref-44) |
 | **WHtR**<br><sub>Waist-to-height ratio</sub> | **0.4&nbsp;–&#8288;&nbsp;0.49** | ratio | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [46](#ref-46) |
 
-### Bone health
+#### Bone health
 
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| Metric | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | **BMD T-score**<br><sub>Bone mineral density (T-score)</sub> | **≥&nbsp;-1** | SD | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [47](#ref-47) |
 
-### Vital signs
+#### Vital signs
 
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| Metric | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | **DBP**<br><sub>Diastolic blood pressure</sub><br><sub>[8462-4](https://loinc.org/8462-4/)</sub> | **≤&nbsp;80** | mmHg | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [48](#ref-48) |
 | **RHR**<br><sub>Resting heart rate</sub><br><sub>[40443-4](https://loinc.org/40443-4/)</sub> | **≤&nbsp;60** | bpm | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [49](#ref-49) |
 | **SBP**<br><sub>Systolic blood pressure</sub><br><sub>[8480-6](https://loinc.org/8480-6/)</sub> | **≤&nbsp;120** | mmHg | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [48](#ref-48) |
 
-### Vascular & cardiac imaging
+#### Vascular & cardiac imaging
 
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| Metric | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | **CAC**<br><sub>Coronary artery calcium score</sub> | **≤&nbsp;0** | Agatston units | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [50](#ref-50) |
 | **cfPWV**<br><sub>Pulse wave velocity (carotid-femoral)</sub><br><sub>[77196-4](https://loinc.org/77196-4/)</sub> | **≤&nbsp;10** | m/s | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [51](#ref-51) |
 
-### Physical function
+#### Physical function
 
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| Metric | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | **Grip**<br><sub>Handgrip strength</sub><br><sub>[52508-9](https://loinc.org/52508-9/)</sub> | **≥&nbsp;60.1** | kg | Men, 20–24&nbsp;y | 🟢&nbsp;Longevity | [52](#ref-52) |
 |  | **≥&nbsp;60.7** | kg | Men, 25–29&nbsp;y | 🟢&nbsp;Longevity | [52](#ref-52) |
@@ -242,217 +468,13 @@ Where a source gives a distinct threshold for a defined population, a range carr
 |  | **≥&nbsp;40.25** | mL/kg/min | Men, 70–79&nbsp;y | 🟢&nbsp;Longevity | [53](#ref-53) |
 |  | **≥&nbsp;35** | mL/kg/min | Men, 80+&nbsp;y | 🟢&nbsp;Longevity | [53](#ref-53) |
 
-### Sleep
+#### Sleep
 
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
+| Metric | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | **SE**<br><sub>Sleep efficiency</sub> | **≥&nbsp;85** | % | All, 18+&nbsp;y | 🔵&nbsp;Functional | [54](#ref-54) |
 | **SRI**<br><sub>Sleep regularity index</sub> | **≥&nbsp;87.32** | score (0-100) | All, 40–69&nbsp;y | 🟢&nbsp;Longevity | [55](#ref-55) |
 | **TST**<br><sub>Total sleep time</sub><br><sub>[93832-4](https://loinc.org/93832-4/)</sub> | **≥&nbsp;7** | h | All, 18–60&nbsp;y | 🟢&nbsp;Longevity | [56](#ref-56) |
-
-### Liver, pancreas & enzymes
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **ALB**<br><sub>Albumin</sub><br><sub>[1751-7](https://loinc.org/1751-7/)</sub> | **4.5&nbsp;–&#8288;&nbsp;5** | g/dL<br><sub>SI: g/L</sub> | All adults | 🔵&nbsp;Functional | [57](#ref-57) |
-| **ALP**<br><sub>Alkaline phosphatase</sub><br><sub>[6768-6](https://loinc.org/6768-6/)</sub> | **≤&nbsp;80** | U/L | All adults | 🔵&nbsp;Functional | [58](#ref-58) |
-| **ALT**<br><sub>Alanine aminotransferase</sub><br><sub>[1742-6](https://loinc.org/1742-6/)</sub> | **≤&nbsp;30** | U/L | Men | 🟢&nbsp;Longevity | [59](#ref-59) |
-|  | **≤&nbsp;20** | U/L | Women | 🟢&nbsp;Longevity | [59](#ref-59) |
-| **AST**<br><sub>Aspartate aminotransferase</sub><br><sub>[1920-8](https://loinc.org/1920-8/)</sub> | **≤&nbsp;25** | U/L | All adults | 🔵&nbsp;Functional | [60](#ref-60) |
-| **CK**<br><sub>Creatine kinase</sub><br><sub>[2157-6](https://loinc.org/2157-6/)</sub> | **39&nbsp;–&#8288;&nbsp;308** | U/L | Men | ⚪&nbsp;Lab&nbsp;reference | [61](#ref-61) |
-|  | **26&nbsp;–&#8288;&nbsp;192** | U/L | Women | ⚪&nbsp;Lab&nbsp;reference | [61](#ref-61) |
-| **DBIL**<br><sub>Direct bilirubin</sub><br><sub>[1968-7](https://loinc.org/1968-7/)</sub> | **≤&nbsp;0.3** | mg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [62](#ref-62) |
-| **GGT**<br><sub>Gamma-glutamyl transferase</sub><br><sub>[2324-2](https://loinc.org/2324-2/)</sub> | **≤&nbsp;25** | U/L | All adults | 🟢&nbsp;Longevity | [63](#ref-63) |
-| **Globulin**<br><sub>Globulin</sub><br><sub>[2336-6](https://loinc.org/2336-6/)</sub> | **2.4&nbsp;–&#8288;&nbsp;2.8** | g/dL | All adults | 🔵&nbsp;Functional | [64](#ref-64) |
-| **LDH**<br><sub>Lactate dehydrogenase</sub><br><sub>[2532-0](https://loinc.org/2532-0/)</sub> | **140&nbsp;–&#8288;&nbsp;200** | U/L | All adults | 🔵&nbsp;Functional | [65](#ref-65) |
-| **LPS**<br><sub>Lipase</sub><br><sub>[3040-3](https://loinc.org/3040-3/)</sub> | **13&nbsp;–&#8288;&nbsp;60** | U/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [66](#ref-66) |
-| **TBIL**<br><sub>Total bilirubin</sub><br><sub>[1975-2](https://loinc.org/1975-2/)</sub> | **0.5&nbsp;–&#8288;&nbsp;1** | mg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [67](#ref-67) |
-| **TP**<br><sub>Total protein</sub><br><sub>[2885-2](https://loinc.org/2885-2/)</sub> | **6.3&nbsp;–&#8288;&nbsp;7.9** | g/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [68](#ref-68) |
-
-### Kidney
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **BUN**<br><sub>Blood urea nitrogen</sub><br><sub>[3094-0](https://loinc.org/3094-0/)</sub> | **10&nbsp;–&#8288;&nbsp;16** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [69](#ref-69) |
-| **CREA**<br><sub>Creatinine</sub><br><sub>[2160-0](https://loinc.org/2160-0/)</sub> | **0.8&nbsp;–&#8288;&nbsp;1.1** | mg/dL<br><sub>SI: µmol/L</sub> | Men | 🔵&nbsp;Functional | [70](#ref-70) |
-|  | **0.59&nbsp;–&#8288;&nbsp;1.04** | mg/dL<br><sub>SI: µmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [71](#ref-71) |
-| **Cystatin C**<br><sub>Cystatin C</sub><br><sub>[33863-2](https://loinc.org/33863-2/)</sub> | **≤&nbsp;0.9** | mg/L | All adults | 🔵&nbsp;Functional | [72](#ref-72) |
-| **eGFR**<br><sub>Estimated glomerular filtration rate</sub><br><sub>[98979-8](https://loinc.org/98979-8/)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [73](#ref-73) |
-| **uACR**<br><sub>Urine albumin-to-creatinine ratio</sub><br><sub>[9318-7](https://loinc.org/9318-7/)</sub> | **≤&nbsp;10** | mg/g | All adults | 🟢&nbsp;Longevity | [74](#ref-74) |
-
-### Thyroid
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **FT3**<br><sub>Free triiodothyronine</sub><br><sub>[3051-0](https://loinc.org/3051-0/)</sub> | **3.2&nbsp;–&#8288;&nbsp;4.2** | pg/mL | All adults | 🔵&nbsp;Functional | [75](#ref-75) |
-| **FT4**<br><sub>Free thyroxine</sub><br><sub>[3024-7](https://loinc.org/3024-7/)</sub> | **1.05&nbsp;–&#8288;&nbsp;1.15** | ng/dL<br><sub>SI: pmol/L</sub> | All adults | 🟢&nbsp;Longevity | [76](#ref-76) |
-| **rT3**<br><sub>Reverse triiodothyronine</sub><br><sub>[3052-8](https://loinc.org/3052-8/)</sub> | **≤&nbsp;15** | ng/dL | All adults | 🔵&nbsp;Functional | [77](#ref-77) |
-| **TgAb**<br><sub>Thyroglobulin antibodies</sub><br><sub>[8098-6](https://loinc.org/8098-6/)</sub> | **≤&nbsp;2** | IU/mL | All adults | 🔵&nbsp;Functional | [78](#ref-78) |
-| **TPO-Ab**<br><sub>Thyroid peroxidase antibodies</sub><br><sub>[8099-4](https://loinc.org/8099-4/)</sub> | **≤&nbsp;9** | IU/mL | All adults | 🔵&nbsp;Functional | [79](#ref-79) |
-| **TRAb**<br><sub>TSH receptor antibodies</sub><br><sub>[5385-0](https://loinc.org/5385-0/)</sub> | **≤&nbsp;1.75** | IU/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [80](#ref-80) |
-| **TSH**<br><sub>Thyroid-stimulating hormone</sub><br><sub>[3016-3](https://loinc.org/3016-3/)</sub> | **1.9&nbsp;–&#8288;&nbsp;2.9** | mIU/L | All adults | 🟢&nbsp;Longevity | [76](#ref-76) |
-
-### Sex hormones
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **BAT**<br><sub>Bioavailable testosterone</sub><br><sub>[2990-0](https://loinc.org/2990-0/)</sub> | **83&nbsp;–&#8288;&nbsp;257** | ng/dL | Men, 20–29&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
-|  | **72&nbsp;–&#8288;&nbsp;235** | ng/dL | Men, 30–39&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
-|  | **61&nbsp;–&#8288;&nbsp;213** | ng/dL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
-|  | **50&nbsp;–&#8288;&nbsp;190** | ng/dL | Men, 50–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
-|  | **40&nbsp;–&#8288;&nbsp;168** | ng/dL | Men, 60–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
-|  | **0.8&nbsp;–&#8288;&nbsp;10** | ng/dL | Women, 20–50&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [81](#ref-81) |
-| **DHT**<br><sub>Dihydrotestosterone</sub><br><sub>[1848-1](https://loinc.org/1848-1/)</sub> | **30&nbsp;–&#8288;&nbsp;50** | ng/dL | Men | 🔵&nbsp;Functional | [82](#ref-82) |
-|  | **≤&nbsp;19** | ng/dL | Women | ⚪&nbsp;Lab&nbsp;reference | [83](#ref-83) |
-| **E1**<br><sub>Estrone</sub><br><sub>[2258-2](https://loinc.org/2258-2/)</sub> | **10&nbsp;–&#8288;&nbsp;60** | pg/mL<br><sub>SI: pmol/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
-|  | **17&nbsp;–&#8288;&nbsp;200** | pg/mL<br><sub>SI: pmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
-| **E2**<br><sub>Estradiol</sub><br><sub>[2243-4](https://loinc.org/2243-4/)</sub> | **20&nbsp;–&#8288;&nbsp;40** | pg/mL<br><sub>SI: pmol/L</sub> | Men | 🔵&nbsp;Functional | [85](#ref-85) |
-|  | **27&nbsp;–&#8288;&nbsp;161** | pg/mL<br><sub>SI: pmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [86](#ref-86) |
-| **FSH**<br><sub>Follicle-stimulating hormone</sub><br><sub>[15067-2](https://loinc.org/15067-2/)</sub> | **1.2&nbsp;–&#8288;&nbsp;15.8** | mIU/mL<br><sub>SI: IU/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [87](#ref-87) |
-|  | **2.9&nbsp;–&#8288;&nbsp;14.6** | mIU/mL<br><sub>SI: IU/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [87](#ref-87) |
-| **FT**<br><sub>Free testosterone</sub><br><sub>[2991-8](https://loinc.org/2991-8/)</sub> | **46&nbsp;–&#8288;&nbsp;224** | pg/mL | Men, 18–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [88](#ref-88) |
-|  | **0.2&nbsp;–&#8288;&nbsp;5** | pg/mL | Women, 18–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [88](#ref-88) |
-| **LH**<br><sub>Luteinizing hormone</sub><br><sub>[10501-5](https://loinc.org/10501-5/)</sub> | **1.3&nbsp;–&#8288;&nbsp;9.6** | mIU/mL<br><sub>SI: IU/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [89](#ref-89) |
-|  | **1.9&nbsp;–&#8288;&nbsp;14.6** | mIU/mL<br><sub>SI: IU/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [89](#ref-89) |
-| **P4**<br><sub>Progesterone</sub><br><sub>[2839-9](https://loinc.org/2839-9/)</sub> | **≤&nbsp;0.2** | ng/mL<br><sub>SI: nmol/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [90](#ref-90) |
-|  | **1.8&nbsp;–&#8288;&nbsp;24** | ng/mL<br><sub>SI: nmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [90](#ref-90) |
-| **PRL**<br><sub>Prolactin</sub><br><sub>[2842-3](https://loinc.org/2842-3/)</sub> | **≤&nbsp;15** | ng/mL | Women | 🔵&nbsp;Functional | [91](#ref-91) |
-|  | **≤&nbsp;10** | ng/mL | Men | 🔵&nbsp;Functional | [91](#ref-91) |
-| **SHBG**<br><sub>Sex hormone-binding globulin</sub><br><sub>[13967-5](https://loinc.org/13967-5/)</sub> | **20&nbsp;–&#8288;&nbsp;40** | nmol/L | Men | 🔵&nbsp;Functional | [92](#ref-92) |
-|  | **40&nbsp;–&#8288;&nbsp;80** | nmol/L | Women | 🔵&nbsp;Functional | [92](#ref-92) |
-| **TT**<br><sub>Total testosterone</sub><br><sub>[2986-8](https://loinc.org/2986-8/)</sub> | **500&nbsp;–&#8288;&nbsp;900** | ng/dL<br><sub>SI: nmol/L</sub> | Men | 🔵&nbsp;Functional | [93](#ref-93) |
-|  | **8.4&nbsp;–&#8288;&nbsp;48.1** | ng/dL<br><sub>SI: nmol/L</sub> | Women, 17–50&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [94](#ref-94) |
-|  | **2.9&nbsp;–&#8288;&nbsp;40.1** | ng/dL<br><sub>SI: nmol/L</sub> | Women, 51+&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [94](#ref-94) |
-
-### Adrenal & growth
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **Aldosterone**<br><sub>Aldosterone</sub><br><sub>[1763-2](https://loinc.org/1763-2/)</sub> | **7&nbsp;–&#8288;&nbsp;15.3** | ng/dL | All adults | 🔵&nbsp;Functional | [95](#ref-95) |
-| **Cortisol**<br><sub>Cortisol</sub><br><sub>[2143-6](https://loinc.org/2143-6/)</sub> | **12&nbsp;–&#8288;&nbsp;20** | µg/dL<br><sub>SI: nmol/L</sub> | All adults | 🔵&nbsp;Functional | [96](#ref-96) |
-| **DHEA**<br><sub>Dehydroepiandrosterone</sub><br><sub>[2193-1](https://loinc.org/2193-1/)</sub> | **≤&nbsp;13** | ng/mL | All, 19–30&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [97](#ref-97) |
-|  | **≤&nbsp;10** | ng/mL | All, 31–40&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [97](#ref-97) |
-|  | **≤&nbsp;8** | ng/mL | All, 41–50&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [97](#ref-97) |
-|  | **≤&nbsp;6** | ng/mL | All, 51–60&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [97](#ref-97) |
-|  | **≤&nbsp;5** | ng/mL | All, 61+&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [97](#ref-97) |
-| **DHEA-S**<br><sub>DHEA sulfate</sub><br><sub>[2191-5](https://loinc.org/2191-5/)</sub> | **300&nbsp;–&#8288;&nbsp;450** | µg/dL<br><sub>SI: µmol/L</sub> | Men | 🔵&nbsp;Functional | [98](#ref-98) |
-|  | **150&nbsp;–&#8288;&nbsp;300** | µg/dL<br><sub>SI: µmol/L</sub> | Women | 🔵&nbsp;Functional | [98](#ref-98) |
-| **IGF-1**<br><sub>Insulin-like growth factor 1</sub><br><sub>[2484-4](https://loinc.org/2484-4/)</sub> | **120&nbsp;–&#8288;&nbsp;200** | ng/mL | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
-| **IGFBP-3**<br><sub>Insulin-like growth factor-binding protein 3</sub><br><sub>[2483-6](https://loinc.org/2483-6/)</sub> | **5&nbsp;–&#8288;&nbsp;7.8** | mg/L | All, 18–25&nbsp;y | 🔵&nbsp;Functional | [100](#ref-100) |
-|  | **4.5&nbsp;–&#8288;&nbsp;7.5** | mg/L | All, 26–35&nbsp;y | 🔵&nbsp;Functional | [100](#ref-100) |
-|  | **4&nbsp;–&#8288;&nbsp;7** | mg/L | All, 36–50&nbsp;y | 🔵&nbsp;Functional | [100](#ref-100) |
-|  | **3.5&nbsp;–&#8288;&nbsp;5.9** | mg/L | All, 51–65&nbsp;y | 🔵&nbsp;Functional | [100](#ref-100) |
-
-### Vitamins, methylation & antioxidants
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **25(OH)D**<br><sub>25-hydroxyvitamin D</sub><br><sub>[62292-8](https://loinc.org/62292-8/)</sub> | **30&nbsp;–&#8288;&nbsp;50** | ng/mL | All adults | 🟢&nbsp;Longevity | [101](#ref-101) |
-| **B1**<br><sub>Vitamin B1</sub><br><sub>[2998-3](https://loinc.org/2998-3/)</sub> | **4&nbsp;–&#8288;&nbsp;7** | µg/dL | All adults | 🔵&nbsp;Functional | [102](#ref-102) |
-| **B12**<br><sub>Vitamin B12</sub><br><sub>[2132-9](https://loinc.org/2132-9/)</sub> | **407&nbsp;–&#8288;&nbsp;949** | pg/mL<br><sub>SI: pmol/L</sub> | All adults | 🟢&nbsp;Longevity | [103](#ref-103) |
-| **B6**<br><sub>Vitamin B6</sub><br><sub>[30552-4](https://loinc.org/30552-4/)</sub> | **5&nbsp;–&#8288;&nbsp;50** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [104](#ref-104) |
-| **CoQ10**<br><sub>Coenzyme Q10</sub><br><sub>[27923-2](https://loinc.org/27923-2/)</sub> | **≥&nbsp;1.5** | µg/mL | All adults | 🔵&nbsp;Functional | [105](#ref-105) |
-| **Folate**<br><sub>Serum folate</sub><br><sub>[2284-8](https://loinc.org/2284-8/)</sub> | **≥&nbsp;10** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | 🔵&nbsp;Functional | [106](#ref-106) |
-| **Hcy**<br><sub>Homocysteine</sub><br><sub>[13965-9](https://loinc.org/13965-9/)</sub> | **≤&nbsp;10** | µmol/L | All adults | 🟢&nbsp;Longevity | [107](#ref-107) |
-| **HoloTC**<br><sub>Holotranscobalamin (active vitamin B12)</sub><br><sub>[72160-5](https://loinc.org/72160-5/)</sub> | **≥&nbsp;70** | pmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [108](#ref-108) |
-| **K2**<br><sub>Vitamin K2 (MK-7)</sub> | **≥&nbsp;1** | ng/mL | All adults | 🔵&nbsp;Functional | [109](#ref-109) |
-| **MMA**<br><sub>Methylmalonic acid</sub><br><sub>[13964-2](https://loinc.org/13964-2/)</sub> | **≤&nbsp;0.2** | µmol/L | All adults | 🔵&nbsp;Functional | [110](#ref-110) |
-| **RBC folate**<br><sub>Red blood cell folate</sub><br><sub>[2283-0](https://loinc.org/2283-0/)</sub> | **≥&nbsp;400** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | 🟢&nbsp;Longevity | [111](#ref-111) |
-
-### Minerals & electrolytes
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **Ca**<br><sub>Calcium</sub><br><sub>[17861-6](https://loinc.org/17861-6/)</sub> | **8.6&nbsp;–&#8288;&nbsp;9.9** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [112](#ref-112) |
-| **Ceruloplasmin**<br><sub>Ceruloplasmin</sub><br><sub>[2064-4](https://loinc.org/2064-4/)</sub> | **20&nbsp;–&#8288;&nbsp;30** | mg/dL | All adults | 🔵&nbsp;Functional | [113](#ref-113) |
-| **Cl**<br><sub>Chloride</sub><br><sub>[2075-0](https://loinc.org/2075-0/)</sub> | **98&nbsp;–&#8288;&nbsp;107** | mmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [68](#ref-68) |
-| **CO2**<br><sub>Carbon dioxide (bicarbonate)</sub><br><sub>[2028-9](https://loinc.org/2028-9/)</sub> | **23&nbsp;–&#8288;&nbsp;30** | mmol/L | All adults | 🔵&nbsp;Functional | [114](#ref-114) |
-| **Cu**<br><sub>Copper</sub><br><sub>[5631-7](https://loinc.org/5631-7/)</sub> | **80&nbsp;–&#8288;&nbsp;110** | µg/dL | All adults | 🔵&nbsp;Functional | [115](#ref-115) |
-| **I**<br><sub>Iodine</sub><br><sub>[2495-0](https://loinc.org/2495-0/)</sub> | **100&nbsp;–&#8288;&nbsp;199** | µg/L | All adults | 🔵&nbsp;Functional | [116](#ref-116) |
-| **K**<br><sub>Potassium</sub><br><sub>[2823-3](https://loinc.org/2823-3/)</sub> | **4&nbsp;–&#8288;&nbsp;4.5** | mmol/L | All adults | 🟢&nbsp;Longevity | [117](#ref-117) |
-| **Mg**<br><sub>Magnesium</sub><br><sub>[19123-9](https://loinc.org/19123-9/)</sub> | **2.07&nbsp;–&#8288;&nbsp;2.3** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [118](#ref-118) |
-| **Na**<br><sub>Sodium</sub><br><sub>[2951-2](https://loinc.org/2951-2/)</sub> | **138&nbsp;–&#8288;&nbsp;142** | mmol/L | All adults | 🔵&nbsp;Functional | [95](#ref-95) |
-| **P**<br><sub>Phosphorus</sub><br><sub>[2777-1](https://loinc.org/2777-1/)</sub> | **3.13&nbsp;–&#8288;&nbsp;3.87** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [119](#ref-119) |
-| **PTH**<br><sub>Parathyroid hormone</sub><br><sub>[2731-8](https://loinc.org/2731-8/)</sub> | **27.9&nbsp;–&#8288;&nbsp;47** | pg/mL | All adults | 🔵&nbsp;Functional | [95](#ref-95) |
-| **RBC Mg**<br><sub>Red blood cell magnesium</sub><br><sub>[26746-8](https://loinc.org/26746-8/)</sub> | **5.5&nbsp;–&#8288;&nbsp;6.4** | mg/dL | All adults | 🔵&nbsp;Functional | [120](#ref-120) |
-| **Se**<br><sub>Selenium</sub><br><sub>[5724-0](https://loinc.org/5724-0/)</sub> | **13&nbsp;–&#8288;&nbsp;15** | µg/dL | All adults | 🟢&nbsp;Longevity | [121](#ref-121) |
-| **Zn**<br><sub>Zinc</sub><br><sub>[5763-8](https://loinc.org/5763-8/)</sub> | **80&nbsp;–&#8288;&nbsp;110** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [122](#ref-122) |
-
-### Iron status
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **Fe**<br><sub>Serum iron</sub><br><sub>[2498-4](https://loinc.org/2498-4/)</sub> | **70&nbsp;–&#8288;&nbsp;130** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [123](#ref-123) |
-| **Ferritin**<br><sub>Ferritin</sub><br><sub>[2276-4](https://loinc.org/2276-4/)</sub> | **70&nbsp;–&#8288;&nbsp;150** | ng/mL<br><sub>SI: µg/L</sub> | Men | 🔵&nbsp;Functional | [124](#ref-124) |
-|  | **50&nbsp;–&#8288;&nbsp;100** | ng/mL<br><sub>SI: µg/L</sub> | Women | 🔵&nbsp;Functional | [124](#ref-124) |
-| **Tf**<br><sub>Transferrin</sub><br><sub>[3034-6](https://loinc.org/3034-6/)</sub> | **200&nbsp;–&#8288;&nbsp;360** | mg/dL<br><sub>SI: g/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [125](#ref-125) |
-| **TIBC**<br><sub>Total iron-binding capacity</sub><br><sub>[2500-7](https://loinc.org/2500-7/)</sub> | **250&nbsp;–&#8288;&nbsp;370** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [126](#ref-126) |
-
-### Omega fatty acids
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **AA**<br><sub>Arachidonic acid (RBC)</sub><br><sub>[90916-8](https://loinc.org/90916-8/)</sub> | **5&nbsp;–&#8288;&nbsp;14.8** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
-| **ALA**<br><sub>Alpha-linolenic acid (RBC)</sub><br><sub>[75113-1](https://loinc.org/75113-1/)</sub> | **0.1&nbsp;–&#8288;&nbsp;1.9** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
-| **DGLA**<br><sub>Dihomo-gamma-linolenic acid (RBC)</sub><br><sub>[79704-3](https://loinc.org/79704-3/)</sub> | **0.5&nbsp;–&#8288;&nbsp;2.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
-| **DHA**<br><sub>Docosahexaenoic acid (RBC)</sub><br><sub>[90914-3](https://loinc.org/90914-3/)</sub> | **1&nbsp;–&#8288;&nbsp;6.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
-| **DPA**<br><sub>Docosapentaenoic acid (RBC)</sub><br><sub>[78347-2](https://loinc.org/78347-2/)</sub> | **0.53&nbsp;–&#8288;&nbsp;2.81** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
-| **EPA**<br><sub>Eicosapentaenoic acid (RBC)</sub><br><sub>[90912-7](https://loinc.org/90912-7/)</sub> | **0.14&nbsp;–&#8288;&nbsp;6.92** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
-| **GLA**<br><sub>Gamma-linolenic acid (RBC)</sub><br><sub>[75119-8](https://loinc.org/75119-8/)</sub> | **0.05&nbsp;–&#8288;&nbsp;0.72** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
-| **LA**<br><sub>Linoleic acid (RBC)</sub><br><sub>[90917-6](https://loinc.org/90917-6/)</sub> | **14&nbsp;–&#8288;&nbsp;31.3** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
-| **n-6:n-3**<br><sub>Omega-6 to omega-3 ratio</sub><br><sub>[90910-1](https://loinc.org/90910-1/)</sub> | **≤&nbsp;4** | ratio | All adults | 🟢&nbsp;Longevity | [128](#ref-128) |
-| **O3I**<br><sub>Omega-3 Index</sub><br><sub>[90911-9](https://loinc.org/90911-9/)</sub> | **8&nbsp;–&#8288;&nbsp;12** | % | All adults | 🟢&nbsp;Longevity | [129](#ref-129) |
-| **Oleic**<br><sub>Oleic acid (RBC)</sub><br><sub>[75102-4](https://loinc.org/75102-4/)</sub> | **14.2&nbsp;–&#8288;&nbsp;29.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
-| **Palmitic**<br><sub>Palmitic acid (RBC)</sub><br><sub>[75115-6](https://loinc.org/75115-6/)</sub> | **17.5&nbsp;–&#8288;&nbsp;27.1** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [127](#ref-127) |
-
-### Complete blood count
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **BASO**<br><sub>Basophils</sub><br><sub>[704-7](https://loinc.org/704-7/)</sub> | **0.01&nbsp;–&#8288;&nbsp;0.08** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-| **EOS**<br><sub>Eosinophils</sub><br><sub>[711-2](https://loinc.org/711-2/)</sub> | **0.03&nbsp;–&#8288;&nbsp;0.48** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-| **Hb**<br><sub>Hemoglobin</sub><br><sub>[718-7](https://loinc.org/718-7/)</sub> | **13.2&nbsp;–&#8288;&nbsp;16.6** | g/dL | Men, 18–64&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-|  | **≥&nbsp;14** | g/dL | Men, 65+&nbsp;y | 🟢&nbsp;Longevity | [131](#ref-131) |
-|  | **11.6&nbsp;–&#8288;&nbsp;15** | g/dL | Women, 18–64&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-|  | **12&nbsp;–&#8288;&nbsp;14.9** | g/dL | Women, 65+&nbsp;y | 🟢&nbsp;Longevity | [131](#ref-131) |
-| **Hct**<br><sub>Hematocrit</sub><br><sub>[4544-3](https://loinc.org/4544-3/)</sub> | **38.3&nbsp;–&#8288;&nbsp;48.6** | % | Men | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-|  | **35.5&nbsp;–&#8288;&nbsp;44.9** | % | Women | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-| **LYMPH**<br><sub>Lymphocytes</sub><br><sub>[731-0](https://loinc.org/731-0/)</sub> | **0.95&nbsp;–&#8288;&nbsp;3.07** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-| **MCH**<br><sub>Mean corpuscular hemoglobin</sub><br><sub>[785-6](https://loinc.org/785-6/)</sub> | **27&nbsp;–&#8288;&nbsp;32** | pg | All adults | ⚪&nbsp;Lab&nbsp;reference | [132](#ref-132) |
-| **MCHC**<br><sub>Mean corpuscular hemoglobin concentration</sub><br><sub>[786-4](https://loinc.org/786-4/)</sub> | **32&nbsp;–&#8288;&nbsp;36** | g/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [132](#ref-132) |
-| **MCV**<br><sub>Mean corpuscular volume</sub><br><sub>[787-2](https://loinc.org/787-2/)</sub> | **78.2&nbsp;–&#8288;&nbsp;97.9** | fL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-| **MONO**<br><sub>Monocytes</sub><br><sub>[742-7](https://loinc.org/742-7/)</sub> | **0.26&nbsp;–&#8288;&nbsp;0.81** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-| **MPV**<br><sub>Mean platelet volume</sub><br><sub>[32623-1](https://loinc.org/32623-1/)</sub> | **7.67&nbsp;–&#8288;&nbsp;8.1** | fL | All adults | 🔵&nbsp;Functional | [95](#ref-95) |
-| **NEUT**<br><sub>Neutrophils</sub><br><sub>[751-8](https://loinc.org/751-8/)</sub> | **1.56&nbsp;–&#8288;&nbsp;6.45** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-| **PLT**<br><sub>Platelets</sub><br><sub>[777-3](https://loinc.org/777-3/)</sub> | **200&nbsp;–&#8288;&nbsp;300** | 10^3/µL | All adults | 🔵&nbsp;Functional | [95](#ref-95) |
-| **RBC**<br><sub>Red blood cells</sub><br><sub>[789-8](https://loinc.org/789-8/)</sub> | **4.35&nbsp;–&#8288;&nbsp;5.65** | 10^6/µL | Men | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-|  | **3.92&nbsp;–&#8288;&nbsp;5.13** | 10^6/µL | Women | ⚪&nbsp;Lab&nbsp;reference | [130](#ref-130) |
-| **RDW**<br><sub>Red cell distribution width</sub><br><sub>[788-0](https://loinc.org/788-0/)</sub> | **≤&nbsp;13.6** | % | All adults | 🟢&nbsp;Longevity | [133](#ref-133) |
-| **WBC**<br><sub>White blood cells</sub><br><sub>[6690-2](https://loinc.org/6690-2/)</sub> | **3.5&nbsp;–&#8288;&nbsp;6** | 10^3/µL | All adults | 🟢&nbsp;Longevity | [134](#ref-134) |
-
-### Prostate
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **%fPSA**<br><sub>Free-to-total PSA ratio</sub><br><sub>[12841-3](https://loinc.org/12841-3/)</sub> | **≥&nbsp;25** | % | Men | 🟢&nbsp;Longevity | [135](#ref-135) |
-| **fPSA**<br><sub>Free PSA</sub><br><sub>[10886-0](https://loinc.org/10886-0/)</sub> | **≤&nbsp;0.5** | ng/mL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-|  | **≤&nbsp;0.7** | ng/mL | Men, 50–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-|  | **≤&nbsp;1** | ng/mL | Men, 60–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-|  | **≤&nbsp;1.2** | ng/mL | Men, 70–79&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-| **PSA**<br><sub>Total prostate-specific antigen</sub><br><sub>[2857-1](https://loinc.org/2857-1/)</sub> | **≤&nbsp;2.5** | ng/mL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [137](#ref-137) |
-|  | **≤&nbsp;3.5** | ng/mL | Men, 50–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [137](#ref-137) |
-|  | **≤&nbsp;4.5** | ng/mL | Men, 60–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [137](#ref-137) |
-|  | **≤&nbsp;6.5** | ng/mL | Men, 70–79&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [137](#ref-137) |
-
-### Toxic metals
-
-| Biomarker | Optimal | Unit | Applies to | Basis | Source |
-| :-- | :-: | :-- | :-- | :-- | :-: |
-| **Al**<br><sub>Aluminum (serum)</sub><br><sub>[5574-9](https://loinc.org/5574-9/)</sub> | **≤&nbsp;15** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [138](#ref-138) |
-| **As**<br><sub>Arsenic (whole blood)</sub><br><sub>[5583-0](https://loinc.org/5583-0/)</sub> | **≤&nbsp;13** | µg/L<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [139](#ref-139) |
-| **Hg**<br><sub>Mercury (whole blood)</sub><br><sub>[5685-3](https://loinc.org/5685-3/)</sub> | **≤&nbsp;10** | µg/L<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [139](#ref-139) |
-| **Ni**<br><sub>Nickel (blood)</sub><br><sub>[5702-6](https://loinc.org/5702-6/)</sub> | **≤&nbsp;2** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [140](#ref-140) |
-| **Pb**<br><sub>Lead (whole blood)</sub><br><sub>[77307-7](https://loinc.org/77307-7/)</sub> | **≤&nbsp;35** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [141](#ref-141) |
 <!-- generated:tables:end -->
 
 <!-- generated:calculations:start -->
@@ -568,8 +590,8 @@ Each range was checked against the page it cites. Where the source did not state
 <!-- generated:gaps:start -->
 - **Basis mix:** 107 ranges 🟢 longevity, 76 🔵 functional, 94 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
 - **Source links:** all 277 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
-- **LOINC:** 153 of 161 biomarkers carry a LOINC code. Missing: `klotho`, `waist-to-hip-ratio`, `waist-to-height-ratio`, `bone-mineral-density`, `coronary-artery-calcium`, `sleep-efficiency`, `sleep-regularity-index`, `vitamin-k2`.
-- **Units:** 37 of 161 biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.
+- **LOINC:** 142 of 144 biomarkers and 11 of 17 longevity metrics carry a LOINC code. Missing: `klotho`, `waist-to-hip-ratio`, `waist-to-height-ratio`, `bone-mineral-density`, `coronary-artery-calcium`, `sleep-efficiency`, `sleep-regularity-index`, `vitamin-k2`.
+- **Units:** 37 of 144 biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.
 - **Calculations:** 14 derived calculations with a sourced formula.
 - **Ancestry:** 4 ancestry-specific ranges among 4 declared populations (see data/populations.yaml).
 <!-- generated:gaps:end -->
