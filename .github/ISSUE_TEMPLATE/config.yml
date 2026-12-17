@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Data usage or integration question
+    url: https://github.com/Biokub/longevity-ranges/discussions
+    about: Ask about using the dataset, units, or the JSON/CSV/FHIR exports.

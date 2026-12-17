@@ -1,0 +1,71 @@
+name: Propose or verify a source
+description: Suggest a new or better source for an existing biomarker or calculation.
+title: "source: "
+labels: ["source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every number needs a source whose page states it word for word. Timelines and summaries are welcome; please paste the exact quote.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry ID or name
+      description: The biomarker/calculation id (for example `apob`) or its name/abbreviation, and the category if known.
+      placeholder: "apob / ApoB (lipids)"
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed range or change
+      description: State the bound(s) and the unit, plus sex, age band and ancestry if the source is specific to a population.
+      placeholder: "Optimal: 30–60 mg/dL, all adults"
+    validations:
+      required: true
+  - type: input
+    id: basis
+    attributes:
+      label: Basis
+      description: longevity (outcome data/risk guideline), functional, or lab-reference
+      placeholder: "longevity"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Source URL
+      description: Direct link to the page or PDF that states the number.
+      placeholder: "https://pubmed.ncbi.nlm.nih.gov/…"
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Verbatim quote
+      description: Copy the exact words from the source that state the value. A reviewer must find it by searching the page.
+    validations:
+      required: true
+  - type: input
+    id: citation
+    attributes:
+      label: Citation
+      description: Author/year/journal or organisation and document title.
+      placeholder: "Author et al. 2025, Journal (cohort finding)"
+    validations:
+      required: true
+  - type: input
+    id: accessed
+    attributes:
+      label: Date accessed
+      description: YYYY-MM-DD, the day you checked the source.
+      placeholder: "2026-12-17"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context or notes
+      description: Fasting sample, assay, population, unit conversion, or why this source is better than the current one.
+    validations:
+      required: false
