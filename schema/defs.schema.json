@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Biokub/longevity-ranges/schema/defs.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "fr"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "bound": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "citation",
+        "urls",
+        "quote",
+        "accessed"
+      ],
+      "properties": {
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short verbatim excerpt from the source that states the values used."
+        },
+        "accessed": {
+          "type": "string",
+          "format": "date",
+          "description": "Date the source was last checked (YYYY-MM-DD). Web pages change."
+        }
+      }
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sex",
+        "age",
+        "optimal",
+        "basis",
+        "source"
+      ],
+      "properties": {
+        "sex": {
+          "enum": [
+            "all",
+            "male",
+            "female"
+          ],
+          "description": "A male or female row overrides the 'all' row for that sex."
+        },
+        "age": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "$ref": "#/$defs/bound",
+              "description": "Inclusive, in years. null = no lower bound."
+            },
+            "max": {
+              "$ref": "#/$defs/bound",
+              "description": "Inclusive, in years. null = no upper bound."
+            }
+          }
+        },
+        "optimal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "$ref": "#/$defs/bound"
+            },
+            "max": {
+              "$ref": "#/$defs/bound"
+            }
+          }
+        },
+        "basis": {
+          "enum": [
+            "longevity",
+            "functional",
+            "lab-reference"
+          ],
+          "description": "longevity: target backed by outcome data or risk-based guidelines. functional: functional-medicine optimal range. lab-reference: standard laboratory reference interval, used where no longevity-specific target is established."
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

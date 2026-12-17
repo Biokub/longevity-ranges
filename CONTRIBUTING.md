@@ -12,7 +12,7 @@ Thanks for helping improve this reference. The one rule: **every number needs a 
 
 ## File format
 
-One YAML file per biomarker, in `data/biomarkers/<category>/<id>.yaml`. Categories are listed in `data/categories.yaml`.
+One YAML file per biomarker, in `data/biomarkers/<category>/<id>.yaml`. Categories are listed in `data/categories.yaml`. Derived metrics use `data/calculations/<category>/<id>.yaml`.
 
 ```yaml
 id: apob                      # kebab-case, must match the file name
@@ -36,7 +36,40 @@ ranges:
     note: "Optional context, e.g. fasting sample, follicular phase."
 ```
 
-The full contract is [`schema/biomarker.schema.json`](schema/biomarker.schema.json).
+Derived calculations use the same `ranges` block plus a formula and its inputs:
+
+```yaml
+id: homa-ir
+code: HOMA_INDEX
+name: { en: "Insulin resistance index", fr: "Indice d'insulinorésistance" }
+abbreviation: "HOMA-IR"
+category: metabolic
+unit: "ratio"
+inputs:
+  - ref: fasting-glucose      # biomarker id
+    as: glucose               # variable name used in the formula
+    unit: "mg/dL"             # must match the biomarker's unit
+  - ref: fasting-insulin
+    as: insulin
+    unit: "µIU/mL"
+formula: "(glucose * insulin) / 405"
+formula_source:
+  citation: "Matthews et al. 1985, Diabetologia; Sama et al. 2021 (mg/dL formula)"
+  urls:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC8693111/
+  quote: "Exact words from the source that state the formula and constant"
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 1 }
+    basis: functional
+    source: ...               # same shape as a biomarker range source
+```
+
+The formulas accept numbers, input variable names, `age`/`sex` when listed in `demographics`, `+ - * / **`, parentheses, and `min`, `max`, `pow`, `abs`, `log10`. When an input unit differs from the formula's needs, convert explicitly in the formula and document the constant in `formula_source`.
+
+The full contracts are [`schema/biomarker.schema.json`](schema/biomarker.schema.json), [`schema/calculation.schema.json`](schema/calculation.schema.json) and [`schema/defs.schema.json`](schema/defs.schema.json).
 
 ### Choosing the basis
 
