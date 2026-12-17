@@ -7,7 +7,7 @@ An open, machine-readable reference for clinicians, coaches, researchers and dev
 
 <!-- generated:badges:start -->
 [![Biomarkers](https://img.shields.io/badge/biomarkers-133-2f855a)](#the-ranges)
-[![Ranges](https://img.shields.io/badge/ranges-196-2b6cb0)](#the-ranges)
+[![Ranges](https://img.shields.io/badge/ranges-228-2b6cb0)](#the-ranges)
 [![Calculations](https://img.shields.io/badge/calculations-5-805ad5)](#derived-calculations)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE)
@@ -60,7 +60,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | [Longevity & aging](#longevity--aging) | 2 | 2 |
 | [Body composition](#body-composition) | 1 | 1 |
 | [Vital signs](#vital-signs) | 2 | 2 |
-| [Physical function](#physical-function) | 2 | 18 |
+| [Physical function](#physical-function) | 2 | 50 |
 | [Liver, pancreas & enzymes](#liver-pancreas--enzymes) | 12 | 13 |
 | [Kidney](#kidney) | 5 | 6 |
 | [Thyroid](#thyroid) | 6 | 6 |
@@ -74,7 +74,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | [Prostate](#prostate) | 3 | 9 |
 | [Toxic metals](#toxic-metals) | 5 | 5 |
 | [Derived calculations](#derived-calculations) | — | 5 |
-| **Total** | **133** | **196** |
+| **Total** | **133** | **228** |
 <!-- generated:index:end -->
 
 <!-- generated:tables:start -->
@@ -148,8 +148,40 @@ Where a source gives a distinct threshold for a defined population, a range carr
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| **Grip**<br><sub>Handgrip strength</sub><br><sub>[52508-9](https://loinc.org/52508-9/)</sub> | **≥&nbsp;27** | kg | Men, 18+&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
-|  | **≥&nbsp;16** | kg | Women, 18+&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+| **Grip**<br><sub>Handgrip strength</sub><br><sub>[52508-9](https://loinc.org/52508-9/)</sub> | **≥&nbsp;60.1** | kg | Men, 20–24&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;60.7** | kg | Men, 25–29&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;61.5** | kg | Men, 30–34&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;61.8** | kg | Men, 35–39&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;61.5** | kg | Men, 40–44&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;60.7** | kg | Men, 45–49&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;59.4** | kg | Men, 50–54&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;57.7** | kg | Men, 55–59&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;55.6** | kg | Men, 60–64&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;53.2** | kg | Men, 65–69&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;50.6** | kg | Men, 70–74&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;47.7** | kg | Men, 75–79&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;44.7** | kg | Men, 80–84&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;41.5** | kg | Men, 85–89&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;38.1** | kg | Men, 90–94&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;34.6** | kg | Men, 95–99&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;30.9** | kg | Men, 100+&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;36.6** | kg | Women, 20–24&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;37.4** | kg | Women, 25–29&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;38** | kg | Women, 30–34&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;38.4** | kg | Women, 35–39&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;38.3** | kg | Women, 40–44&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;37.9** | kg | Women, 45–49&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;37.1** | kg | Women, 50–54&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;36.1** | kg | Women, 55–59&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;34.9** | kg | Women, 60–64&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;33.4** | kg | Women, 65–69&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;31.8** | kg | Women, 70–74&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;29.9** | kg | Women, 75–79&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;28** | kg | Women, 80–84&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;25.9** | kg | Women, 85–89&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;23.6** | kg | Women, 90–94&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;21.2** | kg | Women, 95–99&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
+|  | **≥&nbsp;18.7** | kg | Women, 100+&nbsp;y | 🟢&nbsp;Longevity | [33](#ref-33) |
 | **VO2max**<br><sub>VO2max</sub><br><sub>[94122-9](https://loinc.org/94122-9/)</sub> | **≥&nbsp;52.5** | mL/kg/min | Women, 18–19&nbsp;y | 🟢&nbsp;Longevity | [34](#ref-34) |
 |  | **≥&nbsp;50.05** | mL/kg/min | Women, 20–29&nbsp;y | 🟢&nbsp;Longevity | [34](#ref-34) |
 |  | **≥&nbsp;47.95** | mL/kg/min | Women, 30–39&nbsp;y | 🟢&nbsp;Longevity | [34](#ref-34) |
@@ -467,8 +499,8 @@ Other open resources that overlap with, or complement, this repository:
 Each range was checked against the page it cites. Where the source did not state the number, the range was aligned to the source or given a source that does. The rule is strict: **every bound appears, word for word, in a cited source**, and each range carries that quote and the date it was checked. If a source gives only an upper limit, the lower bound is left open rather than invented. Where several sources disagree, the range follows the one it cites, not an average. Derived calculations follow the same rule for their formula and constants: the formula cites a source with a verbatim quote, and its optimal range cites its own source. SI conversion factors are cited per biomarker.
 
 <!-- generated:gaps:start -->
-- **Basis mix:** 44 ranges 🟢 longevity, 78 🔵 functional, 74 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
-- **Source links:** all 196 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
+- **Basis mix:** 76 ranges 🟢 longevity, 78 🔵 functional, 74 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
+- **Source links:** all 228 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
 - **LOINC:** 131 of 133 biomarkers carry a LOINC code. Missing: `klotho`, `vitamin-k2`.
 - **Units:** 36 of 133 biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.
 - **Calculations:** 5 derived calculations with a sourced formula.
@@ -512,7 +544,7 @@ Help closing these gaps is the most valuable contribution you can make.
 30. <a id="ref-30"></a>Lamkin Clinic, Lab Reference Library: Klotho (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/klotho/)
 31. <a id="ref-31"></a>NHLBI, Calculate Your BMI: Standard BMI Calculator (BMI categories) · [nhlbi.nih.gov](https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm)
 32. <a id="ref-32"></a>American Heart Association, Understanding Blood Pressure Readings (blood pressure categories) · [heart.org](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings)
-33. <a id="ref-33"></a>Cruz-Jentoft et al. 2019, Age and Ageing: EWGSOP2 consensus on definition and diagnosis of sarcopenia · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/)
+33. <a id="ref-33"></a>Tomkinson et al. 2025, Journal of Sport and Health Science: International norms for adult handgrip strength (P90); Leong et al. 2015, The Lancet (PURE): grip strength and mortality · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11863340/) · [PubMed 25982160](https://pubmed.ncbi.nlm.nih.gov/25982160/)
 34. <a id="ref-34"></a>Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/)
 35. <a id="ref-35"></a>OptimalDX, Protein Biomarkers: Albumin (ODX functional optimal range) · [optimaldx.com](https://www.optimaldx.com/research-blog/protein-biomarkers-albumin)
 36. <a id="ref-36"></a>Lamkin Clinic, Lab Reference Library: ALP (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/alp/)
