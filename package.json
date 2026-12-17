@@ -12,6 +12,9 @@
     "dist/longevity-ranges.csv",
     "dist/longevity-ranges-calculations.csv",
     "dist/longevity-ranges.fhir.json",
+    "dist/calculations.js",
+    "dist/calculations.d.ts",
+    "dist/explorer.html",
     "LICENSE-DATA"
   ],
   "exports": {
@@ -20,11 +23,18 @@
     "./csv": "./dist/longevity-ranges.csv",
     "./calculations.csv": "./dist/longevity-ranges-calculations.csv",
     "./fhir.json": "./dist/longevity-ranges.fhir.json",
+    "./calculations": {
+      "types": "./dist/calculations.d.ts",
+      "import": "./dist/calculations.js",
+      "default": "./dist/calculations.js"
+    },
+    "./explorer.html": "./dist/explorer.html",
     "./package.json": "./package.json"
   },
   "scripts": {
     "build": "tsx scripts/build.ts",
     "check": "tsx scripts/check.ts",
+    "test": "tsx scripts/test.ts",
     "gaps": "tsx scripts/gaps.ts",
     "prepublishOnly": "npm run check"
   },

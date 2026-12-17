@@ -1,0 +1,161 @@
+import assert from "node:assert/strict";
+import { calculationFunctionName, evaluateFormula, type Calculation } from "./lib.ts";
+
+interface CalculationCase {
+  id: string;
+  inputs: Record<string, number | string>;
+  expected: number;
+}
+
+export const CALCULATION_CASES: CalculationCase[] = [
+  {
+    id: "transferrin-saturation",
+    inputs: { iron: 100, tibc: 300 },
+    expected: 33.33333333333333,
+  },
+  {
+    id: "egfr-creatinine-cystatin-c",
+    inputs: { cr: 1, cys: 1, age: 50, sex: "male" },
+    expected: 88.14399054363913,
+  },
+  {
+    id: "egfr-cystatin-c",
+    inputs: { cys: 1, age: 50, sex: "male" },
+    expected: 80.93233394899187,
+  },
+  {
+    id: "apob-apoa1-ratio",
+    inputs: { apob: 80, apoa1: 160 },
+    expected: 0.5,
+  },
+  {
+    id: "non-hdl-cholesterol",
+    inputs: { tc: 200, hdl: 50 },
+    expected: 150,
+  },
+  {
+    id: "remnant-cholesterol",
+    inputs: { tc: 200, ldl: 100, hdl: 50 },
+    expected: 50,
+  },
+  {
+    id: "fib-4",
+    inputs: { age: 50, ast: 50, alt: 25, platelets: 200 },
+    expected: 2.5,
+  },
+  {
+    id: "homa-ir",
+    inputs: { glucose: 90, insulin: 10 },
+    expected: 2.2222222222222223,
+  },
+  {
+    id: "quicki",
+    inputs: { glucose: 100, insulin: 10 },
+    expected: 0.3333333333333333,
+  },
+  {
+    id: "triglyceride-hdl-ratio",
+    inputs: { tg: 150, hdl: 50 },
+    expected: 3,
+  },
+  {
+    id: "tyg",
+    inputs: { tg: 150, glucose: 100 },
+    expected: 8.922658299547475,
+  },
+  {
+    id: "tyg-bmi",
+    inputs: { tg: 150, glucose: 100, bmi: 25 },
+    expected: 223.06645748868686,
+  },
+  {
+    id: "free-t3-free-t4-ratio",
+    inputs: { ft3: 3, ft4: 1.2 },
+    expected: 2.5,
+  },
+  {
+    id: "free-t3-reverse-t3-ratio",
+    inputs: { ft3: 3, rt3: 15 },
+    expected: 20,
+  },
+];
+
+function assertClose(actual: number, expected: number, message: string) {
+  assert.ok(Number.isFinite(actual), `${message}: got non-finite ${actual}`);
+  assert.ok(
+    Math.abs(actual - expected) <= 1e-9 * Math.max(1, Math.abs(expected)),
+    `${message}: expected ${expected}, got ${actual}`,
+  );
+}
+
+function formulaEnv(inputs: Record<string, number | string>): Record<string, number> {
+  const env: Record<string, number> = {};
+  for (const [key, value] of Object.entries(inputs)) {
+    if (typeof value === "number") env[key] = value;
+    else if (value === "male") env[key] = 1;
+    else if (value === "female") env[key] = 0;
+    else throw new Error(`Unsupported non-numeric test input ${key}=${value}`);
+  }
+  return env;
+}
+
+export async function verifyCalculations(calculations: Calculation[], generatedJs: string) {
+  assert.equal(calculations.length, CALCULATION_CASES.length, "every calculation needs a known-value case");
+  const caseById = new Map(CALCULATION_CASES.map((testCase) => [testCase.id, testCase]));
+  assert.equal(caseById.size, CALCULATION_CASES.length, "duplicate calculation test case id");
+  for (const calculation of calculations) {
+    assert.ok(caseById.has(calculation.id), `missing known-value case for ${calculation.id}`);
+  }
+
+  assert.equal(evaluateFormula("2 + 3 * 4", {}), 14);
+  assert.equal(evaluateFormula("(2 + 3) * 4", {}), 20);
+  assert.equal(evaluateFormula("2 ** 3 ** 2", {}), 512);
+  assert.equal(evaluateFormula("-2 ** 2", {}), 4);
+  assert.equal(evaluateFormula("x / 2", { x: 10 }), 5);
+  assert.equal(
+    evaluateFormula("abs(-5) + min(2, 3) + max(1, 4) + pow(2, 5) + log10(100)", {}),
+    45,
+  );
+  assert.throws(() => evaluateFormula("unknown + 1", { x: 1 }), /unknown variable/);
+
+  const dataUrl = `data:text/javascript;base64,${Buffer.from(generatedJs, "utf8").toString("base64")}`;
+  const module = (await import(dataUrl)) as Record<string, unknown>;
+
+  for (const calculation of calculations) {
+    const testCase = caseById.get(calculation.id)!;
+    const fnName = calculationFunctionName(calculation.id);
+    const fn = module[fnName];
+    assert.equal(typeof fn, "function", `generated module is missing ${fnName}`);
+    const actual = (fn as (inputs: Record<string, number | string>) => number)(testCase.inputs);
+    assertClose(actual, testCase.expected, `${calculation.id} generated function`);
+    const sourceValue = evaluateFormula(calculation.formula, formulaEnv(testCase.inputs));
+    assertClose(actual, sourceValue, `${calculation.id} source formula`);
+  }
+
+  const egfrCrCys = module[calculationFunctionName("egfr-creatinine-cystatin-c")] as (
+    inputs: Record<string, number | string>,
+  ) => number;
+  assertClose(
+    egfrCrCys({ cr: 1, cys: 1, age: 50, sex: 1 }),
+    egfrCrCys({ cr: 1, cys: 1, age: 50, sex: "male" }),
+    "sex male string vs integer",
+  );
+  assertClose(
+    egfrCrCys({ cr: 1, cys: 1, age: 50, sex: 0 }),
+    egfrCrCys({ cr: 1, cys: 1, age: 50, sex: "female" }),
+    "sex female string vs integer",
+  );
+  assertClose(
+    egfrCrCys({ cr: 1, cys: 1, age: 50, sex: "female" }),
+    74.03624845664235,
+    "egfr-creatinine-cystatin-c female value",
+  );
+  const egfrCys = module[calculationFunctionName("egfr-cystatin-c")] as (
+    inputs: Record<string, number | string>,
+  ) => number;
+  assertClose(
+    egfrCys({ cys: 1, age: 50, sex: "female" }),
+    75.42893524046042,
+    "egfr-cystatin-c female value",
+  );
+}

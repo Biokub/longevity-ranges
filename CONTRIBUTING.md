@@ -95,8 +95,9 @@ When in doubt, pick the more conservative label.
 
 ```bash
 npm install
-npm run build   # validates every file, regenerates dist/ and the README tables
-npm run check   # what CI runs: validation + generated files up to date
+npm run build   # validates every file, regenerates dist/, the calculation module, the explorer and README tables
+npm run check   # what CI runs: validation + generated files up to date + formula verification
+npm test        # known-value checks for the generated calculation functions
 npm run gaps    # read-only freshness and gaps report (add -- --json for JSON; prefix npm run --silent when piping)
 ```
 
