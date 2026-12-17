@@ -316,24 +316,23 @@
             "max": null
           },
           "optimal": {
-            "min": 50,
-            "max": 80
+            "min": 54,
+            "max": 77
           },
           "basis": "longevity",
           "source": {
-            "citation": "U-shaped HDL-C mortality curve (nadir ~50-60 mg/dL men, risk inflection ~80; PubMed 37971636, 41284745, 28419274)",
+            "citation": "Madsen et al. 2017, Eur Heart J (lowest all-cause mortality concentration, 116,508 adults)",
             "urls": [
-              "https://pubmed.ncbi.nlm.nih.gov/37971636/",
-              "https://pubmed.ncbi.nlm.nih.gov/41284745/",
               "https://pubmed.ncbi.nlm.nih.gov/28419274/"
             ],
-            "quote": "very-high HDL-cholesterol (≥ 80 mg/dL in men) are associated with a higher risk / 50-60 mg/dL in males",
+            "quote": "The concentration of HDL cholesterol associated with the lowest all-cause mortality was 1.9 mmol/L (95% CI: 1.4-2.0) (73 mg/dL (54-77)) in men and 2.4 mmol/L (1.8-2.5) (93 mg/dL (69-97)) in women.",
             "accessed": "2026-12-17"
           },
+          "note": "Bounds are the 95% CI around the concentration associated with lowest all-cause mortality; HDL-C shows a U-shaped mortality association and extreme high values are not protective.",
           "ancestry": "all",
           "optimal_si": {
-            "min": 1.29,
-            "max": 2.07
+            "min": 1.4,
+            "max": 1.99
           }
         },
         {
@@ -343,24 +342,23 @@
             "max": null
           },
           "optimal": {
-            "min": 58,
-            "max": 115
+            "min": 69,
+            "max": 97
           },
           "basis": "longevity",
           "source": {
-            "citation": "U-shaped HDL-C mortality curve: lowest death risk at 58-74 mg/dL in women; excess mortality from 116 mg/dL in women (Madsen et al. 2017, Eur Heart J)",
+            "citation": "Madsen et al. 2017, Eur Heart J (lowest all-cause mortality concentration, 116,508 adults)",
             "urls": [
-              "https://pubmed.ncbi.nlm.nih.gov/37971636/",
-              "https://pubmed.ncbi.nlm.nih.gov/41284745/",
               "https://pubmed.ncbi.nlm.nih.gov/28419274/"
             ],
-            "quote": "58-74 mg/dL in females / 3.0-3.49 mmol/L (116-134 mg/dL)",
+            "quote": "The concentration of HDL cholesterol associated with the lowest all-cause mortality was 1.9 mmol/L (95% CI: 1.4-2.0) (73 mg/dL (54-77)) in men and 2.4 mmol/L (1.8-2.5) (93 mg/dL (69-97)) in women.",
             "accessed": "2026-12-17"
           },
+          "note": "Bounds are the 95% CI around the concentration associated with lowest all-cause mortality; HDL-C shows a U-shaped mortality association and extreme high values are not protective.",
           "ancestry": "all",
           "optimal_si": {
-            "min": 1.5,
-            "max": 2.98
+            "min": 1.79,
+            "max": 2.51
           }
         }
       ]
@@ -583,7 +581,7 @@
             "quote": "Lp(a) cut-offs to ‘rule out’ (<30 mg/dL or <75 nmol/L) or ‘rule-in’ (>50 mg/dL or >125 nmol/L) risk",
             "accessed": "2026-12-17"
           },
-          "note": "Results depend on the assay. 30 mg/dL corresponds to about 75 nmol/L. Lp(a) concentration varies by ancestry (higher in people of African and South Asian ancestry); the EAS applies the same cut-offs to all ancestries, so no ancestry-specific range is given.",
+          "note": "The quoted 30 mg/dL is the ESC 'rule out' threshold for low risk, not a proven optimal target; risk rises continuously and lower is better. Results depend on the assay. 30 mg/dL corresponds to about 75 nmol/L. Lp(a) concentration varies by ancestry (higher in people of African and South Asian ancestry); the EAS applies the same cut-offs to all ancestries, so no ancestry-specific range is given.",
           "ancestry": "all"
         }
       ]
@@ -1142,15 +1140,16 @@
             "min": 5,
             "max": 5.4
           },
-          "basis": "functional",
+          "basis": "longevity",
           "source": {
-            "citation": "Rupa Health, Optimal Ranges (Labcorp column)",
+            "citation": "Selvin et al. 2010, N Engl J Med (ARIC; HbA1c 5.0–<5.5% reference band)",
             "urls": [
-              "https://www.rupahealth.com/optimal-ranges"
+              "https://pubmed.ncbi.nlm.nih.gov/20200384/"
             ],
-            "quote": "Hemoglobin A1C % Labcorp Below Optimal: < 5.00 Above Optimal: > 5.40",
+            "quote": "For glycated hemoglobin values of less than 5.0%, 5.0 to less than 5.5%, 5.5 to less than 6.0%, 6.0 to less than 6.5%, and 6.5% or greater, the multivariable-adjusted hazard ratios (with 95% confidence intervals) for diagnosed diabetes were 0.52 (0.40 to 0.69), 1.00 (reference), 1.86 (1.67 to 2.08), 4.48 (3.92 to 5.13), and 16.47 (14.22 to 19.08), respectively.",
             "accessed": "2026-12-17"
           },
+          "note": "The source defines the reference band as 5.0% to <5.5% (up to 5.4% on a one-decimal report); ≥5.5% carried higher diabetes and coronary heart disease risk, and HbA1c showed a J-shaped association with all-cause death.",
           "ancestry": "all",
           "optimal_si": {
             "min": 31.1,
@@ -3440,15 +3439,16 @@
             "min": null,
             "max": 25
           },
-          "basis": "functional",
+          "basis": "longevity",
           "source": {
-            "citation": "Lamkin Clinic, Lab Reference Library: GGT (functional medicine optimal range)",
+            "citation": "Emdin et al. 2009, Int J Cardiol (GGT and cardiac mortality in coronary artery disease)",
             "urls": [
-              "https://lamkinclinic.com/ggt/"
+              "https://pubmed.ncbi.nlm.nih.gov/18656271/"
             ],
-            "quote": "FM Optimal Below 25 U/L",
+            "quote": "At a 3-year follow-up, cardiac mortality was 9% in patients with serum GGT activity >25 U/L vs. 3.5% in those with serum GGT<25 U/L (p=0.028).",
             "accessed": "2026-12-17"
           },
+          "note": "Outcome cohort was patients with angiographic coronary artery disease; the 25 U/L threshold corresponds to the functional-medicine optimal range.",
           "ancestry": "all"
         }
       ]
@@ -3870,18 +3870,18 @@
           },
           "optimal": {
             "min": null,
-            "max": 30
+            "max": 10
           },
-          "basis": "lab-reference",
+          "basis": "longevity",
           "source": {
-            "citation": "National Kidney Foundation, Urine Albumin-Creatinine Ratio (uACR)",
+            "citation": "Chronic Kidney Disease Prognosis Consortium 2010, Lancet (ACR and mortality)",
             "urls": [
-              "https://www.kidney.org/kidney-failure-risk-factor-urine-albumin-creatinine-ratio-uacr"
+              "https://pubmed.ncbi.nlm.nih.gov/20483451/"
             ],
-            "quote": "A normal amount of albumin in your urine is less than 30 mg/g.",
+            "quote": "ACR 1.1 mg/mmol (10 mg/g) or more are independent predictors of mortality risk in the general population.",
             "accessed": "2026-12-17"
           },
-          "note": "Spot urine test; transient elevation can occur with exercise, fever or urinary infection. Confirm abnormal results on repeat testing.",
+          "note": "1.1 mg/mmol = 10 mg/g. The 30 mg/g microalbuminuria threshold is a clinical cutoff, not the risk-minimizing level; risk rises continuously. Spot urine test; transient elevation can occur with exercise, fever or urinary infection. Confirm abnormal results on repeat testing.",
           "ancestry": "all"
         }
       ]
@@ -3952,22 +3952,23 @@
             "max": null
           },
           "optimal": {
-            "min": 1.1,
-            "max": 1.8
+            "min": 1.05,
+            "max": 1.15
           },
-          "basis": "functional",
+          "basis": "longevity",
           "source": {
-            "citation": "Lamkin Clinic, Lab Reference Library: Free T4 (functional medicine optimal range)",
+            "citation": "Xu et al. 2023, Lancet Diabetes Endocrinol (individual participant data meta-analysis, 134,346 adults)",
             "urls": [
-              "https://lamkinclinic.com/free-t4/"
+              "https://pubmed.ncbi.nlm.nih.gov/37696273/"
             ],
-            "quote": "FM Optimal 1.1 to 1.8 ng/dL",
+            "quote": "There was a J-shaped association of FT4 with the composite outcome and secondary outcomes, with the 20th (median 13·5 pmol/L [IQR 11·2-13·9]) to 40th percentiles (median 14·8 pmol/L [12·3-15·0]) conveying the lowest risk.",
             "accessed": "2026-12-17"
           },
+          "note": "Converted from 13.5–14.8 pmol/L using 0.0775 ng/dL per pmol/L. The source gives cohort medians of the 20th–40th percentile bands (IQR 11.2–15.0 pmol/L); higher FT4 (80th–100th percentile) carried higher all-cause and cardiovascular mortality. Values are assay-dependent.",
           "ancestry": "all",
           "optimal_si": {
-            "min": 14.2,
-            "max": 23.2
+            "min": 13.5,
+            "max": 14.8
           }
         }
       ]
@@ -4139,18 +4140,19 @@
             "max": null
           },
           "optimal": {
-            "min": 1,
-            "max": 2
+            "min": 1.9,
+            "max": 2.9
           },
-          "basis": "functional",
+          "basis": "longevity",
           "source": {
-            "citation": "Lamkin Clinic, Lab Reference Library: TSH (functional medicine optimal range)",
+            "citation": "Xu et al. 2023, Lancet Diabetes Endocrinol (individual participant data meta-analysis, 134,346 adults)",
             "urls": [
-              "https://lamkinclinic.com/tsh/"
+              "https://pubmed.ncbi.nlm.nih.gov/37696273/"
             ],
-            "quote": "FM Optimal 1.0 to 2.0 mIU/L",
+            "quote": "Non-linear associations were identified for TSH, with the 60th (median 1·90 mIU/L [IQR 1·68-2·25]) to 80th percentiles (2·90 mIU/L [2·41-3·32]) associated with the lowest risk of cardiovascular disease and mortality.",
             "accessed": "2026-12-17"
           },
+          "note": "The 60th–80th percentile band carried the lowest risk of cardiovascular events and all-cause mortality; low TSH (0–20th percentile) was associated with higher all-cause mortality. Median age of participants was 59 years; TSH distribution shifts with age.",
           "ancestry": "all"
         }
       ]
@@ -5449,20 +5451,20 @@
             "max": null
           },
           "optimal": {
-            "min": 40,
-            "max": 60
+            "min": 30,
+            "max": 50
           },
           "basis": "longevity",
           "source": {
-            "citation": "Holick 2011/2024 Endocrine Society (preferred 40-60 ng/mL); SBEM/SPBC 2020 (ideal 30-60, do not exceed 60); Quest (40-60 optimal)",
+            "citation": "Gaksch et al. 2017, PLoS One (individual participant data meta-analysis, 26,916 participants)",
             "urls": [
-              "https://doi.org/10.1210/jc.2011-0385",
-              "https://pmc.ncbi.nlm.nih.gov/articles/PMC10522078/",
-              "https://www.questdiagnostics.com/content/dam/corporate/unrestricted/documents/other/coverage-and-coding/Clinical_Focus_Vitamin_D_Aid_(002).pdf"
+              "https://pubmed.ncbi.nlm.nih.gov/28207791/",
+              "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0170791"
             ],
-            "quote": "a minimum of 30 ng/mL with a range 40 ng/mL to 60 ng/mL as optimal",
+            "quote": "Compared to participants with 25(OH)D concentrations of 75 to 99.99 nmol/L, the adjusted hazard ratios (with 95% confidence interval) for mortality in the 25(OH)D groups with 40 to 49.99, 30 to 39.99, and <30 nmol/L were 1.15 (1.00-1.29), 1.33 (1.16-1.51), and 1.67 (1.44-1.89), respectively. We observed similar results for cardiovascular mortality, but there was no significant linear association between 25(OH)D and cancer mortality. There was also no significantly increased mortality risk at high 25(OH)D levels up to 125 nmol/L.",
             "accessed": "2026-12-17"
           },
+          "note": "The source's reference group is 75–99.99 nmol/L and no significantly increased mortality risk was seen up to 125 nmol/L; converted at 2.5 nmol/L per ng/mL (75–125 nmol/L = 30–50 ng/mL).",
           "ancestry": "all"
         }
       ]
@@ -5515,6 +5517,19 @@
       "category": "vitamins",
       "unit": "pg/mL",
       "loinc": "2132-9",
+      "si": {
+        "unit": "pmol/L",
+        "factor": 0.7378,
+        "source": {
+          "citation": "Flores-Guerrero et al. 2020, JAMA Network Open (B12 unit conversion note); Wolffenbuttel et al. 2020, BMC Medicine",
+          "urls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC6991261/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC7545540/"
+          ],
+          "quote": "to convert to picomoles per liter, multiply by 0.7378",
+          "accessed": "2026-12-17"
+        }
+      },
       "ranges": [
         {
           "sex": "all",
@@ -5523,19 +5538,25 @@
             "max": null
           },
           "optimal": {
-            "min": 500,
-            "max": 900
+            "min": 407,
+            "max": 949
           },
-          "basis": "functional",
+          "basis": "longevity",
           "source": {
-            "citation": "Lamkin Clinic, Lab Reference Library: Vitamin B12 (functional medicine optimal range)",
+            "citation": "Wolffenbuttel et al. 2020, BMC Medicine (NHANES 1999-2014, n=19,034; normal/reference serum B12 band)",
             "urls": [
-              "https://lamkinclinic.com/vitamin-b12/"
+              "https://pubmed.ncbi.nlm.nih.gov/33032595/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC7545540/"
             ],
-            "quote": "FM Optimal 500 to 900 pg/mL",
+            "quote": "The group with serum B12 between 300 and 700 pmol/l was set as the reference group.",
             "accessed": "2026-12-17"
           },
-          "ancestry": "all"
+          "note": "Converted from the source's normal/reference band of 300–700 pmol/L (divide by 0.7378). In adjusted models, B12 <140 pmol/L was associated with higher all-cause and cardiovascular mortality, and B12 >700 pmol/L with higher cardiovascular mortality. Total serum B12 is an imperfect marker: MMA or holotranscobalamin are more specific, and very high values can reflect liver disease, malignancy or supplementation.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 300,
+            "max": 700
+          }
         }
       ]
     },
@@ -5697,17 +5718,19 @@
           },
           "optimal": {
             "min": null,
-            "max": 7
+            "max": 10
           },
-          "basis": "functional",
+          "basis": "longevity",
           "source": {
-            "citation": "Lamkin Clinic, Lab Reference Library: Homocysteine (functional medicine optimal range)",
+            "citation": "DACH-LIGA Homocysteine Society consensus 2003, Clin Chem Lab Med (risk rises from ~10 µmol/L); Fan et al. 2017, Sci Rep (dose-response meta-analysis)",
             "urls": [
-              "https://lamkinclinic.com/homocysteine/"
+              "https://pubmed.ncbi.nlm.nih.gov/14656016/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC5500552/"
             ],
-            "quote": "FM Optimal Below 7 µmol/L",
+            "quote": "Starting at a plasma homocysteine concentration of approximately 10 micromol/l, the risk increase follows a linear dose-response relationship with no specific threshold level.",
             "accessed": "2026-12-17"
           },
+          "note": "Risk is described as increasing linearly from ~10 µmol/L, with no specific threshold; no lower bound is established.",
           "ancestry": "all"
         }
       ]

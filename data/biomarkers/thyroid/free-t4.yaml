@@ -17,11 +17,12 @@ si:
 ranges:
   - sex: all
     age: { min: null, max: null }
-    optimal: { min: 1.1, max: 1.8 }
-    basis: functional
+    optimal: { min: 1.05, max: 1.15 }
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: Free T4 (functional medicine optimal range)"
+      citation: "Xu et al. 2023, Lancet Diabetes Endocrinol (individual participant data meta-analysis, 134,346 adults)"
       urls:
-        - https://lamkinclinic.com/free-t4/
-      quote: "FM Optimal 1.1 to 1.8 ng/dL"
+        - https://pubmed.ncbi.nlm.nih.gov/37696273/
+      quote: "There was a J-shaped association of FT4 with the composite outcome and secondary outcomes, with the 20th (median 13·5 pmol/L [IQR 11·2-13·9]) to 40th percentiles (median 14·8 pmol/L [12·3-15·0]) conveying the lowest risk."
       accessed: "2026-12-17"
+    note: "Converted from 13.5–14.8 pmol/L using 0.0775 ng/dL per pmol/L. The source gives cohort medians of the 20th–40th percentile bands (IQR 11.2–15.0 pmol/L); higher FT4 (80th–100th percentile) carried higher all-cause and cardiovascular mortality. Values are assay-dependent."

@@ -8,11 +8,13 @@ loinc: "13965-9"
 ranges:
   - sex: all
     age: { min: null, max: null }
-    optimal: { min: null, max: 7 }
-    basis: functional
+    optimal: { min: null, max: 10 }
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: Homocysteine (functional medicine optimal range)"
+      citation: "DACH-LIGA Homocysteine Society consensus 2003, Clin Chem Lab Med (risk rises from ~10 µmol/L); Fan et al. 2017, Sci Rep (dose-response meta-analysis)"
       urls:
-        - https://lamkinclinic.com/homocysteine/
-      quote: "FM Optimal Below 7 µmol/L"
+        - https://pubmed.ncbi.nlm.nih.gov/14656016/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC5500552/
+      quote: "Starting at a plasma homocysteine concentration of approximately 10 micromol/l, the risk increase follows a linear dose-response relationship with no specific threshold level."
       accessed: "2026-12-17"
+    note: "Risk is described as increasing linearly from ~10 µmol/L, with no specific threshold; no lower bound is established."
