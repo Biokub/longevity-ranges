@@ -6,6 +6,11 @@ category: thyroid
 unit: "ng/dL"
 loinc: "3052-8"
 description: "Inactive thyroid metabolite produced from T4; used in functional thyroid assessment."
+aliases:
+  en: ["Reverse T3", "3,3',5'-triiodothyronine"]
+  fr: ["T3 reverse", "T3 inverse"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

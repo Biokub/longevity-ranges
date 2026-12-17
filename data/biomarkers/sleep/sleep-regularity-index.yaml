@@ -6,6 +6,10 @@ category: sleep
 unit: "score (0-100)"
 loinc: null
 description: "Index of day-to-day consistency of sleep-wake timing derived from multi-day actigraphy, ranging from 0 (random) to 100 (perfectly regular). Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: []
+  fr: ["Indice de régularité du sommeil (SRI)"]
+direction: higher_better
 ranges:
   - sex: all
     age: { min: 40, max: 69 }

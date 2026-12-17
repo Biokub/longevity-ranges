@@ -5,6 +5,11 @@ abbreviation: "eGFR"
 category: kidney
 unit: "mL/min/1.73m²"
 loinc: "98979-8"
+aliases:
+  en: ["GFR estimated", "eGFR (CKD-EPI)", "CKD-EPI eGFR", "eGFR creatinine"]
+  fr: ["DFGe", "DFG (CKD-EPI)", "Clairance estimée (CKD-EPI)", "Débit de filtration glomérulaire"]
+specimen: ["serum", "plasma"]
+direction: higher_better
 ranges:
   - sex: all
     age: { min: null, max: null }

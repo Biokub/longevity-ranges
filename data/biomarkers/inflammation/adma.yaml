@@ -6,6 +6,11 @@ category: inflammation
 unit: "µmol/L"
 loinc: "80981-4"
 description: "Endogenous inhibitor of nitric oxide synthase and marker of endothelial dysfunction and oxidative stress."
+aliases:
+  en: ["Asymmetric dimethyl arginine", "N,N-dimethylarginine"]
+  fr: ["Diméthylarginine asymétrique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

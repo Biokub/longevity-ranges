@@ -5,6 +5,11 @@ abbreviation: "WBC"
 category: blood-count
 unit: "10^3/µL"
 loinc: "6690-2"
+aliases:
+  en: ["White blood cell count", "Leukocytes", "WBC count"]
+  fr: ["GB", "Globules blancs"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -5,6 +5,11 @@ abbreviation: "Hg"
 category: toxic-metals
 unit: "µg/L"
 loinc: "5685-3"
+aliases:
+  en: ["Blood mercury", "Mercury, blood"]
+  fr: ["Mercure sanguin", "Hydrargyrie"]
+specimen: ["whole-blood"]
+direction: lower_better
 si:
   unit: "µmol/L"
   factor: 0.005

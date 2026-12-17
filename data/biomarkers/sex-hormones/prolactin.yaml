@@ -6,6 +6,11 @@ category: sex-hormones
 unit: "ng/mL"
 loinc: "2842-3"
 description: "Pituitary hormone that regulates lactation and can suppress gonadotropin secretion when elevated."
+aliases:
+  en: ["Serum prolactin", "Lactotropin"]
+  fr: ["Prolactinémie"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: female
     age: { min: null, max: null }

@@ -5,6 +5,11 @@ abbreviation: "CK"
 category: liver
 unit: "U/L"
 loinc: "2157-6"
+aliases:
+  en: ["CK total", "CPK", "Creatine phosphokinase"]
+  fr: ["CPK", "Créatine phosphokinase", "CK totale"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: male
     age: { min: null, max: null }

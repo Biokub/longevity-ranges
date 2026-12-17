@@ -6,6 +6,10 @@ category: iron
 unit: "%"
 loinc: "2502-3"
 description: "Percentage of transferrin iron-binding sites occupied, calculated from serum iron and TIBC."
+aliases:
+  en: ["Iron saturation", "Transferrin saturation %", "Percent saturation"]
+  fr: ["CST", "Coefficient de saturation de la transferrine"]
+direction: in_range
 inputs:
   - ref: serum-iron
     as: iron

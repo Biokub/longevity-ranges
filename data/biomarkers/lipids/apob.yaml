@@ -5,6 +5,11 @@ abbreviation: "ApoB"
 category: lipids
 unit: "mg/dL"
 loinc: "1884-6"
+aliases:
+  en: ["Apo B", "Apo B-100", "Apolipoprotein B-100"]
+  fr: ["Apo B", "Apolipoprotéine B100", "Apolipoprotéine B (Apo B)"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

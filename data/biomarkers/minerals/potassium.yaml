@@ -5,6 +5,11 @@ abbreviation: "K"
 category: minerals
 unit: "mmol/L"
 loinc: "2823-3"
+aliases:
+  en: ["Serum potassium", "K+"]
+  fr: ["Kaliémie", "Potassium sérique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -6,6 +6,10 @@ category: bone
 unit: "SD"
 loinc: null
 description: "DXA bone mineral density expressed as a T-score (standard deviations from the young-adult reference mean). Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["BMD", "T-score", "DXA T-score", "Bone density T-score"]
+  fr: ["DMO", "T-score", "Densitométrie osseuse (T-score)"]
+direction: higher_better
 ranges:
   - sex: all
     age: { min: 18, max: null }

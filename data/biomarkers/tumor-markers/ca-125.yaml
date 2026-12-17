@@ -6,6 +6,11 @@ category: tumor-markers
 unit: "U/mL"
 loinc: "10334-1"
 description: "Glycoprotein used to monitor ovarian cancer; not a screening test on its own, as benign conditions such as endometriosis also raise it."
+aliases:
+  en: ["CA 125", "CA125"]
+  fr: ["CA 125", "CA125", "Antigène CA 125"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: female
     age: { min: null, max: null }

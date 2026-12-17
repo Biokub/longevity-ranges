@@ -5,6 +5,10 @@ abbreviation: "PhenoAge Δ"
 category: longevity
 unit: "years"
 description: "Levine Phenotypic Age, a mortality-based biological age built from 9 routine blood markers and chronological age, minus chronological age. Phenotypic Age itself is the result plus age."
+aliases:
+  en: ["Phenotypic age acceleration", "PhenoAge acceleration", "Levine PhenoAge", "Phenotypic age gap"]
+  fr: ["Âge phénotypique", "PhenoAge", "Écart d'âge phénotypique"]
+direction: lower_better
 inputs:
   - ref: albumin
     as: alb

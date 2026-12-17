@@ -5,6 +5,20 @@ abbreviation: "FPG"
 category: metabolic
 unit: "mg/dL"
 loinc: "1558-6"
+aliases:
+  en: ["Glucose", "Fasting plasma glucose", "Fasting blood glucose", "Fasting blood sugar", "FBG", "FBS", "Glucose, fasting", "Blood glucose"]
+  fr: ["Glycémie", "Glucose", "Glucose à jeun", "Glycémie veineuse à jeun", "Glucose plasmatique à jeun", "GAJ"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: required
+  hours: { min: 8, max: null }
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Blood Glucose Test"
+    urls:
+      - https://medlineplus.gov/lab-tests/blood-glucose-test/
+    quote: "If your provider orders a fasting blood glucose test or an oral glucose tolerance test, you will need to fast for at least eight hours before the test."
+    accessed: "2026-12-17"
+direction: in_range
 si:
   unit: "mmol/L"
   factor: 0.0555

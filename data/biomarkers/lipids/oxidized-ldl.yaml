@@ -5,6 +5,11 @@ abbreviation: "oxLDL"
 category: lipids
 unit: "U/L"
 loinc: "54238-1"
+aliases:
+  en: ["Ox-LDL", "Oxidised LDL"]
+  fr: ["LDL oxydés", "Ox-LDL"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

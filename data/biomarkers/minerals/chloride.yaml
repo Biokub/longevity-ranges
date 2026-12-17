@@ -5,6 +5,11 @@ abbreviation: "Cl"
 category: minerals
 unit: "mmol/L"
 loinc: "2075-0"
+aliases:
+  en: ["Serum chloride", "Cl-"]
+  fr: ["Chlorémie", "Chlore", "Chlorures"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

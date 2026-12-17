@@ -6,6 +6,11 @@ category: adrenal-growth
 unit: "µg/dL"
 loinc: "58642-0"
 description: "Free cortisol in saliva collected between 11 p.m. and midnight, at the low point of the cortisol rhythm; the first-line screen for Cushing syndrome."
+aliases:
+  en: ["Late-night salivary cortisol", "Midnight salivary cortisol", "Salivary cortisol 11 PM"]
+  fr: ["Cortisol salivaire de minuit", "Cortisol salivaire nocturne"]
+specimen: ["saliva"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

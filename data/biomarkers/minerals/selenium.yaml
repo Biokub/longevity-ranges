@@ -5,6 +5,11 @@ abbreviation: "Se"
 category: minerals
 unit: "µg/dL"
 loinc: "5724-0"
+aliases:
+  en: ["Serum selenium", "Plasma selenium"]
+  fr: ["Sélénémie", "Sélénium sérique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

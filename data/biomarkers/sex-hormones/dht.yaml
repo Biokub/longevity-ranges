@@ -6,6 +6,11 @@ category: sex-hormones
 unit: "ng/dL"
 loinc: "1848-1"
 description: "Potent androgen produced from testosterone by 5-alpha-reductase."
+aliases:
+  en: ["Androstanolone", "5-alpha-dihydrotestosterone"]
+  fr: ["Androstanolone"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: male
     age: { min: null, max: null }

@@ -5,6 +5,10 @@ abbreviation: "TyG-BMI"
 category: metabolic
 unit: "index"
 description: "TyG index multiplied by BMI, combining fasting triglycerides, fasting glucose and adiposity as a surrogate of insulin resistance."
+aliases:
+  en: ["TyG-BMI index"]
+  fr: ["Indice TyG-IMC", "TyG-IMC"]
+direction: lower_better
 inputs:
   - ref: triglycerides
     as: tg

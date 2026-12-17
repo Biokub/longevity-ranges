@@ -5,6 +5,11 @@ abbreviation: "MCHC"
 category: blood-count
 unit: "g/dL"
 loinc: "786-4"
+aliases:
+  en: ["Mean cell hemoglobin concentration", "Mean corpuscular haemoglobin concentration"]
+  fr: ["CCMH", "Concentration globulaire moyenne en hémoglobine"]
+specimen: ["red-blood-cells"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

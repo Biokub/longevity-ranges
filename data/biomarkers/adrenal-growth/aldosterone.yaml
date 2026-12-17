@@ -6,6 +6,11 @@ category: adrenal-growth
 unit: "ng/dL"
 loinc: "1763-2"
 description: "Mineralocorticoid hormone regulating sodium retention and potassium excretion."
+aliases:
+  en: ["Serum aldosterone", "Plasma aldosterone"]
+  fr: ["Aldostéronémie", "Aldostérone plasmatique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

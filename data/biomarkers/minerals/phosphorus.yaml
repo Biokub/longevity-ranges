@@ -5,6 +5,19 @@ abbreviation: "P"
 category: minerals
 unit: "mg/dL"
 loinc: "2777-1"
+aliases:
+  en: ["Phosphate", "Inorganic phosphate", "Serum phosphorus"]
+  fr: ["Phosphorémie", "Phosphates", "Phosphore sérique"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: may-be-required
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Phosphate in Blood Test"
+    urls:
+      - https://medlineplus.gov/lab-tests/phosphate-in-blood-test/
+    quote: "You may need to fast (not eat or drink) for several hours before you give your blood sample."
+    accessed: "2026-12-17"
+direction: in_range
 si:
   unit: "mmol/L"
   factor: 0.323

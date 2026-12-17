@@ -235,6 +235,9 @@ main { max-width: var(--page); margin: 0 auto; padding: 24px 20px 56px; }
 .desc { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-soft); max-width: 75ch; }
 .ids { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .card-actions { flex: 0 0 auto; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.facts strong, .aliases strong { color: var(--ink-soft); font-weight: 600; margin-right: 3px; }
+.aliases { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
 .badge { display: inline-block; padding: 4px 9px 3px; border-radius: 99px; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; line-height: 1.2; }
 .basis-longevity { background: var(--ink); color: #fff; }

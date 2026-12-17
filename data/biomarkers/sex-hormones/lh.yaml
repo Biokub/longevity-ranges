@@ -5,6 +5,11 @@ abbreviation: "LH"
 category: sex-hormones
 unit: "mIU/mL"
 loinc: "10501-5"
+aliases:
+  en: ["Lutropin", "Luteinising hormone"]
+  fr: ["Lutéinostimuline"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "IU/L"
   factor: 1

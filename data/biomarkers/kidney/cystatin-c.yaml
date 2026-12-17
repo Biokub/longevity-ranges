@@ -6,6 +6,11 @@ category: kidney
 unit: "mg/L"
 loinc: "33863-2"
 description: "Kidney function marker less dependent on muscle mass than creatinine; used for cystatin-C-based eGFR."
+aliases:
+  en: ["Cys C", "CysC", "Serum cystatin C"]
+  fr: ["Cystatine C sérique"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

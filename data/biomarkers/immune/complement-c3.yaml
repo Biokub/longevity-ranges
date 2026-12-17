@@ -6,6 +6,11 @@ category: immune
 unit: "mg/dL"
 loinc: "4485-9"
 description: "Central protein of the complement cascade; consumed in active autoimmune disease and some kidney diseases, raised as an acute-phase reactant."
+aliases:
+  en: ["C3 complement"]
+  fr: ["Fraction C3 du complément", "C3 du complément"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

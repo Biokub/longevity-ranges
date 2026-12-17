@@ -130,6 +130,26 @@
       confirmClear: "Remove all entries from your panel? This cannot be undone.",
       toastCleared: "Panel cleared",
       englishOnly: "",
+      direction: "Direction",
+      directionLower: "Lower is better",
+      directionHigher: "Higher is better",
+      directionRange: "Aim for the range",
+      directionU: "U-shaped: risk rises on both sides",
+      specimen: "Specimen",
+      specimenSerum: "serum",
+      specimenPlasma: "plasma",
+      specimenWholeBlood: "whole blood",
+      specimenRbc: "red blood cells",
+      specimenUrine: "urine",
+      specimenSaliva: "saliva",
+      specimenInterstitial: "interstitial fluid",
+      or: "or",
+      fasting: "Fasting",
+      fastingRequired: "required",
+      fastingMaybe: "may be required",
+      fastingAtLeast: "at least {hours} h",
+      sourceLink: "source",
+      alsoReportedAs: "Also reported as",
     },
     fr: {
       language: "Langue",
@@ -251,6 +271,26 @@
       confirmClear: "Retirer toutes les entrées de votre bilan ? Cette action est irréversible.",
       toastCleared: "Bilan vidé",
       englishOnly: "Texte source en anglais",
+      direction: "Sens",
+      directionLower: "Plus bas, c'est mieux",
+      directionHigher: "Plus haut, c'est mieux",
+      directionRange: "Viser la plage",
+      directionU: "En U : le risque augmente des deux côtés",
+      specimen: "Échantillon",
+      specimenSerum: "sérum",
+      specimenPlasma: "plasma",
+      specimenWholeBlood: "sang total",
+      specimenRbc: "globules rouges",
+      specimenUrine: "urine",
+      specimenSaliva: "salive",
+      specimenInterstitial: "liquide interstitiel",
+      or: "ou",
+      fasting: "Jeûne",
+      fastingRequired: "requis",
+      fastingMaybe: "parfois requis",
+      fastingAtLeast: "au moins {hours} h",
+      sourceLink: "source",
+      alsoReportedAs: "Aussi appelé",
     },
   };
 
@@ -351,6 +391,8 @@
         cat?.name?.en,
         cat?.name?.fr,
         entry.description,
+        ...(entry.aliases?.en || []),
+        ...(entry.aliases?.fr || []),
       ]
         .filter(Boolean)
         .join(" "),
@@ -794,6 +836,54 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
 </div>`;
   }
 
+  const DIRECTION_KEY = {
+    lower_better: "directionLower",
+    higher_better: "directionHigher",
+    in_range: "directionRange",
+    u_shaped: "directionU",
+  };
+  const SPECIMEN_KEY = {
+    serum: "specimenSerum",
+    plasma: "specimenPlasma",
+    "whole-blood": "specimenWholeBlood",
+    "red-blood-cells": "specimenRbc",
+    urine: "specimenUrine",
+    saliva: "specimenSaliva",
+    "interstitial-fluid": "specimenInterstitial",
+  };
+
+  function renderFacts(entry) {
+    const facts = [];
+    if (entry.direction) {
+      const label = DIRECTION_KEY[entry.direction] ? t(DIRECTION_KEY[entry.direction]) : entry.direction;
+      facts.push(`<span><strong>${esc(t("direction"))}</strong> ${esc(label)}</span>`);
+    }
+    if (entry.specimen) {
+      const specimens = entry.specimen.map((x) => (SPECIMEN_KEY[x] ? t(SPECIMEN_KEY[x]) : x)).join(` ${t("or")} `);
+      facts.push(`<span><strong>${esc(t("specimen"))}</strong> ${esc(specimens)}</span>`);
+    }
+    if (entry.fasting) {
+      const h = entry.fasting.hours;
+      let hours = "";
+      if (h) {
+        if (h.max === null) hours = ` (${t("fastingAtLeast", { hours: h.min })})`;
+        else if (h.min === h.max) hours = ` (${h.min} h)`;
+        else hours = ` (${h.min}–${h.max} h)`;
+      }
+      const label = t(entry.fasting.status === "required" ? "fastingRequired" : "fastingMaybe");
+      const link = entry.fasting.source.urls[0]
+        ? ` · <a href="${esc(entry.fasting.source.urls[0])}" target="_blank" rel="noopener noreferrer">${esc(t("sourceLink"))}</a>`
+        : "";
+      facts.push(`<span><strong>${esc(t("fasting"))}</strong> ${esc(label + hours)}${link}</span>`);
+    }
+    // Aliases help match the names printed on lab reports, so the active language's are shown.
+    const aliases = entry.aliases?.[lang] || [];
+    const aliasLine = aliases.length
+      ? `<p class="aliases"><strong>${esc(t("alsoReportedAs"))}</strong> ${esc(aliases.join(" · "))}</p>`
+      : "";
+    return (facts.length ? `<p class="facts">${facts.join("")}</p>` : "") + aliasLine;
+  }
+
   function renderEntryCard(entry, displayedRanges, resolution, hasProfile) {
     const cat = categoryById.get(entry.category);
     const loinc = entry.loinc
@@ -820,6 +910,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
       <h2><span class="abbr">${esc(entry.abbreviation)}</span>${entryNameHtml(entry)}</h2>
       ${description}
       <p class="ids"><span>id <code>${esc(entry.id)}</code></span><span>code <code>${esc(entry.code)}</code></span>${loinc}<span>${esc(t("unit"))} <code>${esc(entry.unit)}</code></span>${si}</p>
+      ${renderFacts(entry)}
     </div>
     <div class="card-actions no-print">
       <button class="btn small" type="button" data-add-id="${esc(entry.id)}">${esc(t("addToPanel"))}</button>

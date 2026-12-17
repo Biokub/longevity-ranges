@@ -6,6 +6,11 @@ category: inflammation
 unit: "mm/h"
 loinc: "4537-7"
 description: "Non-specific marker of systemic inflammation measured as red-cell settling rate."
+aliases:
+  en: ["Sed rate", "Sedimentation rate", "Westergren ESR"]
+  fr: ["VS", "Vitesse de sédimentation", "Vitesse de sédimentation (1re heure)"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: male
     age: { min: null, max: null }

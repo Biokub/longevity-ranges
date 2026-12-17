@@ -5,6 +5,11 @@ abbreviation: "FT"
 category: sex-hormones
 unit: "pg/mL"
 loinc: "2991-8"
+aliases:
+  en: ["Testosterone, free", "Calculated free testosterone", "cFT"]
+  fr: ["Testostérone libre calculée"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: male
     age: { min: 18, max: 69 }

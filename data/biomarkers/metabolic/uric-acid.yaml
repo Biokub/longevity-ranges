@@ -5,6 +5,11 @@ abbreviation: "UA"
 category: metabolic
 unit: "mg/dL"
 loinc: "3084-1"
+aliases:
+  en: ["Urate", "Serum urate", "Serum uric acid", "URIC"]
+  fr: ["Uricémie", "Urate", "Acide urique sérique"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 si:
   unit: "mmol/L"
   factor: 0.059

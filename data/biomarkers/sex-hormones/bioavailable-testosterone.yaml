@@ -5,6 +5,11 @@ abbreviation: "BAT"
 category: sex-hormones
 unit: "ng/dL"
 loinc: "2990-0"
+aliases:
+  en: ["Testosterone, bioavailable", "Free + weakly bound testosterone"]
+  fr: ["Testostérone biodisponible (calculée)"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: male
     age: { min: 20, max: 29 }

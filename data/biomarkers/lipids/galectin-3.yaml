@@ -6,6 +6,11 @@ category: lipids
 unit: "ng/mL"
 loinc: "62419-7"
 description: "Galectin-3 is a beta-galactoside-binding lectin associated with cardiac fibrosis and heart failure risk."
+aliases:
+  en: ["Gal-3", "LGALS3"]
+  fr: ["Gal-3"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -6,6 +6,10 @@ category: vascular
 unit: "m/s"
 loinc: "77196-4"
 description: "Carotid-femoral pulse wave velocity, a measure of aortic stiffness. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["PWV", "Carotid-femoral PWV", "cf-PWV"]
+  fr: ["VOP", "Vitesse d'onde de pouls", "VOP carotido-fémorale"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: 18, max: null }

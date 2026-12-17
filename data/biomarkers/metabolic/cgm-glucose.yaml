@@ -5,6 +5,11 @@ abbreviation: "CGM"
 category: metabolic
 unit: "mg/dL"
 loinc: "99504-3"
+aliases:
+  en: ["CGM glucose", "Interstitial glucose", "Sensor glucose", "Mean sensor glucose"]
+  fr: ["Glucose interstitiel", "Glycémie capteur", "MCG"]
+specimen: ["interstitial-fluid"]
+direction: in_range
 si:
   unit: "mmol/L"
   factor: 0.0555

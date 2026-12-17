@@ -6,6 +6,11 @@ category: inflammation
 unit: "pg/mL"
 loinc: "3074-2"
 description: "Pro-inflammatory cytokine involved in immune activation and chronic inflammatory states."
+aliases:
+  en: ["TNF alpha", "TNFa", "TNF-a", "Tumour necrosis factor alpha"]
+  fr: ["TNF alpha", "TNFa", "Facteur de nécrose tumorale α"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

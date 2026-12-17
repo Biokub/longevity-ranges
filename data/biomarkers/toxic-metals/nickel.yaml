@@ -5,6 +5,11 @@ abbreviation: "Ni"
 category: toxic-metals
 unit: "µg/L"
 loinc: "5702-6"
+aliases:
+  en: ["Serum nickel", "Nickel, serum"]
+  fr: ["Nickel sérique", "Nickelémie"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

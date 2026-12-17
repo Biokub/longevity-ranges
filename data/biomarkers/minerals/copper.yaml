@@ -5,6 +5,11 @@ abbreviation: "Cu"
 category: minerals
 unit: "µg/dL"
 loinc: "5631-7"
+aliases:
+  en: ["Serum copper", "Cu, serum"]
+  fr: ["Cuprémie", "Cuivre sérique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

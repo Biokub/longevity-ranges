@@ -6,6 +6,11 @@ category: immune
 unit: "mg/dL"
 loinc: "2465-3"
 description: "Most abundant circulating antibody class; low levels point to immunodeficiency, high levels to chronic infection, inflammation or a monoclonal gammopathy."
+aliases:
+  en: ["Immunoglobulin G, serum", "Total IgG"]
+  fr: ["Immunoglobulines G", "IgG totales"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -5,6 +5,11 @@ abbreviation: "ALA"
 category: fatty-acids
 unit: "%"
 loinc: "75113-1"
+aliases:
+  en: ["Alpha-linolenate", "C18:3n3"]
+  fr: ["Acide alpha-linolénique", "C18:3 n-3"]
+specimen: ["red-blood-cells"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

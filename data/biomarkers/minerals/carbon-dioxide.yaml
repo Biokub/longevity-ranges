@@ -6,6 +6,11 @@ category: minerals
 unit: "mmol/L"
 loinc: "2028-9"
 description: "Serum total carbon dioxide, mainly bicarbonate, reflecting acid-base balance."
+aliases:
+  en: ["Bicarbonate", "HCO3", "Total CO2", "TCO2", "CO2, total"]
+  fr: ["Bicarbonates", "Réserve alcaline", "CO2 total", "HCO3-"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

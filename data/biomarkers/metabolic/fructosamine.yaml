@@ -6,6 +6,11 @@ category: metabolic
 unit: "µmol/L"
 loinc: "33805-3"
 description: "Glycated serum protein marker reflecting average glucose over roughly two to three weeks."
+aliases:
+  en: ["Glycated serum protein"]
+  fr: ["Protéines glyquées"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

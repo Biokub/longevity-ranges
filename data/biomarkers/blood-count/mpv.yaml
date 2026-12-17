@@ -6,6 +6,11 @@ category: blood-count
 unit: "fL"
 loinc: "32623-1"
 description: "Average size of circulating platelets; part of the automated complete blood count."
+aliases:
+  en: ["Mean platelet volume (MPV)", "Platelet mean volume"]
+  fr: ["VPM", "Volume plaquettaire moyen"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

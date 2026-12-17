@@ -6,6 +6,10 @@ category: sleep
 unit: "h"
 loinc: "93832-4"
 description: "Total sleep time per night, self-reported or measured by actigraphy or polysomnography. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Sleep duration", "Total sleep duration", "Hours of sleep"]
+  fr: ["Durée de sommeil", "Temps de sommeil total"]
+direction: higher_better
 ranges:
   - sex: all
     age: { min: 18, max: 60 }

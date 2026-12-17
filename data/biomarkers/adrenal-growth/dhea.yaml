@@ -5,6 +5,11 @@ abbreviation: "DHEA"
 category: adrenal-growth
 unit: "ng/mL"
 loinc: "2193-1"
+aliases:
+  en: ["Prasterone", "Dehydroepiandrosterone (unconjugated)"]
+  fr: ["Prastérone"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: 19, max: 30 }

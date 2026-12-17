@@ -6,6 +6,11 @@ category: lipids
 unit: "pg/mL"
 loinc: "33762-6"
 description: "Natriuretic peptide released by ventricular stretch, used in heart failure diagnosis and cardiovascular risk assessment."
+aliases:
+  en: ["NTproBNP", "NT-pro BNP", "N-terminal pro-BNP", "proBNP N-terminal"]
+  fr: ["NTproBNP", "Fragment N-terminal du propeptide natriurétique de type B"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

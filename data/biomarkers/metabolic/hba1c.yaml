@@ -5,6 +5,11 @@ abbreviation: "HbA1c"
 category: metabolic
 unit: "%"
 loinc: "4548-4"
+aliases:
+  en: ["Hemoglobin A1c", "Haemoglobin A1c", "A1C", "Glycohemoglobin", "Glycosylated hemoglobin", "HbA1c (NGSP)", "HbA1c (IFCC)"]
+  fr: ["Hémoglobine glyquée (HbA1c)", "Hémoglobine glycosylée", "Hémoglobine A1c"]
+specimen: ["whole-blood"]
+direction: in_range
 si:
   unit: "mmol/mol"
   formula: hba1c-ngsp-to-ifcc

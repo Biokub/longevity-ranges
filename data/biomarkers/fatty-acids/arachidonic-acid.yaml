@@ -5,6 +5,11 @@ abbreviation: "AA"
 category: fatty-acids
 unit: "%"
 loinc: "90916-8"
+aliases:
+  en: ["AA (RBC)", "Arachidonate", "C20:4n6"]
+  fr: ["Acide arachidonique", "C20:4 n-6"]
+specimen: ["red-blood-cells"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

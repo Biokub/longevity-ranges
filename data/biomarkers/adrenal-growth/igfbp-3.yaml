@@ -6,6 +6,11 @@ category: adrenal-growth
 unit: "mg/L"
 loinc: "2483-6"
 description: "Main circulating IGF-1 binding protein; interpreted alongside IGF-1 and age-specific norms."
+aliases:
+  en: ["IGFBP3", "IGF binding protein 3"]
+  fr: ["IGFBP3"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: 18, max: 25 }

@@ -5,6 +5,10 @@ abbreviation: "eGFRcys"
 category: kidney
 unit: "mL/min/1.73m²"
 description: "Kidney filtration rate estimated from serum cystatin C, age and sex using the 2012 CKD-EPI cystatin C equation."
+aliases:
+  en: ["eGFR cystatin C", "CKD-EPI cystatin C"]
+  fr: ["DFGe cystatine C", "DFG cystatine C"]
+direction: higher_better
 inputs:
   - ref: cystatin-c
     as: cys

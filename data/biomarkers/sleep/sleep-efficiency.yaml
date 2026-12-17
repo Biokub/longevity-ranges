@@ -6,6 +6,10 @@ category: sleep
 unit: "%"
 loinc: null
 description: "Ratio of total sleep time to time in bed, measured by polysomnography or actigraphy. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Sleep efficiency (%)"]
+  fr: ["Efficacité de sommeil"]
+direction: higher_better
 ranges:
   - sex: all
     age: { min: 18, max: null }

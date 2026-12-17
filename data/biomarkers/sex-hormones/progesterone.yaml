@@ -5,6 +5,11 @@ abbreviation: "P4"
 category: sex-hormones
 unit: "ng/mL"
 loinc: "2839-9"
+aliases:
+  en: ["Serum progesterone"]
+  fr: ["Progestéronémie"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "nmol/L"
   factor: 3.18

@@ -5,6 +5,10 @@ abbreviation: "TG/HDL"
 category: metabolic
 unit: "ratio"
 description: "Simple surrogate of insulin resistance and small dense LDL derived from a fasting lipid panel."
+aliases:
+  en: ["TG:HDL", "TG/HDL-C ratio", "Triglyceride to HDL ratio"]
+  fr: ["Rapport TG/HDL", "Rapport triglycérides/HDL"]
+direction: lower_better
 inputs:
   - ref: triglycerides
     as: tg

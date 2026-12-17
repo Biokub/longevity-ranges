@@ -5,6 +5,11 @@ abbreviation: "TP"
 category: liver
 unit: "g/dL"
 loinc: "2885-2"
+aliases:
+  en: ["Protein, total", "Serum total protein", "TPROT"]
+  fr: ["Protidémie", "Protéines sériques totales", "Protides totaux"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

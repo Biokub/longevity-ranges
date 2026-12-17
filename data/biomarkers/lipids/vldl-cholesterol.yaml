@@ -6,6 +6,20 @@ category: lipids
 unit: "mg/dL"
 loinc: "13458-5"
 description: "Cholesterol carried by very-low-density lipoproteins, which are rich in triglycerides."
+aliases:
+  en: ["VLDL", "Very-low-density lipoprotein cholesterol", "VLDL calculated"]
+  fr: ["VLDL", "VLDL-cholestérol", "Cholestérol des lipoprotéines de très basse densité"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: may-be-required
+  hours: { min: 9, max: 12 }
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Cholesterol Levels"
+    urls:
+      - https://medlineplus.gov/lab-tests/cholesterol-levels/
+    quote: "You may need to fast (not eat or drink) for 9 to 12 hours before your blood cholesterol test."
+    accessed: "2026-12-17"
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

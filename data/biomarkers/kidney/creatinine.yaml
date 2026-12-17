@@ -5,6 +5,11 @@ abbreviation: "CREA"
 category: kidney
 unit: "mg/dL"
 loinc: "2160-0"
+aliases:
+  en: ["Serum creatinine", "Creat", "Creatinine, serum", "SCr"]
+  fr: ["Créatininémie", "Créatinine sérique", "Créatinine plasmatique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "µmol/L"
   factor: 88.4

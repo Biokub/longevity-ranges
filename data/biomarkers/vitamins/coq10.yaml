@@ -5,6 +5,11 @@ abbreviation: "CoQ10"
 category: vitamins
 unit: "µg/mL"
 loinc: "27923-2"
+aliases:
+  en: ["Ubiquinone", "Ubiquinol", "CoQ10 total"]
+  fr: ["Ubiquinone", "Coenzyme Q10 total"]
+specimen: ["serum", "plasma"]
+direction: higher_better
 ranges:
   - sex: all
     age: { min: null, max: null }

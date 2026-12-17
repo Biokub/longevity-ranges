@@ -5,6 +5,11 @@ abbreviation: "Hb"
 category: blood-count
 unit: "g/dL"
 loinc: "718-7"
+aliases:
+  en: ["Haemoglobin", "HGB", "Hgb"]
+  fr: ["Hémoglobine (sang total)", "HGB"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: male
     age: { min: 18, max: 64 }

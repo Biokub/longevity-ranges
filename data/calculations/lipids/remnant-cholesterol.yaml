@@ -5,6 +5,10 @@ abbreviation: "Remnant-C"
 category: lipids
 unit: "mg/dL"
 description: "Cholesterol carried by triglyceride-rich lipoproteins and their remnants, estimated as total cholesterol minus LDL cholesterol and HDL cholesterol."
+aliases:
+  en: ["Remnant lipoprotein cholesterol", "RLP-C"]
+  fr: ["Cholestérol des remnants"]
+direction: lower_better
 inputs:
   - ref: total-cholesterol
     as: tc

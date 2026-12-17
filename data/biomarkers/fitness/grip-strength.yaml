@@ -6,6 +6,10 @@ category: fitness
 unit: "kg"
 loinc: "52508-9"
 description: "Maximal handgrip strength measured with a dynamometer. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Hand grip strength", "Grip strength", "Dynamometer grip"]
+  fr: ["Force de préhension manuelle", "Handgrip"]
+direction: higher_better
 ranges:
   - sex: male
     age: { min: 20, max: 24 }

@@ -5,6 +5,11 @@ abbreviation: "DGLA"
 category: fatty-acids
 unit: "%"
 loinc: "79704-3"
+aliases:
+  en: ["Dihomo-gamma-linolenate", "C20:3n6"]
+  fr: ["Acide dihomo-gamma-linolénique", "C20:3 n-6"]
+specimen: ["red-blood-cells"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

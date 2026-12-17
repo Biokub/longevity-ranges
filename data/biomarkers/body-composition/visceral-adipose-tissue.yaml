@@ -6,6 +6,10 @@ category: body-composition
 unit: "cm²"
 loinc: "73707-2"
 description: "Cross-sectional area of intra-abdominal visceral fat, usually measured by CT or MRI. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Visceral fat area", "VAT area", "Visceral fat"]
+  fr: ["Graisse viscérale", "Tissu adipeux viscéral", "TAV"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: 18, max: null }

@@ -6,6 +6,10 @@ category: body-composition
 unit: "cm"
 loinc: "8280-0"
 description: "Waist circumference measured with a tape, a marker of central adiposity. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Waist", "Waist size", "Abdominal circumference"]
+  fr: ["Périmètre abdominal", "Circonférence abdominale"]
+direction: lower_better
 ranges:
   - sex: male
     age: { min: 18, max: null }
