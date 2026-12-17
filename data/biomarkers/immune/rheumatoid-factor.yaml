@@ -1,0 +1,20 @@
+id: rheumatoid-factor
+code: RHEUMATOID_FACTOR
+name: { en: "Rheumatoid factor", fr: "Facteur rhumatoïde" }
+abbreviation: "RF"
+category: immune
+unit: "IU/mL"
+loinc: "11572-5"
+description: "Autoantibody against IgG; used in the work-up of rheumatoid arthritis and Sjögren syndrome, and also raised with age and chronic infection."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 15 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Rheumatoid factor (RF)"
+      urls:
+        - https://medlineplus.gov/ency/article/003548.htm
+      quote: "Value, normal less than 15 IU/mL"
+      accessed: "2026-12-17"
+    note: "Standard laboratory reference interval, not a longevity target."

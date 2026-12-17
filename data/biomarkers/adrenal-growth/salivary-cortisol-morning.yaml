@@ -1,0 +1,20 @@
+id: salivary-cortisol-morning
+code: SALIVARY_CORTISOL_AM
+name: { en: "Salivary cortisol (morning)", fr: "Cortisol salivaire (matin)" }
+abbreviation: "Saliva cortisol AM"
+category: adrenal-growth
+unit: "µg/dL"
+loinc: "58674-3"
+description: "Free cortisol in saliva collected between 7 and 9 a.m.; reflects the morning peak of the cortisol rhythm."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 0.1, max: 0.75 }
+    basis: lab-reference
+    source:
+      citation: "ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS)"
+      urls:
+        - https://ltd.aruplab.com/Tests/Pub/3016866
+      quote: "7 a.m. to 9 a.m.: 0.1-0.75 ug/dL"
+      accessed: "2026-12-17"
+    note: "Collected between 7 and 9 a.m. with a Salivette device. Saliva values are about ten times lower than serum: do not compare with serum cortisol."

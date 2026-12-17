@@ -30,6 +30,14 @@
       }
     },
     {
+      "id": "immune",
+      "kind": "biomarker",
+      "name": {
+        "en": "Immunity & autoimmunity",
+        "fr": "Immunité et auto-immunité"
+      }
+    },
+    {
       "id": "longevity",
       "kind": "biomarker",
       "name": {
@@ -171,6 +179,14 @@
       "name": {
         "en": "Prostate",
         "fr": "Prostate"
+      }
+    },
+    {
+      "id": "tumor-markers",
+      "kind": "biomarker",
+      "name": {
+        "en": "Tumor markers",
+        "fr": "Marqueurs tumoraux"
       }
     },
     {
@@ -1821,6 +1837,228 @@
             "accessed": "2026-12-17"
           },
           "note": "Reference value from a cytokine panel; assays and reference ranges differ substantially. No longevity-specific target established.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "complement-c3",
+      "code": "COMPLEMENT_C3",
+      "name": {
+        "en": "Complement component 3",
+        "fr": "Complément C3"
+      },
+      "abbreviation": "C3",
+      "category": "immune",
+      "unit": "mg/dL",
+      "loinc": "4485-9",
+      "description": "Central protein of the complement cascade; consumed in active autoimmune disease and some kidney diseases, raised as an acute-phase reactant.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 88,
+            "max": 201
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Complement",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003456.htm"
+            ],
+            "quote": "C3 levels: 88 to 201 mg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard laboratory reference interval, not a longevity target.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "complement-c4",
+      "code": "COMPLEMENT_C4",
+      "name": {
+        "en": "Complement component 4",
+        "fr": "Complément C4"
+      },
+      "abbreviation": "C4",
+      "category": "immune",
+      "unit": "mg/dL",
+      "loinc": "4498-2",
+      "description": "Complement protein of the classical pathway; low levels are seen in lupus, hereditary angioedema and immune-complex disease.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 15,
+            "max": 45
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Complement",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003456.htm"
+            ],
+            "quote": "C4 levels: 15 to 45 mg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard laboratory reference interval, not a longevity target.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "iga",
+      "code": "IGA",
+      "name": {
+        "en": "Immunoglobulin A",
+        "fr": "Immunoglobuline A"
+      },
+      "abbreviation": "IgA",
+      "category": "immune",
+      "unit": "mg/dL",
+      "loinc": "2458-8",
+      "description": "Main antibody of mucosal immunity; IgA deficiency is the most common primary immunodeficiency and invalidates IgA-based celiac tests.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 103,
+            "max": 501
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Quantitative nephelometry test",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003545.htm"
+            ],
+            "quote": "IgA: 103 to 501 mg/dL, or 1.0 to 5.0 g/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard laboratory reference interval, not a longevity target.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "igg",
+      "code": "IGG",
+      "name": {
+        "en": "Immunoglobulin G",
+        "fr": "Immunoglobuline G"
+      },
+      "abbreviation": "IgG",
+      "category": "immune",
+      "unit": "mg/dL",
+      "loinc": "2465-3",
+      "description": "Most abundant circulating antibody class; low levels point to immunodeficiency, high levels to chronic infection, inflammation or a monoclonal gammopathy.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 700,
+            "max": 1600
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Quantitative nephelometry test",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003545.htm"
+            ],
+            "quote": "IgG: 700 to 1600 milligrams per deciliter (mg/dL), or 7.0 to 16.0 grams per liter (g/L)",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard laboratory reference interval, not a longevity target.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "igm",
+      "code": "IGM",
+      "name": {
+        "en": "Immunoglobulin M",
+        "fr": "Immunoglobuline M"
+      },
+      "abbreviation": "IgM",
+      "category": "immune",
+      "unit": "mg/dL",
+      "loinc": "2472-9",
+      "description": "First antibody produced in response to an infection; abnormal levels can signal immunodeficiency, acute infection or a monoclonal gammopathy.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 40,
+            "max": 230
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Quantitative nephelometry test",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003545.htm"
+            ],
+            "quote": "IgM: 40 to 230 mg/dL, or 0.40 to 2.3 g/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard laboratory reference interval, not a longevity target.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "rheumatoid-factor",
+      "code": "RHEUMATOID_FACTOR",
+      "name": {
+        "en": "Rheumatoid factor",
+        "fr": "Facteur rhumatoïde"
+      },
+      "abbreviation": "RF",
+      "category": "immune",
+      "unit": "IU/mL",
+      "loinc": "11572-5",
+      "description": "Autoantibody against IgG; used in the work-up of rheumatoid arthritis and Sjögren syndrome, and also raised with age and chronic infection.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 15
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Rheumatoid factor (RF)",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003548.htm"
+            ],
+            "quote": "Value, normal less than 15 IU/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard laboratory reference interval, not a longevity target.",
           "ancestry": "all"
         }
       ]
@@ -4593,6 +4831,65 @@
       ]
     },
     {
+      "id": "calcitonin",
+      "code": "CALCITONIN",
+      "name": {
+        "en": "Calcitonin",
+        "fr": "Calcitonine"
+      },
+      "abbreviation": "CT",
+      "category": "thyroid",
+      "unit": "pg/mL",
+      "loinc": "1992-7",
+      "description": "Hormone secreted by thyroid C cells; the main marker for medullary thyroid carcinoma.",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 25
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Calcitonin blood test",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003699.htm"
+            ],
+            "quote": "A normal value is less than 25 pg/mL (25 picograms per milliliter) for males and less than 20 pg/mL for females.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard laboratory reference interval, not a longevity target.",
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 20
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Calcitonin blood test",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003699.htm"
+            ],
+            "quote": "A normal value is less than 25 pg/mL (25 picograms per milliliter) for males and less than 20 pg/mL for females.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard laboratory reference interval, not a longevity target.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "free-t3",
       "code": "T3_FREE",
       "name": {
@@ -5644,26 +5941,213 @@
         {
           "sex": "male",
           "age": {
-            "min": null,
-            "max": null
+            "min": 20,
+            "max": 24
           },
           "optimal": {
-            "min": 500,
+            "min": 409,
             "max": 900
           },
-          "basis": "functional",
+          "basis": "lab-reference",
           "source": {
-            "citation": "Lamkin Clinic, Lab Reference Library: Total Testosterone (functional medicine optimal range)",
+            "citation": "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)",
             "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36282060/",
               "https://lamkinclinic.com/total-testosterone/"
             ],
-            "quote": "FM Optimal (M) 500 to 900 ng/dL",
+            "quote": "Age-specific middle tertile levels were 409-558 ng/dL (20-24 years old) / FM Optimal (M) 500 to 900 ng/dL",
             "accessed": "2026-12-17"
           },
+          "note": "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific.",
           "ancestry": "all",
           "optimal_si": {
-            "min": 17.4,
+            "min": 14.2,
             "max": 31.2
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 25,
+            "max": 29
+          },
+          "optimal": {
+            "min": 413,
+            "max": 900
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36282060/",
+              "https://lamkinclinic.com/total-testosterone/"
+            ],
+            "quote": "413-575 ng/dL (25-29 years old) / FM Optimal (M) 500 to 900 ng/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 14.3,
+            "max": 31.2
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 30,
+            "max": 34
+          },
+          "optimal": {
+            "min": 359,
+            "max": 900
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36282060/",
+              "https://lamkinclinic.com/total-testosterone/"
+            ],
+            "quote": "359-498 ng/dL (30-34 years old) / FM Optimal (M) 500 to 900 ng/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 12.5,
+            "max": 31.2
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 35,
+            "max": 39
+          },
+          "optimal": {
+            "min": 352,
+            "max": 900
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36282060/",
+              "https://lamkinclinic.com/total-testosterone/"
+            ],
+            "quote": "352-478 ng/dL (35-39 years old) / FM Optimal (M) 500 to 900 ng/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 12.2,
+            "max": 31.2
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 40,
+            "max": 49
+          },
+          "optimal": {
+            "min": 251,
+            "max": 914
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/15638872/"
+            ],
+            "quote": "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 8.71,
+            "max": 31.7
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 50,
+            "max": 59
+          },
+          "optimal": {
+            "min": 216,
+            "max": 876
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/15638872/"
+            ],
+            "quote": "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 7.5,
+            "max": 30.4
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 60,
+            "max": 69
+          },
+          "optimal": {
+            "min": 196,
+            "max": 859
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/15638872/"
+            ],
+            "quote": "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 6.8,
+            "max": 29.8
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 70,
+            "max": 79
+          },
+          "optimal": {
+            "min": 156,
+            "max": 818
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/15638872/"
+            ],
+            "quote": "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 5.41,
+            "max": 28.4
           }
         },
         {
@@ -6139,6 +6623,80 @@
       ]
     },
     {
+      "id": "salivary-cortisol-late-night",
+      "code": "SALIVARY_CORTISOL_LATE_NIGHT",
+      "name": {
+        "en": "Salivary cortisol (late night)",
+        "fr": "Cortisol salivaire (fin de soirée)"
+      },
+      "abbreviation": "LNSC",
+      "category": "adrenal-growth",
+      "unit": "µg/dL",
+      "loinc": "58642-0",
+      "description": "Free cortisol in saliva collected between 11 p.m. and midnight, at the low point of the cortisol rhythm; the first-line screen for Cushing syndrome.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 0.1
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS)",
+            "urls": [
+              "https://ltd.aruplab.com/Tests/Pub/3016866"
+            ],
+            "quote": "11 p.m. to midnight: <0.1 ug/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Collected between 11 p.m. and midnight with a Salivette device. Values at or above the limit call for a repeat test; not a diagnosis on their own.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "salivary-cortisol-morning",
+      "code": "SALIVARY_CORTISOL_AM",
+      "name": {
+        "en": "Salivary cortisol (morning)",
+        "fr": "Cortisol salivaire (matin)"
+      },
+      "abbreviation": "Saliva cortisol AM",
+      "category": "adrenal-growth",
+      "unit": "µg/dL",
+      "loinc": "58674-3",
+      "description": "Free cortisol in saliva collected between 7 and 9 a.m.; reflects the morning peak of the cortisol rhythm.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.1,
+            "max": 0.75
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS)",
+            "urls": [
+              "https://ltd.aruplab.com/Tests/Pub/3016866"
+            ],
+            "quote": "7 a.m. to 9 a.m.: 0.1-0.75 ug/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Collected between 7 and 9 a.m. with a Salivette device. Saliva values are about ten times lower than serum: do not compare with serum cortisol.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "vitamin-d",
       "code": "VITAMIN_D",
       "name": {
@@ -6605,6 +7163,43 @@
       ]
     },
     {
+      "id": "vitamin-a",
+      "code": "VITAMIN_A",
+      "name": {
+        "en": "Vitamin A (retinol)",
+        "fr": "Vitamine A (rétinol)"
+      },
+      "abbreviation": "Vit A",
+      "category": "vitamins",
+      "unit": "µg/dL",
+      "loinc": "2923-1",
+      "description": "Circulating retinol; low levels impair vision and immunity, high levels are toxic to liver and bone.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 30,
+            "max": 120
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), Vitamin A blood test",
+            "urls": [
+              "https://medlineplus.gov/ency/article/003570.htm"
+            ],
+            "quote": "Normal values range from 30 to 120 micrograms per deciliter (mcg/dL) or 1.1 to 4.2 micromoles per liter (micromol/L).",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard laboratory reference interval, not a longevity target.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "calcium",
       "code": "CALCIUM",
       "name": {
@@ -6635,22 +7230,23 @@
             "max": null
           },
           "optimal": {
-            "min": 8.6,
+            "min": 9.2,
             "max": 9.9
           },
           "basis": "functional",
           "source": {
-            "citation": "Rupa Health, Optimal Ranges (Access Medical Labs column)",
+            "citation": "Hou et al. 2023, Front Nutr (NHANES 1999-2018, 51,042 adults; L-shaped serum calcium mortality; lower bound) / Rupa Health, Optimal Ranges, Access Medical Labs column (upper bound)",
             "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36687714/",
               "https://www.rupahealth.com/optimal-ranges"
             ],
-            "quote": "Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90",
+            "quote": "Compared with participants in the first quartile (Q1) of serum calcium level [≤2.299 mmol/L], the risk of all-cause mortality was lower for participants in the second quartile (Q2) [2.300-2.349 mmol/L] / Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90",
             "accessed": "2026-12-17"
           },
-          "note": "Total calcium. Labcorp and Boston Heart columns give only the upper bound (> 9.90 mg/dL).",
+          "note": "Total serum calcium. Lower bound: all-cause mortality is higher in the bottom quartile (≤2.299 mmol/L); 2.300 mmol/L = 9.2 mg/dL at 0.25 mmol/L per mg/dL. Mortality did not change further above the median (2.350 mmol/L, 9.4 mg/dL). No outcome source supports a higher upper bound.",
           "ancestry": "all",
           "optimal_si": {
-            "min": 2.15,
+            "min": 2.3,
             "max": 2.48
           }
         }
@@ -7104,19 +7700,20 @@
             "max": null
           },
           "optimal": {
-            "min": 13,
+            "min": 11.8,
             "max": 15
           },
-          "basis": "longevity",
+          "basis": "functional",
           "source": {
-            "citation": "Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality)",
+            "citation": "Hurst et al. 2010, Am J Clin Nutr (RCT, plasma selenium at which selenoprotein P was optimised; lower bound) / Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality; upper bound)",
             "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/20181815/",
               "https://pubmed.ncbi.nlm.nih.gov/18299496/"
             ],
-            "quote": "However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL).",
+            "quote": "steady state concentrations of 118.3 +/- 13.1, 152.0 +/- 24.3, and 177.4 +/- 26.3 ng/mL in those who consumed 50, 100, or 200 microg Se-yeast/d, respectively / However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL).",
             "accessed": "2026-12-17"
           },
-          "note": "130–150 ng/mL = 13–15 µg/dL.",
+          "note": "Lower bound: plasma selenium reached with the 50 µg/d dose, the dose the trial found necessary to optimise selenoprotein P (118.3 ng/mL = 11.8 µg/dL). Upper bound: mortality rises above 150 ng/mL (15 µg/dL).",
           "ancestry": "all"
         }
       ]
@@ -8705,6 +9302,43 @@
             "quote": "70 to 79 years, 0.0 to 6.5 ng/mL",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "ca-125",
+      "code": "CA_125",
+      "name": {
+        "en": "Cancer antigen 125",
+        "fr": "Antigène tumoral 125"
+      },
+      "abbreviation": "CA-125",
+      "category": "tumor-markers",
+      "unit": "U/mL",
+      "loinc": "10334-1",
+      "description": "Glycoprotein used to monitor ovarian cancer; not a screening test on its own, as benign conditions such as endometriosis also raise it.",
+      "ranges": [
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 35
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "MedlinePlus (US National Library of Medicine), CA-125 blood test",
+            "urls": [
+              "https://medlineplus.gov/ency/article/007217.htm"
+            ],
+            "quote": "A level above 35 units/milliliter (U/mL) is considered abnormal.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Above 35 U/mL is abnormal. Not a screening target for women without symptoms.",
           "ancestry": "all"
         }
       ]

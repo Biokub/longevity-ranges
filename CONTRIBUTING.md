@@ -98,9 +98,14 @@ npm install
 npm run build   # validates every file, regenerates dist/, the calculation module, the explorer and README tables
 npm run check   # what CI runs: validation + generated files up to date + formula verification
 npm test        # known-value checks for the generated calculation functions
+npm run gaps    # read-only freshness and gaps report (add -- --json for JSON; prefix npm run --silent when piping)
 ```
 
 Never edit `dist/` or the generated blocks of `README.md` by hand. `npm run build` rewrites them.
+
+Use `npm run gaps` to find work: it lists lab-reference ranges still to upgrade, missing descriptions, LOINC codes and SI conversions, missing calculation/metric metadata, and sources past the freshness threshold (`-- --months <n>`, default 12). It only reads data and prints a report; it never modifies files.
+
+You can open an issue using the templates in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE): propose or verify a source, correct a bound, or add a biomarker. Each asks for the entry ID, proposed bounds, a source URL, a verbatim quote and the accessed date. Pull requests use [`.github/pull_request_template.md`](.github/pull_request_template.md), which mirrors the review criteria below.
 
 Open a pull request that explains the change and links the source. The `quote` must be copied word for word from a page listed in `urls`, so a reviewer can find it with a text search. A bound that no source states is not accepted: if the source gives only an upper limit, leave the lower bound `null`.
 

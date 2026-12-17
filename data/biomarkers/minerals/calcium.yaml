@@ -17,12 +17,13 @@ si:
 ranges:
   - sex: all
     age: { min: null, max: null }
-    optimal: { min: 8.6, max: 9.9 }
+    optimal: { min: 9.2, max: 9.9 }
     basis: functional
     source:
-      citation: "Rupa Health, Optimal Ranges (Access Medical Labs column)"
+      citation: "Hou et al. 2023, Front Nutr (NHANES 1999-2018, 51,042 adults; L-shaped serum calcium mortality; lower bound) / Rupa Health, Optimal Ranges, Access Medical Labs column (upper bound)"
       urls:
+        - https://pubmed.ncbi.nlm.nih.gov/36687714/
         - https://www.rupahealth.com/optimal-ranges
-      quote: "Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90"
+      quote: "Compared with participants in the first quartile (Q1) of serum calcium level [≤2.299 mmol/L], the risk of all-cause mortality was lower for participants in the second quartile (Q2) [2.300-2.349 mmol/L] / Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90"
       accessed: "2026-12-17"
-    note: "Total calcium. Labcorp and Boston Heart columns give only the upper bound (> 9.90 mg/dL)."
+    note: "Total serum calcium. Lower bound: all-cause mortality is higher in the bottom quartile (≤2.299 mmol/L); 2.300 mmol/L = 9.2 mg/dL at 0.25 mmol/L per mg/dL. Mortality did not change further above the median (2.350 mmol/L, 9.4 mg/dL). No outcome source supports a higher upper bound."

@@ -3057,6 +3057,478 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "complement-c3",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Complement component 3",
+        "description": "Central protein of the complement cascade; consumed in active autoimmune disease and some kidney diseases, raised as an acute-phase reactant.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4485-9",
+              "display": "Complement component 3"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "COMPLEMENT_C3",
+              "display": "Complement component 3"
+            }
+          ],
+          "text": "Complement component 3"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 88,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
+              "high": {
+                "value": 201,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "MedlinePlus (US National Library of Medicine), Complement"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://medlineplus.gov/ency/article/003456.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "C3 levels: 88 to 201 mg/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Standard laboratory reference interval, not a longevity target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "complement-c4",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Complement component 4",
+        "description": "Complement protein of the classical pathway; low levels are seen in lupus, hereditary angioedema and immune-complex disease.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4498-2",
+              "display": "Complement component 4"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "COMPLEMENT_C4",
+              "display": "Complement component 4"
+            }
+          ],
+          "text": "Complement component 4"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 15,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
+              "high": {
+                "value": 45,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "MedlinePlus (US National Library of Medicine), Complement"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://medlineplus.gov/ency/article/003456.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "C4 levels: 15 to 45 mg/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Standard laboratory reference interval, not a longevity target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "iga",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Immunoglobulin A",
+        "description": "Main antibody of mucosal immunity; IgA deficiency is the most common primary immunodeficiency and invalidates IgA-based celiac tests.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2458-8",
+              "display": "Immunoglobulin A"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "IGA",
+              "display": "Immunoglobulin A"
+            }
+          ],
+          "text": "Immunoglobulin A"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 103,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
+              "high": {
+                "value": 501,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "MedlinePlus (US National Library of Medicine), Quantitative nephelometry test"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://medlineplus.gov/ency/article/003545.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "IgA: 103 to 501 mg/dL, or 1.0 to 5.0 g/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Standard laboratory reference interval, not a longevity target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "igg",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Immunoglobulin G",
+        "description": "Most abundant circulating antibody class; low levels point to immunodeficiency, high levels to chronic infection, inflammation or a monoclonal gammopathy.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2465-3",
+              "display": "Immunoglobulin G"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "IGG",
+              "display": "Immunoglobulin G"
+            }
+          ],
+          "text": "Immunoglobulin G"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 700,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
+              "high": {
+                "value": 1600,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "MedlinePlus (US National Library of Medicine), Quantitative nephelometry test"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://medlineplus.gov/ency/article/003545.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "IgG: 700 to 1600 milligrams per deciliter (mg/dL), or 7.0 to 16.0 grams per liter (g/L)"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Standard laboratory reference interval, not a longevity target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "igm",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Immunoglobulin M",
+        "description": "First antibody produced in response to an infection; abnormal levels can signal immunodeficiency, acute infection or a monoclonal gammopathy.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2472-9",
+              "display": "Immunoglobulin M"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "IGM",
+              "display": "Immunoglobulin M"
+            }
+          ],
+          "text": "Immunoglobulin M"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 40,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
+              "high": {
+                "value": 230,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "MedlinePlus (US National Library of Medicine), Quantitative nephelometry test"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://medlineplus.gov/ency/article/003545.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "IgM: 40 to 230 mg/dL, or 0.40 to 2.3 g/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Standard laboratory reference interval, not a longevity target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "rheumatoid-factor",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Rheumatoid factor",
+        "description": "Autoantibody against IgG; used in the work-up of rheumatoid arthritis and Sjögren syndrome, and also raised with age and chronic infection.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11572-5",
+              "display": "Rheumatoid factor"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "RHEUMATOID_FACTOR",
+              "display": "Rheumatoid factor"
+            }
+          ],
+          "text": "Rheumatoid factor"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 15,
+                "unit": "IU/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "MedlinePlus (US National Library of Medicine), Rheumatoid factor (RF)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://medlineplus.gov/ency/article/003548.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Value, normal less than 15 IU/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Standard laboratory reference interval, not a longevity target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "gdf-15",
         "status": "active",
         "experimental": true,
@@ -9573,6 +10045,128 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "calcitonin",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Calcitonin",
+        "description": "Hormone secreted by thyroid C cells; the main marker for medullary thyroid carcinoma.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "1992-7",
+              "display": "Calcitonin"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "CALCITONIN",
+              "display": "Calcitonin"
+            }
+          ],
+          "text": "Calcitonin"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "range": {
+              "high": {
+                "value": 25,
+                "unit": "pg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "pg/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "MedlinePlus (US National Library of Medicine), Calcitonin blood test"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://medlineplus.gov/ency/article/003699.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "A normal value is less than 25 pg/mL (25 picograms per milliliter) for males and less than 20 pg/mL for females."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Standard laboratory reference interval, not a longevity target."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "high": {
+                "value": 20,
+                "unit": "pg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "pg/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "MedlinePlus (US National Library of Medicine), Calcitonin blood test"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://medlineplus.gov/ency/article/003699.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "A normal value is less than 25 pg/mL (25 picograms per milliliter) for males and less than 20 pg/mL for females."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Standard laboratory reference interval, not a longevity target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "free-t3",
         "status": "active",
         "experimental": true,
@@ -11692,15 +12286,29 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "lab-reference",
+                  "display": "lab-reference"
                 }
               ]
             },
             "gender": "male",
+            "age": {
+              "low": {
+                "value": 20,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 24,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
             "range": {
               "low": {
-                "value": 500,
+                "value": 409,
                 "unit": "ng/dL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/dL"
@@ -11718,7 +12326,11 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Total Testosterone (functional medicine optimal range)"
+                    "valueString": "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36282060/"
                   },
                   {
                     "url": "url",
@@ -11726,13 +12338,498 @@
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal (M) 500 to 900 ng/dL"
+                    "valueString": "Age-specific middle tertile levels were 409-558 ng/dL (20-24 years old) / FM Optimal (M) 500 to 900 ng/dL"
                   },
                   {
                     "url": "accessed",
                     "valueDate": "2026-12-17"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 25,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 29,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 413,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              },
+              "high": {
+                "value": 900,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36282060/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/total-testosterone/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "413-575 ng/dL (25-29 years old) / FM Optimal (M) 500 to 900 ng/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 30,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 34,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 359,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              },
+              "high": {
+                "value": 900,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36282060/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/total-testosterone/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "359-498 ng/dL (30-34 years old) / FM Optimal (M) 500 to 900 ng/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 35,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 39,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 352,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              },
+              "high": {
+                "value": 900,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36282060/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/total-testosterone/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "352-478 ng/dL (35-39 years old) / FM Optimal (M) 500 to 900 ng/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 40,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 49,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 251,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              },
+              "high": {
+                "value": 914,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/15638872/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 50,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 59,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 216,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              },
+              "high": {
+                "value": 876,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/15638872/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 60,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 69,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 196,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              },
+              "high": {
+                "value": 859,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/15638872/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 70,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 79,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 156,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              },
+              "high": {
+                "value": 818,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/15638872/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking."
               }
             ]
           },
@@ -12806,6 +13903,160 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "salivary-cortisol-late-night",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Salivary cortisol (late night)",
+        "description": "Free cortisol in saliva collected between 11 p.m. and midnight, at the low point of the cortisol rhythm; the first-line screen for Cushing syndrome.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "58642-0",
+              "display": "Salivary cortisol (late night)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "SALIVARY_CORTISOL_LATE_NIGHT",
+              "display": "Salivary cortisol (late night)"
+            }
+          ],
+          "text": "Salivary cortisol (late night)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 0.1,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://ltd.aruplab.com/Tests/Pub/3016866"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "11 p.m. to midnight: <0.1 ug/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Collected between 11 p.m. and midnight with a Salivette device. Values at or above the limit call for a repeat test; not a diagnosis on their own."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "salivary-cortisol-morning",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Salivary cortisol (morning)",
+        "description": "Free cortisol in saliva collected between 7 and 9 a.m.; reflects the morning peak of the cortisol rhythm.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "58674-3",
+              "display": "Salivary cortisol (morning)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "SALIVARY_CORTISOL_AM",
+              "display": "Salivary cortisol (morning)"
+            }
+          ],
+          "text": "Salivary cortisol (morning)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 0.1,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 0.75,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://ltd.aruplab.com/Tests/Pub/3016866"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "7 a.m. to 9 a.m.: 0.1-0.75 ug/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Collected between 7 and 9 a.m. with a Salivette device. Saliva values are about ten times lower than serum: do not compare with serum cortisol."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "vitamin-d",
         "status": "active",
         "experimental": true,
@@ -13636,6 +14887,86 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "vitamin-a",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Vitamin A (retinol)",
+        "description": "Circulating retinol; low levels impair vision and immunity, high levels are toxic to liver and bone.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2923-1",
+              "display": "Vitamin A (retinol)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "VITAMIN_A",
+              "display": "Vitamin A (retinol)"
+            }
+          ],
+          "text": "Vitamin A (retinol)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 30,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 120,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "MedlinePlus (US National Library of Medicine), Vitamin A blood test"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://medlineplus.gov/ency/article/003570.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Normal values range from 30 to 120 micrograms per deciliter (mcg/dL) or 1.1 to 4.2 micromoles per liter (micromol/L)."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Standard laboratory reference interval, not a longevity target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "calcium",
         "status": "active",
         "experimental": true,
@@ -13669,7 +15000,7 @@
             },
             "range": {
               "low": {
-                "value": 8.6,
+                "value": 9.2,
                 "unit": "mg/dL",
                 "system": "http://unitsofmeasure.org",
                 "code": "mg/dL"
@@ -13687,7 +15018,11 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Rupa Health, Optimal Ranges (Access Medical Labs column)"
+                    "valueString": "Hou et al. 2023, Front Nutr (NHANES 1999-2018, 51,042 adults; L-shaped serum calcium mortality; lower bound) / Rupa Health, Optimal Ranges, Access Medical Labs column (upper bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36687714/"
                   },
                   {
                     "url": "url",
@@ -13695,7 +15030,7 @@
                   },
                   {
                     "url": "quote",
-                    "valueString": "Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90"
+                    "valueString": "Compared with participants in the first quartile (Q1) of serum calcium level [≤2.299 mmol/L], the risk of all-cause mortality was lower for participants in the second quartile (Q2) [2.300-2.349 mmol/L] / Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90"
                   },
                   {
                     "url": "accessed",
@@ -13705,7 +15040,7 @@
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Total calcium. Labcorp and Boston Heart columns give only the upper bound (> 9.90 mg/dL)."
+                "valueString": "Total serum calcium. Lower bound: all-cause mortality is higher in the bottom quartile (≤2.299 mmol/L); 2.300 mmol/L = 9.2 mg/dL at 0.25 mmol/L per mg/dL. Mortality did not change further above the median (2.350 mmol/L, 9.4 mg/dL). No outcome source supports a higher upper bound."
               }
             ]
           }
@@ -14602,14 +15937,14 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "longevity",
-                  "display": "longevity"
+                  "code": "functional",
+                  "display": "functional"
                 }
               ]
             },
             "range": {
               "low": {
-                "value": 13,
+                "value": 11.8,
                 "unit": "µg/dL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ug/dL"
@@ -14627,7 +15962,11 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality)"
+                    "valueString": "Hurst et al. 2010, Am J Clin Nutr (RCT, plasma selenium at which selenoprotein P was optimised; lower bound) / Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality; upper bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/20181815/"
                   },
                   {
                     "url": "url",
@@ -14635,7 +15974,7 @@
                   },
                   {
                     "url": "quote",
-                    "valueString": "However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL)."
+                    "valueString": "steady state concentrations of 118.3 +/- 13.1, 152.0 +/- 24.3, and 177.4 +/- 26.3 ng/mL in those who consumed 50, 100, or 200 microg Se-yeast/d, respectively / However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL)."
                   },
                   {
                     "url": "accessed",
@@ -14645,7 +15984,7 @@
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "130–150 ng/mL = 13–15 µg/dL."
+                "valueString": "Lower bound: plasma selenium reached with the 50 µg/d dose, the dose the trial found necessary to optimise selenoprotein P (118.3 ng/mL = 11.8 µg/dL). Upper bound: mortality rises above 150 ng/mL (15 µg/dL)."
               }
             ]
           }
@@ -18055,6 +19394,79 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "ca-125",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Cancer antigen 125",
+        "description": "Glycoprotein used to monitor ovarian cancer; not a screening test on its own, as benign conditions such as endometriosis also raise it.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "10334-1",
+              "display": "Cancer antigen 125"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "CA_125",
+              "display": "Cancer antigen 125"
+            }
+          ],
+          "text": "Cancer antigen 125"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "high": {
+                "value": 35,
+                "unit": "U/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "MedlinePlus (US National Library of Medicine), CA-125 blood test"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://medlineplus.gov/ency/article/007217.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "A level above 35 units/milliliter (U/mL) is considered abnormal."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Above 35 U/mL is abnormal. Not a screening target for women without symptoms."
               }
             ]
           }

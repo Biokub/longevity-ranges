@@ -1,0 +1,20 @@
+id: ca-125
+code: CA_125
+name: { en: "Cancer antigen 125", fr: "Antigène tumoral 125" }
+abbreviation: "CA-125"
+category: tumor-markers
+unit: "U/mL"
+loinc: "10334-1"
+description: "Glycoprotein used to monitor ovarian cancer; not a screening test on its own, as benign conditions such as endometriosis also raise it."
+ranges:
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: null, max: 35 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), CA-125 blood test"
+      urls:
+        - https://medlineplus.gov/ency/article/007217.htm
+      quote: "A level above 35 units/milliliter (U/mL) is considered abnormal."
+      accessed: "2026-12-17"
+    note: "Above 35 U/mL is abnormal. Not a screening target for women without symptoms."

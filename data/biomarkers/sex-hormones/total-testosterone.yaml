@@ -16,15 +16,97 @@ si:
     accessed: "2026-12-17"
 ranges:
   - sex: male
-    age: { min: null, max: null }
-    optimal: { min: 500, max: 900 }
-    basis: functional
+    age: { min: 20, max: 24 }
+    optimal: { min: 409, max: 900 }
+    basis: lab-reference
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: Total Testosterone (functional medicine optimal range)"
+      citation: "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)"
       urls:
+        - https://pubmed.ncbi.nlm.nih.gov/36282060/
         - https://lamkinclinic.com/total-testosterone/
-      quote: "FM Optimal (M) 500 to 900 ng/dL"
+      quote: "Age-specific middle tertile levels were 409-558 ng/dL (20-24 years old) / FM Optimal (M) 500 to 900 ng/dL"
       accessed: "2026-12-17"
+    note: "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific."
+  - sex: male
+    age: { min: 25, max: 29 }
+    optimal: { min: 413, max: 900 }
+    basis: lab-reference
+    source:
+      citation: "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/36282060/
+        - https://lamkinclinic.com/total-testosterone/
+      quote: "413-575 ng/dL (25-29 years old) / FM Optimal (M) 500 to 900 ng/dL"
+      accessed: "2026-12-17"
+    note: "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific."
+  - sex: male
+    age: { min: 30, max: 34 }
+    optimal: { min: 359, max: 900 }
+    basis: lab-reference
+    source:
+      citation: "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/36282060/
+        - https://lamkinclinic.com/total-testosterone/
+      quote: "359-498 ng/dL (30-34 years old) / FM Optimal (M) 500 to 900 ng/dL"
+      accessed: "2026-12-17"
+    note: "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific."
+  - sex: male
+    age: { min: 35, max: 39 }
+    optimal: { min: 352, max: 900 }
+    basis: lab-reference
+    source:
+      citation: "Zhu et al. 2022, J Urol (NHANES 2011-2016, 1,486 men; age-specific low-testosterone cutoffs = lower bound of the AUA middle tertile) / Lamkin Clinic functional optimal range (upper bound)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/36282060/
+        - https://lamkinclinic.com/total-testosterone/
+      quote: "352-478 ng/dL (35-39 years old) / FM Optimal (M) 500 to 900 ng/dL"
+      accessed: "2026-12-17"
+    note: "Lower bound: age-specific cutoff for low testosterone (bottom of the NHANES middle tertile, morning samples). Upper bound: Lamkin Clinic functional optimum, not age-specific."
+  - sex: male
+    age: { min: 40, max: 49 }
+    optimal: { min: 251, max: 914 }
+    basis: lab-reference
+    source:
+      citation: "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/15638872/
+      quote: "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively."
+      accessed: "2026-12-17"
+    note: "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking."
+  - sex: male
+    age: { min: 50, max: 59 }
+    optimal: { min: 216, max: 876 }
+    basis: lab-reference
+    source:
+      citation: "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/15638872/
+      quote: "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively."
+      accessed: "2026-12-17"
+    note: "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking."
+  - sex: male
+    age: { min: 60, max: 69 }
+    optimal: { min: 196, max: 859 }
+    basis: lab-reference
+    source:
+      citation: "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/15638872/
+      quote: "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively."
+      accessed: "2026-12-17"
+    note: "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking."
+  - sex: male
+    age: { min: 70, max: 79 }
+    optimal: { min: 156, max: 818 }
+    basis: lab-reference
+    source:
+      citation: "Mohr et al. 2005, Clin Endocrinol (Massachusetts Male Ageing Study; apparently healthy men, 2.5th-97.5th percentile by decade)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/15638872/
+      quote: "Ninety-five percent of apparently healthy men in their 40s, 50s, 60s and 70s would be expected to have total T in the range (2.5-97.5th percentile): 8.7-31.7, 7.5-30.4, 6.8-29.8 and 5.4-28.4 nm (251-914, 216-876, 196-859, 156-818 ng/dl), respectively."
+      accessed: "2026-12-17"
+    note: "Apparently healthy men: no self-reported chronic disease, BMI ≤29 kg/m², nonsmoking; samples within 4 h of waking."
   - sex: female
     age: { min: 17, max: 50 }
     optimal: { min: 8.4, max: 48.1 }

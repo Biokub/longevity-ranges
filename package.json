@@ -35,6 +35,7 @@
     "build": "tsx scripts/build.ts",
     "check": "tsx scripts/check.ts",
     "test": "tsx scripts/test.ts",
+    "gaps": "tsx scripts/gaps.ts",
     "prepublishOnly": "npm run check"
   },
   "repository": {
