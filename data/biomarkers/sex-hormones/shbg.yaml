@@ -5,6 +5,11 @@ abbreviation: "SHBG"
 category: sex-hormones
 unit: "nmol/L"
 loinc: "13967-5"
+aliases:
+  en: ["Sex hormone binding globulin", "Testosterone-estradiol binding globulin", "TeBG"]
+  fr: ["TeBG", "Sex hormone binding globulin"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: male
     age: { min: null, max: null }

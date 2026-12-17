@@ -5,6 +5,20 @@ abbreviation: "Tf"
 category: iron
 unit: "mg/dL"
 loinc: "3034-6"
+aliases:
+  en: ["Serum transferrin", "Siderophilin"]
+  fr: ["Transferrinémie", "Sidérophiline"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: may-be-required
+  hours: { min: 12, max: 12 }
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Iron Tests"
+    urls:
+      - https://medlineplus.gov/lab-tests/iron-tests/
+    quote: "Your provider may ask you to fast (not eat or drink) for 12 hours before your test."
+    accessed: "2026-12-17"
+direction: in_range
 si:
   unit: "g/L"
   factor: 0.01

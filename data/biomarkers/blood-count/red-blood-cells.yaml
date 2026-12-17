@@ -5,6 +5,11 @@ abbreviation: "RBC"
 category: blood-count
 unit: "10^6/µL"
 loinc: "789-8"
+aliases:
+  en: ["Red blood cell count", "Erythrocytes", "RBC count"]
+  fr: ["Hématies", "Érythrocytes", "GR"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: male
     age: { min: null, max: null }

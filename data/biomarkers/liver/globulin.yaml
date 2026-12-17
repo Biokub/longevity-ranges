@@ -6,6 +6,11 @@ category: liver
 unit: "g/dL"
 loinc: "2336-6"
 description: "Plasma protein fraction including immunoglobulins and transport proteins; often derived as total protein minus albumin."
+aliases:
+  en: ["Total globulin", "Globulins", "Calculated globulin"]
+  fr: ["Globulines", "Globulines totales"]
+specimen: ["serum"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

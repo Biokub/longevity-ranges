@@ -5,6 +5,11 @@ abbreviation: "RBC folate"
 category: vitamins
 unit: "ng/mL"
 loinc: "2283-0"
+aliases:
+  en: ["Erythrocyte folate", "Folate, RBC", "Red cell folate"]
+  fr: ["Folates érythrocytaires (B9)", "Folates globulaires"]
+specimen: ["red-blood-cells"]
+direction: higher_better
 si:
   unit: "nmol/L"
   factor: 2.265

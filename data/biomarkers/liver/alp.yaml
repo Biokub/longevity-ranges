@@ -5,6 +5,11 @@ abbreviation: "ALP"
 category: liver
 unit: "U/L"
 loinc: "6768-6"
+aliases:
+  en: ["Alk phos", "Alkaline phosphatase, total", "ALKP"]
+  fr: ["PAL", "Phosphatase alcaline", "Phosphatases alcalines totales"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -6,6 +6,11 @@ category: lipids
 unit: "mg/dL"
 loinc: "90364-1"
 description: "Cholesterol carried by small, dense LDL particles, a more atherogenic LDL subfraction."
+aliases:
+  en: ["sdLDL-C", "Small dense LDL", "sd-LDL"]
+  fr: ["LDL petites denses", "sdLDL-C"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

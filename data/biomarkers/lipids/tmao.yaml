@@ -6,6 +6,11 @@ category: lipids
 unit: "µmol/L"
 loinc: "90360-9"
 description: "Gut microbiome-derived metabolite associated with cardiovascular risk."
+aliases:
+  en: ["Trimethylamine oxide", "Trimethylamine-N-oxide"]
+  fr: ["N-oxyde de triméthylamine"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

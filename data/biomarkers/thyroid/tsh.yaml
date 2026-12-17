@@ -5,6 +5,11 @@ abbreviation: "TSH"
 category: thyroid
 unit: "mIU/L"
 loinc: "3016-3"
+aliases:
+  en: ["Thyrotropin", "TSH 3rd generation", "Thyroid stimulating hormone"]
+  fr: ["TSH us", "TSH ultrasensible", "Thyréotropine"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

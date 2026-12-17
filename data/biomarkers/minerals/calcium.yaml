@@ -5,6 +5,11 @@ abbreviation: "Ca"
 category: minerals
 unit: "mg/dL"
 loinc: "17861-6"
+aliases:
+  en: ["Serum calcium", "Total calcium", "Calcium, total"]
+  fr: ["Calcémie", "Calcium total", "Calcium sérique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "mmol/L"
   factor: 0.25

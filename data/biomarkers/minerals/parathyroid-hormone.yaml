@@ -6,6 +6,11 @@ category: minerals
 unit: "pg/mL"
 loinc: "2731-8"
 description: "Intact parathyroid hormone regulating calcium and phosphate balance."
+aliases:
+  en: ["Intact PTH", "iPTH", "Parathormone", "PTH intact"]
+  fr: ["Parathormone", "PTH intacte"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

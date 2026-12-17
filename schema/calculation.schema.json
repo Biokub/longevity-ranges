@@ -15,7 +15,9 @@
     "inputs",
     "formula",
     "formula_source",
-    "ranges"
+    "ranges",
+    "aliases",
+    "direction"
   ],
   "properties": {
     "id": {
@@ -51,6 +53,16 @@
     },
     "description": {
       "type": "string"
+    },
+    "aliases": {
+      "$ref": "https://github.com/Biokub/longevity-ranges/schema/defs.schema.json#/$defs/aliases"
+    },
+    "direction": {
+      "$ref": "https://github.com/Biokub/longevity-ranges/schema/defs.schema.json#/$defs/direction"
+    },
+    "direction_source": {
+      "$ref": "https://github.com/Biokub/longevity-ranges/schema/defs.schema.json#/$defs/source",
+      "description": "Required when direction is u_shaped."
     },
     "inputs": {
       "type": "array",

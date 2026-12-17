@@ -6,6 +6,11 @@ category: thyroid
 unit: "IU/L"
 loinc: "5385-0"
 description: "Autoantibodies that stimulate the TSH receptor, the main pathogenic marker of Graves' disease."
+aliases:
+  en: ["TSI/TBII", "TSH receptor antibody", "Thyrotropin receptor antibodies", "TBII"]
+  fr: ["Anticorps anti-récepteurs de la TSH", "Ac anti-RTSH", "TRAK"]
+specimen: ["serum"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

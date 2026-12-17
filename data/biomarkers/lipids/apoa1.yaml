@@ -5,6 +5,11 @@ abbreviation: "ApoA1"
 category: lipids
 unit: "mg/dL"
 loinc: "1869-7"
+aliases:
+  en: ["Apo A-I", "Apo A1", "Apolipoprotein A-I"]
+  fr: ["Apo A1", "Apolipoprotéine A-I", "Apolipoprotéine A1 (Apo A1)"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

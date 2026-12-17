@@ -6,6 +6,10 @@ category: body-composition
 unit: "ratio"
 loinc: null
 description: "Waist circumference divided by hip circumference, a measure of central fat distribution. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Waist-hip ratio", "Waist/hip ratio"]
+  fr: ["Rapport taille/hanches", "RTH"]
+direction: lower_better
 ranges:
   - sex: male
     age: { min: 18, max: null }

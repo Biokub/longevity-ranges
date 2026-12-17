@@ -6,6 +6,11 @@ category: vitamins
 unit: "ng/mL"
 loinc: null
 description: "Menaquinone-7, a vitamin K2 form involved in carboxylation of matrix Gla protein and bone proteins."
+aliases:
+  en: ["Menaquinone-7", "MK-7", "Vitamin K2"]
+  fr: ["Ménaquinone-7", "MK-7"]
+specimen: ["serum", "plasma"]
+direction: higher_better
 ranges:
   - sex: all
     age: { min: null, max: null }

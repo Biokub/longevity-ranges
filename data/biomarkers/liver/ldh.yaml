@@ -6,6 +6,11 @@ category: liver
 unit: "U/L"
 loinc: "2532-0"
 description: "Intracellular enzyme released by tissue damage; present in liver, muscle, blood cells and other tissues."
+aliases:
+  en: ["LD", "Lactic dehydrogenase", "LDH total"]
+  fr: ["Lacticodéshydrogénase", "LD"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

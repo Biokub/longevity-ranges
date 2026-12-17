@@ -5,6 +5,11 @@ abbreviation: "ALB"
 category: liver
 unit: "g/dL"
 loinc: "1751-7"
+aliases:
+  en: ["Serum albumin", "Albumin, serum"]
+  fr: ["Albuminémie", "Albumine sérique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "g/L"
   factor: 10

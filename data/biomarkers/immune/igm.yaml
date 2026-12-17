@@ -6,6 +6,11 @@ category: immune
 unit: "mg/dL"
 loinc: "2472-9"
 description: "First antibody produced in response to an infection; abnormal levels can signal immunodeficiency, acute infection or a monoclonal gammopathy."
+aliases:
+  en: ["Immunoglobulin M, serum", "Total IgM"]
+  fr: ["Immunoglobulines M", "IgM totales"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

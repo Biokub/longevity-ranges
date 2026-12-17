@@ -5,6 +5,11 @@ abbreviation: "MONO"
 category: blood-count
 unit: "10^3/µL"
 loinc: "742-7"
+aliases:
+  en: ["Monocytes, absolute", "Absolute monocytes", "MONO#"]
+  fr: ["Monocytes (valeur absolue)"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

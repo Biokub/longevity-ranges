@@ -5,6 +5,11 @@ abbreviation: "Palmitic"
 category: fatty-acids
 unit: "%"
 loinc: "75115-6"
+aliases:
+  en: ["Palmitate", "C16:0"]
+  fr: ["Acide palmitique", "C16:0"]
+specimen: ["red-blood-cells"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

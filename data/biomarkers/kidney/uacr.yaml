@@ -6,6 +6,11 @@ category: kidney
 unit: "mg/g"
 loinc: "9318-7"
 description: "Spot urine ratio used to detect albuminuria and early kidney damage."
+aliases:
+  en: ["ACR", "Albumin/creatinine ratio, urine", "Microalbumin/creatinine ratio"]
+  fr: ["RAC", "Rapport albuminurie/créatininurie", "Microalbuminurie (rapport)"]
+specimen: ["urine"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -5,6 +5,11 @@ abbreviation: "EOS"
 category: blood-count
 unit: "10^3/µL"
 loinc: "711-2"
+aliases:
+  en: ["Eosinophils, absolute", "Absolute eosinophils", "EOS#"]
+  fr: ["Éosinophiles", "PNE", "Polynucléaires éosinophiles (valeur absolue)"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

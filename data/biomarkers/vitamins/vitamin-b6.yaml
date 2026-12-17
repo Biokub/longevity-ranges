@@ -5,6 +5,19 @@ abbreviation: "B6"
 category: vitamins
 unit: "ng/mL"
 loinc: "30552-4"
+aliases:
+  en: ["Pyridoxal phosphate", "Pyridoxal 5'-phosphate", "PLP", "P5P"]
+  fr: ["Phosphate de pyridoxal", "PLP", "Pyridoxal-5-phosphate"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: may-be-required
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Vitamin B Test"
+    urls:
+      - https://medlineplus.gov/lab-tests/vitamin-b-test/
+    quote: "Before a vitamin B blood test, you may need to fast (not eat or drink) for several hours before the test."
+    accessed: "2026-12-17"
+direction: in_range
 si:
   unit: "nmol/L"
   factor: 4.046

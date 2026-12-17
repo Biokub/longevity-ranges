@@ -5,6 +5,10 @@ abbreviation: "FT3/FT4"
 category: thyroid
 unit: "ratio"
 description: "Peripheral conversion index calculated from free T3 and free T4."
+aliases:
+  en: ["fT3/fT4 ratio", "FT3:FT4"]
+  fr: ["Rapport T3L/T4L", "Rapport FT3/FT4"]
+direction: higher_better
 inputs:
   - ref: free-t3
     as: ft3

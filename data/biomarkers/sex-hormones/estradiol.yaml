@@ -5,6 +5,11 @@ abbreviation: "E2"
 category: sex-hormones
 unit: "pg/mL"
 loinc: "2243-4"
+aliases:
+  en: ["Oestradiol", "17-beta-estradiol", "17β-estradiol"]
+  fr: ["Œstradiol", "Oestradiol", "17-bêta-œstradiol"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "pmol/L"
   factor: 3.67

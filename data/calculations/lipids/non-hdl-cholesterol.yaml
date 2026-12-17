@@ -6,6 +6,10 @@ category: lipids
 unit: "mg/dL"
 loinc: "43396-1"
 description: "All atherogenic cholesterol carried by apoB-containing lipoproteins, calculated as total cholesterol minus HDL cholesterol."
+aliases:
+  en: ["Non-HDL", "Non-HDL cholesterol (calculated)", "nHDL-C"]
+  fr: ["Non-HDL"]
+direction: in_range
 inputs:
   - ref: total-cholesterol
     as: tc

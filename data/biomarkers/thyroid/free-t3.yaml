@@ -5,6 +5,11 @@ abbreviation: "FT3"
 category: thyroid
 unit: "pg/mL"
 loinc: "3051-0"
+aliases:
+  en: ["Free T3", "Triiodothyronine, free"]
+  fr: ["T3 libre", "T3L"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

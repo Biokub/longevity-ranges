@@ -6,6 +6,11 @@ category: vitamins
 unit: "µmol/L"
 loinc: "13964-2"
 description: "Functional marker of vitamin B12 status that rises early in B12 deficiency."
+aliases:
+  en: ["Methylmalonate"]
+  fr: ["Méthylmalonate", "MMA sérique"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

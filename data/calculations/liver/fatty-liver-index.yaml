@@ -5,6 +5,10 @@ abbreviation: "FLI"
 category: liver
 unit: "score (0–100)"
 description: "Non-invasive score for hepatic steatosis combining triglycerides, BMI, GGT and waist circumference."
+aliases:
+  en: ["Bedogni fatty liver index"]
+  fr: ["Indice de stéatose hépatique", "Indice FLI"]
+direction: lower_better
 inputs:
   - ref: triglycerides
     as: tg

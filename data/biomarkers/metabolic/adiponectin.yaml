@@ -6,6 +6,11 @@ category: metabolic
 unit: "µg/mL"
 loinc: "47828-9"
 description: "Insulin-sensitizing adipokine; higher levels are generally favourable metabolically."
+aliases:
+  en: ["Total adiponectin", "ADIPOQ", "Acrp30"]
+  fr: ["Adiponectine totale"]
+specimen: ["serum", "plasma"]
+direction: higher_better
 ranges:
   - sex: male
     age: { min: null, max: null }

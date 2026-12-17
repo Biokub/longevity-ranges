@@ -6,6 +6,11 @@ category: thyroid
 unit: "IU/mL"
 loinc: "8098-6"
 description: "Autoantibody against thyroglobulin, associated with autoimmune thyroid disease."
+aliases:
+  en: ["Anti-Tg", "Anti-thyroglobulin antibodies", "TG antibodies"]
+  fr: ["Anticorps anti-thyroglobuline", "Ac anti-Tg", "Anti-TG"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

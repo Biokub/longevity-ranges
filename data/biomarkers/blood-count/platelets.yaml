@@ -5,6 +5,11 @@ abbreviation: "PLT"
 category: blood-count
 unit: "10^3/µL"
 loinc: "777-3"
+aliases:
+  en: ["Platelet count", "Thrombocytes", "PLT count"]
+  fr: ["Plaquettes sanguines", "Thrombocytes", "Numération plaquettaire"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

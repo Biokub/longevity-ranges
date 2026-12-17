@@ -134,6 +134,42 @@
           "type": "string"
         }
       }
+    },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "fr"
+      ],
+      "description": "Other names of the same analyte as they appear on lab reports, by language, for matching. Names and abbreviation are not repeated. An alias names the analyte, not the unit: always check the reported unit (for example urea versus urea nitrogen).",
+      "properties": {
+        "en": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fr": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "direction": {
+      "enum": [
+        "lower_better",
+        "higher_better",
+        "in_range",
+        "u_shaped"
+      ],
+      "description": "Which way the optimal ranges point. lower_better: every range has only an upper bound. higher_better: every range has only a lower bound. in_range: values are judged against both bounds or the shape differs by row. u_shaped: risk rises on both sides of a nadir, stated by direction_source."
     }
   }
 }

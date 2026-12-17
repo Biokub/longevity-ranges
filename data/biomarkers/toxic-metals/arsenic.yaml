@@ -5,6 +5,11 @@ abbreviation: "As"
 category: toxic-metals
 unit: "µg/L"
 loinc: "5583-0"
+aliases:
+  en: ["Blood arsenic", "Arsenic, blood"]
+  fr: ["Arsenic sanguin", "Arsenicémie"]
+specimen: ["whole-blood"]
+direction: lower_better
 si:
   unit: "µmol/L"
   factor: 0.0133

@@ -6,6 +6,11 @@ category: thyroid
 unit: "pg/mL"
 loinc: "1992-7"
 description: "Hormone secreted by thyroid C cells; the main marker for medullary thyroid carcinoma."
+aliases:
+  en: ["Thyrocalcitonin", "Serum calcitonin"]
+  fr: ["Thyrocalcitonine", "Calcitoninémie"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: male
     age: { min: null, max: null }

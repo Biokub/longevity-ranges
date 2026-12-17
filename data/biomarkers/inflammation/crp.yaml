@@ -5,6 +5,11 @@ abbreviation: "CRP"
 category: inflammation
 unit: "mg/L"
 loinc: "1988-5"
+aliases:
+  en: ["C reactive protein", "CRP (standard)", "C-RP"]
+  fr: ["Protéine C réactive"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

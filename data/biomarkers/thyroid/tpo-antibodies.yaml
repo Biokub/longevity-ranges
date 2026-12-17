@@ -6,6 +6,11 @@ category: thyroid
 unit: "IU/mL"
 loinc: "8099-4"
 description: "Autoantibody against thyroid peroxidase, associated with autoimmune thyroid disease."
+aliases:
+  en: ["Anti-TPO", "Anti-thyroid peroxidase antibodies", "TPOAb", "Microsomal antibodies"]
+  fr: ["Anticorps anti-TPO", "Ac anti-TPO", "Anti-TPO", "Anticorps anti-thyroperoxydase"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

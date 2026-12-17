@@ -12,7 +12,9 @@
     "abbreviation",
     "category",
     "unit",
-    "ranges"
+    "ranges",
+    "aliases",
+    "direction"
   ],
   "properties": {
     "id": {
@@ -85,6 +87,77 @@
     },
     "description": {
       "type": "string"
+    },
+    "aliases": {
+      "$ref": "https://github.com/Biokub/longevity-ranges/schema/defs.schema.json#/$defs/aliases"
+    },
+    "specimen": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "serum",
+          "plasma",
+          "whole-blood",
+          "red-blood-cells",
+          "urine",
+          "saliva",
+          "interstitial-fluid"
+        ]
+      },
+      "description": "Specimens the test is run on, following the System axis of the LOINC code where there is one. Required for laboratory biomarkers, absent for non-blood longevity metrics."
+    },
+    "fasting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source"
+      ],
+      "description": "Fasting before the sample, only where a source states it. Absent means no source on fasting was recorded, not that fasting is irrelevant.",
+      "properties": {
+        "status": {
+          "enum": [
+            "required",
+            "may-be-required"
+          ]
+        },
+        "hours": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "https://github.com/Biokub/longevity-ranges/schema/defs.schema.json#/$defs/source"
+        }
+      }
+    },
+    "direction": {
+      "$ref": "https://github.com/Biokub/longevity-ranges/schema/defs.schema.json#/$defs/direction"
+    },
+    "direction_source": {
+      "$ref": "https://github.com/Biokub/longevity-ranges/schema/defs.schema.json#/$defs/source",
+      "description": "Required when direction is u_shaped."
     },
     "ranges": {
       "type": "array",

@@ -6,6 +6,11 @@ category: immune
 unit: "mg/dL"
 loinc: "4498-2"
 description: "Complement protein of the classical pathway; low levels are seen in lupus, hereditary angioedema and immune-complex disease."
+aliases:
+  en: ["C4 complement"]
+  fr: ["Fraction C4 du complément", "C4 du complément"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

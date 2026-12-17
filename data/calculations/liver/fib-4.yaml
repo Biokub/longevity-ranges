@@ -6,6 +6,10 @@ category: liver
 unit: "index"
 loinc: "98488-0"
 description: "Non-invasive liver fibrosis score combining age, AST, ALT and platelet count."
+aliases:
+  en: ["FIB4", "Fibrosis-4 score"]
+  fr: ["Score FIB-4", "FIB4"]
+direction: lower_better
 inputs:
   - ref: ast
     as: ast

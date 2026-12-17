@@ -5,6 +5,11 @@ abbreviation: "RDW"
 category: blood-count
 unit: "%"
 loinc: "788-0"
+aliases:
+  en: ["RDW-CV", "Red blood cell distribution width", "Erythrocyte distribution width"]
+  fr: ["IDR", "IDR-CV", "Indice de distribution des érythrocytes"]
+specimen: ["whole-blood"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

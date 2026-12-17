@@ -5,6 +5,11 @@ abbreviation: "Pb"
 category: toxic-metals
 unit: "µg/L"
 loinc: "77307-7"
+aliases:
+  en: ["Blood lead", "BLL", "Lead, blood"]
+  fr: ["Plombémie", "Plomb sanguin"]
+specimen: ["whole-blood"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

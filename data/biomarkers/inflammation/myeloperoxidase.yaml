@@ -6,6 +6,11 @@ category: inflammation
 unit: "pmol/L"
 loinc: "99407-9"
 description: "Neutrophil enzyme and oxidative-stress marker associated with vascular inflammation."
+aliases:
+  en: ["MPO mass", "MPO activity"]
+  fr: ["Myéloperoxydase"]
+specimen: ["serum"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

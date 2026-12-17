@@ -6,6 +6,10 @@ category: body-composition
 unit: "%"
 loinc: "41982-0"
 description: "Percentage of body mass as fat measured by dual-energy X-ray absorptiometry (DXA). Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Body fat %", "Percent body fat", "Fat mass percentage", "Total body fat (DXA)"]
+  fr: ["Masse grasse (%)", "Taux de masse grasse", "% de masse grasse"]
+direction: in_range
 ranges:
   - sex: male
     age: { min: 20, max: 39 }

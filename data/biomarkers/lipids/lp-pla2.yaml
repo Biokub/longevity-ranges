@@ -6,6 +6,11 @@ category: lipids
 unit: "ng/mL"
 loinc: "39804-0"
 description: "Vascular inflammatory enzyme carried mainly on LDL particles."
+aliases:
+  en: ["PLAC test", "Lp-PLA2 activity", "Lipoprotein-associated PLA2"]
+  fr: ["Lp-PLA2 (PLAC)"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

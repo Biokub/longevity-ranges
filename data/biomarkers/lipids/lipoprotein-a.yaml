@@ -5,6 +5,11 @@ abbreviation: "Lp(a)"
 category: lipids
 unit: "mg/dL"
 loinc: "10835-7"
+aliases:
+  en: ["Lp(a) mass", "Lipoprotein (a)", "Lp little a", "LPA"]
+  fr: ["Lipoprotéine (a)", "Lipoprotéine petit a"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

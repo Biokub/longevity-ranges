@@ -5,6 +5,11 @@ abbreviation: "PSA"
 category: prostate
 unit: "ng/mL"
 loinc: "2857-1"
+aliases:
+  en: ["PSA, total", "Prostate specific antigen", "tPSA"]
+  fr: ["PSA total", "Antigène spécifique de la prostate"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: male
     age: { min: 40, max: 49 }

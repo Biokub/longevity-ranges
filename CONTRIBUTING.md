@@ -31,6 +31,15 @@ si:                           # optional: SI conversion, factor or named formula
     quote: "Cholesterol mg/dL 0.0259 mmol/L 38.61"
     accessed: "2026-12-17"
 loinc: "1884-6"               # or null; must match specimen and unit
+aliases:                      # other names seen on lab reports; not the name or abbreviation again
+  en: ["Apo B", "Apo B-100"]
+  fr: ["Apo B", "Apolipoprotéine B100"]
+specimen: ["serum", "plasma"] # lab biomarkers only; follows the System axis of the LOINC code
+fasting:                      # optional, only when a source states it
+  status: may-be-required     # required | may-be-required
+  hours: { min: 9, max: 12 }  # optional; max null = "at least"
+  source: ...                 # same shape as a range source
+direction: lower_better       # lower_better | higher_better | in_range | u_shaped
 ranges:
   - sex: all                  # all | male | female
     ancestry: all             # optional; id from data/populations.yaml (default all)
@@ -45,6 +54,8 @@ ranges:
       accessed: "2026-12-17"  # required: date you checked the source
     note: "Optional context, e.g. fasting sample, follicular phase."
 ```
+
+Every name, abbreviation and alias must point to one entry only: the build fails when a label is shared, so a lab report label always matches one biomarker. Abbreviations are compared case-sensitively with each other (`Se` selenium, `SE` sleep efficiency). `direction` must agree with the ranges: `lower_better` when every range has only an upper bound, `higher_better` when every range has only a lower bound, otherwise `in_range`. `u_shaped` needs a `direction_source` showing that risk rises on both sides.
 
 An ancestry-specific range (`ancestry` other than `all`) overrides the default row and must carry a `note` explaining the population context. Only add a numeric ancestry-specific range when the cited source states that population's threshold explicitly.
 

@@ -5,6 +5,20 @@ abbreviation: "Ferritin"
 category: iron
 unit: "ng/mL"
 loinc: "2276-4"
+aliases:
+  en: ["Serum ferritin", "Ferritin, serum", "FERR"]
+  fr: ["Ferritinémie", "Ferritine sérique"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: may-be-required
+  hours: { min: 12, max: 12 }
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Ferritin Blood Test"
+    urls:
+      - https://medlineplus.gov/lab-tests/ferritin-blood-test/
+    quote: "Your provider may ask you to fast (not eat or drink) for 12 hours before your test."
+    accessed: "2026-12-17"
+direction: in_range
 si:
   unit: "µg/L"
   factor: 1
