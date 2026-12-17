@@ -1,0 +1,85 @@
+id: waist-circumference
+code: WAIST_CIRCUMFERENCE
+name: { en: "Waist circumference", fr: "Tour de taille" }
+abbreviation: "WC"
+category: body-composition
+unit: "cm"
+loinc: "8280-0"
+description: "Waist circumference measured with a tape, a marker of central adiposity. Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: male
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 94 }
+    basis: longevity
+    source:
+      citation: "WHO 2008, Waist circumference and waist-hip ratio: report of a WHO expert consultation"
+      urls:
+        - https://www.who.int/publications/i/item/9789241501491
+        - https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+      quote: "The recommended sex-specific cut-off points are 94 cm (men) and 80 cm (women) for increased risk, and 102 cm (men) and 88 cm (women) for substantially increased risk."
+      accessed: "2026-12-17"
+    note: "WHO increased-risk cut-off is >94 cm in men; target is below the cut-off. Measured midway between the lowest rib and the iliac crest; site and tape protocol affect values (LOINC 8280-0 refers to umbilical tape measurement). WHO default cut-offs are for Europid populations; IDF recommends lower thresholds for South Asian, Chinese and Japanese populations (see ancestry rows)."
+  - sex: female
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 80 }
+    basis: longevity
+    source:
+      citation: "WHO 2008, Waist circumference and waist-hip ratio: report of a WHO expert consultation"
+      urls:
+        - https://www.who.int/publications/i/item/9789241501491
+        - https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+      quote: "The recommended sex-specific cut-off points are 94 cm (men) and 80 cm (women) for increased risk, and 102 cm (men) and 88 cm (women) for substantially increased risk."
+      accessed: "2026-12-17"
+    note: "WHO increased-risk cut-off is >80 cm in women; target is below the cut-off. Measured midway between the lowest rib and the iliac crest; site and tape protocol affect values (LOINC 8280-0 refers to umbilical tape measurement). WHO default cut-offs are for Europid populations; IDF recommends lower thresholds for South Asian, Chinese and Japanese populations (see ancestry rows)."
+  - ancestry: south-asian
+    sex: male
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 90 }
+    basis: longevity
+    source:
+      citation: "International Diabetes Federation 2006 metabolic syndrome definition, cut-offs tabulated in WHO 2008 report (Table A2)"
+      urls:
+        - https://www.who.int/publications/i/item/9789241501491
+        - https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+      quote: "Europids >94 cm >80 cm South Asians, Chinese and Japanese >90 cm >80 cm"
+      accessed: "2026-12-17"
+    note: "IDF 2006 cut-off as tabulated in the WHO 2008 report Table A2: the table groups South Asians, Chinese and Japanese at >90 cm for men and >80 cm for women. Target is below the cut-off."
+  - ancestry: south-asian
+    sex: female
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 80 }
+    basis: longevity
+    source:
+      citation: "International Diabetes Federation 2006 metabolic syndrome definition, cut-offs tabulated in WHO 2008 report (Table A2)"
+      urls:
+        - https://www.who.int/publications/i/item/9789241501491
+        - https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+      quote: "Europids >94 cm >80 cm South Asians, Chinese and Japanese >90 cm >80 cm"
+      accessed: "2026-12-17"
+    note: "IDF 2006 cut-off as tabulated in the WHO 2008 report Table A2: the table groups South Asians, Chinese and Japanese at >90 cm for men and >80 cm for women. Target is below the cut-off."
+  - ancestry: east-asian
+    sex: male
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 90 }
+    basis: longevity
+    source:
+      citation: "International Diabetes Federation 2006 metabolic syndrome definition, cut-offs tabulated in WHO 2008 report (Table A2)"
+      urls:
+        - https://www.who.int/publications/i/item/9789241501491
+        - https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+      quote: "Europids >94 cm >80 cm South Asians, Chinese and Japanese >90 cm >80 cm"
+      accessed: "2026-12-17"
+    note: "IDF 2006 cut-off as tabulated in the WHO 2008 report Table A2: the table groups South Asians, Chinese and Japanese at >90 cm for men and >80 cm for women. Applied here to East Asian populations (Chinese and Japanese are the East Asian groups named in the source)."
+  - ancestry: east-asian
+    sex: female
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 80 }
+    basis: longevity
+    source:
+      citation: "International Diabetes Federation 2006 metabolic syndrome definition, cut-offs tabulated in WHO 2008 report (Table A2)"
+      urls:
+        - https://www.who.int/publications/i/item/9789241501491
+        - https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+      quote: "Europids >94 cm >80 cm South Asians, Chinese and Japanese >90 cm >80 cm"
+      accessed: "2026-12-17"
+    note: "IDF 2006 cut-off as tabulated in the WHO 2008 report Table A2: the table groups South Asians, Chinese and Japanese at >90 cm for men and >80 cm for women. Applied here to East Asian populations (Chinese and Japanese are the East Asian groups named in the source)."

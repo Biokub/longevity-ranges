@@ -1,0 +1,21 @@
+id: sleep-duration
+code: SLEEP_DURATION
+name: { en: "Total sleep time", fr: "Durée totale de sommeil" }
+abbreviation: "TST"
+category: sleep
+unit: "h"
+loinc: "93832-4"
+description: "Total sleep time per night, self-reported or measured by actigraphy or polysomnography. Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: all
+    age: { min: 18, max: 60 }
+    optimal: { min: 7, max: null }
+    basis: longevity
+    source:
+      citation: "Watson et al. 2015, SLEEP: Recommended Amount of Sleep for a Healthy Adult. A Joint Consensus Statement of the American Academy of Sleep Medicine and Sleep Research Society"
+      urls:
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/
+        - https://pubmed.ncbi.nlm.nih.gov/26039963/
+      quote: "Adults should sleep 7 or more hours per night on a regular basis to promote optimal health."
+      accessed: "2026-12-17"
+    note: "AASM/SRS consensus statement for adults aged 18-60 years; sleeping less than 7 h per night regularly is associated with adverse health outcomes including weight gain, diabetes, hypertension, heart disease, stroke, depression and increased risk of death. Sleeping more than 9 h may be appropriate for young adults, people recovering from sleep debt, and those with illness; no upper bound is set. Individual sleep need varies."

@@ -3246,6 +3246,318 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "body-fat-percentage",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Body fat percentage (DXA)",
+        "description": "Percentage of body mass as fat measured by dual-energy X-ray absorptiometry (DXA). Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "41982-0",
+              "display": "Body fat percentage (DXA)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "BODY_FAT_PERCENTAGE",
+              "display": "Body fat percentage (DXA)"
+            }
+          ],
+          "text": "Body fat percentage (DXA)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 20,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 39,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 8,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              },
+              "high": {
+                "value": 19.9,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Gallagher et al. 2000, Am J Clin Nutr: Healthy percentage body fat ranges (cut-offs as quoted by Lazarevich et al. 2025, Behavioral Sciences)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/10966886/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12108830/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "cutoff points of fat percentage for population aged 20–39 years—women 21–32.9% (normal), ≥33% high; men 8–19.9% (normal), ≥20% high—as proposed by Gallagher et al."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Gallagher et al. healthy range linked to BMI categories (DXA and 4-compartment reference methods); not an outcome-derived mortality target. DXA is the reference method; BIA and other devices give different values. Body fat percentage rises with age; this row covers ages 20-39."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 20,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 39,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 21,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              },
+              "high": {
+                "value": 32.9,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Gallagher et al. 2000, Am J Clin Nutr: Healthy percentage body fat ranges (cut-offs as quoted by Lazarevich et al. 2025, Behavioral Sciences)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/10966886/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12108830/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "cutoff points of fat percentage for population aged 20–39 years—women 21–32.9% (normal), ≥33% high; men 8–19.9% (normal), ≥20% high—as proposed by Gallagher et al."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Gallagher et al. healthy range linked to BMI categories (DXA and 4-compartment reference methods); not an outcome-derived mortality target. DXA is the reference method; BIA and other devices give different values. Body fat percentage rises with age; this row covers ages 20-39."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 40,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 59,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 11,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              },
+              "high": {
+                "value": 22,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Gallagher et al. 2000, Am J Clin Nutr: Healthy percentage body fat ranges (cut-offs as quoted by Aldhahi et al. 2025, Medicina)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/10966886/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12298553/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "For males, normal body fat percentage was defined as 8% for ages 20–39 and 11% for ages 40–59, whereas high body fat percentage was defined as 20–25% and 22–28%, respectively."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Gallagher et al. healthy range linked to BMI categories; the upper bound 22% is the start of Gallagher's high-body-fat category (22-28%), so target is below it. DXA is the reference method; BIA and other devices give different values. Body fat percentage rises with age; this row covers ages 40-59."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 40,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 59,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 23,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              },
+              "high": {
+                "value": 34,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Gallagher et al. 2000, Am J Clin Nutr: Healthy percentage body fat ranges (cut-offs as quoted by Aldhahi et al. 2025, Medicina)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/10966886/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12298553/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "For females, a normal body fat percentage was defined as 21% for ages 20–39 and 23% for ages 40–59, whereas high body fat was classified as 33–39% and 34–40%, respectively."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Gallagher et al. healthy range linked to BMI categories; the upper bound 34% is the start of Gallagher's high-body-fat category (34-40%), so target is below it. DXA is the reference method; BIA and other devices give different values. Body fat percentage rises with age; this row covers ages 40-59."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "bmi",
         "status": "active",
         "experimental": true,
@@ -3321,6 +3633,779 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Population screening category; does not distinguish fat mass from muscle mass or reflect fat distribution."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "visceral-adipose-tissue",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Visceral adipose tissue area",
+        "description": "Cross-sectional area of intra-abdominal visceral fat, usually measured by CT or MRI. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "73707-2",
+              "display": "Visceral adipose tissue area"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "VISCERAL_ADIPOSE_TISSUE",
+              "display": "Visceral adipose tissue area"
+            }
+          ],
+          "text": "Visceral adipose tissue area"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 100,
+                "unit": "cm²"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Ogawa et al. 2024, Endocrine Journal: Definition, criteria, and core concepts of guidelines for the management of obesity disease in Japan (JASSO)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/38123337/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1507/endocrj.EJ23-0593"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Obesity is diagnosed as \"obesity disease\" if accompanied by any of the 11 specific obesity-related health disorders that weight reduction can prevent or alleviate, or if it meets the criteria for visceral fat obesity with a visceral fat area of ≥100 cm2."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Japanese Society for the Study of Obesity diagnostic threshold is ≥100 cm2; target is below it. Measured by CT at the umbilical level (or MRI); area depends strongly on imaging modality, slice level and analysis software. Not validated as a universal target across ancestries."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "waist-circumference",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Waist circumference",
+        "description": "Waist circumference measured with a tape, a marker of central adiposity. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8280-0",
+              "display": "Waist circumference"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "WAIST_CIRCUMFERENCE",
+              "display": "Waist circumference"
+            }
+          ],
+          "text": "Waist circumference"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 94,
+                "unit": "cm"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "WHO 2008, Waist circumference and waist-hip ratio: report of a WHO expert consultation"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.who.int/publications/i/item/9789241501491"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "The recommended sex-specific cut-off points are 94 cm (men) and 80 cm (women) for increased risk, and 102 cm (men) and 88 cm (women) for substantially increased risk."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "WHO increased-risk cut-off is >94 cm in men; target is below the cut-off. Measured midway between the lowest rib and the iliac crest; site and tape protocol affect values (LOINC 8280-0 refers to umbilical tape measurement). WHO default cut-offs are for Europid populations; IDF recommends lower thresholds for South Asian, Chinese and Japanese populations (see ancestry rows)."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 80,
+                "unit": "cm"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "WHO 2008, Waist circumference and waist-hip ratio: report of a WHO expert consultation"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.who.int/publications/i/item/9789241501491"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "The recommended sex-specific cut-off points are 94 cm (men) and 80 cm (women) for increased risk, and 102 cm (men) and 88 cm (women) for substantially increased risk."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "WHO increased-risk cut-off is >80 cm in women; target is below the cut-off. Measured midway between the lowest rib and the iliac crest; site and tape protocol affect values (LOINC 8280-0 refers to umbilical tape measurement). WHO default cut-offs are for Europid populations; IDF recommends lower thresholds for South Asian, Chinese and Japanese populations (see ancestry rows)."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "appliesTo": [
+              {
+                "text": "South Asian ancestry"
+              }
+            ],
+            "range": {
+              "high": {
+                "value": 90,
+                "unit": "cm"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "International Diabetes Federation 2006 metabolic syndrome definition, cut-offs tabulated in WHO 2008 report (Table A2)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.who.int/publications/i/item/9789241501491"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Europids >94 cm >80 cm South Asians, Chinese and Japanese >90 cm >80 cm"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "IDF 2006 cut-off as tabulated in the WHO 2008 report Table A2: the table groups South Asians, Chinese and Japanese at >90 cm for men and >80 cm for women. Target is below the cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "appliesTo": [
+              {
+                "text": "South Asian ancestry"
+              }
+            ],
+            "range": {
+              "high": {
+                "value": 80,
+                "unit": "cm"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "International Diabetes Federation 2006 metabolic syndrome definition, cut-offs tabulated in WHO 2008 report (Table A2)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.who.int/publications/i/item/9789241501491"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Europids >94 cm >80 cm South Asians, Chinese and Japanese >90 cm >80 cm"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "IDF 2006 cut-off as tabulated in the WHO 2008 report Table A2: the table groups South Asians, Chinese and Japanese at >90 cm for men and >80 cm for women. Target is below the cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "appliesTo": [
+              {
+                "text": "East Asian ancestry"
+              }
+            ],
+            "range": {
+              "high": {
+                "value": 90,
+                "unit": "cm"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "International Diabetes Federation 2006 metabolic syndrome definition, cut-offs tabulated in WHO 2008 report (Table A2)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.who.int/publications/i/item/9789241501491"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Europids >94 cm >80 cm South Asians, Chinese and Japanese >90 cm >80 cm"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "IDF 2006 cut-off as tabulated in the WHO 2008 report Table A2: the table groups South Asians, Chinese and Japanese at >90 cm for men and >80 cm for women. Applied here to East Asian populations (Chinese and Japanese are the East Asian groups named in the source)."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "appliesTo": [
+              {
+                "text": "East Asian ancestry"
+              }
+            ],
+            "range": {
+              "high": {
+                "value": 80,
+                "unit": "cm"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "International Diabetes Federation 2006 metabolic syndrome definition, cut-offs tabulated in WHO 2008 report (Table A2)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.who.int/publications/i/item/9789241501491"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Europids >94 cm >80 cm South Asians, Chinese and Japanese >90 cm >80 cm"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "IDF 2006 cut-off as tabulated in the WHO 2008 report Table A2: the table groups South Asians, Chinese and Japanese at >90 cm for men and >80 cm for women. Applied here to East Asian populations (Chinese and Japanese are the East Asian groups named in the source)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "waist-to-hip-ratio",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Waist-to-hip ratio",
+        "description": "Waist circumference divided by hip circumference, a measure of central fat distribution. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "WAIST_HIP_RATIO",
+              "display": "Waist-to-hip ratio"
+            }
+          ],
+          "text": "Waist-to-hip ratio"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 0.9,
+                "unit": "ratio",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "WHO 2008, Waist circumference and waist-hip ratio: report of a WHO expert consultation"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.who.int/publications/i/item/9789241501491"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Waist–hip ratio ≥0.90 cm (M); ≥0.85 cm (W) Substantially increased"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "WHO substantially-increased-risk cut-off is ≥0.90 in men; target is below this ratio. Waist measured midway between lowest rib and iliac crest, hip at widest point; the table's 'cm' is a typographical unit in the source because the ratio is dimensionless. Asian populations may use lower cut-offs (WHO report cites 0.90/0.80 for men/women as an example)."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 0.85,
+                "unit": "ratio",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "WHO 2008, Waist circumference and waist-hip ratio: report of a WHO expert consultation"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.who.int/publications/i/item/9789241501491"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Waist–hip ratio ≥0.90 cm (M); ≥0.85 cm (W) Substantially increased"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "WHO substantially-increased-risk cut-off is ≥0.85 in women; target is below this ratio. Waist measured midway between lowest rib and iliac crest, hip at widest point; the table's 'cm' is a typographical unit in the source because the ratio is dimensionless. Asian populations may use lower cut-offs (WHO report cites 0.90/0.80 for men/women as an example)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "waist-to-height-ratio",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Waist-to-height ratio",
+        "description": "Waist circumference divided by height, a marker of central adiposity. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "WAIST_HEIGHT_RATIO",
+              "display": "Waist-to-height ratio"
+            }
+          ],
+          "text": "Waist-to-height ratio"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 0.4,
+                "unit": "ratio",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              },
+              "high": {
+                "value": 0.49,
+                "unit": "ratio",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "NICE guideline NG246, Overweight and obesity management (2025): identifying and assessing central adiposity in adults"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "healthy central adiposity: waist-to-height ratio 0.4 to 0.49, indicating no increased health risks increased central adiposity: waist-to-height ratio 0.5 to 0.59, indicating increased health risks"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Healthy category (0.40-0.49) applies to adults with BMI below 35 kg/m2; a ratio of 0.5 or more indicates increased central adiposity and 0.6 or more high central adiposity. Same cut-off for both sexes and all ethnicities. Waist measured midway between the lowest rib and iliac crest; ratios below 0.4 may indicate underweight."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "bone-mineral-density",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Bone mineral density (T-score)",
+        "description": "DXA bone mineral density expressed as a T-score (standard deviations from the young-adult reference mean). Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "BONE_DENSITY_TSCORE",
+              "display": "Bone mineral density (T-score)"
+            }
+          ],
+          "text": "Bone mineral density (T-score)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": -1,
+                "unit": "SD"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "International Osteoporosis Foundation, Diagnosis: bone mineral density test results and T-score classification"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.osteoporosis.foundation/patients/diagnosis"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "BMD test results STATUS Hip BMD T-score (SD) Normal -1 and above Osteopenia (low bone mass) Between -1 and -2.5 Osteoporosis -2.5 or lower"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "WHO/IOF diagnostic classification at the hip: normal T-score is -1.0 or above; osteopenia -1.0 to -2.5; osteoporosis -2.5 or lower. T-score is site-specific (hip, lumbar spine, forearm) and the lowest site drives diagnosis; DXA device and young-adult reference database affect values. No single LOINC code covers all measurement sites. Not a treatment target by itself."
               }
             ]
           }
@@ -3410,6 +4495,90 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "resting-heart-rate",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Resting heart rate",
+        "description": "Heart rate measured at rest. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "40443-4",
+              "display": "Resting heart rate"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "RESTING_HEART_RATE",
+              "display": "Resting heart rate"
+            }
+          ],
+          "text": "Resting heart rate"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 60,
+                "unit": "bpm"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Zhang, Shen & Qi 2016, CMAJ: Resting heart rate and all-cause and cardiovascular mortality in the general population: a meta-analysis"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4754196/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/26598376/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Compared with the lowest category, patients with a resting heart rate of 60–80 beats/min had a relative risk of 1.12 (95% CI 1.07–1.17) for all-cause mortality and 1.08 (95% CI 0.99–1.17) for cardiovascular mortality, and those with a resting heart rate of greater than 80 beats/min had a relative risk of 1.45 (95% CI 1.34–1.57) for all-cause mortality and 1.33 (95% CI 1.19–1.47) for cardiovascular mortality."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "In 46 prospective cohorts (1.25 million adults), resting heart rate 60-80 bpm was already associated with 12% higher all-cause mortality than the lowest category and risk increased linearly from 45 bpm; target is below the 60-80 band. No lower bound set because bradycardia can be physiological (endurance athletes) or pathological. Measure after 5 min rest; fever, stress, caffeine and medications affect readings."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "systolic-blood-pressure",
         "status": "active",
         "experimental": true,
@@ -3481,6 +4650,173 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Resting office reading; normal category from AHA/ACC blood pressure classification. Single readings are not diagnostic."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "coronary-artery-calcium",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Coronary artery calcium score",
+        "description": "Coronary artery calcium score from non-contrast cardiac CT, a measure of calcified coronary plaque. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "CORONARY_ARTERY_CALCIUM",
+              "display": "Coronary artery calcium score"
+            }
+          ],
+          "text": "Coronary artery calcium score"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 0,
+                "unit": "Agatston units"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Kemprecos et al. 2026, Journal of Family Medicine and Primary Care, summarizing the 2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease (Arnett et al.)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13838360/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7734661/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1161/CIR.0000000000000678"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "In this setting, CAC score of 0 may support withholding or delaying statin therapy, except in higher-risk patients such as smokers, those with diabetes, or those with a family history of premature ASCVD."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "CAC is measured by non-contrast cardiac CT and reported in Agatston units; 0 means no detectable coronary calcification and lowest short-term risk. Any CAC above 0 indicates atherosclerosis and risk rises with score (1-99 and ≥100 Agatston units thresholds guide statin decisions). Zero CAC does not exclude non-calcified plaque. Guideline context is adults 40-75 years at borderline-to-intermediate 10-year risk when the statin decision is uncertain."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "pulse-wave-velocity",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Pulse wave velocity (carotid-femoral)",
+        "description": "Carotid-femoral pulse wave velocity, a measure of aortic stiffness. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "77196-4",
+              "display": "Pulse wave velocity (carotid-femoral)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "PULSE_WAVE_VELOCITY",
+              "display": "Pulse wave velocity (carotid-femoral)"
+            }
+          ],
+          "text": "Pulse wave velocity (carotid-femoral)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 10,
+                "unit": "m/s"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Van Bortel et al. 2012, Journal of Hypertension: Expert consensus document on the measurement of aortic stiffness in daily practice using carotid-femoral pulse wave velocity"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/22278144/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1097/HJH.0b013e32834fa8b0"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "It also advises the use of 10 m/s as new cut-off value for carotid-femoral pulse wave velocity."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Expert consensus cut-off: carotid-femoral PWV above 10 m/s is considered elevated (marker of target organ damage); target is ≤10 m/s. Values depend on travel-distance measurement (consensus recommends 80% of direct carotid-femoral distance) and device. cfPWV increases with age and blood pressure; age-specific reference values may be more informative than a single cut-off."
               }
             ]
           }
@@ -6599,6 +7935,262 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "sleep-efficiency",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Sleep efficiency",
+        "description": "Ratio of total sleep time to time in bed, measured by polysomnography or actigraphy. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "SLEEP_EFFICIENCY",
+              "display": "Sleep efficiency"
+            }
+          ],
+          "text": "Sleep efficiency"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 85,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Sutanto, Wang & Tan 2020, Nutrients: Association of Sleep Quality and Macronutrient Distribution: A Systematic Review and Meta-Regression"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/31906452/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.3390/nu12010126"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "good sleepers (sleep duration ≥ 7 h, global sleep score ≤ 5, sleep latency ≤ 30 min and sleep efficiency >85%)"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Threshold >85% used as part of the definition of 'good sleepers' in a systematic review; target is above 85%. Measured by polysomnography or actigraphy; actigraphy tends to underestimate sleep efficiency relative to polysomnography, and values vary with device and scoring rules. No universally accepted optimal range or single LOINC term."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "sleep-regularity-index",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Sleep regularity index",
+        "description": "Index of day-to-day consistency of sleep-wake timing derived from multi-day actigraphy, ranging from 0 (random) to 100 (perfectly regular). Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "SLEEP_REGULARITY_INDEX",
+              "display": "Sleep regularity index"
+            }
+          ],
+          "text": "Sleep regularity index"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 40,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 69,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 87.32,
+                "unit": "score (0-100)"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Windred et al. 2024, Sleep: Sleep regularity is a stronger predictor of mortality risk than sleep duration: A prospective cohort study"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10782501/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/37738616/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Range 2.46–71.65 71.65–78.56 78.56–83.16 83.17–87.31 87.32–98.53"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Table 1 SRI quintile ranges in 60,977 UK Biobank adults aged 40-69; 87.32 is the lower bound of the most regular quintile, the group with the lowest all-cause mortality (top four SRI quintiles had 20%-48% lower all-cause mortality than the least regular quintile). Requires ≥7 days of accelerometry; observational cohort, not a clinical guideline, and no external validation threshold."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "sleep-duration",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Total sleep time",
+        "description": "Total sleep time per night, self-reported or measured by actigraphy or polysomnography. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "93832-4",
+              "display": "Total sleep time"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "SLEEP_DURATION",
+              "display": "Total sleep time"
+            }
+          ],
+          "text": "Total sleep time"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 60,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 7,
+                "unit": "h"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Watson et al. 2015, SLEEP: Recommended Amount of Sleep for a Healthy Adult. A Joint Consensus Statement of the American Academy of Sleep Medicine and Sleep Research Society"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/26039963/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Adults should sleep 7 or more hours per night on a regular basis to promote optimal health."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "AASM/SRS consensus statement for adults aged 18-60 years; sleeping less than 7 h per night regularly is associated with adverse health outcomes including weight gain, diabetes, hypertension, heart disease, stroke, depression and increased risk of death. Sleeping more than 9 h may be appropriate for young adults, people recovering from sleep debt, and those with illness; no upper bound is set. Individual sleep need varies."
               }
             ]
           }

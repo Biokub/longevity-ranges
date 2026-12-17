@@ -1,0 +1,21 @@
+id: sleep-regularity-index
+code: SLEEP_REGULARITY_INDEX
+name: { en: "Sleep regularity index", fr: "Indice de régularité du sommeil" }
+abbreviation: "SRI"
+category: sleep
+unit: "score (0-100)"
+loinc: null
+description: "Index of day-to-day consistency of sleep-wake timing derived from multi-day actigraphy, ranging from 0 (random) to 100 (perfectly regular). Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: all
+    age: { min: 40, max: 69 }
+    optimal: { min: 87.32, max: null }
+    basis: longevity
+    source:
+      citation: "Windred et al. 2024, Sleep: Sleep regularity is a stronger predictor of mortality risk than sleep duration: A prospective cohort study"
+      urls:
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC10782501/
+        - https://pubmed.ncbi.nlm.nih.gov/37738616/
+      quote: "Range 2.46–71.65 71.65–78.56 78.56–83.16 83.17–87.31 87.32–98.53"
+      accessed: "2026-12-17"
+    note: "Table 1 SRI quintile ranges in 60,977 UK Biobank adults aged 40-69; 87.32 is the lower bound of the most regular quintile, the group with the lowest all-cause mortality (top four SRI quintiles had 20%-48% lower all-cause mortality than the least regular quintile). Requires ≥7 days of accelerometry; observational cohort, not a clinical guideline, and no external validation threshold."
