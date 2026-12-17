@@ -6,7 +6,7 @@ const HTML = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Longevity Ranges Explorer</title>
-<meta name="description" content="Searchable, sourced optimal biomarker ranges, longevity metrics and derived calculations, with a private browser-only lab panel.">
+<meta name="description" content="Searchable, sourced optimal biomarker ranges, longevity metrics and derived calculations, with a private, browser-only space for your own results.">
 <meta name="theme-color" content="#0F1519">
 <style>__CSS__</style>
 </head>
@@ -14,19 +14,19 @@ const HTML = `<!doctype html>
 <header class="app-header no-print">
   <div class="header-inner">
     <div class="brand-row">
-      <span class="brand-product">Longevity Ranges</span>
+      <span class="brand-product" data-i18n="title">Explorer</span>
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="fr" aria-pressed="false">FR</button>
       </div>
     </div>
-    <h1 data-i18n="title">Explorer &amp; personal lab panel</h1>
+    <h1>Longevity Ranges</h1>
     <p class="sub" id="dataset-meta"></p>
     <p class="header-links"><a class="gh-link" id="github-link" href="#" target="_blank" rel="noopener noreferrer">__GITHUB__<span>GitHub</span></a> · <a class="gh-link" href="https://www.npmjs.com/package/longevity-ranges" target="_blank" rel="noopener noreferrer">__NPM__<span>npm</span></a></p>
     <p class="disclaimer" id="disclaimer"></p>
     <nav class="tabs" aria-label="Views">
       <button class="tab active" type="button" data-tab="explore"><span data-i18n="tabExplore">Explore</span></button>
-      <button class="tab" type="button" data-tab="panel"><span data-i18n="tabPanel">My lab panel</span> <span class="pill" id="panel-count">0</span></button>
+      <button class="tab" type="button" data-tab="panel"><span data-i18n="tabPanel">My results</span> <span class="pill" id="panel-count">0</span></button>
       <button class="tab" type="button" data-tab="pheno"><span data-i18n="tabPheno">PhenoAge</span></button>
     </nav>
   </div>

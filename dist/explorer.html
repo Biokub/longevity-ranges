@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Longevity Ranges Explorer</title>
-<meta name="description" content="Searchable, sourced optimal biomarker ranges, longevity metrics and derived calculations, with a private browser-only lab panel.">
+<meta name="description" content="Searchable, sourced optimal biomarker ranges, longevity metrics and derived calculations, with a private, browser-only space for your own results.">
 <meta name="theme-color" content="#0F1519">
 <style>/* League Spartan, SIL Open Font License 1.1 (scripts/explorer/fonts/OFL.txt).
    Copyright 2020 The League Spartan Project Authors. Inlined at build time. */
@@ -458,19 +458,19 @@ footer a:hover { color: var(--band-ink); text-decoration-color: currentColor; }
 <header class="app-header no-print">
   <div class="header-inner">
     <div class="brand-row">
-      <span class="brand-product">Longevity Ranges</span>
+      <span class="brand-product" data-i18n="title">Explorer</span>
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="fr" aria-pressed="false">FR</button>
       </div>
     </div>
-    <h1 data-i18n="title">Explorer &amp; personal lab panel</h1>
+    <h1>Longevity Ranges</h1>
     <p class="sub" id="dataset-meta"></p>
     <p class="header-links"><a class="gh-link" id="github-link" href="#" target="_blank" rel="noopener noreferrer"><svg class="gh-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a> · <a class="gh-link" href="https://www.npmjs.com/package/longevity-ranges" target="_blank" rel="noopener noreferrer"><svg class="gh-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg><span>npm</span></a></p>
     <p class="disclaimer" id="disclaimer"></p>
     <nav class="tabs" aria-label="Views">
       <button class="tab active" type="button" data-tab="explore"><span data-i18n="tabExplore">Explore</span></button>
-      <button class="tab" type="button" data-tab="panel"><span data-i18n="tabPanel">My lab panel</span> <span class="pill" id="panel-count">0</span></button>
+      <button class="tab" type="button" data-tab="panel"><span data-i18n="tabPanel">My results</span> <span class="pill" id="panel-count">0</span></button>
       <button class="tab" type="button" data-tab="pheno"><span data-i18n="tabPheno">PhenoAge</span></button>
     </nav>
   </div>
@@ -685,9 +685,9 @@ function transferrinSaturation(inputs) {
   const I18N = {
     en: {
       language: "Language",
-      title: "Explorer & personal lab panel",
+      title: "Explorer",
       tabExplore: "Explore",
-      tabPanel: "My lab panel",
+      tabPanel: "My results",
       profile: "Your profile",
       sex: "Sex",
       notSet: "Not set",
@@ -762,7 +762,7 @@ function transferrinSaturation(inputs) {
       needSex: "your sex",
       inProfile: "{list} in the profile",
       and: "and",
-      toCompute: "To compute it from your panel, add {parts}.",
+      toCompute: "To compute it from your results, add {parts}.",
       addMissing: "Add missing inputs",
       target: "Target",
       siTarget: "SI target",
@@ -776,7 +776,7 @@ function transferrinSaturation(inputs) {
       interpretation: "Interpretation",
       unit: "unit",
       siUnit: "SI unit",
-      addToPanel: "+ Add to panel",
+      addToPanel: "+ Add to my results",
       forProfile: "For your profile:",
       noProfileMatch: "No range matches your profile: {reason}",
       resultCount: "{shown} of {total} entries shown",
@@ -794,14 +794,14 @@ function transferrinSaturation(inputs) {
       panelEmpty: "No values tracked yet. Search above to add a biomarker, longevity metric or derived calculation.",
       measured: "Measured",
       remove: "Remove",
-      toastAlready: "Already in panel",
-      toastAdded: "Added to panel",
+      toastAlready: "Already in my results",
+      toastAdded: "Added to my results",
       comboNone: "No matching entries",
-      inPanel: "In panel",
+      inPanel: "In my results",
       toastAddedInputs: "Added {count} input(s)",
-      toastRemoved: "Removed from panel",
-      confirmClear: "Remove all entries from your panel? This cannot be undone.",
-      toastCleared: "Panel cleared",
+      toastRemoved: "Removed from my results",
+      confirmClear: "Remove all entries from your results? This cannot be undone.",
+      toastCleared: "Results cleared",
       englishOnly: "",
       direction: "Direction",
       directionLower: "Lower is better",
@@ -826,7 +826,7 @@ function transferrinSaturation(inputs) {
       whatYouNeed: "What you need",
       formulaAndSource: "Formula and source",
       addWithInputs: "+ Add with its {count} inputs",
-      toastAddedWithInputs: "{name} and its inputs added to the panel",
+      toastAddedWithInputs: "{name} and its inputs added to my results",
       yourAge: "your age (profile)",
       tabPheno: "PhenoAge",
       phenoEyebrow: "Biological age",
@@ -834,7 +834,7 @@ function transferrinSaturation(inputs) {
       phenoText: "Levine's PhenoAge estimates a biological age from 9 routine blood tests and your age. Enter the values from a recent blood test; the result is computed in this browser and nothing is sent.",
       phenoTests: "The 9 blood tests, usually in a standard check-up",
       phenoAgeHint: "Add your age in the profile above.",
-      phenoShared: "Values entered here also appear in My lab panel.",
+      phenoShared: "Values entered here also appear in My results.",
       phenoDetails: "See the formula and sources",
       phenoResultTitle: "Your PhenoAge",
       phenoYears: "{value} years",
@@ -848,9 +848,9 @@ function transferrinSaturation(inputs) {
     },
     fr: {
       language: "Langue",
-      title: "Explorateur et bilan personnel",
+      title: "Explorateur",
       tabExplore: "Explorer",
-      tabPanel: "Mon bilan",
+      tabPanel: "Mes résultats",
       profile: "Votre profil",
       sex: "Sexe",
       notSet: "Non renseigné",
@@ -925,7 +925,7 @@ function transferrinSaturation(inputs) {
       needSex: "votre sexe",
       inProfile: "{list} dans le profil",
       and: "et",
-      toCompute: "Pour le calculer à partir de votre bilan, ajoutez {parts}.",
+      toCompute: "Pour le calculer à partir de vos résultats, ajoutez {parts}.",
       addMissing: "Ajouter les valeurs manquantes",
       target: "Cible",
       siTarget: "Cible SI",
@@ -939,7 +939,7 @@ function transferrinSaturation(inputs) {
       interpretation: "Interprétation",
       unit: "unité",
       siUnit: "unité SI",
-      addToPanel: "+ Ajouter au bilan",
+      addToPanel: "+ Ajouter à mes résultats",
       forProfile: "Pour votre profil :",
       noProfileMatch: "Aucune plage ne correspond à votre profil : {reason}",
       resultCount: "{shown} entrées affichées sur {total}",
@@ -957,14 +957,14 @@ function transferrinSaturation(inputs) {
       panelEmpty: "Aucune valeur suivie pour l'instant. Recherchez ci-dessus pour ajouter un biomarqueur, un indicateur de longévité ou un calcul dérivé.",
       measured: "Mesuré",
       remove: "Retirer",
-      toastAlready: "Déjà dans le bilan",
-      toastAdded: "Ajouté au bilan",
+      toastAlready: "Déjà dans mes résultats",
+      toastAdded: "Ajouté à mes résultats",
       comboNone: "Aucune entrée correspondante",
-      inPanel: "Dans le bilan",
+      inPanel: "Dans mes résultats",
       toastAddedInputs: "{count} valeur(s) ajoutée(s)",
-      toastRemoved: "Retiré du bilan",
-      confirmClear: "Retirer toutes les entrées de votre bilan ? Cette action est irréversible.",
-      toastCleared: "Bilan vidé",
+      toastRemoved: "Retiré de mes résultats",
+      confirmClear: "Retirer toutes les entrées de vos résultats ? Cette action est irréversible.",
+      toastCleared: "Résultats vidés",
       englishOnly: "Texte source en anglais",
       direction: "Sens",
       directionLower: "Plus bas, c'est mieux",
@@ -989,7 +989,7 @@ function transferrinSaturation(inputs) {
       whatYouNeed: "Ce qu'il faut",
       formulaAndSource: "Formule et source",
       addWithInputs: "+ Ajouter avec ses {count} entrées",
-      toastAddedWithInputs: "{name} et ses entrées ajoutés au bilan",
+      toastAddedWithInputs: "{name} et ses entrées ajoutés à mes résultats",
       yourAge: "votre âge (profil)",
       tabPheno: "PhenoAge",
       phenoEyebrow: "Âge biologique",
@@ -997,7 +997,7 @@ function transferrinSaturation(inputs) {
       phenoText: "Le PhenoAge de Levine estime un âge biologique à partir de 9 analyses de sang courantes et de votre âge. Saisissez les valeurs d'une prise de sang récente ; le calcul se fait dans ce navigateur et rien n'est envoyé.",
       phenoTests: "Les 9 analyses, présentes dans un bilan sanguin standard",
       phenoAgeHint: "Renseignez aussi votre âge dans le profil ci-dessus.",
-      phenoShared: "Les valeurs saisies ici apparaissent aussi dans Mon bilan.",
+      phenoShared: "Les valeurs saisies ici apparaissent aussi dans Mes résultats.",
       phenoDetails: "Voir la formule et les sources",
       phenoResultTitle: "Votre PhenoAge",
       phenoYears: "{value} ans",
