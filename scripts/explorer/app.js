@@ -6,11 +6,309 @@
 
   const categoryById = new Map(DATA.categories.map((c, index) => [c.id, { ...c, order: index }]));
   const populationById = new Map(DATA.populations.map((p) => [p.id, p]));
-  const KIND_LABEL = { biomarker: "Biomarker", metric: "Longevity metric", calculation: "Calculation" };
   const KIND_ORDER = { biomarker: 0, metric: 1, calculation: 2 };
-  const BASIS_LABEL = { longevity: "Longevity", functional: "Functional", "lab-reference": "Lab reference" };
   const BASIS_RANK = { longevity: 0, functional: 1, "lab-reference": 2 };
-  const STATUS_LABEL = { below: "Below optimal", within: "Within optimal", above: "Above optimal" };
+  const LANG_KEY = "longevity-ranges-explorer-lang";
+  const I18N = {
+    en: {
+      language: "Language",
+      title: "Explorer & personal lab panel",
+      tabExplore: "Explore",
+      tabPanel: "My lab panel",
+      profile: "Your profile",
+      sex: "Sex",
+      notSet: "Not set",
+      male: "Male",
+      female: "Female",
+      age: "Age",
+      years: "years",
+      ancestry: "Ancestry",
+      ancestryDefault: "Not set (default)",
+      profileHint: "Used to pick the matching sex, age and ancestry row. Stored in this browser only.",
+      search: "Search",
+      searchPlaceholder: "Name, abbreviation, id, LOINC, category…",
+      kind: "Kind",
+      allKinds: "All kinds",
+      kindsBiomarker: "Biomarkers",
+      kindsMetric: "Longevity metrics",
+      kindsCalculation: "Calculations",
+      category: "Category",
+      allCategories: "All categories",
+      basis: "Basis",
+      allBases: "All bases",
+      basisLongevity: "Longevity",
+      basisFunctional: "Functional",
+      basisLab: "Lab reference",
+      applicable: "Applicable to my profile",
+      clear: "Clear",
+      addLabel: "Add a biomarker, metric or calculation",
+      addPlaceholder: "Type a name, abbreviation, id or LOINC…",
+      group: "Group",
+      groupStatus: "Status / priority",
+      groupCategory: "Category",
+      clearAll: "Clear all",
+      honesty:
+        "Status compares each measured value with the published optimal range for your profile. The dataset has no population standard deviations or risk model, so no z-score or hazard ratio is computed. Distances are shown in the entry's own units.",
+      footer: "Educational reference for adults. Not medical advice. Data CC BY 4.0 · Code MIT",
+      sourceRepo: "Source repository",
+      disclaimer: "Educational reference for adults. Not medical advice.",
+      datasetMeta: "{entries} entries · {ranges} sourced ranges · dataset v{version}",
+      kindBiomarker: "Biomarker",
+      kindMetric: "Longevity metric",
+      kindCalculation: "Calculation",
+      statusBelow: "Below optimal",
+      statusWithin: "Within optimal",
+      statusAbove: "Above optimal",
+      notEvaluated: "Not evaluated",
+      noValue: "No value",
+      allAdults: "All adults",
+      men: "Men",
+      women: "Women",
+      all: "All",
+      ageUnit: "y",
+      source: "Source",
+      formulaSource: "Formula source",
+      accessed: "Accessed {date}",
+      reasonSex: "Set your sex to match a sex-specific range.",
+      reasonAncestry: "Set your ancestry to match an ancestry-specific range.",
+      reasonNoRange: "No published range applies to this profile.",
+      reasonAge: "Set your age to choose the matching age band.",
+      reasonAgeUncovered: "No published range covers age {age}.",
+      reasonMultiple: "Multiple ranges match; refine your profile.",
+      reasonUnknown: "Unknown entry.",
+      belowLower: "{delta} {unit} below the lower bound ({range} {unit})",
+      aboveUpper: "{delta} {unit} above the upper bound ({range} {unit})",
+      insideAboveLower: "{delta} {unit} above the lower bound",
+      insideBelowUpper: "{delta} {unit} below the upper bound",
+      insideRange: "Inside range",
+      computedUsed: "Computed from your values: {value}. The value you typed is used instead.",
+      computedOverride: "Computed from your values: {value}. Type a value to override it.",
+      formulaUndefined: "The formula is undefined for these values (for example the log of 0).",
+      valuesFor: "values for {names}",
+      needAge: "your age",
+      needSex: "your sex",
+      inProfile: "{list} in the profile",
+      and: "and",
+      toCompute: "To compute it from your panel, add {parts}.",
+      addMissing: "Add missing inputs",
+      target: "Target",
+      siTarget: "SI target",
+      appliesTo: "Applies to",
+      enterValue: "Enter a measured value in {unit}.",
+      formula: "Formula",
+      inputs: "Inputs",
+      demographics: "Demographics",
+      sexCode: "sex (1 = male, 0 = female)",
+      ageYears: "age (years)",
+      interpretation: "Interpretation",
+      unit: "unit",
+      siUnit: "SI unit",
+      addToPanel: "+ Add to panel",
+      forProfile: "For your profile:",
+      noProfileMatch: "No range matches your profile: {reason}",
+      resultCount: "{shown} of {total} entries shown",
+      profileNote: "Profile: {profile}",
+      applicableOnly: "applicable only",
+      matchHighlighted: "matching range highlighted",
+      setProfileToFilter: "Set a profile above to filter entries applicable to you",
+      noResults: "No entries match these filters.",
+      ageYearsShort: "age {age}",
+      trackedEntries: "Tracked entries",
+      groupOut: "Needs attention · outside optimal range",
+      groupUnresolved: "Not evaluated · profile or range not resolved",
+      groupNoValue: "No value entered",
+      groupWithin: "Within optimal range",
+      panelEmpty: "No values tracked yet. Search above to add a biomarker, longevity metric or derived calculation.",
+      measured: "Measured",
+      remove: "Remove",
+      toastAlready: "Already in panel",
+      toastAdded: "Added to panel",
+      comboNone: "No matching entries",
+      inPanel: "In panel",
+      toastAddedInputs: "Added {count} input(s)",
+      toastRemoved: "Removed from panel",
+      confirmClear: "Remove all entries from your panel? This cannot be undone.",
+      toastCleared: "Panel cleared",
+      englishOnly: "",
+    },
+    fr: {
+      language: "Langue",
+      title: "Explorateur et bilan personnel",
+      tabExplore: "Explorer",
+      tabPanel: "Mon bilan",
+      profile: "Votre profil",
+      sex: "Sexe",
+      notSet: "Non renseigné",
+      male: "Homme",
+      female: "Femme",
+      age: "Âge",
+      years: "ans",
+      ancestry: "Ascendance",
+      ancestryDefault: "Non renseignée (par défaut)",
+      profileHint: "Sert à choisir la ligne qui correspond au sexe, à l'âge et à l'ascendance. Enregistré uniquement dans ce navigateur.",
+      search: "Rechercher",
+      searchPlaceholder: "Nom, abréviation, id, LOINC, catégorie…",
+      kind: "Type",
+      allKinds: "Tous les types",
+      kindsBiomarker: "Biomarqueurs",
+      kindsMetric: "Indicateurs de longévité",
+      kindsCalculation: "Calculs",
+      category: "Catégorie",
+      allCategories: "Toutes les catégories",
+      basis: "Fondement",
+      allBases: "Tous les fondements",
+      basisLongevity: "Longévité",
+      basisFunctional: "Fonctionnel",
+      basisLab: "Référence labo",
+      applicable: "Applicable à mon profil",
+      clear: "Effacer",
+      addLabel: "Ajouter un biomarqueur, un indicateur ou un calcul",
+      addPlaceholder: "Nom, abréviation, id ou LOINC…",
+      group: "Grouper",
+      groupStatus: "Statut / priorité",
+      groupCategory: "Catégorie",
+      clearAll: "Tout effacer",
+      honesty:
+        "Le statut compare chaque valeur mesurée à la plage optimale publiée pour votre profil. Le jeu de données ne contient ni écart-type de population ni modèle de risque : aucun z-score ni hazard ratio n'est calculé. Les écarts sont exprimés dans l'unité de chaque entrée.",
+      footer: "Référence éducative pour adultes. Ne constitue pas un avis médical. Données CC BY 4.0 · Code MIT",
+      sourceRepo: "Dépôt source",
+      disclaimer: "Référence éducative pour adultes. Ne constitue pas un avis médical.",
+      datasetMeta: "{entries} entrées · {ranges} plages sourcées · données v{version}",
+      kindBiomarker: "Biomarqueur",
+      kindMetric: "Indicateur de longévité",
+      kindCalculation: "Calcul",
+      statusBelow: "Sous l'optimal",
+      statusWithin: "Dans l'optimal",
+      statusAbove: "Au-dessus de l'optimal",
+      notEvaluated: "Non évalué",
+      noValue: "Sans valeur",
+      allAdults: "Tous les adultes",
+      men: "Hommes",
+      women: "Femmes",
+      all: "Tous",
+      ageUnit: "ans",
+      source: "Source",
+      formulaSource: "Source de la formule",
+      accessed: "Consulté le {date}",
+      reasonSex: "Renseignez votre sexe pour appliquer une plage propre au sexe.",
+      reasonAncestry: "Renseignez votre ascendance pour appliquer une plage propre à l'ascendance.",
+      reasonNoRange: "Aucune plage publiée ne s'applique à ce profil.",
+      reasonAge: "Renseignez votre âge pour choisir la tranche d'âge correspondante.",
+      reasonAgeUncovered: "Aucune plage publiée ne couvre l'âge de {age} ans.",
+      reasonMultiple: "Plusieurs plages correspondent ; précisez votre profil.",
+      reasonUnknown: "Entrée inconnue.",
+      belowLower: "{delta} {unit} sous la borne basse ({range} {unit})",
+      aboveUpper: "{delta} {unit} au-dessus de la borne haute ({range} {unit})",
+      insideAboveLower: "{delta} {unit} au-dessus de la borne basse",
+      insideBelowUpper: "{delta} {unit} sous la borne haute",
+      insideRange: "Dans la plage",
+      computedUsed: "Calculé à partir de vos valeurs : {value}. La valeur saisie est utilisée à la place.",
+      computedOverride: "Calculé à partir de vos valeurs : {value}. Saisissez une valeur pour le remplacer.",
+      formulaUndefined: "La formule n'est pas définie pour ces valeurs (par exemple le log de 0).",
+      valuesFor: "des valeurs pour {names}",
+      needAge: "votre âge",
+      needSex: "votre sexe",
+      inProfile: "{list} dans le profil",
+      and: "et",
+      toCompute: "Pour le calculer à partir de votre bilan, ajoutez {parts}.",
+      addMissing: "Ajouter les valeurs manquantes",
+      target: "Cible",
+      siTarget: "Cible SI",
+      appliesTo: "S'applique à",
+      enterValue: "Saisissez une valeur mesurée en {unit}.",
+      formula: "Formule",
+      inputs: "Entrées",
+      demographics: "Données démographiques",
+      sexCode: "sexe (1 = homme, 0 = femme)",
+      ageYears: "âge (années)",
+      interpretation: "Interprétation",
+      unit: "unité",
+      siUnit: "unité SI",
+      addToPanel: "+ Ajouter au bilan",
+      forProfile: "Pour votre profil :",
+      noProfileMatch: "Aucune plage ne correspond à votre profil : {reason}",
+      resultCount: "{shown} entrées affichées sur {total}",
+      profileNote: "Profil : {profile}",
+      applicableOnly: "applicables uniquement",
+      matchHighlighted: "plage correspondante mise en évidence",
+      setProfileToFilter: "Renseignez un profil ci-dessus pour filtrer les entrées qui vous concernent",
+      noResults: "Aucune entrée ne correspond à ces filtres.",
+      ageYearsShort: "{age} ans",
+      trackedEntries: "Entrées suivies",
+      groupOut: "À surveiller · hors de la plage optimale",
+      groupUnresolved: "Non évalué · profil ou plage non résolu",
+      groupNoValue: "Aucune valeur saisie",
+      groupWithin: "Dans la plage optimale",
+      panelEmpty: "Aucune valeur suivie pour l'instant. Recherchez ci-dessus pour ajouter un biomarqueur, un indicateur de longévité ou un calcul dérivé.",
+      measured: "Mesuré",
+      remove: "Retirer",
+      toastAlready: "Déjà dans le bilan",
+      toastAdded: "Ajouté au bilan",
+      comboNone: "Aucune entrée correspondante",
+      inPanel: "Dans le bilan",
+      toastAddedInputs: "{count} valeur(s) ajoutée(s)",
+      toastRemoved: "Retiré du bilan",
+      confirmClear: "Retirer toutes les entrées de votre bilan ? Cette action est irréversible.",
+      toastCleared: "Bilan vidé",
+      englishOnly: "Texte source en anglais",
+    },
+  };
+
+  function initialLang() {
+    try {
+      const fromUrl = new URLSearchParams(location.search).get("lang");
+      if (fromUrl === "en" || fromUrl === "fr") return fromUrl;
+    } catch {
+      // ignore malformed URLs
+    }
+    try {
+      const stored = localStorage.getItem(LANG_KEY);
+      if (stored === "en" || stored === "fr") return stored;
+    } catch {
+      // localStorage can be unavailable in private or file contexts
+    }
+    return /^fr\b/i.test(navigator.language || "") ? "fr" : "en";
+  }
+
+  let lang = initialLang();
+
+  // Translates a UI string; {name} placeholders are filled from vars (not escaped).
+  function t(key, vars) {
+    const template = I18N[lang][key] ?? I18N.en[key] ?? key;
+    if (!vars) return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
+  }
+
+  // Picks the active language from a bilingual { en, fr } data field.
+  function loc(field) {
+    if (!field) return "";
+    if (typeof field === "string") return field;
+    return field[lang] || field.en || "";
+  }
+
+  // The full name under the abbreviation, unless it only repeats it (for example Galectin-3).
+  function entryNameHtml(entry) {
+    const name = loc(entry.name);
+    if (normalizeText(name) === normalizeText(entry.abbreviation)) return "";
+    return ` <span class="entry-name">${esc(name)}</span>`;
+  }
+
+  function kindLabel(kind) {
+    return t({ biomarker: "kindBiomarker", metric: "kindMetric", calculation: "kindCalculation" }[kind] || kind);
+  }
+
+  function basisLabel(basis) {
+    return t({ longevity: "basisLongevity", functional: "basisFunctional", "lab-reference": "basisLab" }[basis] || basis);
+  }
+
+  function statusLabel(status) {
+    return t({ below: "statusBelow", within: "statusWithin", above: "statusAbove" }[status]);
+  }
+
+  // Free-text dataset fields (descriptions, notes, citations, quotes) exist in English only.
+  function enAttr() {
+    return lang === "en" ? "" : ' lang="en"';
+  }
 
   const ENTRIES = [];
   for (const b of DATA.biomarkers) {
@@ -47,7 +345,8 @@
         entry.name?.fr,
         entry.loinc,
         entry.kind,
-        KIND_LABEL[entry.kind],
+        I18N.en[{ biomarker: "kindBiomarker", metric: "kindMetric", calculation: "kindCalculation" }[entry.kind]],
+        I18N.fr[{ biomarker: "kindBiomarker", metric: "kindMetric", calculation: "kindCalculation" }[entry.kind]],
         entry.category,
         cat?.name?.en,
         cat?.name?.fr,
@@ -87,25 +386,26 @@
   function formatAge(age) {
     const { min, max } = age;
     if (min === null && max === null) return "";
-    if (min === null) return `≤ ${max} y`;
-    if (max === null) return `${min}+ y`;
-    return `${min}–${max} y`;
+    const unit = t("ageUnit");
+    if (min === null) return `≤ ${max} ${unit}`;
+    if (max === null) return `${min}+ ${unit}`;
+    return `${min}–${max} ${unit}`;
   }
 
   function appliesTo(range) {
-    const sex = { all: "All adults", male: "Men", female: "Women" }[range.sex] || range.sex;
+    const sex = { all: t("allAdults"), male: t("men"), female: t("women") }[range.sex] || range.sex;
     const age = formatAge(range.age);
     let base;
     if (!age) base = sex;
-    else base = `${range.sex === "all" ? "All" : sex}, ${age}`;
+    else base = `${range.sex === "all" ? t("all") : sex}, ${age}`;
     const ancestryId = range.ancestry || "all";
     if (ancestryId === "all") return base;
     const pop = populationById.get(ancestryId);
-    return `${pop ? pop.name.en : ancestryId} · ${base}`;
+    return `${pop ? loc(pop.name) : ancestryId} · ${base}`;
   }
 
   function basisBadge(basis) {
-    return `<span class="badge basis-${esc(basis)}">${esc(BASIS_LABEL[basis] || basis)}</span>`;
+    return `<span class="badge basis-${esc(basis)}">${esc(basisLabel(basis))}</span>`;
   }
 
   function urlLabel(url) {
@@ -133,11 +433,11 @@
   function sourceBlock(source, label) {
     return `<div class="source">
   <div class="source-line">
-    <span class="citation"><strong>${esc(label || "Source")}:</strong> ${esc(source.citation)}</span>
-    <span>${linksHtml(source.urls)}</span>
-    <span>Accessed ${esc(source.accessed)}</span>
+    <span class="citation"><strong>${esc(label || t("source"))}</strong> <span${enAttr()}>${esc(source.citation)}</span></span>
+    <span class="source-links">${linksHtml(source.urls)}</span>
+    <span class="accessed">${esc(t("accessed", { date: source.accessed }))}</span>
   </div>
-  <blockquote class="quote">${esc(source.quote)}</blockquote>
+  <blockquote class="quote"${enAttr()}>${esc(source.quote)}</blockquote>
 </div>`;
   }
 
@@ -183,42 +483,15 @@
     }
   }
 
-  function decodeShareHash() {
-    const match = (location.hash || "").match(/^#panel=(.+)$/);
-    if (!match) return null;
-    try {
-      const base64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
-      const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
-      const binary = atob(padded);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      const decoded = JSON.parse(new TextDecoder().decode(bytes));
-      if (!decoded || typeof decoded !== "object") return null;
-      return sanitizeState(decoded);
-    } catch {
-      return null;
-    }
-  }
-
-  function encodeShareState() {
-    const payload = {
-      v: 1,
-      profile: state.profile,
-      entries: state.entries,
-      groupMode: state.groupMode,
-    };
-    const bytes = new TextEncoder().encode(JSON.stringify(payload));
-    let binary = "";
-    for (const byte of bytes) binary += String.fromCharCode(byte);
-    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-  }
-
   let state = loadStoredState();
-  const sharedState = decodeShareHash();
-  let openedFromShare = false;
-  if (sharedState) {
-    state = sharedState;
-    openedFromShare = true;
+
+  // Sharing was removed: drop any panel data left in the address bar by an old share link.
+  if (/^#panel=/.test(location.hash || "")) {
+    try {
+      history.replaceState(null, "", location.pathname + location.search);
+    } catch {
+      location.hash = "";
+    }
   }
 
   function saveState() {
@@ -228,7 +501,6 @@
       // localStorage can be unavailable in private or file contexts
     }
   }
-  if (openedFromShare) saveState();
 
   function profileAge() {
     const raw = state.profile.age;
@@ -251,12 +523,12 @@
 
   function describeProfile() {
     const parts = [];
-    if (state.profile.sex) parts.push(state.profile.sex === "male" ? "Male" : "Female");
+    if (state.profile.sex) parts.push(t(state.profile.sex === "male" ? "male" : "female"));
     const age = profileAge();
-    if (age !== null) parts.push(`age ${age}`);
+    if (age !== null) parts.push(t("ageYearsShort", { age }));
     if (state.profile.ancestry) {
       const pop = populationById.get(state.profile.ancestry);
-      parts.push(pop ? `${pop.name.en} (${pop.name.fr})` : state.profile.ancestry);
+      parts.push(pop ? loc(pop.name) : state.profile.ancestry);
     }
     return parts.join(", ");
   }
@@ -275,17 +547,17 @@
     if (!base.length) {
       const hasSexSpecific = entry.ranges.some((range) => range.sex !== "all");
       if (!sex && hasSexSpecific) {
-        return { ok: false, reason: "Set your sex to match a sex-specific range.", need: "sex" };
+        return { ok: false, reason: t("reasonSex"), need: "sex" };
       }
       const hasAncestrySpecific = entry.ranges.some((range) => (range.ancestry || "all") !== "all");
       if (ancestry === "all" && hasAncestrySpecific) {
         return {
           ok: false,
-          reason: "Set your ancestry to match an ancestry-specific range.",
+          reason: t("reasonAncestry"),
           need: "ancestry",
         };
       }
-      return { ok: false, reason: "No published range applies to this profile." };
+      return { ok: false, reason: t("reasonNoRange") };
     }
 
     let pool;
@@ -294,7 +566,7 @@
         (range) => range.age.min === null && range.age.max === null,
       );
       if (!unrestricted.length) {
-        return { ok: false, reason: "Set your age to choose the matching age band.", need: "age" };
+        return { ok: false, reason: t("reasonAge"), need: "age" };
       }
       pool = unrestricted;
     } else {
@@ -304,7 +576,7 @@
           (range.age.max === null || age <= range.age.max),
       );
       if (!pool.length) {
-        return { ok: false, reason: `No published range covers age ${age}.` };
+        return { ok: false, reason: t("reasonAgeUncovered", { age }) };
       }
     }
 
@@ -315,7 +587,7 @@
     const maxScore = Math.max(...pool.map(score));
     const best = pool.filter((range) => score(range) === maxScore);
     if (best.length > 1) {
-      return { ok: false, reason: "Multiple ranges match; refine your profile." };
+      return { ok: false, reason: t("reasonMultiple") };
     }
     return { ok: true, range: best[0] };
   }
@@ -339,15 +611,18 @@
     else status = "within";
 
     let distanceText;
+    const unit = entry.unit;
     if (status === "below") {
-      distanceText = `${formatDelta(min - value)} ${entry.unit} below the lower bound (${formatOpt(range.optimal)} ${entry.unit})`;
+      distanceText = t("belowLower", { delta: formatDelta(min - value), unit, range: formatOpt(range.optimal) });
     } else if (status === "above") {
-      distanceText = `${formatDelta(value - max)} ${entry.unit} above the upper bound (${formatOpt(range.optimal)} ${entry.unit})`;
+      distanceText = t("aboveUpper", { delta: formatDelta(value - max), unit, range: formatOpt(range.optimal) });
     } else {
       const parts = [];
-      if (min !== null) parts.push(`${formatDelta(value - min)} ${entry.unit} above the lower bound`);
-      if (max !== null) parts.push(`${formatDelta(max - value)} ${entry.unit} below the upper bound`);
-      distanceText = parts.length ? `Inside range — ${parts.join(", ")}` : "Inside range";
+      if (min !== null) parts.push(t("insideAboveLower", { delta: formatDelta(value - min), unit }));
+      if (max !== null) parts.push(t("insideBelowUpper", { delta: formatDelta(max - value), unit }));
+      distanceText = parts.length
+        ? `${t("insideRange")}${lang === "fr" ? " : " : ": "}${parts.join(", ")}`
+        : t("insideRange");
     }
     return { kind: "evaluated", status, range, distanceText };
   }
@@ -382,7 +657,7 @@
     if (missing.length || needs.length) return { ok: false, missing: [...new Set(missing)], needs };
     const value = fn(inputs);
     if (!Number.isFinite(value)) {
-      return { ok: false, missing: [], needs: [], error: "The formula is undefined for these values (for example the log of 0)." };
+      return { ok: false, missing: [], needs: [], error: t("formulaUndefined") };
     }
     return { ok: true, value };
   }
@@ -401,7 +676,7 @@
 
   function evalForId(id) {
     const entry = entryById.get(id);
-    if (!entry) return { kind: "no-value", reason: "Unknown entry." };
+    if (!entry) return { kind: "no-value", reason: t("reasonUnknown") };
     return evaluateValue(entry, effectiveValue(id).value, profileForResolve());
   }
 
@@ -414,37 +689,39 @@
     const result = computeCalculation(entry);
     const manual = manualValue(entry.id);
     if (result.ok) {
-      const text = manual !== null
-        ? `Computed from your values: <strong>${esc(formatComputed(result.value))} ${esc(entry.unit)}</strong>. The value you typed is used instead.`
-        : `Computed from your values: <strong>${esc(formatComputed(result.value))} ${esc(entry.unit)}</strong>. Type a value to override it.`;
+      const strong = `<strong>${esc(formatComputed(result.value))} ${esc(entry.unit)}</strong>`;
+      const text = esc(t(manual !== null ? "computedUsed" : "computedOverride")).replace("{value}", strong);
       return `<p class="calc-status ok">${text}</p>`;
     }
     if (result.error) return `<p class="calc-status">${esc(result.error)}</p>`;
     const parts = [];
     if (result.missing && result.missing.length) {
-      const names = result.missing.map((ref) => esc(entryById.get(ref)?.abbreviation || ref)).join(", ");
-      parts.push(`values for ${names}`);
+      const names = result.missing.map((ref) => entryById.get(ref)?.abbreviation || ref).join(", ");
+      parts.push(t("valuesFor", { names }));
     }
-    if (result.needs && result.needs.length) parts.push(`your ${result.needs.join(" and ")} in the profile`);
+    if (result.needs && result.needs.length) {
+      const list = result.needs.map((need) => t(need === "age" ? "needAge" : "needSex")).join(` ${t("and")} `);
+      parts.push(t("inProfile", { list }));
+    }
     if (!parts.length) return "";
     const button = result.missing && result.missing.length
-      ? ` <button class="btn small ghost no-print" type="button" data-add-missing="${esc(entry.id)}">Add missing inputs</button>`
+      ? ` <button class="btn small ghost no-print" type="button" data-add-missing="${esc(entry.id)}">${esc(t("addMissing"))}</button>`
       : "";
-    return `<p class="calc-status">To compute it from your panel, add ${parts.join(" and ")}.${button}</p>`;
+    return `<p class="calc-status">${esc(t("toCompute", { parts: parts.join(` ${t("and")} `) }))}${button}</p>`;
   }
 
   function targetBox(entry, range) {
     const si =
       range.optimal_si && entry.si
-        ? `<p><strong>SI target:</strong> ${formatOpt(range.optimal_si)} ${esc(entry.si.unit)}</p>`
+        ? `<p><strong>${esc(t("siTarget"))}</strong> ${formatOpt(range.optimal_si)} ${esc(entry.si.unit)}</p>`
         : "";
-    const note = range.note ? `<p class="range-note">${esc(range.note)}</p>` : "";
+    const note = range.note ? `<p class="range-note"${enAttr()}>${esc(range.note)}</p>` : "";
     return `<div class="target-box">
-  <p><strong>Target:</strong> ${formatOpt(range.optimal)} ${esc(entry.unit)}</p>
+  <p><strong>${esc(t("target"))}</strong> ${formatOpt(range.optimal)} ${esc(entry.unit)}</p>
   ${si}
-  <p><strong>Applies to:</strong> ${esc(appliesTo(range))} · <strong>Basis:</strong> ${basisBadge(range.basis)}</p>
+  <p><strong>${esc(t("appliesTo"))}</strong> ${esc(appliesTo(range))} ${basisBadge(range.basis)}</p>
   ${note}
-  ${sourceBlock(range.source, "Source")}
+  ${sourceBlock(range.source)}
 </div>`;
   }
 
@@ -454,16 +731,16 @@
 
   function evaluationHtml(entry, evaluation) {
     if (evaluation.kind === "evaluated") {
-      return `<span class="status-badge ${evaluation.status}">${STATUS_LABEL[evaluation.status]}</span>
+      return `<span class="status-badge ${evaluation.status}">${esc(statusLabel(evaluation.status))}</span>
 <p class="distance">${esc(evaluation.distanceText)}</p>
 ${targetBox(entry, evaluation.range)}`;
     }
     if (evaluation.kind === "unresolved") {
-      return `<span class="status-badge unresolved">Not evaluated</span>
+      return `<span class="status-badge unresolved">${esc(t("notEvaluated"))}</span>
 <p class="unresolved-note">${esc(evaluation.reason)}</p>`;
     }
-    return `<span class="status-badge no-value">No value</span>
-<p class="unresolved-note">Enter a measured value in ${esc(entry.unit)}.</p>
+    return `<span class="status-badge no-value">${esc(t("noValue"))}</span>
+<p class="unresolved-note">${esc(t("enterValue", { unit: entry.unit }))}</p>
 ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
   }
 
@@ -480,21 +757,20 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
       )
       .join(", ");
     const demographics = entry.demographics?.length
-      ? `<p><strong>Demographics:</strong> ${entry.demographics
-          .map((d) => (d === "sex" ? "sex (1 = male, 0 = female)" : "age (years)"))
+      ? `<p><strong>${esc(t("demographics"))}</strong> ${entry.demographics
+          .map((d) => esc(t(d === "sex" ? "sexCode" : "ageYears")))
           .join(", ")}</p>`
       : "";
     const interpretation = entry.interpretation
-      ? `<p class="interpretation"><strong>Interpretation (EN):</strong> ${esc(entry.interpretation.en)}</p>
-<p class="interpretation"><strong>Interprétation (FR):</strong> ${esc(entry.interpretation.fr)}</p>`
+      ? `<p class="interpretation"><strong>${esc(t("interpretation"))}</strong> ${esc(loc(entry.interpretation))}</p>`
       : "";
-    const note = entry.note ? `<p class="range-note">${esc(entry.note)}</p>` : "";
+    const note = entry.note ? `<p class="range-note"${enAttr()}>${esc(entry.note)}</p>` : "";
     return `<div class="calc-box">
-  <p><strong>Formula</strong></p>
+  <p class="calc-label">${esc(t("formula"))}</p>
   <code class="formula">${esc(entry.formula)}</code>
-  <p><strong>Inputs:</strong> ${inputs}</p>
+  <p><strong>${esc(t("inputs"))}</strong> ${inputs}</p>
   ${demographics}
-  ${sourceBlock(entry.formula_source, "Formula source")}
+  ${sourceBlock(entry.formula_source, t("formulaSource"))}
   ${interpretation}
   ${note}
 </div>`;
@@ -505,7 +781,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
       range.optimal_si && entry.si
         ? `<span class="optimal-si">SI: ${formatOpt(range.optimal_si)} ${esc(entry.si.unit)}</span>`
         : "";
-    const note = range.note ? `<p class="range-note">${esc(range.note)}</p>` : "";
+    const note = range.note ? `<p class="range-note"${enAttr()}>${esc(range.note)}</p>` : "";
     return `<div class="range${matched ? " match" : ""}">
   <div class="range-main">
     <span class="optimal">${formatOpt(range.optimal)} ${esc(entry.unit)}</span>
@@ -514,24 +790,24 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
     <span class="applies">${esc(appliesTo(range))}</span>
   </div>
   ${note}
-  ${sourceBlock(range.source, "Source")}
+  ${sourceBlock(range.source)}
 </div>`;
   }
 
   function renderEntryCard(entry, displayedRanges, resolution, hasProfile) {
     const cat = categoryById.get(entry.category);
     const loinc = entry.loinc
-      ? ` · LOINC <a href="https://loinc.org/${esc(entry.loinc)}/" target="_blank" rel="noopener noreferrer">${esc(entry.loinc)}</a>`
+      ? `<span>LOINC <a href="https://loinc.org/${esc(entry.loinc)}/" target="_blank" rel="noopener noreferrer">${esc(entry.loinc)}</a></span>`
       : "";
-    const si = entry.si ? ` · SI unit ${esc(entry.si.unit)}` : "";
+    const si = entry.si ? `<span>${esc(t("siUnit"))} <code>${esc(entry.si.unit)}</code></span>` : "";
     const description = entry.description
-      ? `<p class="desc">${esc(entry.description)}</p>`
+      ? `<p class="desc"${enAttr()}>${esc(entry.description)}</p>`
       : "";
     let profileBanner = "";
     if (hasProfile && resolution) {
       profileBanner = resolution.ok
-        ? `<div class="profile-match">For your profile: <strong>${formatOpt(resolution.range.optimal)} ${esc(entry.unit)}</strong> · ${esc(appliesTo(resolution.range))} · ${esc(BASIS_LABEL[resolution.range.basis])}</div>`
-        : `<div class="profile-match no-match">No range matches your profile: ${esc(resolution.reason)}</div>`;
+        ? `<div class="profile-match">${esc(t("forProfile"))} <strong>${formatOpt(resolution.range.optimal)} ${esc(entry.unit)}</strong> · ${esc(appliesTo(resolution.range))} · ${esc(basisLabel(resolution.range.basis))}</div>`
+        : `<div class="profile-match no-match">${esc(t("noProfileMatch", { reason: resolution.reason }))}</div>`;
     }
     const calc = entry.kind === "calculation" ? renderCalculationBox(entry) : "";
     const ranges = displayedRanges
@@ -540,15 +816,13 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
     return `<article class="card" data-entry-id="${esc(entry.id)}">
   <div class="card-head">
     <div class="card-title">
-      <h2><span class="abbr">${esc(entry.abbreviation)}</span> <span class="name-en">${esc(entry.name.en)}</span></h2>
-      <p class="name-fr">${esc(entry.name.fr)}</p>
-      <p class="meta">${esc(KIND_LABEL[entry.kind])} · ${esc(cat?.name.en || entry.category)} · <span class="name-fr">${esc(cat?.name.fr || "")}</span></p>
-      <p class="ids"><span>id <code>${esc(entry.id)}</code></span><span>code <code>${esc(entry.code)}</code></span>${loinc}<span>unit <code>${esc(entry.unit)}</code>${si}</span></p>
+      <p class="meta"><span class="meta-kind">${esc(kindLabel(entry.kind))}</span> · ${esc(loc(cat?.name) || entry.category)}</p>
+      <h2><span class="abbr">${esc(entry.abbreviation)}</span>${entryNameHtml(entry)}</h2>
       ${description}
+      <p class="ids"><span>id <code>${esc(entry.id)}</code></span><span>code <code>${esc(entry.code)}</code></span>${loinc}<span>${esc(t("unit"))} <code>${esc(entry.unit)}</code></span>${si}</p>
     </div>
     <div class="card-actions no-print">
-      <span class="badge kind">${esc(KIND_LABEL[entry.kind])}</span>
-      <button class="btn small" type="button" data-add-id="${esc(entry.id)}">+ Add to panel</button>
+      <button class="btn small" type="button" data-add-id="${esc(entry.id)}">${esc(t("addToPanel"))}</button>
     </div>
   </div>
   ${profileBanner}
@@ -580,13 +854,15 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
       results.push({ entry, displayedRanges, resolution });
     }
 
-    document.getElementById("result-count").textContent =
-      `${results.length} of ${ENTRIES.length} entries shown`;
+    document.getElementById("result-count").textContent = t("resultCount", {
+      shown: results.length,
+      total: ENTRIES.length,
+    });
     const profileNote = document.getElementById("profile-note");
     if (hasProfile) {
-      profileNote.textContent = `· Profile: ${describeProfile()}${onlyProfile ? " · applicable only" : " · matching range highlighted"}`;
+      profileNote.textContent = `· ${t("profileNote", { profile: describeProfile() })} · ${t(onlyProfile ? "applicableOnly" : "matchHighlighted")}`;
     } else if (onlyProfile) {
-      profileNote.textContent = "· Set a profile above to filter entries applicable to you";
+      profileNote.textContent = `· ${t("setProfileToFilter")}`;
     } else {
       profileNote.textContent = "";
     }
@@ -598,7 +874,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
             renderEntryCard(entry, displayedRanges, resolution, hasProfile),
           )
           .join("\n")
-      : `<div class="empty-state">No entries match these filters.</div>`;
+      : `<div class="empty-state">${esc(t("noResults"))}</div>`;
   }
 
   function renderSummaryHtml() {
@@ -618,14 +894,14 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
       else noValue++;
     }
     const stat = (key, label, value) =>
-      `<div class="stat ${key}"><strong>${value}</strong><span>${label}</span></div>`;
+      `<div class="stat ${key}"><strong>${value}</strong><span>${esc(label)}</span></div>`;
     return [
-      stat("", "Tracked entries", ids.length),
-      stat("below", "Below optimal", below),
-      stat("within", "Within optimal", within),
-      stat("above", "Above optimal", above),
-      stat("unresolved", "Not evaluated", unresolved),
-      stat("unresolved", "No value", noValue),
+      stat("total", t("trackedEntries"), ids.length),
+      stat("below", t("statusBelow"), below),
+      stat("within", t("statusWithin"), within),
+      stat("above", t("statusAbove"), above),
+      stat("unresolved", t("notEvaluated"), unresolved),
+      stat("unresolved", t("noValue"), noValue),
     ].join("");
   }
 
@@ -674,14 +950,14 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
     return `<article class="panel-entry status-${esc(statusKey)}" data-panel-id="${esc(entry.id)}">
   <div class="pe-head">
     <div>
-      <p class="pe-title"><span class="abbr">${esc(entry.abbreviation)}</span> · ${esc(entry.name.en)}</p>
-      <p class="pe-sub">${esc(entry.name.fr)} · ${esc(KIND_LABEL[entry.kind])} · ${esc(cat?.name.en || entry.category)} · id <code>${esc(entry.id)}</code>${loinc}</p>
+      <p class="pe-title"><span class="abbr">${esc(entry.abbreviation)}</span>${entryNameHtml(entry)}</p>
+      <p class="pe-sub">${esc(kindLabel(entry.kind))} · ${esc(loc(cat?.name) || entry.category)} · id <code>${esc(entry.id)}</code>${loinc}</p>
     </div>
-    <button class="btn small ghost remove-entry-btn no-print" type="button" data-remove-id="${esc(entry.id)}">Remove</button>
+    <button class="btn small ghost remove-entry-btn no-print" type="button" data-remove-id="${esc(entry.id)}">${esc(t("remove"))}</button>
   </div>
   <div class="pe-body">
     <div>
-      <label class="value-label">Measured
+      <label class="value-label">${esc(t("measured"))}
         <input type="number" step="any" inputmode="decimal" data-value-id="${esc(entry.id)}" value="${esc(value)}" placeholder="${esc(placeholder)}">
         <span>${esc(entry.unit)}</span>
       </label>
@@ -699,8 +975,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
     document.getElementById("group-mode").value = state.groupMode;
 
     if (!ids.length) {
-      entriesEl.innerHTML = `<div class="pe-empty">No values tracked yet. Search above to add a biomarker, longevity metric or derived calculation.</div>`;
-      renderReport();
+      entriesEl.innerHTML = `<div class="pe-empty">${esc(t("panelEmpty"))}</div>`;
       return;
     }
 
@@ -711,7 +986,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
         const groupIds = sortIds(ids.filter((id) => entryById.get(id).category === category.id));
         if (!groupIds.length) continue;
         groups.push({
-          title: `${category.name.en} · ${category.name.fr}`,
+          title: loc(category.name),
           ids: groupIds,
         });
       }
@@ -726,23 +1001,23 @@ ${group.ids
     } else {
       const groups = [
         {
-          title: "Needs attention — outside optimal range",
+          title: t("groupOut"),
           ids: sortIds(ids.filter((id) => statusGroupKey(evaluations.get(id)) === "out")),
         },
         {
-          title: "Not evaluated — profile or range not resolved",
+          title: t("groupUnresolved"),
           ids: sortIds(
             ids.filter((id) => statusGroupKey(evaluations.get(id)) === "unresolved"),
           ),
         },
         {
-          title: "No value entered",
+          title: t("groupNoValue"),
           ids: sortIds(
             ids.filter((id) => statusGroupKey(evaluations.get(id)) === "no-value"),
           ),
         },
         {
-          title: "Within optimal range",
+          title: t("groupWithin"),
           ids: sortIds(ids.filter((id) => statusGroupKey(evaluations.get(id)) === "within")),
         },
       ].filter((group) => group.ids.length);
@@ -755,149 +1030,6 @@ ${group.ids
         )
         .join("\n");
     }
-    renderReport();
-  }
-
-  function renderReportItemHtml(entry, value, evaluation, computed) {
-    const cat = categoryById.get(entry.category);
-    const loinc = entry.loinc
-      ? ` · LOINC <a href="https://loinc.org/${esc(entry.loinc)}/" target="_blank" rel="noopener noreferrer">${esc(entry.loinc)}</a>`
-      : "";
-    const heading = `${esc(entry.abbreviation)} — ${esc(entry.name.en)} / ${esc(entry.name.fr)}`;
-    const meta = `${esc(KIND_LABEL[entry.kind])} · ${esc(cat?.name.en || entry.category)} · id <code>${esc(entry.id)}</code>${loinc}`;
-    let statusBlock;
-    if (evaluation.kind === "evaluated") {
-      const range = evaluation.range;
-      const si =
-        range.optimal_si && entry.si
-          ? `<p><strong>SI target:</strong> ${formatOpt(range.optimal_si)} ${esc(entry.si.unit)}</p>`
-          : "";
-      const note = range.note ? `<p><strong>Range note:</strong> ${esc(range.note)}</p>` : "";
-      statusBlock = `<p><strong>Status:</strong> <span class="status-badge ${evaluation.status}">${STATUS_LABEL[evaluation.status]}</span></p>
-<p><strong>Distance:</strong> ${esc(evaluation.distanceText)}</p>
-<p><strong>Optimal target:</strong> ${formatOpt(range.optimal)} ${esc(entry.unit)} · ${esc(appliesTo(range))} · ${basisBadge(range.basis)}</p>
-${si}
-${note}
-${sourceBlock(range.source, "Source")}`;
-    } else {
-      statusBlock = `<p><strong>Status:</strong> <span class="status-badge unresolved">Not evaluated</span></p>
-<p><strong>Target:</strong> Not resolved — ${esc(evaluation.reason)}</p>`;
-    }
-    const calc =
-      entry.kind === "calculation"
-        ? `<p><strong>Formula:</strong> <code>${esc(entry.formula)}</code></p>
-${sourceBlock(entry.formula_source, "Formula source")}`
-        : "";
-    return `<div class="report-item">
-  <h4>${heading}</h4>
-  <p class="pe-sub">${meta}</p>
-  <p><strong>${computed ? "Computed" : "Measured"}:</strong> ${computed ? esc(formatComputed(value)) : formatNum(value)} ${esc(entry.unit)}${computed ? " (from the values in this panel)" : ""}</p>
-  ${statusBlock}
-  ${calc}
-</div>`;
-  }
-
-  function renderReport() {
-    const container = document.getElementById("report");
-    const measuredIds = Object.keys(state.entries).filter((id) => effectiveValue(id).value !== null);
-    const generated = new Date().toLocaleString(undefined, {
-      dateStyle: "medium",
-      timeStyle: "short",
-    });
-    const sexText = state.profile.sex
-      ? state.profile.sex === "male"
-        ? "Male"
-        : "Female"
-      : "Not set";
-    const ageText = profileAge() !== null ? `${profileAge()} years` : "Not set";
-    const ancestryText = state.profile.ancestry
-      ? (() => {
-          const pop = populationById.get(state.profile.ancestry);
-          return pop ? `${pop.name.en} / ${pop.name.fr}` : state.profile.ancestry;
-        })()
-      : "Default (all ancestries)";
-
-    let below = 0;
-    let above = 0;
-    let within = 0;
-    let unresolved = 0;
-    const evaluations = new Map();
-    for (const id of measuredIds) {
-      const evaluation = evalForId(id);
-      evaluations.set(id, evaluation);
-      if (evaluation.kind === "evaluated") {
-        if (evaluation.status === "below") below++;
-        else if (evaluation.status === "above") above++;
-        else within++;
-      } else {
-        unresolved++;
-      }
-    }
-
-    const header = `<div class="report-head">
-  <p class="eyebrow">Longevity Ranges</p>
-  <h2>Personal lab panel report</h2>
-  <p class="report-meta">Generated ${esc(generated)} · dataset v${esc(DATA.version)}</p>
-  <div class="report-profile">
-    <span><strong>Sex:</strong> ${esc(sexText)}</span>
-    <span><strong>Age:</strong> ${esc(ageText)}</span>
-    <span><strong>Ancestry:</strong> ${esc(ancestryText)}</span>
-  </div>
-  <p class="report-disclaimer">${esc(DATA.disclaimer)} This report compares values only with the published optimal ranges; it does not calculate z-scores, hazard ratios or a diagnosis. Share and print with care: it contains personal health values.</p>
-</div>`;
-
-    if (!measuredIds.length) {
-      container.innerHTML = `${header}<p class="report-empty">No measured values entered yet. Add values in the “My lab panel” tab to generate a report.</p>`;
-      return;
-    }
-
-    const summary = `<div class="report-summary">
-  <div class="stat below"><strong>${below}</strong><span>Below optimal</span></div>
-  <div class="stat above"><strong>${above}</strong><span>Above optimal</span></div>
-  <div class="stat within"><strong>${within}</strong><span>Within optimal</span></div>
-  <div class="stat unresolved"><strong>${unresolved}</strong><span>Not evaluated</span></div>
-</div>`;
-
-    const groups = [
-      {
-        title: "Needs attention — outside optimal range",
-        ids: sortIds(
-          measuredIds.filter((id) => {
-            const evaluation = evaluations.get(id);
-            return evaluation.kind === "evaluated" && evaluation.status !== "within";
-          }),
-        ),
-      },
-      {
-        title: "Not evaluated",
-        ids: sortIds(
-          measuredIds.filter((id) => evaluations.get(id).kind === "unresolved"),
-        ),
-      },
-      {
-        title: "Within optimal range",
-        ids: sortIds(
-          measuredIds.filter((id) => {
-            const evaluation = evaluations.get(id);
-            return evaluation.kind === "evaluated" && evaluation.status === "within";
-          }),
-        ),
-      },
-    ].filter((group) => group.ids.length);
-
-    const body = groups
-      .map(
-        (group) => `<h3 class="report-group">${esc(group.title)}</h3>
-${group.ids
-  .map((id) => {
-    const entry = entryById.get(id);
-    const effective = effectiveValue(id);
-    return renderReportItemHtml(entry, effective.value, evaluations.get(id), effective.computed);
-  })
-  .join("\n")}`,
-      )
-      .join("\n");
-    container.innerHTML = `${header}${summary}${body}`;
   }
 
   function switchTab(name) {
@@ -909,7 +1041,6 @@ ${group.ids
     document.querySelectorAll(".view").forEach((view) => {
       view.classList.toggle("active", view.id === `view-${name}`);
     });
-    if (name === "report") renderReport();
   }
 
   function updatePanelCount() {
@@ -927,7 +1058,7 @@ ${group.ids
     const opts = options || {};
     if (!entryById.has(id)) return;
     if (state.entries[id]) {
-      showToast("Already in panel");
+      showToast(t("toastAlready"));
       if (opts.switchToPanel) {
         switchTab("panel");
         focusValueInput(id);
@@ -938,7 +1069,7 @@ ${group.ids
     saveState();
     updatePanelCount();
     renderPanel();
-    showToast("Added to panel");
+    showToast(t("toastAdded"));
     if (opts.switchToPanel) {
       switchTab("panel");
       focusValueInput(id);
@@ -954,44 +1085,6 @@ ${group.ids
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
   }
 
-  function legacyCopy(text) {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    let ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch {
-      ok = false;
-    }
-    area.remove();
-    return ok;
-  }
-
-  async function copyShareLink() {
-    const hash = `#panel=${encodeShareState()}`;
-    try {
-      history.replaceState(null, "", hash);
-    } catch {
-      location.hash = hash;
-    }
-    const url = `${location.href.split("#")[0]}${hash}`;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(url);
-        showToast("Share link copied to clipboard");
-        return;
-      }
-      throw new Error("clipboard unavailable");
-    } catch {
-      const ok = legacyCopy(url);
-      showToast(ok ? "Share link copied to clipboard" : "Share link is now in the address bar");
-    }
-  }
-
   function renderAddCombo() {
     const input = document.getElementById("add-search");
     const list = document.getElementById("add-results");
@@ -1003,7 +1096,7 @@ ${group.ids
     }
     const matches = ENTRIES.filter((entry) => entry.searchText.includes(query)).slice(0, 30);
     if (!matches.length) {
-      list.innerHTML = `<li class="combo-sub">No matching entries</li>`;
+      list.innerHTML = `<li class="combo-sub">${esc(t("comboNone"))}</li>`;
       list.hidden = false;
       return;
     }
@@ -1011,8 +1104,8 @@ ${group.ids
       .map((entry) => {
         const inPanel = Boolean(state.entries[entry.id]);
         return `<li data-add-id="${esc(entry.id)}">
-  <span><strong>${esc(entry.abbreviation)}</strong> · ${esc(entry.name.en)} <span class="combo-sub">${esc(entry.name.fr)}</span></span>
-  <span class="combo-sub">${inPanel ? "In panel" : esc(KIND_LABEL[entry.kind])} · ${esc(entry.unit)}</span>
+  <span><strong>${esc(entry.abbreviation)}</strong> · ${esc(loc(entry.name))}</span>
+  <span class="combo-sub">${esc(inPanel ? t("inPanel") : kindLabel(entry.kind))} · ${esc(entry.unit)}</span>
 </li>`;
       })
       .join("");
@@ -1066,40 +1159,78 @@ ${group.ids
       if (other && other.kind === "calculation" && other.inputs.some((i) => i.ref === id)) refreshRow(otherId);
     }
     document.getElementById("panel-summary").innerHTML = renderSummaryHtml();
-    renderReport();
   }
 
-  function init() {
-    document.title = `Longevity Ranges Explorer`;
-    const meta = document.getElementById("dataset-meta");
-    const rangeCount = ENTRIES.reduce((total, entry) => total + entry.ranges.length, 0);
-    meta.innerHTML = `${ENTRIES.length} entries · ${rangeCount} sourced ranges · dataset v${esc(DATA.version)} · <a href="${esc(DATA.homepage)}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="${esc(DATA.homepage)}/blob/main/dist/explorer.html" target="_blank" rel="noopener noreferrer">self-contained HTML</a>`;
-    document.getElementById("homepage-link").href = DATA.homepage;
-    document.getElementById("disclaimer").textContent = DATA.disclaimer;
-
+  function renderSelectOptions() {
     const ancestrySelect = document.getElementById("profile-ancestry");
     ancestrySelect.innerHTML = [
-      `<option value="">Not set (default)</option>`,
+      `<option value="">${esc(t("ancestryDefault"))}</option>`,
       ...DATA.populations
         .filter((population) => population.id !== "all")
-        .map(
-          (population) =>
-            `<option value="${esc(population.id)}">${esc(population.name.en)} · ${esc(population.name.fr)}</option>`,
-        ),
+        .map((population) => `<option value="${esc(population.id)}">${esc(loc(population.name))}</option>`),
     ].join("");
+    ancestrySelect.value = state.profile.ancestry;
 
     const categorySelect = document.getElementById("filter-category");
+    const selectedCategory = categorySelect.value;
     const usedCategories = new Set(ENTRIES.map((entry) => entry.category));
     categorySelect.innerHTML = [
-      `<option value="">All categories</option>`,
+      `<option value="">${esc(t("allCategories"))}</option>`,
       ...[...categoryById.values()]
         .filter((category) => usedCategories.has(category.id))
         .sort((a, b) => a.order - b.order)
-        .map(
-          (category) =>
-            `<option value="${esc(category.id)}">${esc(category.name.en)} · ${esc(category.name.fr)}</option>`,
-        ),
+        .map((category) => `<option value="${esc(category.id)}">${esc(loc(category.name))}</option>`),
     ].join("");
+    categorySelect.value = selectedCategory;
+  }
+
+  // Applies the active language to the static page text, the selects and the dataset header.
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+    document.title = lang === "fr" ? "Explorateur Longevity Ranges · Biokub" : "Longevity Ranges Explorer · Biokub";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      el.setAttribute("aria-label", t(el.dataset.i18nAria));
+    });
+    document.querySelectorAll(".lang-switch button[data-lang]").forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.lang === lang ? "true" : "false");
+    });
+    const rangeCount = ENTRIES.reduce((total, entry) => total + entry.ranges.length, 0);
+    document.getElementById("dataset-meta").textContent = t("datasetMeta", {
+      entries: ENTRIES.length,
+      ranges: rangeCount,
+      version: DATA.version,
+    });
+    document.getElementById("disclaimer").textContent = lang === "en" ? DATA.disclaimer : t("disclaimer");
+    renderSelectOptions();
+  }
+
+  function setLanguage(next) {
+    if (next !== "en" && next !== "fr") return;
+    lang = next;
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {
+      // localStorage can be unavailable in private or file contexts
+    }
+    applyLanguage();
+    renderExplore();
+    renderPanel();
+    renderAddCombo();
+  }
+
+  function init() {
+    document.getElementById("homepage-link").href = DATA.homepage;
+    document.getElementById("github-link").href = DATA.homepage;
+    applyLanguage();
+    document.querySelectorAll(".lang-switch button[data-lang]").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
 
     document.getElementById("profile-sex").value = state.profile.sex;
     document.getElementById("profile-age").value = state.profile.age;
@@ -1190,7 +1321,7 @@ ${group.ids
           updatePanelCount();
           renderPanel();
           focusValueInput(missing[0]);
-          showToast(`Added ${missing.length} input${missing.length > 1 ? "s" : ""}`);
+          showToast(t("toastAddedInputs", { count: missing.length }));
         }
         return;
       }
@@ -1200,23 +1331,17 @@ ${group.ids
       delete state.entries[id];
       saveState();
       renderPanel();
-      showToast("Removed from panel");
+      showToast(t("toastRemoved"));
     });
 
     document.getElementById("clear-panel").addEventListener("click", () => {
       if (!Object.keys(state.entries).length) return;
-      if (!window.confirm("Remove all entries from your panel? This cannot be undone.")) return;
+      if (!window.confirm(t("confirmClear"))) return;
       state.entries = {};
       saveState();
       renderPanel();
-      showToast("Panel cleared");
+      showToast(t("toastCleared"));
     });
-
-    document.getElementById("print-report").addEventListener("click", () => {
-      switchTab("report");
-      setTimeout(() => window.print(), 80);
-    });
-    document.getElementById("share-panel").addEventListener("click", copyShareLink);
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "/") return;
@@ -1234,11 +1359,6 @@ ${group.ids
 
     renderExplore();
     renderPanel();
-
-    if (openedFromShare) {
-      switchTab("report");
-      showToast("Loaded shared panel");
-    }
   }
 
   init();
