@@ -541,7 +541,7 @@ The data is published as JSON, CSV, an experimental FHIR R4 export and a self-co
 | CSV (biomarkers) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges.csv` |
 | CSV (calculations) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges-calculations.csv` |
 | FHIR R4 (experimental) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges.fhir.json` |
-| Explorer + personal panel (GitHub Pages) | https://biokub.github.io/longevity-ranges/ |
+| Explorer + personal panel (GitHub Pages) | https://explorer.biokub.com/ |
 | Explorer + personal panel (self-contained HTML) | `https://cdn.jsdelivr.net/gh/Biokub/longevity-ranges@main/dist/explorer.html` |
 
 The JSON carries `biomarkers`, derived `calculations`, and the declared `populations`. The FHIR export is a lossy convenience mapping (`ObservationDefinition.qualifiedInterval`): `optimal` is not a laboratory reference interval, open bounds and the sex/ancestry override rules are not native FHIR concepts, and sources sit in custom extensions.
@@ -608,7 +608,7 @@ Each biomarker looks like this:
 
 ### Explorer and personal lab panel
 
-[`dist/explorer.html`](dist/explorer.html) is a single self-contained page generated from the dataset. Open it on [GitHub Pages](https://biokub.github.io/longevity-ranges/), locally, or from the CDN link above; it needs no backend and makes no network requests. It provides:
+[`dist/explorer.html`](dist/explorer.html) is a single self-contained page generated from the dataset. Open it on [explorer.biokub.com](https://explorer.biokub.com/), locally, or from the CDN link above; it needs no backend and makes no network requests. It provides:
 
 - full-text search and filters over biomarker, metric and calculation entries (name in English and French, abbreviation, id, code, LOINC, category, kind and basis);
 - sex, age and ancestry profile controls that highlight the matching sex/age/ancestry range and show every optimal range with its basis, applies-to, source citation, verbatim quote, links and accessed date;

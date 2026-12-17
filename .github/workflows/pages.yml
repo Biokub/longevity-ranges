@@ -35,6 +35,7 @@ jobs:
           cp dist/longevity-ranges-calculations.csv _site/longevity-ranges-calculations.csv
           cp dist/longevity-ranges.fhir.json _site/longevity-ranges.fhir.json
           cp dist/calculations.js _site/calculations.js
+          cp CNAME _site/CNAME
           cp LICENSE LICENSE-DATA _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
