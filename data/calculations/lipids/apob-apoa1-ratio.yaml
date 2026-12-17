@@ -1,0 +1,36 @@
+id: apob-apoa1-ratio
+code: APOB_APOA1_RATIO
+name: { en: "ApoB/ApoA1 ratio", fr: "Ratio ApoB/ApoA1" }
+abbreviation: "ApoB/ApoA1"
+category: lipids
+unit: "ratio"
+description: "Balance between atherogenic apoB-containing particles and protective apoA1-containing HDL particles."
+inputs:
+  - ref: apob
+    as: apob
+    unit: "mg/dL"
+  - ref: apoa1
+    as: apoa1
+    unit: "mg/dL"
+formula: "apob / apoa1"
+formula_source:
+  citation: "Huang et al. 2026, Front Neurol (ApoB/ApoA1 calculation)"
+  urls:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC13754555/
+  quote: "ApoB/ApoA1 was calculated as ApoB divided by ApoA1."
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 0.7 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Apolipoprotein A1 (ApoB/ApoA1 ratio interpretation)"
+      urls:
+        - https://lamkinclinic.com/apolipoprotein-a1/
+      quote: "ApoB/ApoA1 below 0.7 is optimal."
+      accessed: "2026-12-17"
+interpretation:
+  en: "Higher ratios indicate a more atherogenic balance between apoB-containing and apoA1-containing lipoproteins."
+  fr: "Un ratio élevé traduit un déséquilibre plus athérogène entre les lipoprotéines porteuses d'apoB et celles porteuses d'apoA1."
+note: "Requires ApoB and ApoA1 in the same units (mg/dL here). The source treats values between 0.7 and 0.9 as moderate risk and above 0.9 as high risk."

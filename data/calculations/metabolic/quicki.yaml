@@ -1,0 +1,36 @@
+id: quicki
+code: QUICKI
+name: { en: "Quantitative insulin sensitivity check index", fr: "Indice quantitatif de sensibilité à l'insuline (QUICKI)" }
+abbreviation: "QUICKI"
+category: metabolic
+unit: "ratio"
+description: "Insulin sensitivity index derived from fasting glucose and fasting insulin; higher values indicate greater insulin sensitivity."
+inputs:
+  - ref: fasting-glucose
+    as: glucose
+    unit: "mg/dL"
+  - ref: fasting-insulin
+    as: insulin
+    unit: "µIU/mL"
+formula: "1 / (log10(glucose) + log10(insulin))"
+formula_source:
+  citation: "OptimalDX, QUICKI (formula; citing MDCalc/QUICKI)"
+  urls:
+    - https://www.optimaldx.com/blog/quicki
+  quote: "QUICKI formula: 1 / [log(Fasting insulin in mIU/L) + log(Fasting glucose in mg/dL)]"
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 0.35, max: 0.45 }
+    basis: functional
+    source:
+      citation: "OptimalDX, QUICKI (functional optimal range)"
+      urls:
+        - https://www.optimaldx.com/blog/quicki
+      quote: "Optimal: 0.35 - 0.45"
+      accessed: "2026-12-17"
+interpretation:
+  en: "Higher values indicate better insulin sensitivity; lower values suggest insulin resistance."
+  fr: "Une valeur plus élevée indique une meilleure sensibilité à l'insuline ; une valeur basse évoque une insulinorésistance."
+note: "Fasting sample required. The log is base 10, and insulin in mIU/L is numerically equal to µIU/mL."

@@ -1,0 +1,37 @@
+id: tyg
+code: TYG_INDEX
+name: { en: "Triglyceride-glucose index", fr: "Indice triglycérides-glucose (TyG)" }
+abbreviation: "TyG"
+category: metabolic
+unit: "index"
+description: "Surrogate marker of insulin resistance combining fasting triglycerides and fasting glucose."
+inputs:
+  - ref: triglycerides
+    as: tg
+    unit: "mg/dL"
+  - ref: fasting-glucose
+    as: glucose
+    unit: "mg/dL"
+formula: "log10(tg * glucose / 2) * 2.302585093"
+formula_source:
+  citation: "Simental-Mendía et al. 2008 (original TyG index); Er et al. 2016, PLoS One (formula)"
+  urls:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/
+    - https://pubmed.ncbi.nlm.nih.gov/19067533/
+  quote: "TyG index: Ln [TG (mg/dL) × FPG (mg/dL)/2]."
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 8.85 }
+    basis: longevity
+    source:
+      citation: "Kurniawan 2024, EJIFCC (review of TyG index cutoffs; Chinese metabolic syndrome cohort)"
+      urls:
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC11063788/
+      quote: "The best TyG index cutoff value in determining metabolic syndrome is 8.85, with 81% sensitivity and 91% specificity"
+      accessed: "2026-12-17"
+interpretation:
+  en: "Higher values indicate greater insulin resistance and cardiometabolic risk."
+  fr: "Une valeur plus élevée indique une insulinorésistance et un risque cardiométabolique plus importants."
+note: "Fasting sample required. The formula uses ln[TG (mg/dL) × glucose (mg/dL) / 2]; it is written with log10 and ln(10) ≈ 2.302585093 because the formula engine has no natural-log function. The 8.85 bound is a metabolic-syndrome cutoff from a large cohort and varies by population and outcome."

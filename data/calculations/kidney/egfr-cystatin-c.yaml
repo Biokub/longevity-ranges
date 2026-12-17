@@ -1,0 +1,36 @@
+id: egfr-cystatin-c
+code: EGFR_CYSTATIN_C
+name: { en: "Estimated GFR (cystatin C)", fr: "DFG estimé (cystatine C)" }
+abbreviation: "eGFRcys"
+category: kidney
+unit: "mL/min/1.73m²"
+description: "Kidney filtration rate estimated from serum cystatin C, age and sex using the 2012 CKD-EPI cystatin C equation."
+inputs:
+  - ref: cystatin-c
+    as: cys
+    unit: "mg/L"
+demographics:
+  - age
+  - sex
+formula: "133 * pow(min(cys / 0.8, 1), -0.499) * pow(max(cys / 0.8, 1), -1.328) * pow(0.996, age) * (0.932 + sex * 0.068)"
+formula_source:
+  citation: "Inker et al. 2012, NEJM (CKD-EPI cystatin C equation); NIDDK, eGFR Equations for Adults"
+  urls:
+    - https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults
+  quote: "eGFR = 133 x min(Scys/0.8, 1)-0.499 x max (Scys/0.8, 1)-1.328 x 0.996Age x 0.932 [if female]"
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 90, max: null }
+    basis: longevity
+    source:
+      citation: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (GFR category G1)"
+      urls:
+        - https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf
+      quote: "G1 ≥90"
+      accessed: "2026-12-17"
+interpretation:
+  en: "Lower values indicate reduced kidney filtration capacity."
+  fr: "Une valeur basse indique une capacité de filtration rénale réduite."
+note: "2012 CKD-EPI cystatin C equation, race-free, for adults 18 and older. Sex is coded 1 = male and 0 = female in the formula; the female multiplier is 0.932. Uses standardized cystatin C in mg/L."

@@ -1,0 +1,36 @@
+id: free-t3-reverse-t3-ratio
+code: FT3_RT3_RATIO
+name: { en: "Free T3 to reverse T3 ratio", fr: "Ratio T3 libre / T3 inverse (rT3)" }
+abbreviation: "FT3/rT3"
+category: thyroid
+unit: "ratio"
+description: "Index of peripheral thyroid hormone conversion, calculated from free T3 and reverse T3."
+inputs:
+  - ref: free-t3
+    as: ft3
+    unit: "pg/mL"
+  - ref: reverse-t3
+    as: rt3
+    unit: "ng/dL"
+formula: "(ft3 * 100) / rt3"
+formula_source:
+  citation: "OptimalDX, Free T3 : Reverse T3 Ratio (formula and units)"
+  urls:
+    - https://www.optimaldx.com/blog/free-t3-reverse-t3-ratio
+  quote: "If the Free T3 is in the pg/ml unit, you must multiply the result by 100 to convert pg/ml into pg/dl i.e 3.25 pg/ml = 325 pg/dl / The ratio is calculated by dividing the Free T3 result by the Reverse T3 result, i.e. 325 / 17 = 19"
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 20, max: null }
+    basis: functional
+    source:
+      citation: "OptimalDX, Free T3 : Reverse T3 Ratio (functional ideal threshold)"
+      urls:
+        - https://www.optimaldx.com/blog/free-t3-reverse-t3-ratio
+      quote: "Many Functional Medicine practitioners are in agreement that a Free T3 to Reverse T3 ratio of > 20 is ideal."
+      accessed: "2026-12-17"
+interpretation:
+  en: "Higher ratios suggest more efficient conversion of T4 to active T3 rather than inactive reverse T3."
+  fr: "Un ratio élevé suggère une conversion plus efficace de T4 en T3 actif plutôt qu'en T3 inverse inactif."
+note: "Free T3 is converted from pg/mL to pg/dL (×100) before dividing by reverse T3 in ng/dL, matching the source worked example. Assay-dependent; interpret with free T3, free T4 and TSH."
