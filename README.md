@@ -7,8 +7,8 @@ An open, machine-readable reference for clinicians, coaches, researchers and dev
 
 <!-- generated:badges:start -->
 [![Biomarkers](https://img.shields.io/badge/biomarkers-149-2f855a)](#the-ranges)
-[![Ranges](https://img.shields.io/badge/ranges-247-2b6cb0)](#the-ranges)
-[![Calculations](https://img.shields.io/badge/calculations-5-805ad5)](#derived-calculations)
+[![Ranges](https://img.shields.io/badge/ranges-256-2b6cb0)](#the-ranges)
+[![Calculations](https://img.shields.io/badge/calculations-14-805ad5)](#derived-calculations)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE)
 [![CI](https://github.com/Biokub/longevity-ranges/actions/workflows/ci.yml/badge.svg)](https://github.com/Biokub/longevity-ranges/actions/workflows/ci.yml)
@@ -73,8 +73,8 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | [Complete blood count](#complete-blood-count) | 15 | 20 |
 | [Prostate](#prostate) | 3 | 9 |
 | [Toxic metals](#toxic-metals) | 5 | 5 |
-| [Derived calculations](#derived-calculations) | — | 5 |
-| **Total** | **149** | **247** |
+| [Derived calculations](#derived-calculations) | — | 14 |
+| **Total** | **149** | **256** |
 <!-- generated:index:end -->
 
 <!-- generated:tables:start -->
@@ -421,11 +421,20 @@ Where a source gives a distinct threshold for a defined population, a range carr
 
 | Calculation | Formula | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-- | :-: | :-- | :-- | :-- | :-: |
-| **non-HDL-C**<br><sub>Non-HDL cholesterol</sub><br><sub>[43396-1](https://loinc.org/43396-1/)</sub> | `tc - hdl`<br><sub>tc ← `total-cholesterol` (mg/dL), hdl ← `hdl-cholesterol` (mg/dL) · [129](#ref-129)</sub> | **70&nbsp;–&#8288;&nbsp;99** | mg/dL | All adults | 🔵&nbsp;Functional | [130](#ref-130) |
-| **HOMA-IR**<br><sub>Insulin resistance index</sub><br><sub>[47214-2](https://loinc.org/47214-2/)</sub> | `(glucose * insulin) / 405`<br><sub>glucose ← `fasting-glucose` (mg/dL), insulin ← `fasting-insulin` (µIU/mL) · [131](#ref-131)</sub> | **≤&nbsp;1** | ratio | All adults | 🔵&nbsp;Functional | [132](#ref-132) |
-| **TG/HDL**<br><sub>Triglyceride/HDL cholesterol ratio</sub> | `tg / hdl`<br><sub>tg ← `triglycerides` (mg/dL), hdl ← `hdl-cholesterol` (mg/dL) · [133](#ref-133)</sub> | **≤&nbsp;2** | ratio | All adults | 🔵&nbsp;Functional | [134](#ref-134) |
-| **FIB-4**<br><sub>Fibrosis-4 index</sub><br><sub>[98488-0](https://loinc.org/98488-0/)</sub> | `(age * ast) / (platelets * pow(alt, 0.5))`<br><sub>ast ← `ast` (U/L), alt ← `alt` (U/L), platelets ← `platelets` (10^3/µL) · [135](#ref-135)</sub> | **≤&nbsp;1.3** | index | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [136](#ref-136) |
-| **TSAT**<br><sub>Transferrin saturation</sub><br><sub>[2502-3](https://loinc.org/2502-3/)</sub> | `(iron / tibc) * 100`<br><sub>iron ← `serum-iron` (µg/dL), tibc ← `tibc` (µg/dL) · [137](#ref-137)</sub> | **25&nbsp;–&#8288;&nbsp;40** | % | All adults | 🔵&nbsp;Functional | [138](#ref-138) |
+| **ApoB/ApoA1**<br><sub>ApoB/ApoA1 ratio</sub> | `apob / apoa1`<br><sub>apob ← `apob` (mg/dL), apoa1 ← `apoa1` (mg/dL) · [129](#ref-129)</sub> | **≤&nbsp;0.7** | ratio | All adults | 🔵&nbsp;Functional | [130](#ref-130) |
+| **non-HDL-C**<br><sub>Non-HDL cholesterol</sub><br><sub>[43396-1](https://loinc.org/43396-1/)</sub> | `tc - hdl`<br><sub>tc ← `total-cholesterol` (mg/dL), hdl ← `hdl-cholesterol` (mg/dL) · [131](#ref-131)</sub> | **70&nbsp;–&#8288;&nbsp;99** | mg/dL | All adults | 🔵&nbsp;Functional | [132](#ref-132) |
+| **Remnant-C**<br><sub>Remnant cholesterol</sub> | `tc - ldl - hdl`<br><sub>tc ← `total-cholesterol` (mg/dL), ldl ← `ldl-cholesterol` (mg/dL), hdl ← `hdl-cholesterol` (mg/dL) · [133](#ref-133)</sub> | **≤&nbsp;30** | mg/dL | All adults | 🟢&nbsp;Longevity | [134](#ref-134) |
+| **HOMA-IR**<br><sub>Insulin resistance index</sub><br><sub>[47214-2](https://loinc.org/47214-2/)</sub> | `(glucose * insulin) / 405`<br><sub>glucose ← `fasting-glucose` (mg/dL), insulin ← `fasting-insulin` (µIU/mL) · [135](#ref-135)</sub> | **≤&nbsp;1** | ratio | All adults | 🔵&nbsp;Functional | [136](#ref-136) |
+| **QUICKI**<br><sub>Quantitative insulin sensitivity check index</sub> | `1 / (log10(glucose) + log10(insulin))`<br><sub>glucose ← `fasting-glucose` (mg/dL), insulin ← `fasting-insulin` (µIU/mL) · [137](#ref-137)</sub> | **0.35&nbsp;–&#8288;&nbsp;0.45** | ratio | All adults | 🔵&nbsp;Functional | [138](#ref-138) |
+| **TG/HDL**<br><sub>Triglyceride/HDL cholesterol ratio</sub> | `tg / hdl`<br><sub>tg ← `triglycerides` (mg/dL), hdl ← `hdl-cholesterol` (mg/dL) · [139](#ref-139)</sub> | **≤&nbsp;2** | ratio | All adults | 🔵&nbsp;Functional | [140](#ref-140) |
+| **TyG**<br><sub>Triglyceride-glucose index</sub> | `log10(tg * glucose / 2) * 2.302585093`<br><sub>tg ← `triglycerides` (mg/dL), glucose ← `fasting-glucose` (mg/dL) · [141](#ref-141)</sub> | **≤&nbsp;8.85** | index | All adults | 🟢&nbsp;Longevity | [142](#ref-142) |
+| **TyG-BMI**<br><sub>Triglyceride-glucose-body mass index</sub> | `log10(tg * glucose / 2) * 2.302585093 * bmi`<br><sub>tg ← `triglycerides` (mg/dL), glucose ← `fasting-glucose` (mg/dL), bmi ← `bmi` (kg/m²) · [143](#ref-143)</sub> | **≤&nbsp;240.5033** | index | All adults | 🟢&nbsp;Longevity | [144](#ref-144) |
+| **FIB-4**<br><sub>Fibrosis-4 index</sub><br><sub>[98488-0](https://loinc.org/98488-0/)</sub> | `(age * ast) / (platelets * pow(alt, 0.5))`<br><sub>ast ← `ast` (U/L), alt ← `alt` (U/L), platelets ← `platelets` (10^3/µL) · [145](#ref-145)</sub> | **≤&nbsp;1.3** | index | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [146](#ref-146) |
+| **eGFRcr-cys**<br><sub>Estimated GFR (creatinine-cystatin C)</sub> | `135 * pow(min(cr / (0.7 + sex * 0.2), 1), -0.219 + sex * 0.075) * pow(max(cr / (0.7 + sex * 0.2), 1), -0.544) * pow(min(cys / 0.8, 1), -0.323) * pow(max(cys / 0.8, 1), -0.778) * pow(0.9961, age) * (0.963 + sex * 0.037)`<br><sub>cr ← `creatinine` (mg/dL), cys ← `cystatin-c` (mg/L) · [147](#ref-147)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [60](#ref-60) |
+| **eGFRcys**<br><sub>Estimated GFR (cystatin C)</sub> | `133 * pow(min(cys / 0.8, 1), -0.499) * pow(max(cys / 0.8, 1), -1.328) * pow(0.996, age) * (0.932 + sex * 0.068)`<br><sub>cys ← `cystatin-c` (mg/L) · [148](#ref-148)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [60](#ref-60) |
+| **FT3/FT4**<br><sub>Free T3 to free T4 ratio</sub> | `ft3 / ft4`<br><sub>ft3 ← `free-t3` (pg/mL), ft4 ← `free-t4` (ng/dL) · [149](#ref-149)</sub> | **≥&nbsp;2** | ratio | All adults | 🔵&nbsp;Functional | [150](#ref-150) |
+| **FT3/rT3**<br><sub>Free T3 to reverse T3 ratio</sub> | `(ft3 * 100) / rt3`<br><sub>ft3 ← `free-t3` (pg/mL), rt3 ← `reverse-t3` (ng/dL) · [151](#ref-151)</sub> | **≥&nbsp;20** | ratio | All adults | 🔵&nbsp;Functional | [152](#ref-152) |
+| **TSAT**<br><sub>Transferrin saturation</sub><br><sub>[2502-3](https://loinc.org/2502-3/)</sub> | `(iron / tibc) * 100`<br><sub>iron ← `serum-iron` (µg/dL), tibc ← `tibc` (µg/dL) · [153](#ref-153)</sub> | **25&nbsp;–&#8288;&nbsp;40** | % | All adults | 🔵&nbsp;Functional | [154](#ref-154) |
 <!-- generated:calculations:end -->
 
 ## Use the data
@@ -518,11 +527,11 @@ Other open resources that overlap with, or complement, this repository:
 Each range was checked against the page it cites. Where the source did not state the number, the range was aligned to the source or given a source that does. The rule is strict: **every bound appears, word for word, in a cited source**, and each range carries that quote and the date it was checked. If a source gives only an upper limit, the lower bound is left open rather than invented. Where several sources disagree, the range follows the one it cites, not an average. Derived calculations follow the same rule for their formula and constants: the formula cites a source with a verbatim quote, and its optimal range cites its own source. SI conversion factors are cited per biomarker.
 
 <!-- generated:gaps:start -->
-- **Basis mix:** 86 ranges 🟢 longevity, 71 🔵 functional, 90 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
-- **Source links:** all 247 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
+- **Basis mix:** 91 ranges 🟢 longevity, 75 🔵 functional, 90 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
+- **Source links:** all 256 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
 - **LOINC:** 147 of 149 biomarkers carry a LOINC code. Missing: `klotho`, `vitamin-k2`.
 - **Units:** 37 of 149 biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.
-- **Calculations:** 5 derived calculations with a sourced formula.
+- **Calculations:** 14 derived calculations with a sourced formula.
 - **Ancestry:** 0 ancestry-specific ranges among 4 declared populations (see data/populations.yaml).
 <!-- generated:gaps:end -->
 
@@ -659,16 +668,32 @@ Help closing these gaps is the most valuable contribution you can make.
 126. <a id="ref-126"></a>Mayo Clinic Laboratories, Heavy Metals Screen with Demographics, Blood (HMDB) (adult reference values) · [mayocliniclabs.com](https://www.mayocliniclabs.com/test-catalog/overview/39183)
 127. <a id="ref-127"></a>Mayo Clinic Laboratories, Nickel, Serum (adult reference values) · [mayocliniclabs.com](https://www.mayocliniclabs.com/test-catalog/overview/8622)
 128. <a id="ref-128"></a>Mayo Clinic Laboratories, Heavy Metals Screen with Demographics, Blood (HMDB); Lanphear et al. 2018, Lancet Public Health · [mayocliniclabs.com](https://www.mayocliniclabs.com/test-catalog/overview/39183) · [PubMed 29544878](https://pubmed.ncbi.nlm.nih.gov/29544878/)
-129. <a id="ref-129"></a>OptimalDX, Lipid Biomarkers: Non-HDL Cholesterol · [optimaldx.com](https://www.optimaldx.com/research-blog/lipid-biomarkers-non-hdl-cholesterol)
-130. <a id="ref-130"></a>OptimalDX, Lipid Biomarkers: Non-HDL Cholesterol (ODX functional optimal range) · [optimaldx.com](https://www.optimaldx.com/research-blog/lipid-biomarkers-non-hdl-cholesterol)
-131. <a id="ref-131"></a>Matthews et al. 1985, Diabetologia (HOMA model); Sama et al. 2021, PMC8693111 (mg/dL formula) · [PubMed 3899825](https://pubmed.ncbi.nlm.nih.gov/3899825/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8693111/)
-132. <a id="ref-132"></a>Lamkin Clinic, Lab Reference Library: HOMA-IR (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/homa-ir/)
-133. <a id="ref-133"></a>Lamkin Clinic, Lab Reference Library: Triglyceride/HDL Ratio · [lamkinclinic.com](https://lamkinclinic.com/triglyceride-hdl-ratio/)
-134. <a id="ref-134"></a>Lamkin Clinic, Lab Reference Library: Triglyceride/HDL Ratio (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/triglyceride-hdl-ratio/)
-135. <a id="ref-135"></a>University of Washington, Hepatitis C Online: Fibrosis-4 (FIB-4) Calculator · [hepatitisc.uw.edu](https://www.hepatitisc.uw.edu/page/clinical-calculators/fib-4)
-136. <a id="ref-136"></a>AASLD Liver Fellow Network, Why are non-invasive risk scores such as FIB-4 used in clinical practice? · [aasld.org](https://www.aasld.org/liver-fellow-network/core-series/why-series/why-are-non-invasive-risk-scores-such-fib-4-used)
-137. <a id="ref-137"></a>Lamkin Clinic, Lab Reference Library: Transferrin Saturation · [lamkinclinic.com](https://lamkinclinic.com/iron-saturation/)
-138. <a id="ref-138"></a>Lamkin Clinic, Lab Reference Library: Transferrin Saturation (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/iron-saturation/)
+129. <a id="ref-129"></a>Huang et al. 2026, Front Neurol (ApoB/ApoA1 calculation) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC13754555/)
+130. <a id="ref-130"></a>Lamkin Clinic, Lab Reference Library: Apolipoprotein A1 (ApoB/ApoA1 ratio interpretation) · [lamkinclinic.com](https://lamkinclinic.com/apolipoprotein-a1/)
+131. <a id="ref-131"></a>OptimalDX, Lipid Biomarkers: Non-HDL Cholesterol · [optimaldx.com](https://www.optimaldx.com/research-blog/lipid-biomarkers-non-hdl-cholesterol)
+132. <a id="ref-132"></a>OptimalDX, Lipid Biomarkers: Non-HDL Cholesterol (ODX functional optimal range) · [optimaldx.com](https://www.optimaldx.com/research-blog/lipid-biomarkers-non-hdl-cholesterol)
+133. <a id="ref-133"></a>Moriconi et al. 2026, Clin Kidney J (remnant cholesterol calculation) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC13655738/)
+134. <a id="ref-134"></a>Moriconi et al. 2026, Clin Kidney J (citing PREDIMED cohort: remnant-C and cardiovascular risk) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC13655738/)
+135. <a id="ref-135"></a>Matthews et al. 1985, Diabetologia (HOMA model); Sama et al. 2021, PMC8693111 (mg/dL formula) · [PubMed 3899825](https://pubmed.ncbi.nlm.nih.gov/3899825/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8693111/)
+136. <a id="ref-136"></a>Lamkin Clinic, Lab Reference Library: HOMA-IR (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/homa-ir/)
+137. <a id="ref-137"></a>OptimalDX, QUICKI (formula; citing MDCalc/QUICKI) · [optimaldx.com](https://www.optimaldx.com/blog/quicki)
+138. <a id="ref-138"></a>OptimalDX, QUICKI (functional optimal range) · [optimaldx.com](https://www.optimaldx.com/blog/quicki)
+139. <a id="ref-139"></a>Lamkin Clinic, Lab Reference Library: Triglyceride/HDL Ratio · [lamkinclinic.com](https://lamkinclinic.com/triglyceride-hdl-ratio/)
+140. <a id="ref-140"></a>Lamkin Clinic, Lab Reference Library: Triglyceride/HDL Ratio (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/triglyceride-hdl-ratio/)
+141. <a id="ref-141"></a>Simental-Mendía et al. 2008 (original TyG index); Er et al. 2016, PLoS One (formula) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/) · [PubMed 19067533](https://pubmed.ncbi.nlm.nih.gov/19067533/)
+142. <a id="ref-142"></a>Kurniawan 2024, EJIFCC (review of TyG index cutoffs; Chinese metabolic syndrome cohort) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11063788/)
+143. <a id="ref-143"></a>Er et al. 2016, PLoS One (TyG-BMI); Tao et al. 2026, Diabetes Metab Syndr Obes (formula) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC13654282/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/)
+144. <a id="ref-144"></a>Tao et al. 2026, Diabetes Metab Syndr Obes (TyG-BMI optimal cutoff for MAFLD in overweight/obese adults with type 2 diabetes) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC13654282/)
+145. <a id="ref-145"></a>University of Washington, Hepatitis C Online: Fibrosis-4 (FIB-4) Calculator · [hepatitisc.uw.edu](https://www.hepatitisc.uw.edu/page/clinical-calculators/fib-4)
+146. <a id="ref-146"></a>AASLD Liver Fellow Network, Why are non-invasive risk scores such as FIB-4 used in clinical practice? · [aasld.org](https://www.aasld.org/liver-fellow-network/core-series/why-series/why-are-non-invasive-risk-scores-such-fib-4-used)
+147. <a id="ref-147"></a>Inker et al. 2021, NEJM (CKD-EPI 2021 creatinine-cystatin C equation); NIDDK, eGFR Equations for Adults · [niddk.nih.gov](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults)
+148. <a id="ref-148"></a>Inker et al. 2012, NEJM (CKD-EPI cystatin C equation); NIDDK, eGFR Equations for Adults · [niddk.nih.gov](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults)
+149. <a id="ref-149"></a>OptimalDX, Free T3 : Free T4 ratio (formula and units) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-free-t4-ratio)
+150. <a id="ref-150"></a>OptimalDX, Free T3 : Free T4 ratio (low T3 syndrome threshold) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-free-t4-ratio)
+151. <a id="ref-151"></a>OptimalDX, Free T3 : Reverse T3 Ratio (formula and units) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-reverse-t3-ratio)
+152. <a id="ref-152"></a>OptimalDX, Free T3 : Reverse T3 Ratio (functional ideal threshold) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-reverse-t3-ratio)
+153. <a id="ref-153"></a>Lamkin Clinic, Lab Reference Library: Transferrin Saturation · [lamkinclinic.com](https://lamkinclinic.com/iron-saturation/)
+154. <a id="ref-154"></a>Lamkin Clinic, Lab Reference Library: Transferrin Saturation (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/iron-saturation/)
 <!-- generated:references:end -->
 
 ## Contributing

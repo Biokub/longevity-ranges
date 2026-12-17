@@ -1,0 +1,39 @@
+id: remnant-cholesterol
+code: REMNANT_CHOLESTEROL
+name: { en: "Remnant cholesterol", fr: "Cholestérol résiduel" }
+abbreviation: "Remnant-C"
+category: lipids
+unit: "mg/dL"
+description: "Cholesterol carried by triglyceride-rich lipoproteins and their remnants, estimated as total cholesterol minus LDL cholesterol and HDL cholesterol."
+inputs:
+  - ref: total-cholesterol
+    as: tc
+    unit: "mg/dL"
+  - ref: ldl-cholesterol
+    as: ldl
+    unit: "mg/dL"
+  - ref: hdl-cholesterol
+    as: hdl
+    unit: "mg/dL"
+formula: "tc - ldl - hdl"
+formula_source:
+  citation: "Moriconi et al. 2026, Clin Kidney J (remnant cholesterol calculation)"
+  urls:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC13655738/
+  quote: "Remnant-C was calculated as total cholesterol minus high-density lipoprotein cholesterol minus directly measured LDL-C."
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 30 }
+    basis: longevity
+    source:
+      citation: "Moriconi et al. 2026, Clin Kidney J (citing PREDIMED cohort: remnant-C and cardiovascular risk)"
+      urls:
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC13655738/
+      quote: "Notably, remnant-C concentrations ≥30 mg/dl identified individuals at increased cardiovascular risk even among subjects with LDL-C within guideline-recommended targets."
+      accessed: "2026-12-17"
+interpretation:
+  en: "Higher values indicate more cholesterol in triglyceride-rich remnant lipoproteins, a marker of residual cardiovascular risk."
+  fr: "Une valeur élevée indique davantage de cholestérol dans les lipoprotéines résiduelles riches en triglycérides, marqueur de risque cardiovasculaire résiduel."
+note: "Requires total cholesterol, LDL-C and HDL-C in mg/dL. The threshold comes from the PREDIMED cohort as cited by Moriconi et al.; when LDL-C is estimated with the Friedewald equation, the result largely mirrors triglycerides divided by 5."

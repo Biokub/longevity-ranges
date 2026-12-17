@@ -8243,6 +8243,68 @@
   ],
   "calculations": [
     {
+      "id": "apob-apoa1-ratio",
+      "code": "APOB_APOA1_RATIO",
+      "name": {
+        "en": "ApoB/ApoA1 ratio",
+        "fr": "Ratio ApoB/ApoA1"
+      },
+      "abbreviation": "ApoB/ApoA1",
+      "category": "lipids",
+      "unit": "ratio",
+      "description": "Balance between atherogenic apoB-containing particles and protective apoA1-containing HDL particles.",
+      "inputs": [
+        {
+          "ref": "apob",
+          "as": "apob",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "apoa1",
+          "as": "apoa1",
+          "unit": "mg/dL"
+        }
+      ],
+      "formula": "apob / apoa1",
+      "formula_source": {
+        "citation": "Huang et al. 2026, Front Neurol (ApoB/ApoA1 calculation)",
+        "urls": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13754555/"
+        ],
+        "quote": "ApoB/ApoA1 was calculated as ApoB divided by ApoA1.",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 0.7
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Apolipoprotein A1 (ApoB/ApoA1 ratio interpretation)",
+            "urls": [
+              "https://lamkinclinic.com/apolipoprotein-a1/"
+            ],
+            "quote": "ApoB/ApoA1 below 0.7 is optimal.",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Higher ratios indicate a more atherogenic balance between apoB-containing and apoA1-containing lipoproteins.",
+        "fr": "Un ratio élevé traduit un déséquilibre plus athérogène entre les lipoprotéines porteuses d'apoB et celles porteuses d'apoA1."
+      },
+      "note": "Requires ApoB and ApoA1 in the same units (mg/dL here). The source treats values between 0.7 and 0.9 as moderate risk and above 0.9 as high risk.",
+      "loinc": null
+    },
+    {
       "id": "non-hdl-cholesterol",
       "code": "NON_HDL_C",
       "name": {
@@ -8299,6 +8361,73 @@
           "ancestry": "all"
         }
       ]
+    },
+    {
+      "id": "remnant-cholesterol",
+      "code": "REMNANT_CHOLESTEROL",
+      "name": {
+        "en": "Remnant cholesterol",
+        "fr": "Cholestérol résiduel"
+      },
+      "abbreviation": "Remnant-C",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "description": "Cholesterol carried by triglyceride-rich lipoproteins and their remnants, estimated as total cholesterol minus LDL cholesterol and HDL cholesterol.",
+      "inputs": [
+        {
+          "ref": "total-cholesterol",
+          "as": "tc",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "ldl-cholesterol",
+          "as": "ldl",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "hdl-cholesterol",
+          "as": "hdl",
+          "unit": "mg/dL"
+        }
+      ],
+      "formula": "tc - ldl - hdl",
+      "formula_source": {
+        "citation": "Moriconi et al. 2026, Clin Kidney J (remnant cholesterol calculation)",
+        "urls": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13655738/"
+        ],
+        "quote": "Remnant-C was calculated as total cholesterol minus high-density lipoprotein cholesterol minus directly measured LDL-C.",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 30
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Moriconi et al. 2026, Clin Kidney J (citing PREDIMED cohort: remnant-C and cardiovascular risk)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC13655738/"
+            ],
+            "quote": "Notably, remnant-C concentrations ≥30 mg/dl identified individuals at increased cardiovascular risk even among subjects with LDL-C within guideline-recommended targets.",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Higher values indicate more cholesterol in triglyceride-rich remnant lipoproteins, a marker of residual cardiovascular risk.",
+        "fr": "Une valeur élevée indique davantage de cholestérol dans les lipoprotéines résiduelles riches en triglycérides, marqueur de risque cardiovasculaire résiduel."
+      },
+      "note": "Requires total cholesterol, LDL-C and HDL-C in mg/dL. The threshold comes from the PREDIMED cohort as cited by Moriconi et al.; when LDL-C is estimated with the Friedewald equation, the result largely mirrors triglycerides divided by 5.",
+      "loinc": null
     },
     {
       "id": "homa-ir",
@@ -8364,6 +8493,68 @@
       "note": "Fasting sample required. The formula takes glucose in mg/dL and insulin in µIU/mL (1 mU/L = 1 µIU/mL); 405 = 22.5 × 18 for the mg/dL form."
     },
     {
+      "id": "quicki",
+      "code": "QUICKI",
+      "name": {
+        "en": "Quantitative insulin sensitivity check index",
+        "fr": "Indice quantitatif de sensibilité à l'insuline (QUICKI)"
+      },
+      "abbreviation": "QUICKI",
+      "category": "metabolic",
+      "unit": "ratio",
+      "description": "Insulin sensitivity index derived from fasting glucose and fasting insulin; higher values indicate greater insulin sensitivity.",
+      "inputs": [
+        {
+          "ref": "fasting-glucose",
+          "as": "glucose",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "fasting-insulin",
+          "as": "insulin",
+          "unit": "µIU/mL"
+        }
+      ],
+      "formula": "1 / (log10(glucose) + log10(insulin))",
+      "formula_source": {
+        "citation": "OptimalDX, QUICKI (formula; citing MDCalc/QUICKI)",
+        "urls": [
+          "https://www.optimaldx.com/blog/quicki"
+        ],
+        "quote": "QUICKI formula: 1 / [log(Fasting insulin in mIU/L) + log(Fasting glucose in mg/dL)]",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.35,
+            "max": 0.45
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "OptimalDX, QUICKI (functional optimal range)",
+            "urls": [
+              "https://www.optimaldx.com/blog/quicki"
+            ],
+            "quote": "Optimal: 0.35 - 0.45",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Higher values indicate better insulin sensitivity; lower values suggest insulin resistance.",
+        "fr": "Une valeur plus élevée indique une meilleure sensibilité à l'insuline ; une valeur basse évoque une insulinorésistance."
+      },
+      "note": "Fasting sample required. The log is base 10, and insulin in mIU/L is numerically equal to µIU/mL.",
+      "loinc": null
+    },
+    {
       "id": "triglyceride-hdl-ratio",
       "code": "TG_HDL_RATIO",
       "name": {
@@ -8419,6 +8610,137 @@
           "ancestry": "all"
         }
       ],
+      "loinc": null
+    },
+    {
+      "id": "tyg",
+      "code": "TYG_INDEX",
+      "name": {
+        "en": "Triglyceride-glucose index",
+        "fr": "Indice triglycérides-glucose (TyG)"
+      },
+      "abbreviation": "TyG",
+      "category": "metabolic",
+      "unit": "index",
+      "description": "Surrogate marker of insulin resistance combining fasting triglycerides and fasting glucose.",
+      "inputs": [
+        {
+          "ref": "triglycerides",
+          "as": "tg",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "fasting-glucose",
+          "as": "glucose",
+          "unit": "mg/dL"
+        }
+      ],
+      "formula": "log10(tg * glucose / 2) * 2.302585093",
+      "formula_source": {
+        "citation": "Simental-Mendía et al. 2008 (original TyG index); Er et al. 2016, PLoS One (formula)",
+        "urls": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+          "https://pubmed.ncbi.nlm.nih.gov/19067533/"
+        ],
+        "quote": "TyG index: Ln [TG (mg/dL) × FPG (mg/dL)/2].",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 8.85
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Kurniawan 2024, EJIFCC (review of TyG index cutoffs; Chinese metabolic syndrome cohort)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC11063788/"
+            ],
+            "quote": "The best TyG index cutoff value in determining metabolic syndrome is 8.85, with 81% sensitivity and 91% specificity",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Higher values indicate greater insulin resistance and cardiometabolic risk.",
+        "fr": "Une valeur plus élevée indique une insulinorésistance et un risque cardiométabolique plus importants."
+      },
+      "note": "Fasting sample required. The formula uses ln[TG (mg/dL) × glucose (mg/dL) / 2]; it is written with log10 and ln(10) ≈ 2.302585093 because the formula engine has no natural-log function. The 8.85 bound is a metabolic-syndrome cutoff from a large cohort and varies by population and outcome.",
+      "loinc": null
+    },
+    {
+      "id": "tyg-bmi",
+      "code": "TYG_BMI",
+      "name": {
+        "en": "Triglyceride-glucose-body mass index",
+        "fr": "Indice triglycérides-glucose-IMC (TyG-BMI)"
+      },
+      "abbreviation": "TyG-BMI",
+      "category": "metabolic",
+      "unit": "index",
+      "description": "TyG index multiplied by BMI, combining fasting triglycerides, fasting glucose and adiposity as a surrogate of insulin resistance.",
+      "inputs": [
+        {
+          "ref": "triglycerides",
+          "as": "tg",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "fasting-glucose",
+          "as": "glucose",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "bmi",
+          "as": "bmi",
+          "unit": "kg/m²"
+        }
+      ],
+      "formula": "log10(tg * glucose / 2) * 2.302585093 * bmi",
+      "formula_source": {
+        "citation": "Er et al. 2016, PLoS One (TyG-BMI); Tao et al. 2026, Diabetes Metab Syndr Obes (formula)",
+        "urls": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13654282/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/"
+        ],
+        "quote": "TyG = Ln [TG (mg/dL) × FBG (mg/dL)/2]; TyG-BMI = TyG × BMI (kg/m2)",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 240.5033
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Tao et al. 2026, Diabetes Metab Syndr Obes (TyG-BMI optimal cutoff for MAFLD in overweight/obese adults with type 2 diabetes)",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC13654282/"
+            ],
+            "quote": "TyG-BMI demonstrated superior diagnostic performance with the highest AUROC of 0.769 (95% CI: 0.734–0.804) at an optimal cut-off value of 240.5033.",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Higher values indicate greater insulin resistance and metabolic risk; TyG-BMI adds adiposity to the TyG index.",
+        "fr": "Une valeur plus élevée indique une insulinorésistance et un risque métabolique plus importants ; le TyG-BMI ajoute l'adiposité à l'indice TyG."
+      },
+      "note": "Fasting sample required. The natural log is written with log10 and ln(10) ≈ 2.302585093. The 240.5033 cutoff was derived in overweight/obese adults with type 2 diabetes for MAFLD and is exploratory, not a universal target.",
       "loinc": null
     },
     {
@@ -8486,6 +8808,257 @@
           "ancestry": "all"
         }
       ]
+    },
+    {
+      "id": "egfr-creatinine-cystatin-c",
+      "code": "EGFR_CREATININE_CYSTATIN_C",
+      "name": {
+        "en": "Estimated GFR (creatinine-cystatin C)",
+        "fr": "DFG estimé (créatinine-cystatine C)"
+      },
+      "abbreviation": "eGFRcr-cys",
+      "category": "kidney",
+      "unit": "mL/min/1.73m²",
+      "description": "Kidney filtration rate estimated jointly from serum creatinine and cystatin C, age and sex using the 2021 CKD-EPI creatinine-cystatin C equation.",
+      "inputs": [
+        {
+          "ref": "creatinine",
+          "as": "cr",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "cystatin-c",
+          "as": "cys",
+          "unit": "mg/L"
+        }
+      ],
+      "demographics": [
+        "age",
+        "sex"
+      ],
+      "formula": "135 * pow(min(cr / (0.7 + sex * 0.2), 1), -0.219 + sex * 0.075) * pow(max(cr / (0.7 + sex * 0.2), 1), -0.544) * pow(min(cys / 0.8, 1), -0.323) * pow(max(cys / 0.8, 1), -0.778) * pow(0.9961, age) * (0.963 + sex * 0.037)",
+      "formula_source": {
+        "citation": "Inker et al. 2021, NEJM (CKD-EPI 2021 creatinine-cystatin C equation); NIDDK, eGFR Equations for Adults",
+        "urls": [
+          "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"
+        ],
+        "quote": "eGFR = 135 × min(SCr/κ,1)α × max(SCr/κ,1)-0.544 × min(Scys/0.8,1)-0.323 × max(Scys/0.8,1)-0.778 × 0.9961Age × 0.963 [if female] / κ = 0.7 (females) or 0.9 (males) / α = -0.219 (females) or -0.144 (males)",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 90,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (GFR category G1)",
+            "urls": [
+              "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+            ],
+            "quote": "G1 ≥90",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Lower values indicate reduced kidney filtration capacity; combining creatinine and cystatin C is the preferred CKD-EPI estimate.",
+        "fr": "Une valeur basse indique une capacité de filtration rénale réduite ; la combinaison créatinine-cystatine C est l'estimation CKD-EPI préférée."
+      },
+      "note": "2021 CKD-EPI creatinine-cystatin C equation, race-free, for adults 18 and older. Formula uses sex-coded κ = 0.7 + sex × 0.2, α = -0.219 + sex × 0.075, and female multiplier 0.963 + sex × 0.037 (sex: 1 = male, 0 = female).",
+      "loinc": null
+    },
+    {
+      "id": "egfr-cystatin-c",
+      "code": "EGFR_CYSTATIN_C",
+      "name": {
+        "en": "Estimated GFR (cystatin C)",
+        "fr": "DFG estimé (cystatine C)"
+      },
+      "abbreviation": "eGFRcys",
+      "category": "kidney",
+      "unit": "mL/min/1.73m²",
+      "description": "Kidney filtration rate estimated from serum cystatin C, age and sex using the 2012 CKD-EPI cystatin C equation.",
+      "inputs": [
+        {
+          "ref": "cystatin-c",
+          "as": "cys",
+          "unit": "mg/L"
+        }
+      ],
+      "demographics": [
+        "age",
+        "sex"
+      ],
+      "formula": "133 * pow(min(cys / 0.8, 1), -0.499) * pow(max(cys / 0.8, 1), -1.328) * pow(0.996, age) * (0.932 + sex * 0.068)",
+      "formula_source": {
+        "citation": "Inker et al. 2012, NEJM (CKD-EPI cystatin C equation); NIDDK, eGFR Equations for Adults",
+        "urls": [
+          "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"
+        ],
+        "quote": "eGFR = 133 x min(Scys/0.8, 1)-0.499 x max (Scys/0.8, 1)-1.328 x 0.996Age x 0.932 [if female]",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 90,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (GFR category G1)",
+            "urls": [
+              "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+            ],
+            "quote": "G1 ≥90",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Lower values indicate reduced kidney filtration capacity.",
+        "fr": "Une valeur basse indique une capacité de filtration rénale réduite."
+      },
+      "note": "2012 CKD-EPI cystatin C equation, race-free, for adults 18 and older. Sex is coded 1 = male and 0 = female in the formula; the female multiplier is 0.932. Uses standardized cystatin C in mg/L.",
+      "loinc": null
+    },
+    {
+      "id": "free-t3-free-t4-ratio",
+      "code": "FT3_FT4_RATIO",
+      "name": {
+        "en": "Free T3 to free T4 ratio",
+        "fr": "Ratio T3 libre / T4 libre"
+      },
+      "abbreviation": "FT3/FT4",
+      "category": "thyroid",
+      "unit": "ratio",
+      "description": "Peripheral conversion index calculated from free T3 and free T4.",
+      "inputs": [
+        {
+          "ref": "free-t3",
+          "as": "ft3",
+          "unit": "pg/mL"
+        },
+        {
+          "ref": "free-t4",
+          "as": "ft4",
+          "unit": "ng/dL"
+        }
+      ],
+      "formula": "ft3 / ft4",
+      "formula_source": {
+        "citation": "OptimalDX, Free T3 : Free T4 ratio (formula and units)",
+        "urls": [
+          "https://www.optimaldx.com/blog/free-t3-free-t4-ratio"
+        ],
+        "quote": "The ratio is calculated by dividing the Free T3 result by the Free T4 result, i.e. 3.25 / 1. = 3.25",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 2,
+            "max": null
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "OptimalDX, Free T3 : Free T4 ratio (low T3 syndrome threshold)",
+            "urls": [
+              "https://www.optimaldx.com/blog/free-t3-free-t4-ratio"
+            ],
+            "quote": "A ratio of less than 2 suggests low T3 syndrome.",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Lower ratios suggest impaired T4-to-T3 conversion or low T3 syndrome; very high ratios can accompany hyperthyroid or metabolic risk states.",
+        "fr": "Un ratio bas évoque une altération de la conversion T4→T3 ou un syndrome de basse T3 ; un ratio très élevé peut accompagner une hyperthyroïdie ou un risque métabolique."
+      },
+      "note": "Requires free T3 in pg/mL and free T4 in ng/dL. The source provides only a lower limit; higher ratios have also been associated with metabolic risk in some cohorts.",
+      "loinc": null
+    },
+    {
+      "id": "free-t3-reverse-t3-ratio",
+      "code": "FT3_RT3_RATIO",
+      "name": {
+        "en": "Free T3 to reverse T3 ratio",
+        "fr": "Ratio T3 libre / T3 inverse (rT3)"
+      },
+      "abbreviation": "FT3/rT3",
+      "category": "thyroid",
+      "unit": "ratio",
+      "description": "Index of peripheral thyroid hormone conversion, calculated from free T3 and reverse T3.",
+      "inputs": [
+        {
+          "ref": "free-t3",
+          "as": "ft3",
+          "unit": "pg/mL"
+        },
+        {
+          "ref": "reverse-t3",
+          "as": "rt3",
+          "unit": "ng/dL"
+        }
+      ],
+      "formula": "(ft3 * 100) / rt3",
+      "formula_source": {
+        "citation": "OptimalDX, Free T3 : Reverse T3 Ratio (formula and units)",
+        "urls": [
+          "https://www.optimaldx.com/blog/free-t3-reverse-t3-ratio"
+        ],
+        "quote": "If the Free T3 is in the pg/ml unit, you must multiply the result by 100 to convert pg/ml into pg/dl i.e 3.25 pg/ml = 325 pg/dl / The ratio is calculated by dividing the Free T3 result by the Reverse T3 result, i.e. 325 / 17 = 19",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 20,
+            "max": null
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "OptimalDX, Free T3 : Reverse T3 Ratio (functional ideal threshold)",
+            "urls": [
+              "https://www.optimaldx.com/blog/free-t3-reverse-t3-ratio"
+            ],
+            "quote": "Many Functional Medicine practitioners are in agreement that a Free T3 to Reverse T3 ratio of > 20 is ideal.",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Higher ratios suggest more efficient conversion of T4 to active T3 rather than inactive reverse T3.",
+        "fr": "Un ratio élevé suggère une conversion plus efficace de T4 en T3 actif plutôt qu'en T3 inverse inactif."
+      },
+      "note": "Free T3 is converted from pg/mL to pg/dL (×100) before dividing by reverse T3 in ng/dL, matching the source worked example. Assay-dependent; interpret with free T3, free T4 and TSH.",
+      "loinc": null
     },
     {
       "id": "transferrin-saturation",

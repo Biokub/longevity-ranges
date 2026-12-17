@@ -1,0 +1,36 @@
+id: free-t3-free-t4-ratio
+code: FT3_FT4_RATIO
+name: { en: "Free T3 to free T4 ratio", fr: "Ratio T3 libre / T4 libre" }
+abbreviation: "FT3/FT4"
+category: thyroid
+unit: "ratio"
+description: "Peripheral conversion index calculated from free T3 and free T4."
+inputs:
+  - ref: free-t3
+    as: ft3
+    unit: "pg/mL"
+  - ref: free-t4
+    as: ft4
+    unit: "ng/dL"
+formula: "ft3 / ft4"
+formula_source:
+  citation: "OptimalDX, Free T3 : Free T4 ratio (formula and units)"
+  urls:
+    - https://www.optimaldx.com/blog/free-t3-free-t4-ratio
+  quote: "The ratio is calculated by dividing the Free T3 result by the Free T4 result, i.e. 3.25 / 1. = 3.25"
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 2, max: null }
+    basis: functional
+    source:
+      citation: "OptimalDX, Free T3 : Free T4 ratio (low T3 syndrome threshold)"
+      urls:
+        - https://www.optimaldx.com/blog/free-t3-free-t4-ratio
+      quote: "A ratio of less than 2 suggests low T3 syndrome."
+      accessed: "2026-12-17"
+interpretation:
+  en: "Lower ratios suggest impaired T4-to-T3 conversion or low T3 syndrome; very high ratios can accompany hyperthyroid or metabolic risk states."
+  fr: "Un ratio bas évoque une altération de la conversion T4→T3 ou un syndrome de basse T3 ; un ratio très élevé peut accompagner une hyperthyroïdie ou un risque métabolique."
+note: "Requires free T3 in pg/mL and free T4 in ng/dL. The source provides only a lower limit; higher ratios have also been associated with metabolic risk in some cohorts."

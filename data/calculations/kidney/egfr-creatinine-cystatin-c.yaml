@@ -1,0 +1,39 @@
+id: egfr-creatinine-cystatin-c
+code: EGFR_CREATININE_CYSTATIN_C
+name: { en: "Estimated GFR (creatinine-cystatin C)", fr: "DFG estimé (créatinine-cystatine C)" }
+abbreviation: "eGFRcr-cys"
+category: kidney
+unit: "mL/min/1.73m²"
+description: "Kidney filtration rate estimated jointly from serum creatinine and cystatin C, age and sex using the 2021 CKD-EPI creatinine-cystatin C equation."
+inputs:
+  - ref: creatinine
+    as: cr
+    unit: "mg/dL"
+  - ref: cystatin-c
+    as: cys
+    unit: "mg/L"
+demographics:
+  - age
+  - sex
+formula: "135 * pow(min(cr / (0.7 + sex * 0.2), 1), -0.219 + sex * 0.075) * pow(max(cr / (0.7 + sex * 0.2), 1), -0.544) * pow(min(cys / 0.8, 1), -0.323) * pow(max(cys / 0.8, 1), -0.778) * pow(0.9961, age) * (0.963 + sex * 0.037)"
+formula_source:
+  citation: "Inker et al. 2021, NEJM (CKD-EPI 2021 creatinine-cystatin C equation); NIDDK, eGFR Equations for Adults"
+  urls:
+    - https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults
+  quote: "eGFR = 135 × min(SCr/κ,1)α × max(SCr/κ,1)-0.544 × min(Scys/0.8,1)-0.323 × max(Scys/0.8,1)-0.778 × 0.9961Age × 0.963 [if female] / κ = 0.7 (females) or 0.9 (males) / α = -0.219 (females) or -0.144 (males)"
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 90, max: null }
+    basis: longevity
+    source:
+      citation: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (GFR category G1)"
+      urls:
+        - https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf
+      quote: "G1 ≥90"
+      accessed: "2026-12-17"
+interpretation:
+  en: "Lower values indicate reduced kidney filtration capacity; combining creatinine and cystatin C is the preferred CKD-EPI estimate."
+  fr: "Une valeur basse indique une capacité de filtration rénale réduite ; la combinaison créatinine-cystatine C est l'estimation CKD-EPI préférée."
+note: "2021 CKD-EPI creatinine-cystatin C equation, race-free, for adults 18 and older. Formula uses sex-coded κ = 0.7 + sex × 0.2, α = -0.219 + sex × 0.075, and female multiplier 0.963 + sex × 0.037 (sex: 1 = male, 0 = female)."

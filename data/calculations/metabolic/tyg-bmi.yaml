@@ -1,0 +1,40 @@
+id: tyg-bmi
+code: TYG_BMI
+name: { en: "Triglyceride-glucose-body mass index", fr: "Indice triglycérides-glucose-IMC (TyG-BMI)" }
+abbreviation: "TyG-BMI"
+category: metabolic
+unit: "index"
+description: "TyG index multiplied by BMI, combining fasting triglycerides, fasting glucose and adiposity as a surrogate of insulin resistance."
+inputs:
+  - ref: triglycerides
+    as: tg
+    unit: "mg/dL"
+  - ref: fasting-glucose
+    as: glucose
+    unit: "mg/dL"
+  - ref: bmi
+    as: bmi
+    unit: "kg/m²"
+formula: "log10(tg * glucose / 2) * 2.302585093 * bmi"
+formula_source:
+  citation: "Er et al. 2016, PLoS One (TyG-BMI); Tao et al. 2026, Diabetes Metab Syndr Obes (formula)"
+  urls:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC13654282/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/
+  quote: "TyG = Ln [TG (mg/dL) × FBG (mg/dL)/2]; TyG-BMI = TyG × BMI (kg/m2)"
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 240.5033 }
+    basis: longevity
+    source:
+      citation: "Tao et al. 2026, Diabetes Metab Syndr Obes (TyG-BMI optimal cutoff for MAFLD in overweight/obese adults with type 2 diabetes)"
+      urls:
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC13654282/
+      quote: "TyG-BMI demonstrated superior diagnostic performance with the highest AUROC of 0.769 (95% CI: 0.734–0.804) at an optimal cut-off value of 240.5033."
+      accessed: "2026-12-17"
+interpretation:
+  en: "Higher values indicate greater insulin resistance and metabolic risk; TyG-BMI adds adiposity to the TyG index."
+  fr: "Une valeur plus élevée indique une insulinorésistance et un risque métabolique plus importants ; le TyG-BMI ajoute l'adiposité à l'indice TyG."
+note: "Fasting sample required. The natural log is written with log10 and ln(10) ≈ 2.302585093. The 240.5033 cutoff was derived in overweight/obese adults with type 2 diabetes for MAFLD and is exploratory, not a universal target."
