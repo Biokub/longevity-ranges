@@ -5,6 +5,15 @@ abbreviation: "As"
 category: toxic-metals
 unit: "µg/L"
 loinc: "5583-0"
+si:
+  unit: "µmol/L"
+  factor: 0.0133
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Arsenic blood μg/L 0.0133 μmol/L 75.2"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

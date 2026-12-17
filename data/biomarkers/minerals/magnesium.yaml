@@ -5,6 +5,15 @@ abbreviation: "Mg"
 category: minerals
 unit: "mg/dL"
 loinc: "19123-9"
+si:
+  unit: "mmol/L"
+  factor: 0.4114
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Magnesium serum mg/dL 0.4114 mmol/L 2.43"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

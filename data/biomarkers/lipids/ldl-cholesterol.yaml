@@ -5,6 +5,15 @@ abbreviation: "LDL-C"
 category: lipids
 unit: "mg/dL"
 loinc: "2089-1"
+si:
+  unit: "mmol/L"
+  factor: 0.0259
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Cholesterol LDL mg/dL 0.0259 mmol/L 38.61"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

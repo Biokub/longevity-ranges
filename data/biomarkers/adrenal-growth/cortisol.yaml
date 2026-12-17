@@ -5,6 +5,15 @@ abbreviation: "Cortisol"
 category: adrenal-growth
 unit: "µg/dL"
 loinc: "2143-6"
+si:
+  unit: "nmol/L"
+  factor: 27.6
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Cortisol blood μg/dL 27.6 nmol/L 0.036"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

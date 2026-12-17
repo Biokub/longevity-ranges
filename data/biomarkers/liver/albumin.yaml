@@ -5,6 +5,15 @@ abbreviation: "ALB"
 category: liver
 unit: "g/dL"
 loinc: "1751-7"
+si:
+  unit: "g/L"
+  factor: 10
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Albumin, serum g/dL 10 g/L 0.10"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

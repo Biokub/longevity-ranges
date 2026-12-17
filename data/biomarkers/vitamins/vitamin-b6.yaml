@@ -5,6 +5,15 @@ abbreviation: "B6"
 category: vitamins
 unit: "ng/mL"
 loinc: "30552-4"
+si:
+  unit: "nmol/L"
+  factor: 4.046
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Vitamin B6 ng/mL 4.046 nmol/L 0.247"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

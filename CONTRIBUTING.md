@@ -21,6 +21,15 @@ name: { en: "Apolipoprotein B", fr: "Apolipoprotéine B" }
 abbreviation: "ApoB"
 category: lipids              # must match the folder
 unit: "mg/dL"                 # one unit for every range of this biomarker
+si:                           # optional: SI conversion, factor or named formula
+  unit: "mmol/L"
+  factor: 0.0259
+  source:                     # citation required, same shape as range source
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Cholesterol mg/dL 0.0259 mmol/L 38.61"
+    accessed: "2026-12-17"
 loinc: "1884-6"               # or null; must match specimen and unit
 ranges:
   - sex: all                  # all | male | female
