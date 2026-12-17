@@ -94,7 +94,7 @@
     "formula": {
       "type": "string",
       "minLength": 1,
-      "description": "Arithmetic expression using the input variable names, numbers, + - * / **, parentheses, and min, max, pow, abs, log10."
+      "description": "Arithmetic expression using the input variable names, numbers, + - * / **, parentheses, and min, max, pow, abs, log10, ln, exp."
     },
     "formula_source": {
       "$ref": "https://github.com/Biokub/longevity-ranges/schema/defs.schema.json#/$defs/source",

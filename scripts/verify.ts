@@ -78,6 +78,16 @@ export const CALCULATION_CASES: CalculationCase[] = [
     inputs: { ft3: 3, rt3: 15 },
     expected: 20,
   },
+  {
+    id: "phenoage-advance",
+    inputs: { alb: 4.6, creat: 0.9, glu: 88, crp: 0.4, lymph: 1.728, wbc: 5.4, mcv: 89, rdw: 12.2, alp: 62, age: 45 },
+    expected: -13.28828774866075,
+  },
+  {
+    id: "fatty-liver-index",
+    inputs: { tg: 150, bmi: 28, ggt: 40, waist: 95 },
+    expected: 64.6970912893255,
+  },
 ];
 
 function assertClose(actual: number, expected: number, message: string) {
@@ -116,6 +126,7 @@ export async function verifyCalculations(calculations: Calculation[], generatedJ
     evaluateFormula("abs(-5) + min(2, 3) + max(1, 4) + pow(2, 5) + log10(100)", {}),
     45,
   );
+  assertClose(evaluateFormula("ln(exp(2))", {}), 2, "ln/exp round trip");
   assert.throws(() => evaluateFormula("unknown + 1", { x: 1 }), /unknown variable/);
 
   const dataUrl = `data:text/javascript;base64,${Buffer.from(generatedJs, "utf8").toString("base64")}`;
@@ -150,6 +161,11 @@ export async function verifyCalculations(calculations: Calculation[], generatedJ
     74.03624845664235,
     "egfr-creatinine-cystatin-c female value",
   );
+  // Independent cross-check: PurpleDaisy clinical-biomarkers test_calculators.py gives -13.24 for the
+  // same person (lymphocytes 32 % of 5.4); its constants are rounded, hence the 0.1 tolerance.
+  const phenoAge = module[calculationFunctionName("phenoage-advance")] as (inputs: Record<string, number>) => number;
+  const phenoCase = caseById.get("phenoage-advance")!.inputs as Record<string, number>;
+  assert.ok(Math.abs(phenoAge(phenoCase) - -13.24) <= 0.1, "phenoage-advance vs clinical-biomarkers reference");
   const egfrCys = module[calculationFunctionName("egfr-cystatin-c")] as (
     inputs: Record<string, number | string>,
   ) => number;
