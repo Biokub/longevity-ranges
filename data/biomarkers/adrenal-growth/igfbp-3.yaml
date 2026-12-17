@@ -1,0 +1,50 @@
+id: igfbp-3
+code: IGFBP3
+name: { en: "Insulin-like growth factor-binding protein 3", fr: "Protéine de liaison 3 des facteurs de croissance analogues à l'insuline (IGFBP-3)" }
+abbreviation: "IGFBP-3"
+category: adrenal-growth
+unit: "mg/L"
+loinc: "2483-6"
+description: "Main circulating IGF-1 binding protein; interpreted alongside IGF-1 and age-specific norms."
+ranges:
+  - sex: all
+    age: { min: 18, max: 25 }
+    optimal: { min: 5, max: 7.8 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)"
+      urls:
+        - https://lamkinclinic.com/igfbp-3/
+      quote: "Adults 18 to 25 3.4 to 7.8 mg/L Upper half of range (5.0 to 7.8)"
+      accessed: "2026-12-17"
+  - sex: all
+    age: { min: 26, max: 35 }
+    optimal: { min: 4.5, max: 7.5 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)"
+      urls:
+        - https://lamkinclinic.com/igfbp-3/
+      quote: "Adults 26 to 35 3.1 to 7.5 mg/L 4.5 to 7.5 mg/L"
+      accessed: "2026-12-17"
+  - sex: all
+    age: { min: 36, max: 50 }
+    optimal: { min: 4, max: 7 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)"
+      urls:
+        - https://lamkinclinic.com/igfbp-3/
+      quote: "Adults 36 to 50 2.6 to 7.0 mg/L 4.0 to 7.0 mg/L"
+      accessed: "2026-12-17"
+  - sex: all
+    age: { min: 51, max: 65 }
+    optimal: { min: 3.5, max: 5.9 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)"
+      urls:
+        - https://lamkinclinic.com/igfbp-3/
+      quote: "Adults 51 to 65 1.8 to 5.9 mg/L 3.5 to 5.9 mg/L"
+      accessed: "2026-12-17"
+    note: "Age, sex and assay dependent. Above 65 the source gives only an age-matched median target, not a fixed numeric range."

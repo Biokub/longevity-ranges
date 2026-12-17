@@ -1,0 +1,30 @@
+id: prolactin
+code: PROLACTIN
+name: { en: "Prolactin", fr: "Prolactine" }
+abbreviation: "PRL"
+category: sex-hormones
+unit: "ng/mL"
+loinc: "2842-3"
+description: "Pituitary hormone that regulates lactation and can suppress gonadotropin secretion when elevated."
+ranges:
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: null, max: 15 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Prolactin (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/prolactin/
+      quote: "Women FM Optimal Below 15 ng/mL Men FM Optimal Below 10 ng/mL"
+      accessed: "2026-12-17"
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: null, max: 10 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Prolactin (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/prolactin/
+      quote: "Women FM Optimal Below 15 ng/mL Men FM Optimal Below 10 ng/mL"
+      accessed: "2026-12-17"
+    note: "Non-pregnant, non-lactating adults. Draw after rest; stress, sleep and some medications can raise prolactin."

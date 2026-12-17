@@ -5,6 +5,14 @@
   name: { en: "Glucose & metabolic health", fr: "Glycémie et métabolisme" }
 - id: inflammation
   name: { en: "Inflammation", fr: "Inflammation" }
+- id: longevity
+  name: { en: "Longevity & aging", fr: "Longévité et vieillissement" }
+- id: body-composition
+  name: { en: "Body composition", fr: "Composition corporelle" }
+- id: vital-signs
+  name: { en: "Vital signs", fr: "Signes vitaux" }
+- id: fitness
+  name: { en: "Physical function", fr: "Fonction physique" }
 - id: liver
   name: { en: "Liver, pancreas & enzymes", fr: "Foie, pancréas et enzymes" }
 - id: kidney

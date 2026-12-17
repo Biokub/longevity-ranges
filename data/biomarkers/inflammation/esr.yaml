@@ -1,0 +1,30 @@
+id: esr
+code: ESR
+name: { en: "Erythrocyte sedimentation rate", fr: "Vitesse de sédimentation érythrocytaire (VS)" }
+abbreviation: "ESR"
+category: inflammation
+unit: "mm/h"
+loinc: "4537-7"
+description: "Non-specific marker of systemic inflammation measured as red-cell settling rate."
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 0, max: 5 }
+    basis: functional
+    source:
+      citation: "OptimalDX, Biomarkers of Inflammation and Oxidation: ESR (ODX functional optimal range)"
+      urls:
+        - https://www.optimaldx.com/research-blog/biomarkers-of-inflammation-and-oxidation-esr
+      quote: "The ODX Range: Male: 0.00 - 5.00 mm/hr Female: 0.00 - 10.00 mm/hr"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 0, max: 10 }
+    basis: functional
+    source:
+      citation: "OptimalDX, Biomarkers of Inflammation and Oxidation: ESR (ODX functional optimal range)"
+      urls:
+        - https://www.optimaldx.com/research-blog/biomarkers-of-inflammation-and-oxidation-esr
+      quote: "The ODX Range: Male: 0.00 - 5.00 mm/hr Female: 0.00 - 10.00 mm/hr"
+      accessed: "2026-12-17"
+    note: "Age and anemia affect ESR; acute inflammation and some medications raise it."

@@ -1,0 +1,20 @@
+id: aluminum
+code: ALUMINUM
+name: { en: "Aluminum (serum)", fr: "Aluminium (sérum)" }
+abbreviation: "Al"
+category: toxic-metals
+unit: "µg/L"
+loinc: "5574-9"
+description: "Blood aluminum level used to assess exposure and overload, particularly in kidney disease."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 15 }
+    basis: lab-reference
+    source:
+      citation: "ARUP Laboratories, Aluminum, Serum (reference interval)"
+      urls:
+        - https://ltd.aruplab.com/Tests/Pub/0099266
+      quote: "0.0-15.0 µg/L"
+      accessed: "2026-12-17"
+    note: "Reference interval; ARUP notes serum aluminum greater than 50.0 µg/L is consistent with overload. Lower is better; avoid unnecessary exposure."

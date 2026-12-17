@@ -1,0 +1,20 @@
+id: myeloperoxidase
+code: MPO
+name: { en: "Myeloperoxidase", fr: "Myéloperoxydase (MPO)" }
+abbreviation: "MPO"
+category: inflammation
+unit: "pmol/L"
+loinc: "99407-9"
+description: "Neutrophil enzyme and oxidative-stress marker associated with vascular inflammation."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 300 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Myeloperoxidase (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/myeloperoxidase/
+      quote: "FM Optimal Below 300 pmol/L"
+      accessed: "2026-12-17"
+    note: "Assay-dependent; elevated values can reflect acute inflammation as well as chronic vascular risk."

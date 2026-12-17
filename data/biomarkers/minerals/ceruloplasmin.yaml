@@ -1,0 +1,20 @@
+id: ceruloplasmin
+code: CERULOPLASMIN
+name: { en: "Ceruloplasmin", fr: "Céruloplasmine" }
+abbreviation: "Ceruloplasmin"
+category: minerals
+unit: "mg/dL"
+loinc: "2064-4"
+description: "Copper-carrying plasma protein and ferroxidase; also an acute-phase reactant."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 20, max: 30 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Ceruloplasmin (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/ceruloplasmin/
+      quote: "FM Optimal 20 to 30 mg/dL"
+      accessed: "2026-12-17"
+    note: "Interpret with serum copper; inflammation and estrogen can raise ceruloplasmin."

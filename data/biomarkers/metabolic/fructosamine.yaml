@@ -1,0 +1,20 @@
+id: fructosamine
+code: FRUCTOSAMINE
+name: { en: "Fructosamine", fr: "Fructosamine" }
+abbreviation: "Fructosamine"
+category: metabolic
+unit: "µmol/L"
+loinc: "33805-3"
+description: "Glycated serum protein marker reflecting average glucose over roughly two to three weeks."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 200, max: 285 }
+    basis: lab-reference
+    source:
+      citation: "Lilium Diagnostics, Fructosamine Blood Test (laboratory reference range)"
+      urls:
+        - https://www.liliumdiagnostics.ca/products/fructosamine
+      quote: "Normal reference ranges for fructosamine levels vary slightly among laboratories but typically fall between 200 and 285 micromoles per litre (mol/L)."
+      accessed: "2026-12-17"
+    note: "Assay-dependent reference interval; no established longevity-specific optimum. Values are affected by serum protein turnover."

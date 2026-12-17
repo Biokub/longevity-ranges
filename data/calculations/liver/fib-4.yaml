@@ -1,0 +1,39 @@
+id: fib-4
+code: FIB4
+name: { en: "Fibrosis-4 index", fr: "Indice FIB-4" }
+abbreviation: "FIB-4"
+category: liver
+unit: "index"
+loinc: "98488-0"
+description: "Non-invasive liver fibrosis score combining age, AST, ALT and platelet count."
+inputs:
+  - ref: ast
+    as: ast
+    unit: "U/L"
+  - ref: alt
+    as: alt
+    unit: "U/L"
+  - ref: platelets
+    as: platelets
+    unit: "10^3/µL"
+demographics:
+  - age
+formula: "(age * ast) / (platelets * pow(alt, 0.5))"
+formula_source:
+  citation: "University of Washington, Hepatitis C Online: Fibrosis-4 (FIB-4) Calculator"
+  urls:
+    - https://www.hepatitisc.uw.edu/page/clinical-calculators/fib-4
+  quote: "FIB-4 = Age (years) x AST Level (U/L) Platelet Count (10 9 /L) x √ ALT (U/L)"
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 1.3 }
+    basis: longevity
+    source:
+      citation: "AASLD Liver Fellow Network, Why are non-invasive risk scores such as FIB-4 used in clinical practice?"
+      urls:
+        - https://www.aasld.org/liver-fellow-network/core-series/why-series/why-are-non-invasive-risk-scores-such-fib-4-used
+      quote: "FIB-4 scores of less than 1.3 excluded the presence of advanced fibrosis in 89% of patients."
+      accessed: "2026-12-17"
+    note: "Rule-out threshold for advanced fibrosis, not a longevity outcome target. Less reliable at ages below 35 or above 65. Platelets in 10^9/L are numerically equal to 10^3/µL."

@@ -1,0 +1,20 @@
+id: lp-pla2
+code: LP_PLA2
+name: { en: "Lipoprotein-associated phospholipase A2", fr: "Phospholipase A2 associée aux lipoprotéines (Lp-PLA2)" }
+abbreviation: "Lp-PLA2"
+category: lipids
+unit: "ng/mL"
+loinc: "39804-0"
+description: "Vascular inflammatory enzyme carried mainly on LDL particles."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 100 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Lp-PLA2 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/lp-pla2/
+      quote: "FM Optimal < 100 ng/mL"
+      accessed: "2026-12-17"
+    note: "Assay and units vary; some labs report nmol/min/mL."

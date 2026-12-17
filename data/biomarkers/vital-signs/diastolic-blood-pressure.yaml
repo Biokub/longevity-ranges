@@ -1,0 +1,20 @@
+id: diastolic-blood-pressure
+code: DIASTOLIC_BP
+name: { en: "Diastolic blood pressure", fr: "Pression artérielle diastolique" }
+abbreviation: "DBP"
+category: vital-signs
+unit: "mmHg"
+loinc: "8462-4"
+description: "Lower blood pressure reading measured at rest. Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: all
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 80 }
+    basis: longevity
+    source:
+      citation: "American Heart Association, Understanding Blood Pressure Readings (blood pressure categories)"
+      urls:
+        - https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings
+      quote: "NORMAL LESS THAN 120 and LESS THAN 80"
+      accessed: "2026-12-17"
+    note: "Resting office reading; normal category from AHA/ACC blood pressure classification. Single readings are not diagnostic."

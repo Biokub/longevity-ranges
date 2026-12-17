@@ -1,0 +1,33 @@
+id: triglyceride-hdl-ratio
+code: TG_HDL_RATIO
+name: { en: "Triglyceride/HDL cholesterol ratio", fr: "Ratio triglycérides/HDL-cholestérol" }
+abbreviation: "TG/HDL"
+category: metabolic
+unit: "ratio"
+description: "Simple surrogate of insulin resistance and small dense LDL derived from a fasting lipid panel."
+inputs:
+  - ref: triglycerides
+    as: tg
+    unit: "mg/dL"
+  - ref: hdl-cholesterol
+    as: hdl
+    unit: "mg/dL"
+formula: "tg / hdl"
+formula_source:
+  citation: "Lamkin Clinic, Lab Reference Library: Triglyceride/HDL Ratio"
+  urls:
+    - https://lamkinclinic.com/triglyceride-hdl-ratio/
+  quote: "TG/HDL Ratio = Fasting Triglycerides (mg/dL) divided by HDL Cholesterol (mg/dL)"
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 2 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Triglyceride/HDL Ratio (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/triglyceride-hdl-ratio/
+      quote: "FM Optimal < 2.0"
+      accessed: "2026-12-17"
+    note: "Requires fasting triglycerides and HDL-C in the same units (mg/dL here). Not interchangeable with mmol/L ratios without conversion."

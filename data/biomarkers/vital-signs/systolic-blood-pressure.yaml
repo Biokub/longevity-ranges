@@ -1,0 +1,20 @@
+id: systolic-blood-pressure
+code: SYSTOLIC_BP
+name: { en: "Systolic blood pressure", fr: "Pression artérielle systolique" }
+abbreviation: "SBP"
+category: vital-signs
+unit: "mmHg"
+loinc: "8480-6"
+description: "Upper blood pressure reading measured at rest. Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: all
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 120 }
+    basis: longevity
+    source:
+      citation: "American Heart Association, Understanding Blood Pressure Readings (blood pressure categories)"
+      urls:
+        - https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings
+      quote: "NORMAL LESS THAN 120 and LESS THAN 80"
+      accessed: "2026-12-17"
+    note: "Resting office reading; normal category from AHA/ACC blood pressure classification. Single readings are not diagnostic."

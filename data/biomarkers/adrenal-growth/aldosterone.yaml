@@ -1,0 +1,20 @@
+id: aldosterone
+code: ALDOSTERONE
+name: { en: "Aldosterone", fr: "Aldostérone" }
+abbreviation: "Aldosterone"
+category: adrenal-growth
+unit: "ng/dL"
+loinc: "1763-2"
+description: "Mineralocorticoid hormone regulating sodium retention and potassium excretion."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 7, max: 15.3 }
+    basis: functional
+    source:
+      citation: "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)"
+      urls:
+        - https://www.rupahealth.com/optimal-ranges
+      quote: "Aldosterone ng/dL Labcorp Below Optimal: < 7.00 Above Optimal: > 15.30"
+      accessed: "2026-12-17"
+    note: "Interpret with plasma renin activity/concentration and potassium; posture, sodium intake and medications affect results."

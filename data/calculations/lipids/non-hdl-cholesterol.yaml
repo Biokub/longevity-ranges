@@ -1,0 +1,34 @@
+id: non-hdl-cholesterol
+code: NON_HDL_C
+name: { en: "Non-HDL cholesterol", fr: "Cholestérol non-HDL" }
+abbreviation: "non-HDL-C"
+category: lipids
+unit: "mg/dL"
+loinc: "43396-1"
+description: "All atherogenic cholesterol carried by apoB-containing lipoproteins, calculated as total cholesterol minus HDL cholesterol."
+inputs:
+  - ref: total-cholesterol
+    as: tc
+    unit: "mg/dL"
+  - ref: hdl-cholesterol
+    as: hdl
+    unit: "mg/dL"
+formula: "tc - hdl"
+formula_source:
+  citation: "OptimalDX, Lipid Biomarkers: Non-HDL Cholesterol"
+  urls:
+    - https://www.optimaldx.com/research-blog/lipid-biomarkers-non-hdl-cholesterol
+  quote: "Non-HDL cholesterol is calculated by subtracting HDL-C from total cholesterol."
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 70, max: 99 }
+    basis: functional
+    source:
+      citation: "OptimalDX, Lipid Biomarkers: Non-HDL Cholesterol (ODX functional optimal range)"
+      urls:
+        - https://www.optimaldx.com/research-blog/lipid-biomarkers-non-hdl-cholesterol
+      quote: "The ODX Range: 70 – 99 mg/dL (1.18 – 2.56 mmol/L)"
+      accessed: "2026-12-17"
+    note: "Calculated from total cholesterol and HDL-C in mg/dL. Unlike LDL-C, non-HDL-C includes VLDL and remnant cholesterol."

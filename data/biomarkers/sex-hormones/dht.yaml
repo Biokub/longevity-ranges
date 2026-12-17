@@ -1,0 +1,30 @@
+id: dht
+code: DHT
+name: { en: "Dihydrotestosterone", fr: "Dihydrotestostérone (DHT)" }
+abbreviation: "DHT"
+category: sex-hormones
+unit: "ng/dL"
+loinc: "1848-1"
+description: "Potent androgen produced from testosterone by 5-alpha-reductase."
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 30, max: 50 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Dihydrotestosterone (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/dht/
+      quote: "FM Optimal 30 to 50 ng/dL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: null, max: 19 }
+    basis: lab-reference
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Dihydrotestosterone (female reference range)"
+      urls:
+        - https://lamkinclinic.com/dht/
+      quote: "Women Reference Less than 19 ng/dL"
+      accessed: "2026-12-17"
+    note: "Male range is a functional target; female range is the standard reference cutoff. Assay-dependent."

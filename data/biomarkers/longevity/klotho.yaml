@@ -1,0 +1,20 @@
+id: klotho
+code: KLOTHO
+name: { en: "Soluble alpha-klotho", fr: "Alpha-klotho soluble" }
+abbreviation: "Klotho"
+category: longevity
+unit: "pg/mL"
+loinc: null
+description: "Soluble klotho protein involved in phosphate, vitamin D and insulin signalling; studied as an aging marker."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 700, max: null }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Klotho (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/klotho/
+      quote: "FM Optimal Above 700 pg/mL"
+      accessed: "2026-12-17"
+    note: "Research/specialty assay; no LOINC code found. Values decline with age and assay standardization varies."

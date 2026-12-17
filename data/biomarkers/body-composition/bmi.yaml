@@ -1,0 +1,20 @@
+id: bmi
+code: BMI
+name: { en: "Body mass index", fr: "Indice de masse corporelle (IMC)" }
+abbreviation: "BMI"
+category: body-composition
+unit: "kg/m²"
+loinc: "39156-5"
+description: "Weight-for-height screening index. Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: all
+    age: { min: 18, max: null }
+    optimal: { min: 18.5, max: 24.9 }
+    basis: lab-reference
+    source:
+      citation: "NHLBI, Calculate Your BMI: Standard BMI Calculator (BMI categories)"
+      urls:
+        - https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm
+      quote: "Healthy (18.5 – 24.9) 18.5 – 24.9"
+      accessed: "2026-12-17"
+    note: "Population screening category; does not distinguish fat mass from muscle mass or reflect fat distribution."

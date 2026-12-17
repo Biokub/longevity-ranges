@@ -1,0 +1,20 @@
+id: thyroglobulin-antibodies
+code: TG_AB
+name: { en: "Thyroglobulin antibodies", fr: "Anticorps anti-thyroglobuline (anti-Tg)" }
+abbreviation: "TgAb"
+category: thyroid
+unit: "IU/mL"
+loinc: "8098-6"
+description: "Autoantibody against thyroglobulin, associated with autoimmune thyroid disease."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 2 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Thyroglobulin Antibodies (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/thyroglobulin-antibodies/
+      quote: "FM Optimal < 2 IU/mL"
+      accessed: "2026-12-17"
+    note: "Assay-dependent; interpret together with TPO antibodies, TSH and free T4."

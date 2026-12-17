@@ -1,0 +1,20 @@
+id: tpo-antibodies
+code: TPO_AB
+name: { en: "Thyroid peroxidase antibodies", fr: "Anticorps anti-thyroperoxydase (anti-TPO)" }
+abbreviation: "TPO-Ab"
+category: thyroid
+unit: "IU/mL"
+loinc: "8099-4"
+description: "Autoantibody against thyroid peroxidase, associated with autoimmune thyroid disease."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 9 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Thyroid Peroxidase Antibodies (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/tpo-antibodies/
+      quote: "FM Optimal < 9 IU/mL"
+      accessed: "2026-12-17"
+    note: "Assay-dependent; a positive result should be interpreted with TSH and free T4."

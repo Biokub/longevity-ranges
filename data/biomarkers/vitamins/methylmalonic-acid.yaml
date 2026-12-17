@@ -1,0 +1,20 @@
+id: methylmalonic-acid
+code: MMA
+name: { en: "Methylmalonic acid", fr: "Acide méthylmalonique (MMA)" }
+abbreviation: "MMA"
+category: vitamins
+unit: "µmol/L"
+loinc: "13964-2"
+description: "Functional marker of vitamin B12 status that rises early in B12 deficiency."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 0.2 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Methylmalonic Acid (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/methylmalonic-acid/
+      quote: "FM Optimal Below 0.20 mcmol/L"
+      accessed: "2026-12-17"
+    note: "1 mcmol/L = 1 µmol/L. Renal impairment and assay differences can raise MMA."

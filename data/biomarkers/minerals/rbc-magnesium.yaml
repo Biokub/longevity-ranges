@@ -1,0 +1,20 @@
+id: rbc-magnesium
+code: RBC_MAGNESIUM
+name: { en: "Red blood cell magnesium", fr: "Magnésium érythrocytaire" }
+abbreviation: "RBC Mg"
+category: minerals
+unit: "mg/dL"
+loinc: "26746-8"
+description: "Intracellular magnesium measured in red blood cells, less affected by transient serum shifts."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 5.5, max: 6.4 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: RBC Magnesium (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/rbc-magnesium/
+      quote: "FM Optimal 5.5 to 6.4 mg/dL"
+      accessed: "2026-12-17"
+    note: "Specialty assay; compare with the lab's method-specific reference interval."

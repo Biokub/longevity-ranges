@@ -1,0 +1,20 @@
+id: mpv
+code: MPV
+name: { en: "Mean platelet volume", fr: "Volume plaquettaire moyen (VPM)" }
+abbreviation: "MPV"
+category: blood-count
+unit: "fL"
+loinc: "32623-1"
+description: "Average size of circulating platelets; part of the automated complete blood count."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 7.67, max: 8.1 }
+    basis: functional
+    source:
+      citation: "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)"
+      urls:
+        - https://www.rupahealth.com/optimal-ranges
+      quote: "Mean Platelet Volume fL Labcorp Below Optimal: < 7.67 Above Optimal: > 8.10"
+      accessed: "2026-12-17"
+    note: "Assay and anticoagulant dependent; interpret with platelet count."
