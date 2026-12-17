@@ -5,6 +5,11 @@ abbreviation: "TT"
 category: sex-hormones
 unit: "ng/dL"
 loinc: "2986-8"
+aliases:
+  en: ["Testosterone", "Testosterone, total", "Serum testosterone"]
+  fr: ["Testostérone", "Testostéronémie", "Testostérone sérique totale"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "nmol/L"
   factor: 0.0347

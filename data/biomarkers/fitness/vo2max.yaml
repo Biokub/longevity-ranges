@@ -6,6 +6,10 @@ category: fitness
 unit: "mL/kg/min"
 loinc: "94122-9"
 description: "Maximal oxygen uptake, the gold-standard measure of cardiorespiratory fitness. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["VO2 max", "VO2peak", "Maximal oxygen uptake", "Peak oxygen uptake"]
+  fr: ["VO2 max", "Consommation maximale d'oxygène", "VO2 pic"]
+direction: higher_better
 ranges:
   - sex: female
     age: { min: 18, max: 19 }

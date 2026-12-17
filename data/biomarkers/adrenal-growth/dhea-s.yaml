@@ -5,6 +5,11 @@ abbreviation: "DHEA-S"
 category: adrenal-growth
 unit: "µg/dL"
 loinc: "2191-5"
+aliases:
+  en: ["DHEAS", "DHEA-SO4", "Dehydroepiandrosterone sulfate"]
+  fr: ["SDHEA", "S-DHEA", "Sulfate de déhydroépiandrostérone"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "µmol/L"
   factor: 0.026

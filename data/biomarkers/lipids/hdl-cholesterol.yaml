@@ -5,6 +5,20 @@ abbreviation: "HDL-C"
 category: lipids
 unit: "mg/dL"
 loinc: "2085-9"
+aliases:
+  en: ["HDL", "HDL-cholesterol", "High-density lipoprotein cholesterol", "Cholesterol in HDL"]
+  fr: ["HDL", "HDL-cholestérol", "Cholestérol-HDL", "Cholestérol des lipoprotéines de haute densité"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: may-be-required
+  hours: { min: 9, max: 12 }
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Cholesterol Levels"
+    urls:
+      - https://medlineplus.gov/lab-tests/cholesterol-levels/
+    quote: "You may need to fast (not eat or drink) for 9 to 12 hours before your blood cholesterol test."
+    accessed: "2026-12-17"
+direction: in_range
 si:
   unit: "mmol/L"
   factor: 0.0259

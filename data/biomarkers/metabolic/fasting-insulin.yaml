@@ -5,6 +5,21 @@ abbreviation: "Insulin"
 category: metabolic
 unit: "µIU/mL"
 loinc: "20448-7"
+aliases:
+  en: ["Insulin, fasting", "Serum insulin", "Fasting serum insulin"]
+  fr: ["Insuline", "Insulinémie", "Insulinémie à jeun", "Insuline sérique"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: required
+  hours: { min: 8, max: 12 }
+  note: "The optimal range applies to a fasting sample."
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Insulin in Blood Test"
+    urls:
+      - https://medlineplus.gov/lab-tests/insulin-in-blood/
+    quote: "You will probably need to fast (not eat or drink) for 8 to 12 hours before the test."
+    accessed: "2026-12-17"
+direction: in_range
 si:
   unit: "mIU/L"
   factor: 1

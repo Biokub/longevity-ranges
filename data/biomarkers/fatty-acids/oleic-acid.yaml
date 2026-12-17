@@ -5,6 +5,11 @@ abbreviation: "Oleic"
 category: fatty-acids
 unit: "%"
 loinc: "75102-4"
+aliases:
+  en: ["Oleate", "C18:1n9"]
+  fr: ["Acide oléique", "C18:1 n-9"]
+specimen: ["red-blood-cells"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

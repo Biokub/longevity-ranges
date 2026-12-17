@@ -5,6 +5,11 @@ abbreviation: "TBIL"
 category: liver
 unit: "mg/dL"
 loinc: "1975-2"
+aliases:
+  en: ["Bilirubin", "Bilirubin, total", "T-Bil"]
+  fr: ["Bilirubine", "Bilirubinémie totale"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "µmol/L"
   factor: 17.1

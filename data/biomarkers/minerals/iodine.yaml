@@ -5,6 +5,11 @@ abbreviation: "I"
 category: minerals
 unit: "µg/L"
 loinc: "2495-0"
+aliases:
+  en: ["Urinary iodine", "Urine iodine", "UIC"]
+  fr: ["Iodurie", "Iode urinaire"]
+specimen: ["urine"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

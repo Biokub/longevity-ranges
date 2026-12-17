@@ -44,6 +44,8 @@ Blood biomarkers and non-blood longevity metrics are shown in separate sections.
 
 Each lab biomarker links to its **LOINC** code when one exists, the international identifier of the lab test, so results from any lab can be matched unambiguously.
 
+For matching and sampling, each entry also carries `aliases` (other names found on English and French lab reports, such as *SGOT* or *TGO* for AST), `direction` (lower is better, higher is better, or aim for the range), and, for lab biomarkers, the `specimen` (serum, plasma, whole blood, red blood cells, urine, saliva). `fasting` is given only where a cited source states it; when it is absent, no fasting instruction was recorded.
+
 The bold abbreviation of each entry links to its detailed YAML source file (under `data/biomarkers/` or `data/calculations/`).
 
 Ranges are expressed in **conventional US units** (mg/dL, ng/mL, …), one primary unit per entry. Where a validated conversion exists, the SI unit (mmol/L, µmol/L, …) is shown under the unit in the tables and the converted bounds are included in JSON and CSV. Cycle-dependent female hormones use the phase named in the source (follicular or luteal). Fatty acids are percentages of total red blood cell fatty acids.

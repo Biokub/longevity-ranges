@@ -6,6 +6,11 @@ category: inflammation
 unit: "ng/mL"
 loinc: "101443-0"
 description: "Soluble form of the urokinase plasminogen activator receptor, a marker of immune activation and inflammation."
+aliases:
+  en: ["Soluble uPAR", "suPAR (plasma)"]
+  fr: ["uPAR soluble"]
+specimen: ["plasma"]
+direction: in_range
 ranges:
   - sex: female
     age: { min: null, max: null }

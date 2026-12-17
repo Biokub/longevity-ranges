@@ -5,6 +5,19 @@ abbreviation: "GGT"
 category: liver
 unit: "U/L"
 loinc: "2324-2"
+aliases:
+  en: ["Gamma-GT", "GGTP", "Gamma glutamyl transpeptidase", "Gamma-glutamyltransferase"]
+  fr: ["Gamma GT", "γGT", "Gamma-glutamyl-transpeptidase"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: may-be-required
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Gamma-glutamyl Transferase (GGT) Test"
+    urls:
+      - https://medlineplus.gov/lab-tests/gamma-glutamyl-transferase-ggt-test/
+    quote: "GGT levels go down after meals. Your provider may also ask you to fast for a certain amount of time before testing."
+    accessed: "2026-12-17"
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

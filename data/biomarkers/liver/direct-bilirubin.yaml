@@ -5,6 +5,11 @@ abbreviation: "DBIL"
 category: liver
 unit: "mg/dL"
 loinc: "1968-7"
+aliases:
+  en: ["Conjugated bilirubin", "Bilirubin, direct", "D-Bil"]
+  fr: ["Bilirubine directe"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "µmol/L"
   factor: 17.1

@@ -244,6 +244,23 @@
       "category": "lipids",
       "unit": "mg/dL",
       "loinc": "1869-7",
+      "aliases": {
+        "en": [
+          "Apo A-I",
+          "Apo A1",
+          "Apolipoprotein A-I"
+        ],
+        "fr": [
+          "Apo A1",
+          "Apolipoprotéine A-I",
+          "Apolipoprotéine A1 (Apo A1)"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -281,6 +298,23 @@
       "category": "lipids",
       "unit": "mg/dL",
       "loinc": "1884-6",
+      "aliases": {
+        "en": [
+          "Apo B",
+          "Apo B-100",
+          "Apolipoprotein B-100"
+        ],
+        "fr": [
+          "Apo B",
+          "Apolipoprotéine B100",
+          "Apolipoprotéine B (Apo B)"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -319,6 +353,20 @@
       "unit": "ng/mL",
       "loinc": "62419-7",
       "description": "Galectin-3 is a beta-galactoside-binding lectin associated with cardiac fibrosis and heart failure risk.",
+      "aliases": {
+        "en": [
+          "Gal-3",
+          "LGALS3"
+        ],
+        "fr": [
+          "Gal-3"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -355,6 +403,40 @@
       "category": "lipids",
       "unit": "mg/dL",
       "loinc": "2085-9",
+      "aliases": {
+        "en": [
+          "HDL",
+          "HDL-cholesterol",
+          "High-density lipoprotein cholesterol",
+          "Cholesterol in HDL"
+        ],
+        "fr": [
+          "HDL",
+          "HDL-cholestérol",
+          "Cholestérol-HDL",
+          "Cholestérol des lipoprotéines de haute densité"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 9,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Cholesterol Levels",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+          ],
+          "quote": "You may need to fast (not eat or drink) for 9 to 12 hours before your blood cholesterol test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "si": {
         "unit": "mmol/L",
         "factor": 0.0259,
@@ -434,6 +516,25 @@
       "unit": "ng/L",
       "loinc": "67151-1",
       "description": "Cardiac troponin T measured with a high-sensitivity assay; elevation indicates myocardial injury.",
+      "aliases": {
+        "en": [
+          "hs-TnT",
+          "hsTnT",
+          "Troponin T high sensitive",
+          "Troponin T hs",
+          "cTnT-hs"
+        ],
+        "fr": [
+          "Troponine T hs",
+          "Troponine T ultrasensible",
+          "TnT-hs"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -470,6 +571,44 @@
       "category": "lipids",
       "unit": "mg/dL",
       "loinc": "2089-1",
+      "aliases": {
+        "en": [
+          "LDL",
+          "LDL-cholesterol",
+          "Low-density lipoprotein cholesterol",
+          "LDL calculated",
+          "Calculated LDL",
+          "Direct LDL"
+        ],
+        "fr": [
+          "LDL",
+          "LDL-cholestérol",
+          "Cholestérol-LDL",
+          "LDL calculé",
+          "LDL-cholestérol calculé",
+          "LDL-cholestérol direct"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 9,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Cholesterol Levels",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+          ],
+          "quote": "You may need to fast (not eat or drink) for 9 to 12 hours before your blood cholesterol test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "lower_better",
       "si": {
         "unit": "mmol/L",
         "factor": 0.0259,
@@ -524,6 +663,21 @@
       "unit": "nmol/L",
       "loinc": "54434-6",
       "description": "Number of LDL particles measured by NMR, a direct measure of atherogenic particle burden.",
+      "aliases": {
+        "en": [
+          "LDL particles",
+          "LDL particle count",
+          "LDL-P (NMR)"
+        ],
+        "fr": [
+          "Particules LDL"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -561,6 +715,21 @@
       "unit": "ng/mL",
       "loinc": "39804-0",
       "description": "Vascular inflammatory enzyme carried mainly on LDL particles.",
+      "aliases": {
+        "en": [
+          "PLAC test",
+          "Lp-PLA2 activity",
+          "Lipoprotein-associated PLA2"
+        ],
+        "fr": [
+          "Lp-PLA2 (PLAC)"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -597,6 +766,23 @@
       "category": "lipids",
       "unit": "mg/dL",
       "loinc": "10835-7",
+      "aliases": {
+        "en": [
+          "Lp(a) mass",
+          "Lipoprotein (a)",
+          "Lp little a",
+          "LPA"
+        ],
+        "fr": [
+          "Lipoprotéine (a)",
+          "Lipoprotéine petit a"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -635,6 +821,23 @@
       "unit": "pg/mL",
       "loinc": "33762-6",
       "description": "Natriuretic peptide released by ventricular stretch, used in heart failure diagnosis and cardiovascular risk assessment.",
+      "aliases": {
+        "en": [
+          "NTproBNP",
+          "NT-pro BNP",
+          "N-terminal pro-BNP",
+          "proBNP N-terminal"
+        ],
+        "fr": [
+          "NTproBNP",
+          "Fragment N-terminal du propeptide natriurétique de type B"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -671,6 +874,21 @@
       "category": "lipids",
       "unit": "U/L",
       "loinc": "54238-1",
+      "aliases": {
+        "en": [
+          "Ox-LDL",
+          "Oxidised LDL"
+        ],
+        "fr": [
+          "LDL oxydés",
+          "Ox-LDL"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -707,6 +925,22 @@
       "unit": "mg/dL",
       "loinc": "90364-1",
       "description": "Cholesterol carried by small, dense LDL particles, a more atherogenic LDL subfraction.",
+      "aliases": {
+        "en": [
+          "sdLDL-C",
+          "Small dense LDL",
+          "sd-LDL"
+        ],
+        "fr": [
+          "LDL petites denses",
+          "sdLDL-C"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -743,6 +977,39 @@
       "category": "lipids",
       "unit": "mg/dL",
       "loinc": "2093-3",
+      "aliases": {
+        "en": [
+          "Cholesterol",
+          "Cholesterol, total",
+          "Serum cholesterol",
+          "CHOL"
+        ],
+        "fr": [
+          "Cholestérol",
+          "Cholestérolémie",
+          "Cholestérol total sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 9,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Cholesterol Levels",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+          ],
+          "quote": "You may need to fast (not eat or drink) for 9 to 12 hours before your blood cholesterol test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "lower_better",
       "si": {
         "unit": "mmol/L",
         "factor": 0.0259,
@@ -794,6 +1061,38 @@
       "category": "lipids",
       "unit": "mg/dL",
       "loinc": "2571-8",
+      "aliases": {
+        "en": [
+          "Triglyceride",
+          "TRIG",
+          "TAG",
+          "Triacylglycerols"
+        ],
+        "fr": [
+          "Triglycéridémie",
+          "Triglycérides sériques"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 9,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Triglycerides Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/triglycerides-test/"
+          ],
+          "quote": "You may need to fast (not eat or drink) for 9 to 12 hours before your blood is drawn.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "lower_better",
       "si": {
         "unit": "mmol/L",
         "factor": 0.0113,
@@ -846,6 +1145,20 @@
       "unit": "µmol/L",
       "loinc": "90360-9",
       "description": "Gut microbiome-derived metabolite associated with cardiovascular risk.",
+      "aliases": {
+        "en": [
+          "Trimethylamine oxide",
+          "Trimethylamine-N-oxide"
+        ],
+        "fr": [
+          "N-oxyde de triméthylamine"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -883,6 +1196,38 @@
       "unit": "mg/dL",
       "loinc": "13458-5",
       "description": "Cholesterol carried by very-low-density lipoproteins, which are rich in triglycerides.",
+      "aliases": {
+        "en": [
+          "VLDL",
+          "Very-low-density lipoprotein cholesterol",
+          "VLDL calculated"
+        ],
+        "fr": [
+          "VLDL",
+          "VLDL-cholestérol",
+          "Cholestérol des lipoprotéines de très basse densité"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 9,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Cholesterol Levels",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+          ],
+          "quote": "You may need to fast (not eat or drink) for 9 to 12 hours before your blood cholesterol test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -920,6 +1265,21 @@
       "unit": "µg/mL",
       "loinc": "47828-9",
       "description": "Insulin-sensitizing adipokine; higher levels are generally favourable metabolically.",
+      "aliases": {
+        "en": [
+          "Total adiponectin",
+          "ADIPOQ",
+          "Acrp30"
+        ],
+        "fr": [
+          "Adiponectine totale"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "male",
@@ -978,6 +1338,36 @@
       "unit": "ng/mL",
       "loinc": "1986-9",
       "description": "Marker of endogenous insulin secretion, used with fasting insulin and glucose to assess beta-cell function.",
+      "aliases": {
+        "en": [
+          "C peptide",
+          "Connecting peptide",
+          "Insulin C-peptide"
+        ],
+        "fr": [
+          "Peptide C de l'insuline"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 8,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), C-Peptide Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/c-peptide-test/"
+          ],
+          "quote": "For a C-peptide blood test, you may need to fast (not eat or drink) for 8-12 hours before the test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -1014,6 +1404,23 @@
       "category": "metabolic",
       "unit": "mg/dL",
       "loinc": "99504-3",
+      "aliases": {
+        "en": [
+          "CGM glucose",
+          "Interstitial glucose",
+          "Sensor glucose",
+          "Mean sensor glucose"
+        ],
+        "fr": [
+          "Glucose interstitiel",
+          "Glycémie capteur",
+          "MCG"
+        ]
+      },
+      "specimen": [
+        "interstitial-fluid"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "mmol/L",
         "factor": 0.0555,
@@ -1066,6 +1473,46 @@
       "category": "metabolic",
       "unit": "mg/dL",
       "loinc": "1558-6",
+      "aliases": {
+        "en": [
+          "Glucose",
+          "Fasting plasma glucose",
+          "Fasting blood glucose",
+          "Fasting blood sugar",
+          "FBG",
+          "FBS",
+          "Glucose, fasting",
+          "Blood glucose"
+        ],
+        "fr": [
+          "Glycémie",
+          "Glucose",
+          "Glucose à jeun",
+          "Glycémie veineuse à jeun",
+          "Glucose plasmatique à jeun",
+          "GAJ"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "required",
+        "hours": {
+          "min": 8,
+          "max": null
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Blood Glucose Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+          ],
+          "quote": "If your provider orders a fasting blood glucose test or an oral glucose tolerance test, you will need to fast for at least eight hours before the test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "si": {
         "unit": "mmol/L",
         "factor": 0.0555,
@@ -1118,6 +1565,19 @@
       "unit": "µmol/L",
       "loinc": "33805-3",
       "description": "Glycated serum protein marker reflecting average glucose over roughly two to three weeks.",
+      "aliases": {
+        "en": [
+          "Glycated serum protein"
+        ],
+        "fr": [
+          "Protéines glyquées"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -1154,6 +1614,26 @@
       "category": "metabolic",
       "unit": "%",
       "loinc": "4548-4",
+      "aliases": {
+        "en": [
+          "Hemoglobin A1c",
+          "Haemoglobin A1c",
+          "A1C",
+          "Glycohemoglobin",
+          "Glycosylated hemoglobin",
+          "HbA1c (NGSP)",
+          "HbA1c (IFCC)"
+        ],
+        "fr": [
+          "Hémoglobine glyquée (HbA1c)",
+          "Hémoglobine glycosylée",
+          "Hémoglobine A1c"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "mmol/mol",
         "formula": "hba1c-ngsp-to-ifcc",
@@ -1206,6 +1686,40 @@
       "category": "metabolic",
       "unit": "µIU/mL",
       "loinc": "20448-7",
+      "aliases": {
+        "en": [
+          "Insulin, fasting",
+          "Serum insulin",
+          "Fasting serum insulin"
+        ],
+        "fr": [
+          "Insuline",
+          "Insulinémie",
+          "Insulinémie à jeun",
+          "Insuline sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "required",
+        "hours": {
+          "min": 8,
+          "max": 12
+        },
+        "note": "The optimal range applies to a fasting sample.",
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Insulin in Blood Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/insulin-in-blood/"
+          ],
+          "quote": "You will probably need to fast (not eat or drink) for 8 to 12 hours before the test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "si": {
         "unit": "mIU/L",
         "factor": 1,
@@ -1258,6 +1772,20 @@
       "unit": "ng/mL",
       "loinc": "21365-2",
       "description": "Adipocyte hormone involved in energy balance and satiety.",
+      "aliases": {
+        "en": [
+          "Serum leptin",
+          "LEP"
+        ],
+        "fr": [
+          "Leptinémie"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -1315,6 +1843,24 @@
       "category": "metabolic",
       "unit": "mg/dL",
       "loinc": "3084-1",
+      "aliases": {
+        "en": [
+          "Urate",
+          "Serum urate",
+          "Serum uric acid",
+          "URIC"
+        ],
+        "fr": [
+          "Uricémie",
+          "Urate",
+          "Acide urique sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "si": {
         "unit": "mmol/L",
         "factor": 0.059,
@@ -1367,6 +1913,20 @@
       "unit": "µmol/L",
       "loinc": "80981-4",
       "description": "Endogenous inhibitor of nitric oxide synthase and marker of endothelial dysfunction and oxidative stress.",
+      "aliases": {
+        "en": [
+          "Asymmetric dimethyl arginine",
+          "N,N-dimethylarginine"
+        ],
+        "fr": [
+          "Diméthylarginine asymétrique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -1403,6 +1963,21 @@
       "category": "inflammation",
       "unit": "mg/L",
       "loinc": "1988-5",
+      "aliases": {
+        "en": [
+          "C reactive protein",
+          "CRP (standard)",
+          "C-RP"
+        ],
+        "fr": [
+          "Protéine C réactive"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -1441,6 +2016,22 @@
       "unit": "µg/mL FEU",
       "loinc": "48067-3",
       "description": "Fibrin degradation product released during clot formation and breakdown, used to exclude venous thromboembolism.",
+      "aliases": {
+        "en": [
+          "D-dimers",
+          "Fibrin D-dimer",
+          "D-Dimer FEU"
+        ],
+        "fr": [
+          "D-dimères",
+          "Dimères D",
+          "D-Dimères"
+        ]
+      },
+      "specimen": [
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -1478,6 +2069,22 @@
       "unit": "mm/h",
       "loinc": "4537-7",
       "description": "Non-specific marker of systemic inflammation measured as red-cell settling rate.",
+      "aliases": {
+        "en": [
+          "Sed rate",
+          "Sedimentation rate",
+          "Westergren ESR"
+        ],
+        "fr": [
+          "VS",
+          "Vitesse de sédimentation",
+          "Vitesse de sédimentation (1re heure)"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -1536,6 +2143,21 @@
       "unit": "mg/dL",
       "loinc": "3255-7",
       "description": "Coagulation factor and acute-phase protein; higher levels track inflammation and cardiovascular risk.",
+      "aliases": {
+        "en": [
+          "Fibrinogen activity",
+          "Clauss fibrinogen",
+          "Factor I"
+        ],
+        "fr": [
+          "Fibrinogénémie",
+          "Fibrinogène (Clauss)"
+        ]
+      },
+      "specimen": [
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -1573,6 +2195,20 @@
       "unit": "µmol/L",
       "loinc": "82730-3",
       "description": "Composite NMR signal from acute-phase glycoproteins, a marker of systemic inflammation.",
+      "aliases": {
+        "en": [
+          "Glycoprotein acetyls",
+          "GlycA (NMR)"
+        ],
+        "fr": [
+          "Acétyls de glycoprotéines"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -1609,6 +2245,27 @@
       "category": "inflammation",
       "unit": "mg/L",
       "loinc": "30522-7",
+      "aliases": {
+        "en": [
+          "hsCRP",
+          "CRP high sensitivity",
+          "Cardio CRP",
+          "hs C-reactive protein",
+          "Ultrasensitive CRP"
+        ],
+        "fr": [
+          "CRP ultrasensible",
+          "CRPus",
+          "CRP-us",
+          "CRP haute sensibilité",
+          "Protéine C réactive ultrasensible"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -1646,6 +2303,21 @@
       "unit": "pg/mL",
       "loinc": "26881-3",
       "description": "Pro-inflammatory cytokine associated with cardiometabolic risk and inflammaging.",
+      "aliases": {
+        "en": [
+          "IL6",
+          "Interleukin 6"
+        ],
+        "fr": [
+          "IL6",
+          "Interleukine 6"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -1683,6 +2355,21 @@
       "unit": "ng/mL",
       "loinc": "60243-3",
       "description": "Matrix metalloproteinase-9 (gelatinase B), an extracellular matrix-remodeling enzyme involved in inflammation and tissue breakdown.",
+      "aliases": {
+        "en": [
+          "MMP9",
+          "Gelatinase B",
+          "Matrix metallopeptidase 9"
+        ],
+        "fr": [
+          "MMP9",
+          "Gélatinase B"
+        ]
+      },
+      "specimen": [
+        "serum"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -1720,6 +2407,19 @@
       "unit": "pmol/L",
       "loinc": "99407-9",
       "description": "Neutrophil enzyme and oxidative-stress marker associated with vascular inflammation.",
+      "aliases": {
+        "en": [
+          "MPO mass",
+          "MPO activity"
+        ],
+        "fr": [
+          "Myéloperoxydase"
+        ]
+      },
+      "specimen": [
+        "serum"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -1757,6 +2457,19 @@
       "unit": "ng/mL",
       "loinc": "101443-0",
       "description": "Soluble form of the urokinase plasminogen activator receptor, a marker of immune activation and inflammation.",
+      "aliases": {
+        "en": [
+          "Soluble uPAR",
+          "suPAR (plasma)"
+        ],
+        "fr": [
+          "uPAR soluble"
+        ]
+      },
+      "specimen": [
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "female",
@@ -1816,6 +2529,24 @@
       "unit": "pg/mL",
       "loinc": "3074-2",
       "description": "Pro-inflammatory cytokine involved in immune activation and chronic inflammatory states.",
+      "aliases": {
+        "en": [
+          "TNF alpha",
+          "TNFa",
+          "TNF-a",
+          "Tumour necrosis factor alpha"
+        ],
+        "fr": [
+          "TNF alpha",
+          "TNFa",
+          "Facteur de nécrose tumorale α"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -1853,6 +2584,20 @@
       "unit": "mg/dL",
       "loinc": "4485-9",
       "description": "Central protein of the complement cascade; consumed in active autoimmune disease and some kidney diseases, raised as an acute-phase reactant.",
+      "aliases": {
+        "en": [
+          "C3 complement"
+        ],
+        "fr": [
+          "Fraction C3 du complément",
+          "C3 du complément"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -1890,6 +2635,20 @@
       "unit": "mg/dL",
       "loinc": "4498-2",
       "description": "Complement protein of the classical pathway; low levels are seen in lupus, hereditary angioedema and immune-complex disease.",
+      "aliases": {
+        "en": [
+          "C4 complement"
+        ],
+        "fr": [
+          "Fraction C4 du complément",
+          "C4 du complément"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -1927,6 +2686,21 @@
       "unit": "mg/dL",
       "loinc": "2458-8",
       "description": "Main antibody of mucosal immunity; IgA deficiency is the most common primary immunodeficiency and invalidates IgA-based celiac tests.",
+      "aliases": {
+        "en": [
+          "Immunoglobulin A, serum",
+          "Total IgA"
+        ],
+        "fr": [
+          "Immunoglobulines A",
+          "IgA totales"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -1964,6 +2738,21 @@
       "unit": "mg/dL",
       "loinc": "2465-3",
       "description": "Most abundant circulating antibody class; low levels point to immunodeficiency, high levels to chronic infection, inflammation or a monoclonal gammopathy.",
+      "aliases": {
+        "en": [
+          "Immunoglobulin G, serum",
+          "Total IgG"
+        ],
+        "fr": [
+          "Immunoglobulines G",
+          "IgG totales"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -2001,6 +2790,21 @@
       "unit": "mg/dL",
       "loinc": "2472-9",
       "description": "First antibody produced in response to an infection; abnormal levels can signal immunodeficiency, acute infection or a monoclonal gammopathy.",
+      "aliases": {
+        "en": [
+          "Immunoglobulin M, serum",
+          "Total IgM"
+        ],
+        "fr": [
+          "Immunoglobulines M",
+          "IgM totales"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -2038,6 +2842,23 @@
       "unit": "IU/mL",
       "loinc": "11572-5",
       "description": "Autoantibody against IgG; used in the work-up of rheumatoid arthritis and Sjögren syndrome, and also raised with age and chronic infection.",
+      "aliases": {
+        "en": [
+          "RA factor",
+          "RF quantitative",
+          "Rheumatoid factor, quantitative"
+        ],
+        "fr": [
+          "FR",
+          "Facteurs rhumatoïdes",
+          "Facteur rhumatoïde (dosage)"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -2075,6 +2896,22 @@
       "unit": "pg/mL",
       "loinc": "92665-9",
       "description": "Stress-responsive cytokine associated with aging, inflammation, cardiometabolic disease and mortality risk.",
+      "aliases": {
+        "en": [
+          "GDF15",
+          "MIC-1",
+          "Macrophage inhibitory cytokine-1"
+        ],
+        "fr": [
+          "GDF15",
+          "MIC-1"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -2112,6 +2949,22 @@
       "unit": "pg/mL",
       "loinc": null,
       "description": "Soluble klotho protein involved in phosphate, vitamin D and insulin signalling; studied as an aging marker.",
+      "aliases": {
+        "en": [
+          "Alpha-klotho",
+          "s-Klotho",
+          "Soluble klotho"
+        ],
+        "fr": [
+          "Klotho soluble",
+          "Alpha-Klotho"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "all",
@@ -2149,6 +3002,20 @@
       "unit": "%",
       "loinc": "41982-0",
       "description": "Percentage of body mass as fat measured by dual-energy X-ray absorptiometry (DXA). Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Body fat %",
+          "Percent body fat",
+          "Fat mass percentage",
+          "Total body fat (DXA)"
+        ],
+        "fr": [
+          "Masse grasse (%)",
+          "Taux de masse grasse",
+          "% de masse grasse"
+        ]
+      },
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -2256,6 +3123,16 @@
       "unit": "kg/m²",
       "loinc": "39156-5",
       "description": "Weight-for-height screening index. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Quetelet index"
+        ],
+        "fr": [
+          "IMC",
+          "Indice de Quetelet"
+        ]
+      },
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -2293,6 +3170,19 @@
       "unit": "cm²",
       "loinc": "73707-2",
       "description": "Cross-sectional area of intra-abdominal visceral fat, usually measured by CT or MRI. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Visceral fat area",
+          "VAT area",
+          "Visceral fat"
+        ],
+        "fr": [
+          "Graisse viscérale",
+          "Tissu adipeux viscéral",
+          "TAV"
+        ]
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -2331,6 +3221,18 @@
       "unit": "cm",
       "loinc": "8280-0",
       "description": "Waist circumference measured with a tape, a marker of central adiposity. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Waist",
+          "Waist size",
+          "Abdominal circumference"
+        ],
+        "fr": [
+          "Périmètre abdominal",
+          "Circonférence abdominale"
+        ]
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "male",
@@ -2484,6 +3386,17 @@
       "unit": "ratio",
       "loinc": null,
       "description": "Waist circumference divided by hip circumference, a measure of central fat distribution. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Waist-hip ratio",
+          "Waist/hip ratio"
+        ],
+        "fr": [
+          "Rapport taille/hanches",
+          "RTH"
+        ]
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "male",
@@ -2545,6 +3458,16 @@
       "unit": "ratio",
       "loinc": null,
       "description": "Waist circumference divided by height, a marker of central adiposity. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Waist-height ratio",
+          "Waist/height ratio"
+        ],
+        "fr": [
+          "RTT"
+        ]
+      },
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -2582,6 +3505,20 @@
       "unit": "SD",
       "loinc": null,
       "description": "DXA bone mineral density expressed as a T-score (standard deviations from the young-adult reference mean). Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "BMD",
+          "T-score",
+          "DXA T-score",
+          "Bone density T-score"
+        ],
+        "fr": [
+          "DMO",
+          "T-score",
+          "Densitométrie osseuse (T-score)"
+        ]
+      },
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "all",
@@ -2619,6 +3556,19 @@
       "unit": "mmHg",
       "loinc": "8462-4",
       "description": "Lower blood pressure reading measured at rest. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Diastolic BP",
+          "Diastolic pressure",
+          "Diastolic"
+        ],
+        "fr": [
+          "PAD",
+          "Pression diastolique",
+          "Tension diastolique"
+        ]
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -2656,6 +3606,18 @@
       "unit": "bpm",
       "loinc": "40443-4",
       "description": "Heart rate measured at rest. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Resting pulse",
+          "Resting HR"
+        ],
+        "fr": [
+          "FC de repos",
+          "Fréquence cardiaque de repos",
+          "Pouls au repos"
+        ]
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -2694,6 +3656,19 @@
       "unit": "mmHg",
       "loinc": "8480-6",
       "description": "Upper blood pressure reading measured at rest. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Systolic BP",
+          "Systolic pressure",
+          "Systolic"
+        ],
+        "fr": [
+          "PAS",
+          "Pression systolique",
+          "Tension systolique"
+        ]
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -2731,6 +3706,20 @@
       "unit": "Agatston units",
       "loinc": null,
       "description": "Coronary artery calcium score from non-contrast cardiac CT, a measure of calcified coronary plaque. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "CAC score",
+          "Agatston score",
+          "Coronary calcium score",
+          "Calcium score"
+        ],
+        "fr": [
+          "Score calcique",
+          "Score d'Agatston",
+          "Calcifications coronaires (score)"
+        ]
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -2770,6 +3759,19 @@
       "unit": "m/s",
       "loinc": "77196-4",
       "description": "Carotid-femoral pulse wave velocity, a measure of aortic stiffness. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "PWV",
+          "Carotid-femoral PWV",
+          "cf-PWV"
+        ],
+        "fr": [
+          "VOP",
+          "Vitesse d'onde de pouls",
+          "VOP carotido-fémorale"
+        ]
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -2808,6 +3810,18 @@
       "unit": "kg",
       "loinc": "52508-9",
       "description": "Maximal handgrip strength measured with a dynamometer. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Hand grip strength",
+          "Grip strength",
+          "Dynamometer grip"
+        ],
+        "fr": [
+          "Force de préhension manuelle",
+          "Handgrip"
+        ]
+      },
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "male",
@@ -3605,6 +4619,20 @@
       "unit": "mL/kg/min",
       "loinc": "94122-9",
       "description": "Maximal oxygen uptake, the gold-standard measure of cardiorespiratory fitness. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "VO2 max",
+          "VO2peak",
+          "Maximal oxygen uptake",
+          "Peak oxygen uptake"
+        ],
+        "fr": [
+          "VO2 max",
+          "Consommation maximale d'oxygène",
+          "VO2 pic"
+        ]
+      },
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "female",
@@ -3972,6 +5000,15 @@
       "unit": "%",
       "loinc": null,
       "description": "Ratio of total sleep time to time in bed, measured by polysomnography or actigraphy. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Sleep efficiency (%)"
+        ],
+        "fr": [
+          "Efficacité de sommeil"
+        ]
+      },
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "all",
@@ -4010,6 +5047,13 @@
       "unit": "score (0-100)",
       "loinc": null,
       "description": "Index of day-to-day consistency of sleep-wake timing derived from multi-day actigraphy, ranging from 0 (random) to 100 (perfectly regular). Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [],
+        "fr": [
+          "Indice de régularité du sommeil (SRI)"
+        ]
+      },
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "all",
@@ -4048,6 +5092,18 @@
       "unit": "h",
       "loinc": "93832-4",
       "description": "Total sleep time per night, self-reported or measured by actigraphy or polysomnography. Non-blood longevity metric, not a lab biomarker.",
+      "aliases": {
+        "en": [
+          "Sleep duration",
+          "Total sleep duration",
+          "Hours of sleep"
+        ],
+        "fr": [
+          "Durée de sommeil",
+          "Temps de sommeil total"
+        ]
+      },
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "all",
@@ -4085,6 +5141,21 @@
       "category": "liver",
       "unit": "g/dL",
       "loinc": "1751-7",
+      "aliases": {
+        "en": [
+          "Serum albumin",
+          "Albumin, serum"
+        ],
+        "fr": [
+          "Albuminémie",
+          "Albumine sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "g/L",
         "factor": 10,
@@ -4137,6 +5208,23 @@
       "category": "liver",
       "unit": "U/L",
       "loinc": "6768-6",
+      "aliases": {
+        "en": [
+          "Alk phos",
+          "Alkaline phosphatase, total",
+          "ALKP"
+        ],
+        "fr": [
+          "PAL",
+          "Phosphatase alcaline",
+          "Phosphatases alcalines totales"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -4172,6 +5260,26 @@
       "category": "liver",
       "unit": "U/L",
       "loinc": "1742-6",
+      "aliases": {
+        "en": [
+          "ALAT",
+          "SGPT",
+          "Alanine transaminase",
+          "GPT"
+        ],
+        "fr": [
+          "ALAT",
+          "ALAT (TGP)",
+          "TGP",
+          "SGPT",
+          "Transaminases ALAT"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "male",
@@ -4230,6 +5338,26 @@
       "category": "liver",
       "unit": "U/L",
       "loinc": "1920-8",
+      "aliases": {
+        "en": [
+          "ASAT",
+          "SGOT",
+          "Aspartate transaminase",
+          "GOT"
+        ],
+        "fr": [
+          "ASAT",
+          "ASAT (TGO)",
+          "TGO",
+          "SGOT",
+          "Transaminases ASAT"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -4265,6 +5393,23 @@
       "category": "liver",
       "unit": "U/L",
       "loinc": "2157-6",
+      "aliases": {
+        "en": [
+          "CK total",
+          "CPK",
+          "Creatine phosphokinase"
+        ],
+        "fr": [
+          "CPK",
+          "Créatine phosphokinase",
+          "CK totale"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -4321,6 +5466,21 @@
       "category": "liver",
       "unit": "mg/dL",
       "loinc": "1968-7",
+      "aliases": {
+        "en": [
+          "Conjugated bilirubin",
+          "Bilirubin, direct",
+          "D-Bil"
+        ],
+        "fr": [
+          "Bilirubine directe"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "µmol/L",
         "factor": 17.1,
@@ -4372,6 +5532,35 @@
       "category": "liver",
       "unit": "U/L",
       "loinc": "2324-2",
+      "aliases": {
+        "en": [
+          "Gamma-GT",
+          "GGTP",
+          "Gamma glutamyl transpeptidase",
+          "Gamma-glutamyltransferase"
+        ],
+        "fr": [
+          "Gamma GT",
+          "γGT",
+          "Gamma-glutamyl-transpeptidase"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Gamma-glutamyl Transferase (GGT) Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/gamma-glutamyl-transferase-ggt-test/"
+          ],
+          "quote": "GGT levels go down after meals. Your provider may also ask you to fast for a certain amount of time before testing.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -4409,6 +5598,21 @@
       "unit": "g/dL",
       "loinc": "2336-6",
       "description": "Plasma protein fraction including immunoglobulins and transport proteins; often derived as total protein minus albumin.",
+      "aliases": {
+        "en": [
+          "Total globulin",
+          "Globulins",
+          "Calculated globulin"
+        ],
+        "fr": [
+          "Globulines",
+          "Globulines totales"
+        ]
+      },
+      "specimen": [
+        "serum"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -4446,6 +5650,22 @@
       "unit": "U/L",
       "loinc": "2532-0",
       "description": "Intracellular enzyme released by tissue damage; present in liver, muscle, blood cells and other tissues.",
+      "aliases": {
+        "en": [
+          "LD",
+          "Lactic dehydrogenase",
+          "LDH total"
+        ],
+        "fr": [
+          "Lacticodéshydrogénase",
+          "LD"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -4482,6 +5702,37 @@
       "category": "liver",
       "unit": "U/L",
       "loinc": "3040-3",
+      "aliases": {
+        "en": [
+          "Serum lipase",
+          "Pancreatic lipase",
+          "LIP"
+        ],
+        "fr": [
+          "Lipasémie",
+          "Lipase sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 8,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Lipase Tests",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/lipase-tests/"
+          ],
+          "quote": "You may need to fast (not eat or drink) for 8-12 hours before a lipase blood test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -4517,6 +5768,22 @@
       "category": "liver",
       "unit": "mg/dL",
       "loinc": "1975-2",
+      "aliases": {
+        "en": [
+          "Bilirubin",
+          "Bilirubin, total",
+          "T-Bil"
+        ],
+        "fr": [
+          "Bilirubine",
+          "Bilirubinémie totale"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "µmol/L",
         "factor": 17.1,
@@ -4568,6 +5835,23 @@
       "category": "liver",
       "unit": "g/dL",
       "loinc": "2885-2",
+      "aliases": {
+        "en": [
+          "Protein, total",
+          "Serum total protein",
+          "TPROT"
+        ],
+        "fr": [
+          "Protidémie",
+          "Protéines sériques totales",
+          "Protides totaux"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -4603,6 +5887,23 @@
       "category": "kidney",
       "unit": "mg/dL",
       "loinc": "3094-0",
+      "aliases": {
+        "en": [
+          "Urea nitrogen",
+          "Serum urea nitrogen",
+          "Urea"
+        ],
+        "fr": [
+          "Urée",
+          "Urée sanguine",
+          "Urémie"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "mmol/L",
         "factor": 0.357,
@@ -4654,6 +5955,24 @@
       "category": "kidney",
       "unit": "mg/dL",
       "loinc": "2160-0",
+      "aliases": {
+        "en": [
+          "Serum creatinine",
+          "Creat",
+          "Creatinine, serum",
+          "SCr"
+        ],
+        "fr": [
+          "Créatininémie",
+          "Créatinine sérique",
+          "Créatinine plasmatique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "µmol/L",
         "factor": 88.4,
@@ -4732,6 +6051,21 @@
       "unit": "mg/L",
       "loinc": "33863-2",
       "description": "Kidney function marker less dependent on muscle mass than creatinine; used for cystatin-C-based eGFR.",
+      "aliases": {
+        "en": [
+          "Cys C",
+          "CysC",
+          "Serum cystatin C"
+        ],
+        "fr": [
+          "Cystatine C sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -4768,6 +6102,25 @@
       "category": "kidney",
       "unit": "mL/min/1.73m²",
       "loinc": "98979-8",
+      "aliases": {
+        "en": [
+          "GFR estimated",
+          "eGFR (CKD-EPI)",
+          "CKD-EPI eGFR",
+          "eGFR creatinine"
+        ],
+        "fr": [
+          "DFGe",
+          "DFG (CKD-EPI)",
+          "Clairance estimée (CKD-EPI)",
+          "Débit de filtration glomérulaire"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "all",
@@ -4805,6 +6158,22 @@
       "unit": "mg/g",
       "loinc": "9318-7",
       "description": "Spot urine ratio used to detect albuminuria and early kidney damage.",
+      "aliases": {
+        "en": [
+          "ACR",
+          "Albumin/creatinine ratio, urine",
+          "Microalbumin/creatinine ratio"
+        ],
+        "fr": [
+          "RAC",
+          "Rapport albuminurie/créatininurie",
+          "Microalbuminurie (rapport)"
+        ]
+      },
+      "specimen": [
+        "urine"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -4842,6 +6211,21 @@
       "unit": "pg/mL",
       "loinc": "1992-7",
       "description": "Hormone secreted by thyroid C cells; the main marker for medullary thyroid carcinoma.",
+      "aliases": {
+        "en": [
+          "Thyrocalcitonin",
+          "Serum calcitonin"
+        ],
+        "fr": [
+          "Thyrocalcitonine",
+          "Calcitoninémie"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "male",
@@ -4900,6 +6284,21 @@
       "category": "thyroid",
       "unit": "pg/mL",
       "loinc": "3051-0",
+      "aliases": {
+        "en": [
+          "Free T3",
+          "Triiodothyronine, free"
+        ],
+        "fr": [
+          "T3 libre",
+          "T3L"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -4935,6 +6334,21 @@
       "category": "thyroid",
       "unit": "ng/dL",
       "loinc": "3024-7",
+      "aliases": {
+        "en": [
+          "Free T4",
+          "Thyroxine, free"
+        ],
+        "fr": [
+          "T4 libre",
+          "T4L"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "pmol/L",
         "factor": 12.9,
@@ -4988,6 +6402,21 @@
       "unit": "ng/dL",
       "loinc": "3052-8",
       "description": "Inactive thyroid metabolite produced from T4; used in functional thyroid assessment.",
+      "aliases": {
+        "en": [
+          "Reverse T3",
+          "3,3',5'-triiodothyronine"
+        ],
+        "fr": [
+          "T3 reverse",
+          "T3 inverse"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -5025,6 +6454,23 @@
       "unit": "IU/mL",
       "loinc": "8098-6",
       "description": "Autoantibody against thyroglobulin, associated with autoimmune thyroid disease.",
+      "aliases": {
+        "en": [
+          "Anti-Tg",
+          "Anti-thyroglobulin antibodies",
+          "TG antibodies"
+        ],
+        "fr": [
+          "Anticorps anti-thyroglobuline",
+          "Ac anti-Tg",
+          "Anti-TG"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -5062,6 +6508,25 @@
       "unit": "IU/mL",
       "loinc": "8099-4",
       "description": "Autoantibody against thyroid peroxidase, associated with autoimmune thyroid disease.",
+      "aliases": {
+        "en": [
+          "Anti-TPO",
+          "Anti-thyroid peroxidase antibodies",
+          "TPOAb",
+          "Microsomal antibodies"
+        ],
+        "fr": [
+          "Anticorps anti-TPO",
+          "Ac anti-TPO",
+          "Anti-TPO",
+          "Anticorps anti-thyroperoxydase"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -5099,6 +6564,23 @@
       "unit": "IU/L",
       "loinc": "5385-0",
       "description": "Autoantibodies that stimulate the TSH receptor, the main pathogenic marker of Graves' disease.",
+      "aliases": {
+        "en": [
+          "TSI/TBII",
+          "TSH receptor antibody",
+          "Thyrotropin receptor antibodies",
+          "TBII"
+        ],
+        "fr": [
+          "Anticorps anti-récepteurs de la TSH",
+          "Ac anti-RTSH",
+          "TRAK"
+        ]
+      },
+      "specimen": [
+        "serum"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -5135,6 +6617,23 @@
       "category": "thyroid",
       "unit": "mIU/L",
       "loinc": "3016-3",
+      "aliases": {
+        "en": [
+          "Thyrotropin",
+          "TSH 3rd generation",
+          "Thyroid stimulating hormone"
+        ],
+        "fr": [
+          "TSH us",
+          "TSH ultrasensible",
+          "Thyréotropine"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -5171,6 +6670,20 @@
       "category": "sex-hormones",
       "unit": "ng/dL",
       "loinc": "2990-0",
+      "aliases": {
+        "en": [
+          "Testosterone, bioavailable",
+          "Free + weakly bound testosterone"
+        ],
+        "fr": [
+          "Testostérone biodisponible (calculée)"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -5313,6 +6826,20 @@
       "unit": "ng/dL",
       "loinc": "1848-1",
       "description": "Potent androgen produced from testosterone by 5-alpha-reductase.",
+      "aliases": {
+        "en": [
+          "Androstanolone",
+          "5-alpha-dihydrotestosterone"
+        ],
+        "fr": [
+          "Androstanolone"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -5370,6 +6897,20 @@
       "category": "sex-hormones",
       "unit": "pg/mL",
       "loinc": "2258-2",
+      "aliases": {
+        "en": [
+          "Oestrone"
+        ],
+        "fr": [
+          "Œstrone",
+          "Oestrone"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "pmol/L",
         "factor": 3.7,
@@ -5447,6 +6988,23 @@
       "category": "sex-hormones",
       "unit": "pg/mL",
       "loinc": "2243-4",
+      "aliases": {
+        "en": [
+          "Oestradiol",
+          "17-beta-estradiol",
+          "17β-estradiol"
+        ],
+        "fr": [
+          "Œstradiol",
+          "Oestradiol",
+          "17-bêta-œstradiol"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "pmol/L",
         "factor": 3.67,
@@ -5524,6 +7082,20 @@
       "category": "sex-hormones",
       "unit": "mIU/mL",
       "loinc": "15067-2",
+      "aliases": {
+        "en": [
+          "Follitropin",
+          "Follicle stimulating hormone"
+        ],
+        "fr": [
+          "Folliculostimuline"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "IU/L",
         "factor": 1,
@@ -5601,6 +7173,21 @@
       "category": "sex-hormones",
       "unit": "pg/mL",
       "loinc": "2991-8",
+      "aliases": {
+        "en": [
+          "Testosterone, free",
+          "Calculated free testosterone",
+          "cFT"
+        ],
+        "fr": [
+          "Testostérone libre calculée"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -5657,6 +7244,20 @@
       "category": "sex-hormones",
       "unit": "mIU/mL",
       "loinc": "10501-5",
+      "aliases": {
+        "en": [
+          "Lutropin",
+          "Luteinising hormone"
+        ],
+        "fr": [
+          "Lutéinostimuline"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "IU/L",
         "factor": 1,
@@ -5734,6 +7335,19 @@
       "category": "sex-hormones",
       "unit": "ng/mL",
       "loinc": "2839-9",
+      "aliases": {
+        "en": [
+          "Serum progesterone"
+        ],
+        "fr": [
+          "Progestéronémie"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "nmol/L",
         "factor": 3.18,
@@ -5812,6 +7426,20 @@
       "unit": "ng/mL",
       "loinc": "2842-3",
       "description": "Pituitary hormone that regulates lactation and can suppress gonadotropin secretion when elevated.",
+      "aliases": {
+        "en": [
+          "Serum prolactin",
+          "Lactotropin"
+        ],
+        "fr": [
+          "Prolactinémie"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "female",
@@ -5869,6 +7497,22 @@
       "category": "sex-hormones",
       "unit": "nmol/L",
       "loinc": "13967-5",
+      "aliases": {
+        "en": [
+          "Sex hormone binding globulin",
+          "Testosterone-estradiol binding globulin",
+          "TeBG"
+        ],
+        "fr": [
+          "TeBG",
+          "Sex hormone binding globulin"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -5925,6 +7569,23 @@
       "category": "sex-hormones",
       "unit": "ng/dL",
       "loinc": "2986-8",
+      "aliases": {
+        "en": [
+          "Testosterone",
+          "Testosterone, total",
+          "Serum testosterone"
+        ],
+        "fr": [
+          "Testostérone",
+          "Testostéronémie",
+          "Testostérone sérique totale"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "nmol/L",
         "factor": 0.0347,
@@ -6214,6 +7875,21 @@
       "unit": "ng/dL",
       "loinc": "1763-2",
       "description": "Mineralocorticoid hormone regulating sodium retention and potassium excretion.",
+      "aliases": {
+        "en": [
+          "Serum aldosterone",
+          "Plasma aldosterone"
+        ],
+        "fr": [
+          "Aldostéronémie",
+          "Aldostérone plasmatique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -6250,6 +7926,23 @@
       "category": "adrenal-growth",
       "unit": "µg/dL",
       "loinc": "2143-6",
+      "aliases": {
+        "en": [
+          "Serum cortisol",
+          "Cortisol AM",
+          "Morning cortisol"
+        ],
+        "fr": [
+          "Cortisolémie",
+          "Cortisol sanguin",
+          "Cortisol de 8 h"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "nmol/L",
         "factor": 27.6,
@@ -6302,6 +7995,20 @@
       "category": "adrenal-growth",
       "unit": "ng/mL",
       "loinc": "2193-1",
+      "aliases": {
+        "en": [
+          "Prasterone",
+          "Dehydroepiandrosterone (unconjugated)"
+        ],
+        "fr": [
+          "Prastérone"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -6421,6 +8128,23 @@
       "category": "adrenal-growth",
       "unit": "µg/dL",
       "loinc": "2191-5",
+      "aliases": {
+        "en": [
+          "DHEAS",
+          "DHEA-SO4",
+          "Dehydroepiandrosterone sulfate"
+        ],
+        "fr": [
+          "SDHEA",
+          "S-DHEA",
+          "Sulfate de déhydroépiandrostérone"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "µmol/L",
         "factor": 0.026,
@@ -6497,6 +8221,23 @@
       "category": "adrenal-growth",
       "unit": "ng/mL",
       "loinc": "2484-4",
+      "aliases": {
+        "en": [
+          "IGF1",
+          "Somatomedin C",
+          "IGF-I"
+        ],
+        "fr": [
+          "IGF1",
+          "Somatomédine C",
+          "IGF-I"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -6534,6 +8275,20 @@
       "unit": "mg/L",
       "loinc": "2483-6",
       "description": "Main circulating IGF-1 binding protein; interpreted alongside IGF-1 and age-specific norms.",
+      "aliases": {
+        "en": [
+          "IGFBP3",
+          "IGF binding protein 3"
+        ],
+        "fr": [
+          "IGFBP3"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -6634,6 +8389,21 @@
       "unit": "µg/dL",
       "loinc": "58642-0",
       "description": "Free cortisol in saliva collected between 11 p.m. and midnight, at the low point of the cortisol rhythm; the first-line screen for Cushing syndrome.",
+      "aliases": {
+        "en": [
+          "Late-night salivary cortisol",
+          "Midnight salivary cortisol",
+          "Salivary cortisol 11 PM"
+        ],
+        "fr": [
+          "Cortisol salivaire de minuit",
+          "Cortisol salivaire nocturne"
+        ]
+      },
+      "specimen": [
+        "saliva"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -6671,6 +8441,21 @@
       "unit": "µg/dL",
       "loinc": "58674-3",
       "description": "Free cortisol in saliva collected between 7 and 9 a.m.; reflects the morning peak of the cortisol rhythm.",
+      "aliases": {
+        "en": [
+          "Morning salivary cortisol",
+          "Salivary cortisol AM",
+          "Salivary cortisol 8 AM"
+        ],
+        "fr": [
+          "Cortisol salivaire du matin",
+          "Cortisol salivaire 8 h"
+        ]
+      },
+      "specimen": [
+        "saliva"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -6707,6 +8492,26 @@
       "category": "vitamins",
       "unit": "ng/mL",
       "loinc": "62292-8",
+      "aliases": {
+        "en": [
+          "Vitamin D",
+          "25-OH vitamin D",
+          "25(OH)D2+D3",
+          "Calcidiol",
+          "Vitamin D, 25-hydroxy"
+        ],
+        "fr": [
+          "Vitamine D",
+          "25-OH vitamine D",
+          "Vitamine D (D2+D3)",
+          "Calcidiol"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -6745,6 +8550,34 @@
       "unit": "µg/dL",
       "loinc": "2998-3",
       "description": "Thiamine, an essential cofactor in carbohydrate metabolism and neurological function.",
+      "aliases": {
+        "en": [
+          "Thiamine",
+          "Thiamine pyrophosphate",
+          "TPP",
+          "Thiamin"
+        ],
+        "fr": [
+          "Thiamine",
+          "Thiamine pyrophosphate",
+          "Vitamine B1 sang total"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Vitamin B Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/vitamin-b-test/"
+          ],
+          "quote": "Before a vitamin B blood test, you may need to fast (not eat or drink) for several hours before the test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -6781,6 +8614,33 @@
       "category": "vitamins",
       "unit": "pg/mL",
       "loinc": "2132-9",
+      "aliases": {
+        "en": [
+          "Cobalamin",
+          "Cyanocobalamin (serum)",
+          "Serum B12"
+        ],
+        "fr": [
+          "Cobalamine",
+          "Vitamine B12 sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Vitamin B Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/vitamin-b-test/"
+          ],
+          "quote": "Before a vitamin B blood test, you may need to fast (not eat or drink) for several hours before the test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "si": {
         "unit": "pmol/L",
         "factor": 0.7378,
@@ -6835,6 +8695,35 @@
       "category": "vitamins",
       "unit": "ng/mL",
       "loinc": "30552-4",
+      "aliases": {
+        "en": [
+          "Pyridoxal phosphate",
+          "Pyridoxal 5'-phosphate",
+          "PLP",
+          "P5P"
+        ],
+        "fr": [
+          "Phosphate de pyridoxal",
+          "PLP",
+          "Pyridoxal-5-phosphate"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Vitamin B Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/vitamin-b-test/"
+          ],
+          "quote": "Before a vitamin B blood test, you may need to fast (not eat or drink) for several hours before the test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "si": {
         "unit": "nmol/L",
         "factor": 4.046,
@@ -6886,6 +8775,22 @@
       "category": "vitamins",
       "unit": "µg/mL",
       "loinc": "27923-2",
+      "aliases": {
+        "en": [
+          "Ubiquinone",
+          "Ubiquinol",
+          "CoQ10 total"
+        ],
+        "fr": [
+          "Ubiquinone",
+          "Coenzyme Q10 total"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "all",
@@ -6921,6 +8826,35 @@
       "category": "vitamins",
       "unit": "ng/mL",
       "loinc": "2284-8",
+      "aliases": {
+        "en": [
+          "Folic acid",
+          "Folate, serum",
+          "Vitamin B9"
+        ],
+        "fr": [
+          "Folates",
+          "Acide folique",
+          "Vitamine B9",
+          "Folates sériques (B9)"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Vitamin B Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/vitamin-b-test/"
+          ],
+          "quote": "Before a vitamin B blood test, you may need to fast (not eat or drink) for several hours before the test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "higher_better",
       "si": {
         "unit": "nmol/L",
         "factor": 2.265,
@@ -6973,6 +8907,37 @@
       "category": "vitamins",
       "unit": "µmol/L",
       "loinc": "13965-9",
+      "aliases": {
+        "en": [
+          "Total homocysteine",
+          "tHcy",
+          "Plasma homocysteine"
+        ],
+        "fr": [
+          "Homocystéinémie",
+          "Homocystéine totale"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 8,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Homocysteine Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/homocysteine-test/"
+          ],
+          "quote": "You may need to fast (not eat or drink) for 8-12 hours before a homocysteine test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -7011,6 +8976,22 @@
       "unit": "pmol/L",
       "loinc": "72160-5",
       "description": "Vitamin B12 bound to transcobalamin, the fraction available for cellular uptake.",
+      "aliases": {
+        "en": [
+          "Active B12",
+          "Holo-TC",
+          "Holo-transcobalamin II"
+        ],
+        "fr": [
+          "B12 active",
+          "Holo-TC",
+          "Holotranscobalamine II"
+        ]
+      },
+      "specimen": [
+        "serum"
+      ],
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "all",
@@ -7048,6 +9029,22 @@
       "unit": "ng/mL",
       "loinc": null,
       "description": "Menaquinone-7, a vitamin K2 form involved in carboxylation of matrix Gla protein and bone proteins.",
+      "aliases": {
+        "en": [
+          "Menaquinone-7",
+          "MK-7",
+          "Vitamin K2"
+        ],
+        "fr": [
+          "Ménaquinone-7",
+          "MK-7"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "all",
@@ -7085,6 +9082,20 @@
       "unit": "µmol/L",
       "loinc": "13964-2",
       "description": "Functional marker of vitamin B12 status that rises early in B12 deficiency.",
+      "aliases": {
+        "en": [
+          "Methylmalonate"
+        ],
+        "fr": [
+          "Méthylmalonate",
+          "MMA sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -7121,6 +9132,21 @@
       "category": "vitamins",
       "unit": "ng/mL",
       "loinc": "2283-0",
+      "aliases": {
+        "en": [
+          "Erythrocyte folate",
+          "Folate, RBC",
+          "Red cell folate"
+        ],
+        "fr": [
+          "Folates érythrocytaires (B9)",
+          "Folates globulaires"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "higher_better",
       "si": {
         "unit": "nmol/L",
         "factor": 2.265,
@@ -7174,6 +9200,21 @@
       "unit": "µg/dL",
       "loinc": "2923-1",
       "description": "Circulating retinol; low levels impair vision and immunity, high levels are toxic to liver and bone.",
+      "aliases": {
+        "en": [
+          "Retinol",
+          "Serum retinol"
+        ],
+        "fr": [
+          "Rétinol",
+          "Rétinolémie"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7210,6 +9251,23 @@
       "category": "minerals",
       "unit": "mg/dL",
       "loinc": "17861-6",
+      "aliases": {
+        "en": [
+          "Serum calcium",
+          "Total calcium",
+          "Calcium, total"
+        ],
+        "fr": [
+          "Calcémie",
+          "Calcium total",
+          "Calcium sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "mmol/L",
         "factor": 0.25,
@@ -7264,6 +9322,19 @@
       "unit": "mg/dL",
       "loinc": "2064-4",
       "description": "Copper-carrying plasma protein and ferroxidase; also an acute-phase reactant.",
+      "aliases": {
+        "en": [
+          "Caeruloplasmin"
+        ],
+        "fr": [
+          "Céruléoplasmine"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7300,6 +9371,22 @@
       "category": "minerals",
       "unit": "mmol/L",
       "loinc": "2075-0",
+      "aliases": {
+        "en": [
+          "Serum chloride",
+          "Cl-"
+        ],
+        "fr": [
+          "Chlorémie",
+          "Chlore",
+          "Chlorures"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7336,6 +9423,26 @@
       "unit": "mmol/L",
       "loinc": "2028-9",
       "description": "Serum total carbon dioxide, mainly bicarbonate, reflecting acid-base balance.",
+      "aliases": {
+        "en": [
+          "Bicarbonate",
+          "HCO3",
+          "Total CO2",
+          "TCO2",
+          "CO2, total"
+        ],
+        "fr": [
+          "Bicarbonates",
+          "Réserve alcaline",
+          "CO2 total",
+          "HCO3-"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7372,6 +9479,21 @@
       "category": "minerals",
       "unit": "µg/dL",
       "loinc": "5631-7",
+      "aliases": {
+        "en": [
+          "Serum copper",
+          "Cu, serum"
+        ],
+        "fr": [
+          "Cuprémie",
+          "Cuivre sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7407,6 +9529,21 @@
       "category": "minerals",
       "unit": "µg/L",
       "loinc": "2495-0",
+      "aliases": {
+        "en": [
+          "Urinary iodine",
+          "Urine iodine",
+          "UIC"
+        ],
+        "fr": [
+          "Iodurie",
+          "Iode urinaire"
+        ]
+      },
+      "specimen": [
+        "urine"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7444,6 +9581,21 @@
       "category": "minerals",
       "unit": "mmol/L",
       "loinc": "2823-3",
+      "aliases": {
+        "en": [
+          "Serum potassium",
+          "K+"
+        ],
+        "fr": [
+          "Kaliémie",
+          "Potassium sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7479,6 +9631,21 @@
       "category": "minerals",
       "unit": "mg/dL",
       "loinc": "19123-9",
+      "aliases": {
+        "en": [
+          "Serum magnesium",
+          "Mg, serum"
+        ],
+        "fr": [
+          "Magnésémie",
+          "Magnésium sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "mmol/L",
         "factor": 0.4114,
@@ -7531,6 +9698,21 @@
       "category": "minerals",
       "unit": "mmol/L",
       "loinc": "2951-2",
+      "aliases": {
+        "en": [
+          "Serum sodium",
+          "Na+"
+        ],
+        "fr": [
+          "Natrémie",
+          "Sodium sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7566,6 +9748,34 @@
       "category": "minerals",
       "unit": "mg/dL",
       "loinc": "2777-1",
+      "aliases": {
+        "en": [
+          "Phosphate",
+          "Inorganic phosphate",
+          "Serum phosphorus"
+        ],
+        "fr": [
+          "Phosphorémie",
+          "Phosphates",
+          "Phosphore sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Phosphate in Blood Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/phosphate-in-blood-test/"
+          ],
+          "quote": "You may need to fast (not eat or drink) for several hours before you give your blood sample.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "si": {
         "unit": "mmol/L",
         "factor": 0.323,
@@ -7619,6 +9829,23 @@
       "unit": "pg/mL",
       "loinc": "2731-8",
       "description": "Intact parathyroid hormone regulating calcium and phosphate balance.",
+      "aliases": {
+        "en": [
+          "Intact PTH",
+          "iPTH",
+          "Parathormone",
+          "PTH intact"
+        ],
+        "fr": [
+          "Parathormone",
+          "PTH intacte"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7656,6 +9883,21 @@
       "unit": "mg/dL",
       "loinc": "26746-8",
       "description": "Intracellular magnesium measured in red blood cells, less affected by transient serum shifts.",
+      "aliases": {
+        "en": [
+          "Erythrocyte magnesium",
+          "Magnesium, RBC",
+          "Intracellular magnesium"
+        ],
+        "fr": [
+          "Magnésium intra-érythrocytaire",
+          "Magnésium globulaire"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7692,6 +9934,21 @@
       "category": "minerals",
       "unit": "µg/dL",
       "loinc": "5724-0",
+      "aliases": {
+        "en": [
+          "Serum selenium",
+          "Plasma selenium"
+        ],
+        "fr": [
+          "Sélénémie",
+          "Sélénium sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -7729,6 +9986,21 @@
       "category": "minerals",
       "unit": "µg/dL",
       "loinc": "5763-8",
+      "aliases": {
+        "en": [
+          "Serum zinc",
+          "Plasma zinc"
+        ],
+        "fr": [
+          "Zincémie",
+          "Zinc sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "in_range",
       "si": {
         "unit": "µmol/L",
         "factor": 0.153,
@@ -7780,6 +10052,38 @@
       "category": "iron",
       "unit": "µg/dL",
       "loinc": "2498-4",
+      "aliases": {
+        "en": [
+          "Iron",
+          "Iron, serum",
+          "Serum Fe"
+        ],
+        "fr": [
+          "Fer",
+          "Sidérémie",
+          "Fer sérique (sidérémie)"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 12,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Iron Tests",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/iron-tests/"
+          ],
+          "quote": "Your provider may ask you to fast (not eat or drink) for 12 hours before your test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "si": {
         "unit": "µmol/L",
         "factor": 0.179,
@@ -7831,6 +10135,37 @@
       "category": "iron",
       "unit": "ng/mL",
       "loinc": "2276-4",
+      "aliases": {
+        "en": [
+          "Serum ferritin",
+          "Ferritin, serum",
+          "FERR"
+        ],
+        "fr": [
+          "Ferritinémie",
+          "Ferritine sérique"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 12,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Ferritin Blood Test",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/ferritin-blood-test/"
+          ],
+          "quote": "Your provider may ask you to fast (not eat or drink) for 12 hours before your test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "si": {
         "unit": "µg/L",
         "factor": 1,
@@ -7907,6 +10242,36 @@
       "category": "iron",
       "unit": "mg/dL",
       "loinc": "3034-6",
+      "aliases": {
+        "en": [
+          "Serum transferrin",
+          "Siderophilin"
+        ],
+        "fr": [
+          "Transferrinémie",
+          "Sidérophiline"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 12,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Iron Tests",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/iron-tests/"
+          ],
+          "quote": "Your provider may ask you to fast (not eat or drink) for 12 hours before your test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "si": {
         "unit": "g/L",
         "factor": 0.01,
@@ -7958,6 +10323,37 @@
       "category": "iron",
       "unit": "µg/dL",
       "loinc": "2500-7",
+      "aliases": {
+        "en": [
+          "Iron binding capacity",
+          "Total iron binding capacity"
+        ],
+        "fr": [
+          "CTF",
+          "Capacité totale de fixation de la transferrine",
+          "CTFF"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "fasting": {
+        "status": "may-be-required",
+        "hours": {
+          "min": 12,
+          "max": 12
+        },
+        "source": {
+          "citation": "MedlinePlus (U.S. National Library of Medicine), Iron Tests",
+          "urls": [
+            "https://medlineplus.gov/lab-tests/iron-tests/"
+          ],
+          "quote": "Your provider may ask you to fast (not eat or drink) for 12 hours before your test.",
+          "accessed": "2026-12-17"
+        }
+      },
+      "direction": "in_range",
       "si": {
         "unit": "µmol/L",
         "factor": 0.179,
@@ -8009,6 +10405,21 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "90916-8",
+      "aliases": {
+        "en": [
+          "AA (RBC)",
+          "Arachidonate",
+          "C20:4n6"
+        ],
+        "fr": [
+          "Acide arachidonique",
+          "C20:4 n-6"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8045,6 +10456,20 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "75113-1",
+      "aliases": {
+        "en": [
+          "Alpha-linolenate",
+          "C18:3n3"
+        ],
+        "fr": [
+          "Acide alpha-linolénique",
+          "C18:3 n-3"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8081,6 +10506,20 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "79704-3",
+      "aliases": {
+        "en": [
+          "Dihomo-gamma-linolenate",
+          "C20:3n6"
+        ],
+        "fr": [
+          "Acide dihomo-gamma-linolénique",
+          "C20:3 n-6"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8117,6 +10556,21 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "90914-3",
+      "aliases": {
+        "en": [
+          "Docosahexaenoate",
+          "C22:6n3",
+          "DHA (RBC)"
+        ],
+        "fr": [
+          "Acide docosahexaénoïque",
+          "C22:6 n-3"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8153,6 +10607,21 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "78347-2",
+      "aliases": {
+        "en": [
+          "Docosapentaenoate",
+          "C22:5n3",
+          "DPA n-3"
+        ],
+        "fr": [
+          "Acide docosapentaénoïque",
+          "C22:5 n-3"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8189,6 +10658,21 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "90912-7",
+      "aliases": {
+        "en": [
+          "Eicosapentaenoate",
+          "C20:5n3",
+          "EPA (RBC)"
+        ],
+        "fr": [
+          "Acide eicosapentaénoïque",
+          "C20:5 n-3"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8225,6 +10709,20 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "75119-8",
+      "aliases": {
+        "en": [
+          "Gamma-linolenate",
+          "C18:3n6"
+        ],
+        "fr": [
+          "Acide gamma-linolénique",
+          "C18:3 n-6"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8261,6 +10759,20 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "90917-6",
+      "aliases": {
+        "en": [
+          "Linoleate",
+          "C18:2n6"
+        ],
+        "fr": [
+          "Acide linoléique",
+          "C18:2 n-6"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8297,6 +10809,20 @@
       "category": "fatty-acids",
       "unit": "ratio",
       "loinc": "90910-1",
+      "aliases": {
+        "en": [
+          "n-6/n-3 ratio",
+          "Omega-6/omega-3 ratio"
+        ],
+        "fr": [
+          "Rapport n-6/n-3",
+          "Ratio oméga-6/oméga-3"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -8332,6 +10858,21 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "90911-9",
+      "aliases": {
+        "en": [
+          "O3 Index",
+          "Omega 3 index",
+          "EPA+DHA (RBC)"
+        ],
+        "fr": [
+          "Indice oméga-3",
+          "Index oméga 3"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8369,6 +10910,20 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "75102-4",
+      "aliases": {
+        "en": [
+          "Oleate",
+          "C18:1n9"
+        ],
+        "fr": [
+          "Acide oléique",
+          "C18:1 n-9"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8405,6 +10960,20 @@
       "category": "fatty-acids",
       "unit": "%",
       "loinc": "75115-6",
+      "aliases": {
+        "en": [
+          "Palmitate",
+          "C16:0"
+        ],
+        "fr": [
+          "Acide palmitique",
+          "C16:0"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8441,6 +11010,22 @@
       "category": "blood-count",
       "unit": "10^3/µL",
       "loinc": "704-7",
+      "aliases": {
+        "en": [
+          "Basophils, absolute",
+          "Absolute basophils",
+          "BASO#"
+        ],
+        "fr": [
+          "Basophiles",
+          "PNB",
+          "Polynucléaires basophiles (valeur absolue)"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8476,6 +11061,22 @@
       "category": "blood-count",
       "unit": "10^3/µL",
       "loinc": "711-2",
+      "aliases": {
+        "en": [
+          "Eosinophils, absolute",
+          "Absolute eosinophils",
+          "EOS#"
+        ],
+        "fr": [
+          "Éosinophiles",
+          "PNE",
+          "Polynucléaires éosinophiles (valeur absolue)"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8511,6 +11112,21 @@
       "category": "blood-count",
       "unit": "g/dL",
       "loinc": "718-7",
+      "aliases": {
+        "en": [
+          "Haemoglobin",
+          "HGB",
+          "Hgb"
+        ],
+        "fr": [
+          "Hémoglobine (sang total)",
+          "HGB"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -8611,6 +11227,21 @@
       "category": "blood-count",
       "unit": "%",
       "loinc": "4544-3",
+      "aliases": {
+        "en": [
+          "Haematocrit",
+          "Packed cell volume",
+          "PCV"
+        ],
+        "fr": [
+          "Ht",
+          "Hématocrite (%)"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -8667,6 +11298,22 @@
       "category": "blood-count",
       "unit": "10^3/µL",
       "loinc": "731-0",
+      "aliases": {
+        "en": [
+          "Lymphocytes, absolute",
+          "Absolute lymphocytes",
+          "LYM#",
+          "LYMPH#"
+        ],
+        "fr": [
+          "Lymphocytes (valeur absolue)",
+          "LYM"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8702,6 +11349,20 @@
       "category": "blood-count",
       "unit": "pg",
       "loinc": "785-6",
+      "aliases": {
+        "en": [
+          "Mean cell hemoglobin",
+          "Mean corpuscular haemoglobin"
+        ],
+        "fr": [
+          "TCMH",
+          "Teneur globulaire moyenne en hémoglobine"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8737,6 +11398,20 @@
       "category": "blood-count",
       "unit": "g/dL",
       "loinc": "786-4",
+      "aliases": {
+        "en": [
+          "Mean cell hemoglobin concentration",
+          "Mean corpuscular haemoglobin concentration"
+        ],
+        "fr": [
+          "CCMH",
+          "Concentration globulaire moyenne en hémoglobine"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8772,6 +11447,20 @@
       "category": "blood-count",
       "unit": "fL",
       "loinc": "787-2",
+      "aliases": {
+        "en": [
+          "Mean cell volume",
+          "Mean red cell volume"
+        ],
+        "fr": [
+          "VGM",
+          "Volume globulaire moyen (VGM)"
+        ]
+      },
+      "specimen": [
+        "red-blood-cells"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8807,6 +11496,20 @@
       "category": "blood-count",
       "unit": "10^3/µL",
       "loinc": "742-7",
+      "aliases": {
+        "en": [
+          "Monocytes, absolute",
+          "Absolute monocytes",
+          "MONO#"
+        ],
+        "fr": [
+          "Monocytes (valeur absolue)"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8843,6 +11546,20 @@
       "unit": "fL",
       "loinc": "32623-1",
       "description": "Average size of circulating platelets; part of the automated complete blood count.",
+      "aliases": {
+        "en": [
+          "Mean platelet volume (MPV)",
+          "Platelet mean volume"
+        ],
+        "fr": [
+          "VPM",
+          "Volume plaquettaire moyen"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8879,6 +11596,23 @@
       "category": "blood-count",
       "unit": "10^3/µL",
       "loinc": "751-8",
+      "aliases": {
+        "en": [
+          "Neutrophils, absolute",
+          "Absolute neutrophil count",
+          "ANC",
+          "NEUT#"
+        ],
+        "fr": [
+          "Neutrophiles",
+          "PNN",
+          "Polynucléaires neutrophiles (valeur absolue)"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8914,6 +11648,22 @@
       "category": "blood-count",
       "unit": "10^3/µL",
       "loinc": "777-3",
+      "aliases": {
+        "en": [
+          "Platelet count",
+          "Thrombocytes",
+          "PLT count"
+        ],
+        "fr": [
+          "Plaquettes sanguines",
+          "Thrombocytes",
+          "Numération plaquettaire"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -8950,6 +11700,22 @@
       "category": "blood-count",
       "unit": "10^6/µL",
       "loinc": "789-8",
+      "aliases": {
+        "en": [
+          "Red blood cell count",
+          "Erythrocytes",
+          "RBC count"
+        ],
+        "fr": [
+          "Hématies",
+          "Érythrocytes",
+          "GR"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "male",
@@ -9006,6 +11772,22 @@
       "category": "blood-count",
       "unit": "%",
       "loinc": "788-0",
+      "aliases": {
+        "en": [
+          "RDW-CV",
+          "Red blood cell distribution width",
+          "Erythrocyte distribution width"
+        ],
+        "fr": [
+          "IDR",
+          "IDR-CV",
+          "Indice de distribution des érythrocytes"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -9043,6 +11825,21 @@
       "category": "blood-count",
       "unit": "10^3/µL",
       "loinc": "6690-2",
+      "aliases": {
+        "en": [
+          "White blood cell count",
+          "Leukocytes",
+          "WBC count"
+        ],
+        "fr": [
+          "GB",
+          "Globules blancs"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "in_range",
       "ranges": [
         {
           "sex": "all",
@@ -9078,6 +11875,24 @@
       "category": "prostate",
       "unit": "%",
       "loinc": "12841-3",
+      "aliases": {
+        "en": [
+          "Free PSA ratio",
+          "Percent free PSA",
+          "fPSA/tPSA",
+          "Free/total PSA"
+        ],
+        "fr": [
+          "Rapport PSA libre/total",
+          "PSA libre/PSA total",
+          "% PSA libre"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "higher_better",
       "ranges": [
         {
           "sex": "male",
@@ -9113,6 +11928,20 @@
       "category": "prostate",
       "unit": "ng/mL",
       "loinc": "10886-0",
+      "aliases": {
+        "en": [
+          "PSA, free",
+          "Free prostate-specific antigen"
+        ],
+        "fr": [
+          "Antigène prostatique spécifique libre"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "male",
@@ -9215,6 +12044,22 @@
       "category": "prostate",
       "unit": "ng/mL",
       "loinc": "2857-1",
+      "aliases": {
+        "en": [
+          "PSA, total",
+          "Prostate specific antigen",
+          "tPSA"
+        ],
+        "fr": [
+          "PSA total",
+          "Antigène spécifique de la prostate"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "male",
@@ -9318,6 +12163,22 @@
       "unit": "U/mL",
       "loinc": "10334-1",
       "description": "Glycoprotein used to monitor ovarian cancer; not a screening test on its own, as benign conditions such as endometriosis also raise it.",
+      "aliases": {
+        "en": [
+          "CA 125",
+          "CA125"
+        ],
+        "fr": [
+          "CA 125",
+          "CA125",
+          "Antigène CA 125"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "female",
@@ -9355,6 +12216,21 @@
       "unit": "µg/L",
       "loinc": "5574-9",
       "description": "Blood aluminum level used to assess exposure and overload, particularly in kidney disease.",
+      "aliases": {
+        "en": [
+          "Aluminium",
+          "Serum aluminum"
+        ],
+        "fr": [
+          "Aluminium sérique",
+          "Aluminémie"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -9391,6 +12267,20 @@
       "category": "toxic-metals",
       "unit": "µg/L",
       "loinc": "5583-0",
+      "aliases": {
+        "en": [
+          "Blood arsenic",
+          "Arsenic, blood"
+        ],
+        "fr": [
+          "Arsenic sanguin",
+          "Arsenicémie"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "lower_better",
       "si": {
         "unit": "µmol/L",
         "factor": 0.0133,
@@ -9443,6 +12333,20 @@
       "category": "toxic-metals",
       "unit": "µg/L",
       "loinc": "5685-3",
+      "aliases": {
+        "en": [
+          "Blood mercury",
+          "Mercury, blood"
+        ],
+        "fr": [
+          "Mercure sanguin",
+          "Hydrargyrie"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "lower_better",
       "si": {
         "unit": "µmol/L",
         "factor": 0.005,
@@ -9495,6 +12399,21 @@
       "category": "toxic-metals",
       "unit": "µg/L",
       "loinc": "5702-6",
+      "aliases": {
+        "en": [
+          "Serum nickel",
+          "Nickel, serum"
+        ],
+        "fr": [
+          "Nickel sérique",
+          "Nickelémie"
+        ]
+      },
+      "specimen": [
+        "serum",
+        "plasma"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -9531,6 +12450,21 @@
       "category": "toxic-metals",
       "unit": "µg/L",
       "loinc": "77307-7",
+      "aliases": {
+        "en": [
+          "Blood lead",
+          "BLL",
+          "Lead, blood"
+        ],
+        "fr": [
+          "Plombémie",
+          "Plomb sanguin"
+        ]
+      },
+      "specimen": [
+        "whole-blood"
+      ],
+      "direction": "lower_better",
       "ranges": [
         {
           "sex": "all",
@@ -9570,6 +12504,18 @@
       "category": "lipids",
       "unit": "ratio",
       "description": "Balance between atherogenic apoB-containing particles and protective apoA1-containing HDL particles.",
+      "aliases": {
+        "en": [
+          "ApoB:ApoA1",
+          "ApoB/ApoA-I ratio",
+          "Apo B/Apo A1"
+        ],
+        "fr": [
+          "Rapport ApoB/ApoA1",
+          "Rapport Apo B/Apo A1"
+        ]
+      },
+      "direction": "lower_better",
       "inputs": [
         {
           "ref": "apob",
@@ -9633,6 +12579,17 @@
       "unit": "mg/dL",
       "loinc": "43396-1",
       "description": "All atherogenic cholesterol carried by apoB-containing lipoproteins, calculated as total cholesterol minus HDL cholesterol.",
+      "aliases": {
+        "en": [
+          "Non-HDL",
+          "Non-HDL cholesterol (calculated)",
+          "nHDL-C"
+        ],
+        "fr": [
+          "Non-HDL"
+        ]
+      },
+      "direction": "in_range",
       "inputs": [
         {
           "ref": "total-cholesterol",
@@ -9690,6 +12647,16 @@
       "category": "lipids",
       "unit": "mg/dL",
       "description": "Cholesterol carried by triglyceride-rich lipoproteins and their remnants, estimated as total cholesterol minus LDL cholesterol and HDL cholesterol.",
+      "aliases": {
+        "en": [
+          "Remnant lipoprotein cholesterol",
+          "RLP-C"
+        ],
+        "fr": [
+          "Cholestérol des remnants"
+        ]
+      },
+      "direction": "lower_better",
       "inputs": [
         {
           "ref": "total-cholesterol",
@@ -9758,6 +12725,17 @@
       "unit": "ratio",
       "loinc": "47214-2",
       "description": "Homeostasis model assessment of insulin resistance, computed from fasting glucose and fasting insulin.",
+      "aliases": {
+        "en": [
+          "HOMA",
+          "Homeostatic model assessment of insulin resistance"
+        ],
+        "fr": [
+          "Indice HOMA",
+          "HOMA-IR (insulinorésistance)"
+        ]
+      },
+      "direction": "lower_better",
       "inputs": [
         {
           "ref": "fasting-glucose",
@@ -9820,6 +12798,15 @@
       "category": "metabolic",
       "unit": "ratio",
       "description": "Insulin sensitivity index derived from fasting glucose and fasting insulin; higher values indicate greater insulin sensitivity.",
+      "aliases": {
+        "en": [
+          "Quantitative insulin-sensitivity check index"
+        ],
+        "fr": [
+          "Indice QUICKI"
+        ]
+      },
+      "direction": "in_range",
       "inputs": [
         {
           "ref": "fasting-glucose",
@@ -9882,6 +12869,18 @@
       "category": "metabolic",
       "unit": "ratio",
       "description": "Simple surrogate of insulin resistance and small dense LDL derived from a fasting lipid panel.",
+      "aliases": {
+        "en": [
+          "TG:HDL",
+          "TG/HDL-C ratio",
+          "Triglyceride to HDL ratio"
+        ],
+        "fr": [
+          "Rapport TG/HDL",
+          "Rapport triglycérides/HDL"
+        ]
+      },
+      "direction": "lower_better",
       "inputs": [
         {
           "ref": "triglycerides",
@@ -9940,6 +12939,17 @@
       "category": "metabolic",
       "unit": "index",
       "description": "Surrogate marker of insulin resistance combining fasting triglycerides and fasting glucose.",
+      "aliases": {
+        "en": [
+          "TyG index",
+          "Triglyceride glucose index"
+        ],
+        "fr": [
+          "Indice TyG",
+          "Indice triglycérides-glucose"
+        ]
+      },
+      "direction": "lower_better",
       "inputs": [
         {
           "ref": "triglycerides",
@@ -10003,6 +13013,16 @@
       "category": "metabolic",
       "unit": "index",
       "description": "TyG index multiplied by BMI, combining fasting triglycerides, fasting glucose and adiposity as a surrogate of insulin resistance.",
+      "aliases": {
+        "en": [
+          "TyG-BMI index"
+        ],
+        "fr": [
+          "Indice TyG-IMC",
+          "TyG-IMC"
+        ]
+      },
+      "direction": "lower_better",
       "inputs": [
         {
           "ref": "triglycerides",
@@ -10071,6 +13091,20 @@
       "category": "longevity",
       "unit": "years",
       "description": "Levine Phenotypic Age, a mortality-based biological age built from 9 routine blood markers and chronological age, minus chronological age. Phenotypic Age itself is the result plus age.",
+      "aliases": {
+        "en": [
+          "Phenotypic age acceleration",
+          "PhenoAge acceleration",
+          "Levine PhenoAge",
+          "Phenotypic age gap"
+        ],
+        "fr": [
+          "Âge phénotypique",
+          "PhenoAge",
+          "Écart d'âge phénotypique"
+        ]
+      },
+      "direction": "lower_better",
       "inputs": [
         {
           "ref": "albumin",
@@ -10178,6 +13212,17 @@
       "unit": "index",
       "loinc": "98488-0",
       "description": "Non-invasive liver fibrosis score combining age, AST, ALT and platelet count.",
+      "aliases": {
+        "en": [
+          "FIB4",
+          "Fibrosis-4 score"
+        ],
+        "fr": [
+          "Score FIB-4",
+          "FIB4"
+        ]
+      },
+      "direction": "lower_better",
       "inputs": [
         {
           "ref": "ast",
@@ -10243,6 +13288,16 @@
       "category": "liver",
       "unit": "score (0–100)",
       "description": "Non-invasive score for hepatic steatosis combining triglycerides, BMI, GGT and waist circumference.",
+      "aliases": {
+        "en": [
+          "Bedogni fatty liver index"
+        ],
+        "fr": [
+          "Indice de stéatose hépatique",
+          "Indice FLI"
+        ]
+      },
+      "direction": "lower_better",
       "inputs": [
         {
           "ref": "triglycerides",
@@ -10317,6 +13372,18 @@
       "category": "kidney",
       "unit": "mL/min/1.73m²",
       "description": "Kidney filtration rate estimated jointly from serum creatinine and cystatin C, age and sex using the 2021 CKD-EPI creatinine-cystatin C equation.",
+      "aliases": {
+        "en": [
+          "eGFR creatinine-cystatin C",
+          "CKD-EPI 2021 creatinine-cystatin C",
+          "eGFRcr-cys (CKD-EPI)"
+        ],
+        "fr": [
+          "DFGe créatinine-cystatine C",
+          "DFG créatinine et cystatine C"
+        ]
+      },
+      "direction": "higher_better",
       "inputs": [
         {
           "ref": "creatinine",
@@ -10383,6 +13450,17 @@
       "category": "kidney",
       "unit": "mL/min/1.73m²",
       "description": "Kidney filtration rate estimated from serum cystatin C, age and sex using the 2012 CKD-EPI cystatin C equation.",
+      "aliases": {
+        "en": [
+          "eGFR cystatin C",
+          "CKD-EPI cystatin C"
+        ],
+        "fr": [
+          "DFGe cystatine C",
+          "DFG cystatine C"
+        ]
+      },
+      "direction": "higher_better",
       "inputs": [
         {
           "ref": "cystatin-c",
@@ -10444,6 +13522,17 @@
       "category": "thyroid",
       "unit": "ratio",
       "description": "Peripheral conversion index calculated from free T3 and free T4.",
+      "aliases": {
+        "en": [
+          "fT3/fT4 ratio",
+          "FT3:FT4"
+        ],
+        "fr": [
+          "Rapport T3L/T4L",
+          "Rapport FT3/FT4"
+        ]
+      },
+      "direction": "higher_better",
       "inputs": [
         {
           "ref": "free-t3",
@@ -10506,6 +13595,17 @@
       "category": "thyroid",
       "unit": "ratio",
       "description": "Index of peripheral thyroid hormone conversion, calculated from free T3 and reverse T3.",
+      "aliases": {
+        "en": [
+          "fT3/rT3 ratio",
+          "FT3:rT3"
+        ],
+        "fr": [
+          "Rapport T3L/rT3",
+          "Rapport T3 libre/T3 reverse"
+        ]
+      },
+      "direction": "higher_better",
       "inputs": [
         {
           "ref": "free-t3",
@@ -10569,6 +13669,18 @@
       "unit": "%",
       "loinc": "2502-3",
       "description": "Percentage of transferrin iron-binding sites occupied, calculated from serum iron and TIBC.",
+      "aliases": {
+        "en": [
+          "Iron saturation",
+          "Transferrin saturation %",
+          "Percent saturation"
+        ],
+        "fr": [
+          "CST",
+          "Coefficient de saturation de la transferrine"
+        ]
+      },
+      "direction": "in_range",
       "inputs": [
         {
           "ref": "serum-iron",

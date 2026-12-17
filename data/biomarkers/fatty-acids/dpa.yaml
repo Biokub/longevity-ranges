@@ -5,6 +5,11 @@ abbreviation: "DPA"
 category: fatty-acids
 unit: "%"
 loinc: "78347-2"
+aliases:
+  en: ["Docosapentaenoate", "C22:5n3", "DPA n-3"]
+  fr: ["Acide docosapentaénoïque", "C22:5 n-3"]
+specimen: ["red-blood-cells"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

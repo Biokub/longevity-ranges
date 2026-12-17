@@ -5,6 +5,11 @@ abbreviation: "25(OH)D"
 category: vitamins
 unit: "ng/mL"
 loinc: "62292-8"
+aliases:
+  en: ["Vitamin D", "25-OH vitamin D", "25(OH)D2+D3", "Calcidiol", "Vitamin D, 25-hydroxy"]
+  fr: ["Vitamine D", "25-OH vitamine D", "Vitamine D (D2+D3)", "Calcidiol"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

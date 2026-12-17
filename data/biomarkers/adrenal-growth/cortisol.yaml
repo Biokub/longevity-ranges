@@ -5,6 +5,11 @@ abbreviation: "Cortisol"
 category: adrenal-growth
 unit: "µg/dL"
 loinc: "2143-6"
+aliases:
+  en: ["Serum cortisol", "Cortisol AM", "Morning cortisol"]
+  fr: ["Cortisolémie", "Cortisol sanguin", "Cortisol de 8 h"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "nmol/L"
   factor: 27.6

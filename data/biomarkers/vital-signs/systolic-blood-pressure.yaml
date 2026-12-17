@@ -6,6 +6,10 @@ category: vital-signs
 unit: "mmHg"
 loinc: "8480-6"
 description: "Upper blood pressure reading measured at rest. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Systolic BP", "Systolic pressure", "Systolic"]
+  fr: ["PAS", "Pression systolique", "Tension systolique"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: 18, max: null }

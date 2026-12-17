@@ -5,6 +5,11 @@ abbreviation: "ALT"
 category: liver
 unit: "U/L"
 loinc: "1742-6"
+aliases:
+  en: ["ALAT", "SGPT", "Alanine transaminase", "GPT"]
+  fr: ["ALAT", "ALAT (TGP)", "TGP", "SGPT", "Transaminases ALAT"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: male
     age: { min: null, max: null }

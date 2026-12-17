@@ -5,6 +5,11 @@ abbreviation: "Mg"
 category: minerals
 unit: "mg/dL"
 loinc: "19123-9"
+aliases:
+  en: ["Serum magnesium", "Mg, serum"]
+  fr: ["Magnésémie", "Magnésium sérique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "mmol/L"
   factor: 0.4114

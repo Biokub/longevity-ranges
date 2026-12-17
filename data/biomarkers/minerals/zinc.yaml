@@ -5,6 +5,11 @@ abbreviation: "Zn"
 category: minerals
 unit: "µg/dL"
 loinc: "5763-8"
+aliases:
+  en: ["Serum zinc", "Plasma zinc"]
+  fr: ["Zincémie", "Zinc sérique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "µmol/L"
   factor: 0.153

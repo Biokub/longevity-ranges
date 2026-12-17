@@ -6,6 +6,11 @@ category: immune
 unit: "IU/mL"
 loinc: "11572-5"
 description: "Autoantibody against IgG; used in the work-up of rheumatoid arthritis and Sjögren syndrome, and also raised with age and chronic infection."
+aliases:
+  en: ["RA factor", "RF quantitative", "Rheumatoid factor, quantitative"]
+  fr: ["FR", "Facteurs rhumatoïdes", "Facteur rhumatoïde (dosage)"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

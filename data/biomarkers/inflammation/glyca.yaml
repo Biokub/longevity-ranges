@@ -6,6 +6,11 @@ category: inflammation
 unit: "µmol/L"
 loinc: "82730-3"
 description: "Composite NMR signal from acute-phase glycoproteins, a marker of systemic inflammation."
+aliases:
+  en: ["Glycoprotein acetyls", "GlycA (NMR)"]
+  fr: ["Acétyls de glycoprotéines"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

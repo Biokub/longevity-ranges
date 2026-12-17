@@ -6,6 +6,11 @@ category: inflammation
 unit: "mg/dL"
 loinc: "3255-7"
 description: "Coagulation factor and acute-phase protein; higher levels track inflammation and cardiovascular risk."
+aliases:
+  en: ["Fibrinogen activity", "Clauss fibrinogen", "Factor I"]
+  fr: ["Fibrinogénémie", "Fibrinogène (Clauss)"]
+specimen: ["plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

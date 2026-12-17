@@ -6,6 +6,11 @@ category: minerals
 unit: "mg/dL"
 loinc: "2064-4"
 description: "Copper-carrying plasma protein and ferroxidase; also an acute-phase reactant."
+aliases:
+  en: ["Caeruloplasmin"]
+  fr: ["Céruléoplasmine"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

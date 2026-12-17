@@ -6,6 +6,11 @@ category: immune
 unit: "mg/dL"
 loinc: "2458-8"
 description: "Main antibody of mucosal immunity; IgA deficiency is the most common primary immunodeficiency and invalidates IgA-based celiac tests."
+aliases:
+  en: ["Immunoglobulin A, serum", "Total IgA"]
+  fr: ["Immunoglobulines A", "IgA totales"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -5,6 +5,11 @@ abbreviation: "LYMPH"
 category: blood-count
 unit: "10^3/µL"
 loinc: "731-0"
+aliases:
+  en: ["Lymphocytes, absolute", "Absolute lymphocytes", "LYM#", "LYMPH#"]
+  fr: ["Lymphocytes (valeur absolue)", "LYM"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

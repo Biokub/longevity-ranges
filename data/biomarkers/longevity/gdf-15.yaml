@@ -6,6 +6,11 @@ category: longevity
 unit: "pg/mL"
 loinc: "92665-9"
 description: "Stress-responsive cytokine associated with aging, inflammation, cardiometabolic disease and mortality risk."
+aliases:
+  en: ["GDF15", "MIC-1", "Macrophage inhibitory cytokine-1"]
+  fr: ["GDF15", "MIC-1"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

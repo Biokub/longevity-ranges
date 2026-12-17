@@ -6,6 +6,10 @@ category: body-composition
 unit: "kg/m²"
 loinc: "39156-5"
 description: "Weight-for-height screening index. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Quetelet index"]
+  fr: ["IMC", "Indice de Quetelet"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: 18, max: null }

@@ -5,6 +5,20 @@ abbreviation: "TG"
 category: lipids
 unit: "mg/dL"
 loinc: "2571-8"
+aliases:
+  en: ["Triglyceride", "TRIG", "TAG", "Triacylglycerols"]
+  fr: ["Triglycéridémie", "Triglycérides sériques"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: may-be-required
+  hours: { min: 9, max: 12 }
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Triglycerides Test"
+    urls:
+      - https://medlineplus.gov/lab-tests/triglycerides-test/
+    quote: "You may need to fast (not eat or drink) for 9 to 12 hours before your blood is drawn."
+    accessed: "2026-12-17"
+direction: lower_better
 si:
   unit: "mmol/L"
   factor: 0.0113

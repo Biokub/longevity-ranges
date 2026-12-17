@@ -5,6 +5,11 @@ abbreviation: "E1"
 category: sex-hormones
 unit: "pg/mL"
 loinc: "2258-2"
+aliases:
+  en: ["Oestrone"]
+  fr: ["Œstrone", "Oestrone"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "pmol/L"
   factor: 3.7

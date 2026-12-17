@@ -5,6 +5,11 @@ abbreviation: "n-6:n-3"
 category: fatty-acids
 unit: "ratio"
 loinc: "90910-1"
+aliases:
+  en: ["n-6/n-3 ratio", "Omega-6/omega-3 ratio"]
+  fr: ["Rapport n-6/n-3", "Ratio oméga-6/oméga-3"]
+specimen: ["red-blood-cells"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

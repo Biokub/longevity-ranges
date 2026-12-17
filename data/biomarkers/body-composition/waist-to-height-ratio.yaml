@@ -6,6 +6,10 @@ category: body-composition
 unit: "ratio"
 loinc: null
 description: "Waist circumference divided by height, a marker of central adiposity. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Waist-height ratio", "Waist/height ratio"]
+  fr: ["RTT"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: 18, max: null }

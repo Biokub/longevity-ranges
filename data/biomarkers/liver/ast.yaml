@@ -5,6 +5,11 @@ abbreviation: "AST"
 category: liver
 unit: "U/L"
 loinc: "1920-8"
+aliases:
+  en: ["ASAT", "SGOT", "Aspartate transaminase", "GOT"]
+  fr: ["ASAT", "ASAT (TGO)", "TGO", "SGOT", "Transaminases ASAT"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

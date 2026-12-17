@@ -5,6 +5,11 @@ abbreviation: "BASO"
 category: blood-count
 unit: "10^3/µL"
 loinc: "704-7"
+aliases:
+  en: ["Basophils, absolute", "Absolute basophils", "BASO#"]
+  fr: ["Basophiles", "PNB", "Polynucléaires basophiles (valeur absolue)"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

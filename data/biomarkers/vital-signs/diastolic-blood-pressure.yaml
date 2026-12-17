@@ -6,6 +6,10 @@ category: vital-signs
 unit: "mmHg"
 loinc: "8462-4"
 description: "Lower blood pressure reading measured at rest. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Diastolic BP", "Diastolic pressure", "Diastolic"]
+  fr: ["PAD", "Pression diastolique", "Tension diastolique"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: 18, max: null }

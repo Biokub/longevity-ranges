@@ -5,6 +5,11 @@ abbreviation: "hs-CRP"
 category: inflammation
 unit: "mg/L"
 loinc: "30522-7"
+aliases:
+  en: ["hsCRP", "CRP high sensitivity", "Cardio CRP", "hs C-reactive protein", "Ultrasensitive CRP"]
+  fr: ["CRP ultrasensible", "CRPus", "CRP-us", "CRP haute sensibilité", "Protéine C réactive ultrasensible"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

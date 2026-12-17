@@ -5,6 +5,10 @@ abbreviation: "QUICKI"
 category: metabolic
 unit: "ratio"
 description: "Insulin sensitivity index derived from fasting glucose and fasting insulin; higher values indicate greater insulin sensitivity."
+aliases:
+  en: ["Quantitative insulin-sensitivity check index"]
+  fr: ["Indice QUICKI"]
+direction: in_range
 inputs:
   - ref: fasting-glucose
     as: glucose

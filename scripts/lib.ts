@@ -32,6 +32,18 @@ export interface Si {
   note?: string;
   source: Source;
 }
+export type Direction = "lower_better" | "higher_better" | "in_range" | "u_shaped";
+export type Specimen = "serum" | "plasma" | "whole-blood" | "red-blood-cells" | "urine" | "saliva" | "interstitial-fluid";
+export interface Aliases {
+  en: string[];
+  fr: string[];
+}
+export interface Fasting {
+  status: "required" | "may-be-required";
+  hours?: { min: number; max: number | null };
+  note?: string;
+  source: Source;
+}
 export interface Biomarker {
   id: string;
   code: string;
@@ -42,6 +54,11 @@ export interface Biomarker {
   si?: Si;
   loinc?: string | null;
   description?: string;
+  aliases: Aliases;
+  specimen?: Specimen[];
+  fasting?: Fasting;
+  direction: Direction;
+  direction_source?: Source;
   ranges: Range[];
 }
 export interface CalculationInput {
@@ -58,6 +75,9 @@ export interface Calculation {
   unit: string;
   loinc?: string | null;
   description?: string;
+  aliases: Aliases;
+  direction: Direction;
+  direction_source?: Source;
   inputs: CalculationInput[];
   demographics?: ("age" | "sex")[];
   formula: string;
@@ -363,6 +383,44 @@ export function load(): {
   const seenLoinc = new Map<string, string>();
   const biomarkerById = new Map<string, Biomarker>();
 
+  const normalizeName = (value: string) =>
+    value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+  // Every name and alias must point to one entry only, so a lab report label matches unambiguously.
+  // Abbreviations are compared case-sensitively with each other ("Se" selenium, "SE" sleep efficiency),
+  // and case-insensitively with names and aliases.
+  const labels: { id: string; value: string; kind: "abbreviation" | "name" | "alias"; file: string }[] = [];
+  const checkNamesAndDirection = (
+    file: string,
+    e: {
+      id: string;
+      name: { en: string; fr: string };
+      abbreviation: string;
+      aliases: Aliases;
+      direction: Direction;
+      direction_source?: Source;
+      ranges: Range[];
+    },
+    err: (msg: string) => void,
+  ) => {
+    labels.push({ id: e.id, value: e.abbreviation, kind: "abbreviation", file });
+    for (const value of [e.name.en, e.name.fr]) labels.push({ id: e.id, value, kind: "name", file });
+    for (const value of [...e.aliases.en, ...e.aliases.fr]) labels.push({ id: e.id, value, kind: "alias", file });
+    const own = new Set([e.name.en, e.name.fr, e.abbreviation].map(normalizeName));
+    for (const lang of ["en", "fr"] as const) {
+      for (const alias of e.aliases[lang]) {
+        if (own.has(normalizeName(alias))) err(`aliases.${lang}: "${alias}" repeats the name or abbreviation`);
+      }
+    }
+    if (e.direction === "u_shaped" && !e.direction_source) err(`direction "u_shaped" needs a direction_source`);
+    if (e.direction !== "u_shaped" && e.direction_source) err(`direction_source only applies to direction "u_shaped"`);
+    const shapes = e.ranges.map((r) => [r.optimal.min !== null, r.optimal.max !== null]);
+    if (e.direction === "lower_better" && !shapes.every(([lo, hi]) => !lo && hi)) {
+      err(`direction "lower_better" needs every range to have only an upper bound`);
+    }
+    if (e.direction === "higher_better" && !shapes.every(([lo, hi]) => lo && !hi)) {
+      err(`direction "higher_better" needs every range to have only a lower bound`);
+    }
+  };
   const checkRanges = (ranges: Range[], err: (msg: string) => void) => {
     ranges.forEach((r, i) => {
       const at = `ranges[${i}]`;
@@ -415,6 +473,13 @@ export function load(): {
         err(`formula "hba1c-ngsp-to-ifcc" requires unit "%" and si.unit "mmol/mol"`);
       }
     }
+    const kind = categories.find((cat) => cat.id === b.category)?.kind;
+    if (kind === "biomarker" && !b.specimen) err(`specimen is required for a laboratory biomarker`);
+    if (kind === "metric" && b.specimen) err(`specimen does not apply to a non-blood longevity metric`);
+    if (b.fasting?.hours && b.fasting.hours.max !== null && b.fasting.hours.min > b.fasting.hours.max) {
+      err(`fasting.hours.min > fasting.hours.max`);
+    }
+    checkNamesAndDirection(file, b, err);
     checkRanges(b.ranges, err);
     biomarkers.push(b);
     biomarkerById.set(b.id, b);
@@ -454,8 +519,30 @@ export function load(): {
     }
     const formulaError = validateFormula(c.formula, vars);
     if (formulaError) err(`formula: ${formulaError}`);
+    checkNamesAndDirection(file, c, err);
     checkRanges(c.ranges, err);
     calculations.push(c);
+  }
+
+  const abbreviationOwner = new Map<string, string>();
+  const labelOwner = new Map<string, string>();
+  for (const l of labels.filter((x) => x.kind === "abbreviation")) {
+    const owner = abbreviationOwner.get(l.value);
+    if (owner && owner !== l.id) errors.push(`${l.file}: abbreviation "${l.value}" is also the abbreviation of "${owner}"`);
+    abbreviationOwner.set(l.value, l.id);
+  }
+  for (const l of labels.filter((x) => x.kind !== "abbreviation")) {
+    const key = normalizeName(l.value);
+    const owner = labelOwner.get(key);
+    if (owner && owner !== l.id) errors.push(`${l.file}: ${l.kind} "${l.value}" is also a name or alias of "${owner}"`);
+    labelOwner.set(key, l.id);
+  }
+  for (const l of labels.filter((x) => x.kind !== "abbreviation")) {
+    for (const [abbr, owner] of abbreviationOwner) {
+      if (owner !== l.id && normalizeName(abbr) === normalizeName(l.value)) {
+        errors.push(`${l.file}: ${l.kind} "${l.value}" matches the abbreviation of "${owner}"`);
+      }
+    }
   }
 
   if (errors.length) {
@@ -528,6 +615,7 @@ export function toCsv(biomarkers: Biomarker[]): string {
     "id", "code", "name_en", "name_fr", "abbreviation", "category", "unit", "si_unit",
     "sex", "ancestry", "age_min", "age_max", "optimal_min", "optimal_max", "optimal_si_min", "optimal_si_max",
     "basis", "citation", "urls", "quote", "accessed",
+    "aliases_en", "aliases_fr", "specimen", "fasting", "fasting_hours_min", "fasting_hours_max", "direction",
   ];
   const lines = [header.join(",")];
   for (const b of biomarkers) {
@@ -538,6 +626,8 @@ export function toCsv(biomarkers: Biomarker[]): string {
           r.sex, r.ancestry, r.age.min, r.age.max, r.optimal.min, r.optimal.max,
           b.si ? toSiValue(b.si, r.optimal.min) : null, b.si ? toSiValue(b.si, r.optimal.max) : null,
           r.basis, r.source.citation, r.source.urls.join(" "), r.source.quote ?? null, r.source.accessed ?? null,
+          b.aliases.en.join(" | "), b.aliases.fr.join(" | "), b.specimen?.join(" ") ?? null,
+          b.fasting?.status ?? null, b.fasting?.hours?.min ?? null, b.fasting?.hours?.max ?? null, b.direction,
         ].map(csvCell).join(","),
       );
     }
@@ -551,6 +641,7 @@ export function toCalculationsCsv(calculations: Calculation[]): string {
     "sex", "ancestry", "age_min", "age_max", "optimal_min", "optimal_max",
     "basis", "citation", "urls", "quote", "accessed",
     "formula_citation", "formula_urls", "formula_quote", "formula_accessed",
+    "aliases_en", "aliases_fr", "direction",
   ];
   const lines = [header.join(",")];
   for (const c of calculations) {
@@ -562,6 +653,7 @@ export function toCalculationsCsv(calculations: Calculation[]): string {
           r.sex, r.ancestry, r.age.min, r.age.max, r.optimal.min, r.optimal.max,
           r.basis, r.source.citation, r.source.urls.join(" "), r.source.quote ?? null, r.source.accessed ?? null,
           c.formula_source.citation, c.formula_source.urls.join(" "), c.formula_source.quote, c.formula_source.accessed,
+          c.aliases.en.join(" | "), c.aliases.fr.join(" | "), c.direction,
         ].map(csvCell).join(","),
       );
     }

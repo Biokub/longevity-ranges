@@ -5,6 +5,10 @@ abbreviation: "eGFRcr-cys"
 category: kidney
 unit: "mL/min/1.73m²"
 description: "Kidney filtration rate estimated jointly from serum creatinine and cystatin C, age and sex using the 2021 CKD-EPI creatinine-cystatin C equation."
+aliases:
+  en: ["eGFR creatinine-cystatin C", "CKD-EPI 2021 creatinine-cystatin C", "eGFRcr-cys (CKD-EPI)"]
+  fr: ["DFGe créatinine-cystatine C", "DFG créatinine et cystatine C"]
+direction: higher_better
 inputs:
   - ref: creatinine
     as: cr

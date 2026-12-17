@@ -5,6 +5,11 @@ abbreviation: "Hct"
 category: blood-count
 unit: "%"
 loinc: "4544-3"
+aliases:
+  en: ["Haematocrit", "Packed cell volume", "PCV"]
+  fr: ["Ht", "Hématocrite (%)"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: male
     age: { min: null, max: null }

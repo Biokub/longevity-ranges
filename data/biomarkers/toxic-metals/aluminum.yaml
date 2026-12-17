@@ -6,6 +6,11 @@ category: toxic-metals
 unit: "µg/L"
 loinc: "5574-9"
 description: "Blood aluminum level used to assess exposure and overload, particularly in kidney disease."
+aliases:
+  en: ["Aluminium", "Serum aluminum"]
+  fr: ["Aluminium sérique", "Aluminémie"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

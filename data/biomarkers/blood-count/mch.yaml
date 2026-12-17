@@ -5,6 +5,11 @@ abbreviation: "MCH"
 category: blood-count
 unit: "pg"
 loinc: "785-6"
+aliases:
+  en: ["Mean cell hemoglobin", "Mean corpuscular haemoglobin"]
+  fr: ["TCMH", "Teneur globulaire moyenne en hémoglobine"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

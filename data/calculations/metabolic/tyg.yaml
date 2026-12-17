@@ -5,6 +5,10 @@ abbreviation: "TyG"
 category: metabolic
 unit: "index"
 description: "Surrogate marker of insulin resistance combining fasting triglycerides and fasting glucose."
+aliases:
+  en: ["TyG index", "Triglyceride glucose index"]
+  fr: ["Indice TyG", "Indice triglycérides-glucose"]
+direction: lower_better
 inputs:
   - ref: triglycerides
     as: tg

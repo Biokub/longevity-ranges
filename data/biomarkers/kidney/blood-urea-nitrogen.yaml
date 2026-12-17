@@ -5,6 +5,11 @@ abbreviation: "BUN"
 category: kidney
 unit: "mg/dL"
 loinc: "3094-0"
+aliases:
+  en: ["Urea nitrogen", "Serum urea nitrogen", "Urea"]
+  fr: ["Urée", "Urée sanguine", "Urémie"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "mmol/L"
   factor: 0.357

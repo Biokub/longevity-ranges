@@ -6,6 +6,11 @@ category: lipids
 unit: "nmol/L"
 loinc: "54434-6"
 description: "Number of LDL particles measured by NMR, a direct measure of atherogenic particle burden."
+aliases:
+  en: ["LDL particles", "LDL particle count", "LDL-P (NMR)"]
+  fr: ["Particules LDL"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -5,6 +5,11 @@ abbreviation: "FSH"
 category: sex-hormones
 unit: "mIU/mL"
 loinc: "15067-2"
+aliases:
+  en: ["Follitropin", "Follicle stimulating hormone"]
+  fr: ["Folliculostimuline"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "IU/L"
   factor: 1

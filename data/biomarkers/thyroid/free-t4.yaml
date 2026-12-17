@@ -5,6 +5,11 @@ abbreviation: "FT4"
 category: thyroid
 unit: "ng/dL"
 loinc: "3024-7"
+aliases:
+  en: ["Free T4", "Thyroxine, free"]
+  fr: ["T4 libre", "T4L"]
+specimen: ["serum", "plasma"]
+direction: in_range
 si:
   unit: "pmol/L"
   factor: 12.9

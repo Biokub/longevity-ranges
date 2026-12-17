@@ -6,6 +6,11 @@ category: vitamins
 unit: "pmol/L"
 loinc: "72160-5"
 description: "Vitamin B12 bound to transcobalamin, the fraction available for cellular uptake."
+aliases:
+  en: ["Active B12", "Holo-TC", "Holo-transcobalamin II"]
+  fr: ["B12 active", "Holo-TC", "Holotranscobalamine II"]
+specimen: ["serum"]
+direction: higher_better
 ranges:
   - sex: all
     age: { min: null, max: null }

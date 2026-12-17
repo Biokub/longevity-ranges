@@ -5,6 +5,10 @@ abbreviation: "FT3/rT3"
 category: thyroid
 unit: "ratio"
 description: "Index of peripheral thyroid hormone conversion, calculated from free T3 and reverse T3."
+aliases:
+  en: ["fT3/rT3 ratio", "FT3:rT3"]
+  fr: ["Rapport T3L/rT3", "Rapport T3 libre/T3 reverse"]
+direction: higher_better
 inputs:
   - ref: free-t3
     as: ft3

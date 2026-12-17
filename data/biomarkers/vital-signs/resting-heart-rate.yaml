@@ -6,6 +6,10 @@ category: vital-signs
 unit: "bpm"
 loinc: "40443-4"
 description: "Heart rate measured at rest. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["Resting pulse", "Resting HR"]
+  fr: ["FC de repos", "Fréquence cardiaque de repos", "Pouls au repos"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: 18, max: null }

@@ -5,6 +5,11 @@ abbreviation: "NEUT"
 category: blood-count
 unit: "10^3/µL"
 loinc: "751-8"
+aliases:
+  en: ["Neutrophils, absolute", "Absolute neutrophil count", "ANC", "NEUT#"]
+  fr: ["Neutrophiles", "PNN", "Polynucléaires neutrophiles (valeur absolue)"]
+specimen: ["whole-blood"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

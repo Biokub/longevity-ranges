@@ -6,6 +6,11 @@ category: vitamins
 unit: "µg/dL"
 loinc: "2923-1"
 description: "Circulating retinol; low levels impair vision and immunity, high levels are toxic to liver and bone."
+aliases:
+  en: ["Retinol", "Serum retinol"]
+  fr: ["Rétinol", "Rétinolémie"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

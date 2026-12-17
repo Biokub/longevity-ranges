@@ -5,6 +5,11 @@ abbreviation: "Na"
 category: minerals
 unit: "mmol/L"
 loinc: "2951-2"
+aliases:
+  en: ["Serum sodium", "Na+"]
+  fr: ["Natrémie", "Sodium sérique"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -6,6 +6,10 @@ category: vascular
 unit: "Agatston units"
 loinc: null
 description: "Coronary artery calcium score from non-contrast cardiac CT, a measure of calcified coronary plaque. Non-blood longevity metric, not a lab biomarker."
+aliases:
+  en: ["CAC score", "Agatston score", "Coronary calcium score", "Calcium score"]
+  fr: ["Score calcique", "Score d'Agatston", "Calcifications coronaires (score)"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: 18, max: null }

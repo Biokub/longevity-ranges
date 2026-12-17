@@ -6,6 +6,11 @@ category: inflammation
 unit: "ng/mL"
 loinc: "60243-3"
 description: "Matrix metalloproteinase-9 (gelatinase B), an extracellular matrix-remodeling enzyme involved in inflammation and tissue breakdown."
+aliases:
+  en: ["MMP9", "Gelatinase B", "Matrix metallopeptidase 9"]
+  fr: ["MMP9", "Gélatinase B"]
+specimen: ["serum"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

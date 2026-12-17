@@ -5,6 +5,20 @@ abbreviation: "TC"
 category: lipids
 unit: "mg/dL"
 loinc: "2093-3"
+aliases:
+  en: ["Cholesterol", "Cholesterol, total", "Serum cholesterol", "CHOL"]
+  fr: ["Cholestérol", "Cholestérolémie", "Cholestérol total sérique"]
+specimen: ["serum", "plasma"]
+fasting:
+  status: may-be-required
+  hours: { min: 9, max: 12 }
+  source:
+    citation: "MedlinePlus (U.S. National Library of Medicine), Cholesterol Levels"
+    urls:
+      - https://medlineplus.gov/lab-tests/cholesterol-levels/
+    quote: "You may need to fast (not eat or drink) for 9 to 12 hours before your blood cholesterol test."
+    accessed: "2026-12-17"
+direction: lower_better
 si:
   unit: "mmol/L"
   factor: 0.0259

@@ -6,6 +6,10 @@ category: metabolic
 unit: "ratio"
 loinc: "47214-2"
 description: "Homeostasis model assessment of insulin resistance, computed from fasting glucose and fasting insulin."
+aliases:
+  en: ["HOMA", "Homeostatic model assessment of insulin resistance"]
+  fr: ["Indice HOMA", "HOMA-IR (insulinorésistance)"]
+direction: lower_better
 inputs:
   - ref: fasting-glucose
     as: glucose

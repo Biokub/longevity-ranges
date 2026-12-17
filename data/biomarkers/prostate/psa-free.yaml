@@ -5,6 +5,11 @@ abbreviation: "fPSA"
 category: prostate
 unit: "ng/mL"
 loinc: "10886-0"
+aliases:
+  en: ["PSA, free", "Free prostate-specific antigen"]
+  fr: ["Antigène prostatique spécifique libre"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: male
     age: { min: 40, max: 49 }

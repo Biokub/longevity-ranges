@@ -5,6 +5,10 @@ abbreviation: "ApoB/ApoA1"
 category: lipids
 unit: "ratio"
 description: "Balance between atherogenic apoB-containing particles and protective apoA1-containing HDL particles."
+aliases:
+  en: ["ApoB:ApoA1", "ApoB/ApoA-I ratio", "Apo B/Apo A1"]
+  fr: ["Rapport ApoB/ApoA1", "Rapport Apo B/Apo A1"]
+direction: lower_better
 inputs:
   - ref: apob
     as: apob

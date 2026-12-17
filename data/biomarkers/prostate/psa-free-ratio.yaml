@@ -5,6 +5,11 @@ abbreviation: "%fPSA"
 category: prostate
 unit: "%"
 loinc: "12841-3"
+aliases:
+  en: ["Free PSA ratio", "Percent free PSA", "fPSA/tPSA", "Free/total PSA"]
+  fr: ["Rapport PSA libre/total", "PSA libre/PSA total", "% PSA libre"]
+specimen: ["serum", "plasma"]
+direction: higher_better
 ranges:
   - sex: male
     age: { min: null, max: null }

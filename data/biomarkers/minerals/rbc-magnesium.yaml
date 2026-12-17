@@ -6,6 +6,11 @@ category: minerals
 unit: "mg/dL"
 loinc: "26746-8"
 description: "Intracellular magnesium measured in red blood cells, less affected by transient serum shifts."
+aliases:
+  en: ["Erythrocyte magnesium", "Magnesium, RBC", "Intracellular magnesium"]
+  fr: ["Magnésium intra-érythrocytaire", "Magnésium globulaire"]
+specimen: ["red-blood-cells"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

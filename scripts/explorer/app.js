@@ -52,6 +52,8 @@
         cat?.name?.en,
         cat?.name?.fr,
         entry.description,
+        ...(entry.aliases?.en || []),
+        ...(entry.aliases?.fr || []),
       ]
         .filter(Boolean)
         .join(" "),
@@ -518,6 +520,42 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
 </div>`;
   }
 
+  const DIRECTION_LABEL = {
+    lower_better: "Lower is better",
+    higher_better: "Higher is better",
+    in_range: "Aim for the range",
+    u_shaped: "U-shaped: risk rises on both sides",
+  };
+  const SPECIMEN_LABEL = {
+    serum: "serum",
+    plasma: "plasma",
+    "whole-blood": "whole blood",
+    "red-blood-cells": "red blood cells",
+    urine: "urine",
+    saliva: "saliva",
+    "interstitial-fluid": "interstitial fluid",
+  };
+
+  function renderFacts(entry) {
+    const facts = [];
+    if (entry.direction) facts.push(`<span><strong>Direction:</strong> ${esc(DIRECTION_LABEL[entry.direction] || entry.direction)}</span>`);
+    if (entry.specimen) {
+      facts.push(`<span><strong>Specimen:</strong> ${esc(entry.specimen.map((x) => SPECIMEN_LABEL[x] || x).join(" or "))}</span>`);
+    }
+    if (entry.fasting) {
+      const h = entry.fasting.hours;
+      const hours = h ? (h.max === null ? ` (at least ${h.min} h)` : h.min === h.max ? ` (${h.min} h)` : ` (${h.min}–${h.max} h)`) : "";
+      const label = entry.fasting.status === "required" ? "required" : "may be required";
+      const link = entry.fasting.source.urls[0]
+        ? ` · <a href="${esc(entry.fasting.source.urls[0])}" target="_blank" rel="noopener noreferrer">source</a>`
+        : "";
+      facts.push(`<span><strong>Fasting:</strong> ${esc(label + hours)}${link}</span>`);
+    }
+    const aliases = [...(entry.aliases?.en || []), ...(entry.aliases?.fr || [])];
+    const aliasLine = aliases.length ? `<p class="aliases"><strong>Also reported as:</strong> ${esc(aliases.join(" · "))}</p>` : "";
+    return (facts.length ? `<p class="facts">${facts.join("")}</p>` : "") + aliasLine;
+  }
+
   function renderEntryCard(entry, displayedRanges, resolution, hasProfile) {
     const cat = categoryById.get(entry.category);
     const loinc = entry.loinc
@@ -545,6 +583,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
       <p class="meta">${esc(KIND_LABEL[entry.kind])} · ${esc(cat?.name.en || entry.category)} · <span class="name-fr">${esc(cat?.name.fr || "")}</span></p>
       <p class="ids"><span>id <code>${esc(entry.id)}</code></span><span>code <code>${esc(entry.code)}</code></span>${loinc}<span>unit <code>${esc(entry.unit)}</code>${si}</span></p>
       ${description}
+      ${renderFacts(entry)}
     </div>
     <div class="card-actions no-print">
       <span class="badge kind">${esc(KIND_LABEL[entry.kind])}</span>

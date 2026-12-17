@@ -6,6 +6,11 @@ category: lipids
 unit: "ng/L"
 loinc: "67151-1"
 description: "Cardiac troponin T measured with a high-sensitivity assay; elevation indicates myocardial injury."
+aliases:
+  en: ["hs-TnT", "hsTnT", "Troponin T high sensitive", "Troponin T hs", "cTnT-hs"]
+  fr: ["Troponine T hs", "Troponine T ultrasensible", "TnT-hs"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

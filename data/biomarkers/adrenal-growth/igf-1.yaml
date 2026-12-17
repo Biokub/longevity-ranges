@@ -5,6 +5,11 @@ abbreviation: "IGF-1"
 category: adrenal-growth
 unit: "ng/mL"
 loinc: "2484-4"
+aliases:
+  en: ["IGF1", "Somatomedin C", "IGF-I"]
+  fr: ["IGF1", "Somatomédine C", "IGF-I"]
+specimen: ["serum", "plasma"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

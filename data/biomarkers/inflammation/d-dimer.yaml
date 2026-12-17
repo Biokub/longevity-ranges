@@ -6,6 +6,11 @@ category: inflammation
 unit: "µg/mL FEU"
 loinc: "48067-3"
 description: "Fibrin degradation product released during clot formation and breakdown, used to exclude venous thromboembolism."
+aliases:
+  en: ["D-dimers", "Fibrin D-dimer", "D-Dimer FEU"]
+  fr: ["D-dimères", "Dimères D", "D-Dimères"]
+specimen: ["plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }

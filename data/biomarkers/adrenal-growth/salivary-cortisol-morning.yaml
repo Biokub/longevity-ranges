@@ -6,6 +6,11 @@ category: adrenal-growth
 unit: "µg/dL"
 loinc: "58674-3"
 description: "Free cortisol in saliva collected between 7 and 9 a.m.; reflects the morning peak of the cortisol rhythm."
+aliases:
+  en: ["Morning salivary cortisol", "Salivary cortisol AM", "Salivary cortisol 8 AM"]
+  fr: ["Cortisol salivaire du matin", "Cortisol salivaire 8 h"]
+specimen: ["saliva"]
+direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -6,6 +6,11 @@ category: longevity
 unit: "pg/mL"
 loinc: null
 description: "Soluble klotho protein involved in phosphate, vitamin D and insulin signalling; studied as an aging marker."
+aliases:
+  en: ["Alpha-klotho", "s-Klotho", "Soluble klotho"]
+  fr: ["Klotho soluble", "Alpha-Klotho"]
+specimen: ["serum", "plasma"]
+direction: higher_better
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -6,6 +6,11 @@ category: inflammation
 unit: "pg/mL"
 loinc: "26881-3"
 description: "Pro-inflammatory cytokine associated with cardiometabolic risk and inflammaging."
+aliases:
+  en: ["IL6", "Interleukin 6"]
+  fr: ["IL6", "Interleukine 6"]
+specimen: ["serum", "plasma"]
+direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }
