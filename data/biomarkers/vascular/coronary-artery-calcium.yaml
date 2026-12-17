@@ -1,0 +1,22 @@
+id: coronary-artery-calcium
+code: CORONARY_ARTERY_CALCIUM
+name: { en: "Coronary artery calcium score", fr: "Score calcique coronaire" }
+abbreviation: "CAC"
+category: vascular
+unit: "Agatston units"
+loinc: null
+description: "Coronary artery calcium score from non-contrast cardiac CT, a measure of calcified coronary plaque. Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: all
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 0 }
+    basis: longevity
+    source:
+      citation: "Kemprecos et al. 2026, Journal of Family Medicine and Primary Care, summarizing the 2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease (Arnett et al.)"
+      urls:
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC13838360/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC7734661/
+        - https://doi.org/10.1161/CIR.0000000000000678
+      quote: "In this setting, CAC score of 0 may support withholding or delaying statin therapy, except in higher-risk patients such as smokers, those with diabetes, or those with a family history of premature ASCVD."
+      accessed: "2026-12-17"
+    note: "CAC is measured by non-contrast cardiac CT and reported in Agatston units; 0 means no detectable coronary calcification and lowest short-term risk. Any CAC above 0 indicates atherosclerosis and risk rises with score (1-99 and ≥100 Agatston units thresholds guide statin decisions). Zero CAC does not exclude non-calcified plaque. Guideline context is adults 40-75 years at borderline-to-intermediate 10-year risk when the statin decision is uncertain."

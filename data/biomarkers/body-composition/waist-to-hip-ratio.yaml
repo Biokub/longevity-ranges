@@ -1,0 +1,33 @@
+id: waist-to-hip-ratio
+code: WAIST_HIP_RATIO
+name: { en: "Waist-to-hip ratio", fr: "Rapport tour de taille/hanches" }
+abbreviation: "WHR"
+category: body-composition
+unit: "ratio"
+loinc: null
+description: "Waist circumference divided by hip circumference, a measure of central fat distribution. Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: male
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 0.90 }
+    basis: longevity
+    source:
+      citation: "WHO 2008, Waist circumference and waist-hip ratio: report of a WHO expert consultation"
+      urls:
+        - https://www.who.int/publications/i/item/9789241501491
+        - https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+      quote: "Waist–hip ratio ≥0.90 cm (M); ≥0.85 cm (W) Substantially increased"
+      accessed: "2026-12-17"
+    note: "WHO substantially-increased-risk cut-off is ≥0.90 in men; target is below this ratio. Waist measured midway between lowest rib and iliac crest, hip at widest point; the table's 'cm' is a typographical unit in the source because the ratio is dimensionless. Asian populations may use lower cut-offs (WHO report cites 0.90/0.80 for men/women as an example)."
+  - sex: female
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 0.85 }
+    basis: longevity
+    source:
+      citation: "WHO 2008, Waist circumference and waist-hip ratio: report of a WHO expert consultation"
+      urls:
+        - https://www.who.int/publications/i/item/9789241501491
+        - https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+      quote: "Waist–hip ratio ≥0.90 cm (M); ≥0.85 cm (W) Substantially increased"
+      accessed: "2026-12-17"
+    note: "WHO substantially-increased-risk cut-off is ≥0.85 in women; target is below this ratio. Waist measured midway between lowest rib and iliac crest, hip at widest point; the table's 'cm' is a typographical unit in the source because the ratio is dimensionless. Asian populations may use lower cut-offs (WHO report cites 0.90/0.80 for men/women as an example)."

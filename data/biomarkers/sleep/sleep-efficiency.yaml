@@ -1,0 +1,21 @@
+id: sleep-efficiency
+code: SLEEP_EFFICIENCY
+name: { en: "Sleep efficiency", fr: "Efficacité du sommeil" }
+abbreviation: "SE"
+category: sleep
+unit: "%"
+loinc: null
+description: "Ratio of total sleep time to time in bed, measured by polysomnography or actigraphy. Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: all
+    age: { min: 18, max: null }
+    optimal: { min: 85, max: null }
+    basis: functional
+    source:
+      citation: "Sutanto, Wang & Tan 2020, Nutrients: Association of Sleep Quality and Macronutrient Distribution: A Systematic Review and Meta-Regression"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/31906452/
+        - https://doi.org/10.3390/nu12010126
+      quote: "good sleepers (sleep duration ≥ 7 h, global sleep score ≤ 5, sleep latency ≤ 30 min and sleep efficiency >85%)"
+      accessed: "2026-12-17"
+    note: "Threshold >85% used as part of the definition of 'good sleepers' in a systematic review; target is above 85%. Measured by polysomnography or actigraphy; actigraphy tends to underestimate sleep efficiency relative to polysomnography, and values vary with device and scoring rules. No universally accepted optimal range or single LOINC term."

@@ -1,0 +1,20 @@
+id: bone-mineral-density
+code: BONE_DENSITY_TSCORE
+name: { en: "Bone mineral density (T-score)", fr: "Densité minérale osseuse (T-score)" }
+abbreviation: "BMD T-score"
+category: bone
+unit: "SD"
+loinc: null
+description: "DXA bone mineral density expressed as a T-score (standard deviations from the young-adult reference mean). Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: all
+    age: { min: 18, max: null }
+    optimal: { min: -1, max: null }
+    basis: longevity
+    source:
+      citation: "International Osteoporosis Foundation, Diagnosis: bone mineral density test results and T-score classification"
+      urls:
+        - https://www.osteoporosis.foundation/patients/diagnosis
+      quote: "BMD test results STATUS Hip BMD T-score (SD) Normal -1 and above Osteopenia (low bone mass) Between -1 and -2.5 Osteoporosis -2.5 or lower"
+      accessed: "2026-12-17"
+    note: "WHO/IOF diagnostic classification at the hip: normal T-score is -1.0 or above; osteopenia -1.0 to -2.5; osteoporosis -2.5 or lower. T-score is site-specific (hip, lumbar spine, forearm) and the lowest site drives diagnosis; DXA device and young-adult reference database affect values. No single LOINC code covers all measurement sites. Not a treatment target by itself."

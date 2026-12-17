@@ -1,0 +1,57 @@
+id: body-fat-percentage
+code: BODY_FAT_PERCENTAGE
+name: { en: "Body fat percentage (DXA)", fr: "Pourcentage de masse grasse (DXA)" }
+abbreviation: "BF%"
+category: body-composition
+unit: "%"
+loinc: "41982-0"
+description: "Percentage of body mass as fat measured by dual-energy X-ray absorptiometry (DXA). Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: male
+    age: { min: 20, max: 39 }
+    optimal: { min: 8, max: 19.9 }
+    basis: lab-reference
+    source:
+      citation: "Gallagher et al. 2000, Am J Clin Nutr: Healthy percentage body fat ranges (cut-offs as quoted by Lazarevich et al. 2025, Behavioral Sciences)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/10966886/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC12108830/
+      quote: "cutoff points of fat percentage for population aged 20–39 years—women 21–32.9% (normal), ≥33% high; men 8–19.9% (normal), ≥20% high—as proposed by Gallagher et al."
+      accessed: "2026-12-17"
+    note: "Gallagher et al. healthy range linked to BMI categories (DXA and 4-compartment reference methods); not an outcome-derived mortality target. DXA is the reference method; BIA and other devices give different values. Body fat percentage rises with age; this row covers ages 20-39."
+  - sex: female
+    age: { min: 20, max: 39 }
+    optimal: { min: 21, max: 32.9 }
+    basis: lab-reference
+    source:
+      citation: "Gallagher et al. 2000, Am J Clin Nutr: Healthy percentage body fat ranges (cut-offs as quoted by Lazarevich et al. 2025, Behavioral Sciences)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/10966886/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC12108830/
+      quote: "cutoff points of fat percentage for population aged 20–39 years—women 21–32.9% (normal), ≥33% high; men 8–19.9% (normal), ≥20% high—as proposed by Gallagher et al."
+      accessed: "2026-12-17"
+    note: "Gallagher et al. healthy range linked to BMI categories (DXA and 4-compartment reference methods); not an outcome-derived mortality target. DXA is the reference method; BIA and other devices give different values. Body fat percentage rises with age; this row covers ages 20-39."
+  - sex: male
+    age: { min: 40, max: 59 }
+    optimal: { min: 11, max: 22 }
+    basis: lab-reference
+    source:
+      citation: "Gallagher et al. 2000, Am J Clin Nutr: Healthy percentage body fat ranges (cut-offs as quoted by Aldhahi et al. 2025, Medicina)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/10966886/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC12298553/
+      quote: "For males, normal body fat percentage was defined as 8% for ages 20–39 and 11% for ages 40–59, whereas high body fat percentage was defined as 20–25% and 22–28%, respectively."
+      accessed: "2026-12-17"
+    note: "Gallagher et al. healthy range linked to BMI categories; the upper bound 22% is the start of Gallagher's high-body-fat category (22-28%), so target is below it. DXA is the reference method; BIA and other devices give different values. Body fat percentage rises with age; this row covers ages 40-59."
+  - sex: female
+    age: { min: 40, max: 59 }
+    optimal: { min: 23, max: 34 }
+    basis: lab-reference
+    source:
+      citation: "Gallagher et al. 2000, Am J Clin Nutr: Healthy percentage body fat ranges (cut-offs as quoted by Aldhahi et al. 2025, Medicina)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/10966886/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC12298553/
+      quote: "For females, a normal body fat percentage was defined as 21% for ages 20–39 and 23% for ages 40–59, whereas high body fat was classified as 33–39% and 34–40%, respectively."
+      accessed: "2026-12-17"
+    note: "Gallagher et al. healthy range linked to BMI categories; the upper bound 34% is the start of Gallagher's high-body-fat category (34-40%), so target is below it. DXA is the reference method; BIA and other devices give different values. Body fat percentage rises with age; this row covers ages 40-59."

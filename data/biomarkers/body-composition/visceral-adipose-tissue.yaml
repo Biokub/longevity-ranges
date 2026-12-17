@@ -1,0 +1,21 @@
+id: visceral-adipose-tissue
+code: VISCERAL_ADIPOSE_TISSUE
+name: { en: "Visceral adipose tissue area", fr: "Surface de tissu adipeux viscéral" }
+abbreviation: "VAT"
+category: body-composition
+unit: "cm²"
+loinc: "73707-2"
+description: "Cross-sectional area of intra-abdominal visceral fat, usually measured by CT or MRI. Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: all
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 100 }
+    basis: longevity
+    source:
+      citation: "Ogawa et al. 2024, Endocrine Journal: Definition, criteria, and core concepts of guidelines for the management of obesity disease in Japan (JASSO)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/38123337/
+        - https://doi.org/10.1507/endocrj.EJ23-0593
+      quote: "Obesity is diagnosed as \"obesity disease\" if accompanied by any of the 11 specific obesity-related health disorders that weight reduction can prevent or alleviate, or if it meets the criteria for visceral fat obesity with a visceral fat area of ≥100 cm2."
+      accessed: "2026-12-17"
+    note: "Japanese Society for the Study of Obesity diagnostic threshold is ≥100 cm2; target is below it. Measured by CT at the umbilical level (or MRI); area depends strongly on imaging modality, slice level and analysis software. Not validated as a universal target across ancestries."

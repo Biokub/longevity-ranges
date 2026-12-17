@@ -1,0 +1,21 @@
+id: pulse-wave-velocity
+code: PULSE_WAVE_VELOCITY
+name: { en: "Pulse wave velocity (carotid-femoral)", fr: "Vitesse de l'onde de pouls (carotido-fémorale)" }
+abbreviation: "cfPWV"
+category: vascular
+unit: "m/s"
+loinc: "77196-4"
+description: "Carotid-femoral pulse wave velocity, a measure of aortic stiffness. Non-blood longevity metric, not a lab biomarker."
+ranges:
+  - sex: all
+    age: { min: 18, max: null }
+    optimal: { min: null, max: 10 }
+    basis: longevity
+    source:
+      citation: "Van Bortel et al. 2012, Journal of Hypertension: Expert consensus document on the measurement of aortic stiffness in daily practice using carotid-femoral pulse wave velocity"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/22278144/
+        - https://doi.org/10.1097/HJH.0b013e32834fa8b0
+      quote: "It also advises the use of 10 m/s as new cut-off value for carotid-femoral pulse wave velocity."
+      accessed: "2026-12-17"
+    note: "Expert consensus cut-off: carotid-femoral PWV above 10 m/s is considered elevated (marker of target organ damage); target is ≤10 m/s. Values depend on travel-distance measurement (consensus recommends 80% of direct carotid-femoral distance) and device. cfPWV increases with age and blood pressure; age-specific reference values may be more informative than a single cut-off."

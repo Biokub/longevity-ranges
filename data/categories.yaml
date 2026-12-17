@@ -9,10 +9,16 @@
   name: { en: "Longevity & aging", fr: "Longévité et vieillissement" }
 - id: body-composition
   name: { en: "Body composition", fr: "Composition corporelle" }
+- id: bone
+  name: { en: "Bone health", fr: "Santé osseuse" }
 - id: vital-signs
   name: { en: "Vital signs", fr: "Signes vitaux" }
+- id: vascular
+  name: { en: "Vascular & cardiac imaging", fr: "Vascularité et imagerie cardiaque" }
 - id: fitness
   name: { en: "Physical function", fr: "Fonction physique" }
+- id: sleep
+  name: { en: "Sleep", fr: "Sommeil" }
 - id: liver
   name: { en: "Liver, pancreas & enzymes", fr: "Foie, pancréas et enzymes" }
 - id: kidney
