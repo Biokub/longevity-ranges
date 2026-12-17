@@ -80,6 +80,11 @@
           ],
           "description": "A male or female row overrides the 'all' row for that sex."
         },
+        "ancestry": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Population id from data/populations.yaml. Defaults to 'all'; a specific row overrides 'all'."
+        },
         "age": {
           "type": "object",
           "additionalProperties": false,
