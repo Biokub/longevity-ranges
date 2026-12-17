@@ -420,47 +420,25 @@
       "description": "Cardiac troponin T measured with a high-sensitivity assay; elevation indicates myocardial injury.",
       "ranges": [
         {
-          "sex": "female",
+          "sex": "all",
           "age": {
             "min": null,
             "max": null
           },
           "optimal": {
             "min": null,
-            "max": 14
+            "max": 6
           },
-          "basis": "lab-reference",
+          "basis": "longevity",
           "source": {
-            "citation": "Vanderbilt University Medical Center, High Sensitivity Troponin Fact Sheet and Suspected ACS Evaluation Pathway (2024)",
+            "citation": "Hicks et al. 2023, Arterioscler Thromb Vasc Biol (NHANES; elevated cardiac biomarkers and mortality)",
             "urls": [
-              "https://www.testmenu.com/vanderbiltmedicallabs/TestDirectory/SiteFile?fileName=sidebar%5CHighSensTroponinFactSheetSuspectedACSEvalPath.pdf"
+              "https://pubmed.ncbi.nlm.nih.gov/37317848/"
             ],
-            "quote": "Sex-specific upper limits of normal (99th percentile) ° 14 ng/L for adults assigned female at birth ° 22 ng/L for adults assigned male at birth",
+            "quote": "The prevalence of elevated NT-proBNP (≥125 ng/L), hs-troponin T (≥6 ng/L), and hs-troponin I (≥6 ng/L for men and ≥4 ng/L for women) was 54.0±3.4%, 73.9±3.5%, and 32.3±3.7%, respectively, among adults with PAD and 32.9±1.9%, 72.8±2.0%, and 22.7±1.9%, respectively, among adults with PN. / After a maximum follow-up of 21 years, elevated NT-proBNP, hs-troponin T, and hs-troponin I were each associated with all-cause and cardiovascular mortality, with higher risks of death observed among adults with elevated cardiac biomarkers plus PAD or PN compared with elevated biomarkers alone.",
             "accessed": "2026-12-17"
           },
-          "note": "99th-percentile upper reference limit for the Roche hs-cTnT assay; values above indicate myocardial injury. This is not a longevity target.",
-          "ancestry": "all"
-        },
-        {
-          "sex": "male",
-          "age": {
-            "min": null,
-            "max": null
-          },
-          "optimal": {
-            "min": null,
-            "max": 22
-          },
-          "basis": "lab-reference",
-          "source": {
-            "citation": "Vanderbilt University Medical Center, High Sensitivity Troponin Fact Sheet and Suspected ACS Evaluation Pathway (2024)",
-            "urls": [
-              "https://www.testmenu.com/vanderbiltmedicallabs/TestDirectory/SiteFile?fileName=sidebar%5CHighSensTroponinFactSheetSuspectedACSEvalPath.pdf"
-            ],
-            "quote": "Sex-specific upper limits of normal (99th percentile) ° 14 ng/L for adults assigned female at birth ° 22 ng/L for adults assigned male at birth",
-            "accessed": "2026-12-17"
-          },
-          "note": "99th-percentile upper reference limit for the Roche hs-cTnT assay; values above indicate myocardial injury. This is not a longevity target.",
+          "note": "In US adults ≥40 without prevalent cardiovascular disease, ≥6 ng/L was the elevated category associated with all-cause and cardiovascular mortality. The assay's sex-specific 99th-percentile upper reference limits (14 ng/L women, 22 ng/L men) define myocardial injury and are higher.",
           "ancestry": "all"
         }
       ]
@@ -652,16 +630,16 @@
             "min": null,
             "max": 125
           },
-          "basis": "lab-reference",
+          "basis": "longevity",
           "source": {
-            "citation": "Echouffo-Tcheugui et al., Am J Med 2022 (ARIC study; citing ESC heart failure guidelines)",
+            "citation": "Hicks et al. 2023, Arterioscler Thromb Vasc Biol (NHANES; elevated cardiac biomarkers and mortality)",
             "urls": [
-              "https://pmc.ncbi.nlm.nih.gov/articles/PMC10208080/"
+              "https://pubmed.ncbi.nlm.nih.gov/37317848/"
             ],
-            "quote": "The European Society of Cardiology guidelines recommend an upper limit of normal of 125 pg/mL for NT-proBNP in the non-acute setting to exclude heart failure",
+            "quote": "The prevalence of elevated NT-proBNP (≥125 ng/L), hs-troponin T (≥6 ng/L), and hs-troponin I (≥6 ng/L for men and ≥4 ng/L for women) was 54.0±3.4%, 73.9±3.5%, and 32.3±3.7%, respectively, among adults with PAD and 32.9±1.9%, 72.8±2.0%, and 22.7±1.9%, respectively, among adults with PN. / After a maximum follow-up of 21 years, elevated NT-proBNP, hs-troponin T, and hs-troponin I were each associated with all-cause and cardiovascular mortality, with higher risks of death observed among adults with elevated cardiac biomarkers plus PAD or PN compared with elevated biomarkers alone.",
             "accessed": "2026-12-17"
           },
-          "note": "ESC upper limit of normal in the non-acute setting to exclude heart failure; NT-proBNP rises with age and renal impairment, and cardiovascular risk increases across the range below 125 pg/mL.",
+          "note": "1 pg/mL = 1 ng/L. In US adults ≥40 without prevalent cardiovascular disease, ≥125 pg/mL was the elevated category associated with all-cause and cardiovascular mortality. The ESC also uses 125 pg/mL as the non-acute upper limit to exclude heart failure; cardiovascular risk increases across the range below 125 pg/mL, and values rise with age and renal impairment.",
           "ancestry": "all"
         }
       ]
