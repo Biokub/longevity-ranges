@@ -5,6 +5,15 @@ abbreviation: "TG"
 category: lipids
 unit: "mg/dL"
 loinc: "2571-8"
+si:
+  unit: "mmol/L"
+  factor: 0.0113
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Triglycerides mg/dL 0.0113 mmol/L 88.5"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

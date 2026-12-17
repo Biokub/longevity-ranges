@@ -5,6 +5,15 @@ abbreviation: "Ca"
 category: minerals
 unit: "mg/dL"
 loinc: "17861-6"
+si:
+  unit: "mmol/L"
+  factor: 0.25
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Calcium serum mg/dL 0.25 mmol/L 4"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

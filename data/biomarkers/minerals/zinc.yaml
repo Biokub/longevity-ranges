@@ -5,6 +5,15 @@ abbreviation: "Zn"
 category: minerals
 unit: "µg/dL"
 loinc: "5763-8"
+si:
+  unit: "µmol/L"
+  factor: 0.153
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Zinc serum μg/dL 0.153 μmol/L 6.54"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

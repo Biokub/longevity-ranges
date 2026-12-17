@@ -5,6 +5,15 @@ abbreviation: "UA"
 category: metabolic
 unit: "mg/dL"
 loinc: "3084-1"
+si:
+  unit: "mmol/L"
+  factor: 0.059
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Uric acid serum mg/dL 0.059 mmol/L 16.9"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

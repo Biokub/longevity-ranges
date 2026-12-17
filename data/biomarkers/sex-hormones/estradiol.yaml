@@ -5,6 +5,15 @@ abbreviation: "E2"
 category: sex-hormones
 unit: "pg/mL"
 loinc: "2243-4"
+si:
+  unit: "pmol/L"
+  factor: 3.67
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Estradiol (E2), serum pg/mL 3.67 pmol/L 0.272"
+    accessed: "2026-12-17"
 ranges:
   - sex: male
     age: { min: null, max: null }

@@ -5,6 +5,15 @@ abbreviation: "LH"
 category: sex-hormones
 unit: "mIU/mL"
 loinc: "10501-5"
+si:
+  unit: "IU/L"
+  factor: 1
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Luteinizing hormone (LH) mIU/mL 1 IU/L 1"
+    accessed: "2026-12-17"
 ranges:
   - sex: male
     age: { min: null, max: null }

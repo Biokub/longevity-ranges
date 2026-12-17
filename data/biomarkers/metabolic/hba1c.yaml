@@ -5,6 +5,15 @@ abbreviation: "HbA1c"
 category: metabolic
 unit: "%"
 loinc: "4548-4"
+si:
+  unit: "mmol/mol"
+  formula: hba1c-ngsp-to-ifcc
+  source:
+    citation: "Siu et al. 2014, Journal of Diabetes Investigation (ADA/IFCC equation)"
+    urls:
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC4232661/
+    quote: "the equation of IFCC: HbA1c(mmol/mol) = [HbA1c(%)–2.15] × 10.929 was adopted (American Diabetes Association)."
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

@@ -22,6 +22,14 @@ export interface Range {
   source: Source;
   note?: string;
 }
+export interface Si {
+  unit: string;
+  factor?: number;
+  formula?: "hba1c-ngsp-to-ifcc";
+  approximate?: boolean;
+  note?: string;
+  source: Source;
+}
 export interface Biomarker {
   id: string;
   code: string;
@@ -29,6 +37,7 @@ export interface Biomarker {
   abbreviation: string;
   category: string;
   unit: string;
+  si?: Si;
   loinc?: string | null;
   description?: string;
   ranges: Range[];
@@ -67,6 +76,18 @@ export const CALC_CSV_PATH = "dist/longevity-ranges-calculations.csv";
 export const README_PATH = "README.md";
 
 const DISCLAIMER = "Educational reference for adults. Not medical advice.";
+
+// ─── SI conversions ───────────────────────────────────────────────────────
+
+const SI_FORMULAS: Record<NonNullable<Si["formula"]>, (v: number) => number> = {
+  "hba1c-ngsp-to-ifcc": (v) => (v - 2.15) * 10.929,
+};
+
+export function toSiValue(si: Si, value: Bound): Bound {
+  if (value === null) return null;
+  const raw = si.factor !== undefined ? value * si.factor : SI_FORMULAS[si.formula!](value);
+  return Number(raw.toPrecision(3));
+}
 
 // ─── Formula validation ───────────────────────────────────────────────────
 
@@ -245,6 +266,15 @@ export function load(): {
       if (seenLoinc.has(b.loinc)) err(`duplicate LOINC ${b.loinc}, also in ${seenLoinc.get(b.loinc)}`);
       seenLoinc.set(b.loinc, file);
     }
+    if (b.si) {
+      if (b.si.unit === b.unit) err(`si.unit must differ from unit "${b.unit}"`);
+      if ((b.si.factor === undefined) === (b.si.formula === undefined)) {
+        err(`si needs exactly one of factor or formula`);
+      }
+      if (b.si.formula === "hba1c-ngsp-to-ifcc" && (b.unit !== "%" || b.si.unit !== "mmol/mol")) {
+        err(`formula "hba1c-ngsp-to-ifcc" requires unit "%" and si.unit "mmol/mol"`);
+      }
+    }
     checkRanges(b.ranges, err);
     biomarkers.push(b);
     biomarkerById.set(b.id, b);
@@ -319,7 +349,16 @@ export function toJson(categories: Category[], biomarkers: Biomarker[], calculat
     license: "CC-BY-4.0",
     disclaimer: DISCLAIMER,
     categories,
-    biomarkers: biomarkers.map((b) => ({ ...b, loinc: b.loinc ?? null })),
+    biomarkers: biomarkers.map((b) => ({
+      ...b,
+      loinc: b.loinc ?? null,
+      ranges: b.ranges.map((r) => ({
+        ...r,
+        ...(b.si
+          ? { optimal_si: { min: toSiValue(b.si, r.optimal.min), max: toSiValue(b.si, r.optimal.max) } }
+          : {}),
+      })),
+    })),
     calculations: calculations.map((c) => ({ ...c, loinc: c.loinc ?? null })),
   };
   return JSON.stringify(doc, null, 2) + "\n";
@@ -332,17 +371,19 @@ const csvCell = (v: unknown) => {
 
 export function toCsv(biomarkers: Biomarker[]): string {
   const header = [
-    "id", "code", "name_en", "name_fr", "abbreviation", "category", "unit",
-    "sex", "age_min", "age_max", "optimal_min", "optimal_max", "basis", "citation", "urls", "quote", "accessed",
+    "id", "code", "name_en", "name_fr", "abbreviation", "category", "unit", "si_unit",
+    "sex", "age_min", "age_max", "optimal_min", "optimal_max", "optimal_si_min", "optimal_si_max",
+    "basis", "citation", "urls", "quote", "accessed",
   ];
   const lines = [header.join(",")];
   for (const b of biomarkers) {
     for (const r of b.ranges) {
       lines.push(
         [
-          b.id, b.code, b.name.en, b.name.fr, b.abbreviation, b.category, b.unit,
-          r.sex, r.age.min, r.age.max, r.optimal.min, r.optimal.max, r.basis,
-          r.source.citation, r.source.urls.join(" "), r.source.quote ?? null, r.source.accessed ?? null,
+          b.id, b.code, b.name.en, b.name.fr, b.abbreviation, b.category, b.unit, b.si?.unit ?? null,
+          r.sex, r.age.min, r.age.max, r.optimal.min, r.optimal.max,
+          b.si ? toSiValue(b.si, r.optimal.min) : null, b.si ? toSiValue(b.si, r.optimal.max) : null,
+          r.basis, r.source.citation, r.source.urls.join(" "), r.source.quote ?? null, r.source.accessed ?? null,
         ].map(csvCell).join(","),
       );
     }
@@ -469,7 +510,8 @@ export function readmeBlocks(
         b.ranges.map((r, i) => {
           const loinc = b.loinc ? `<br><sub>[${b.loinc}](https://loinc.org/${b.loinc}/)</sub>` : "";
           const name = i === 0 ? `**${md(b.abbreviation)}**<br><sub>${md(b.name.en)}</sub>${loinc}` : "";
-          return `| ${name} | **${formatOptimal(r.optimal)}** | ${md(b.unit)} | ${formatAppliesTo(r)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
+          const unit = `${md(b.unit)}${b.si ? `<br><sub>SI: ${md(b.si.unit)}</sub>` : ""}`;
+          return `| ${name} | **${formatOptimal(r.optimal)}** | ${unit} | ${formatAppliesTo(r)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
         }),
       );
       return [
@@ -513,6 +555,7 @@ export function readmeBlocks(
 
   const noLinkRanges = allRanges.filter((r) => r.source.urls.length === 0).length;
   const noLoinc = biomarkers.filter((b) => !b.loinc);
+  const withSi = biomarkers.filter((b) => b.si).length;
   const list = (bs: { id: string }[]) => bs.map((b) => `\`${b.id}\``).join(", ");
   const gaps = [
     `- **Basis mix:** ${count("longevity")} ranges 🟢 longevity, ${count("functional")} 🔵 functional, ${count("lab-reference")} ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.`,
@@ -520,7 +563,7 @@ export function readmeBlocks(
       ? `- **Source links:** ${noLinkRanges} of ${rangeCount} ranges cite a source without a direct link yet.`
       : `- **Source links:** all ${rangeCount} ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.`,
     `- **LOINC:** ${biomarkers.length - noLoinc.length} of ${biomarkers.length} biomarkers carry a LOINC code.${noLoinc.length ? ` Missing: ${list(noLoinc)}.` : ""}${noLoinc.some((b) => b.id === "ala" || b.id === "gla") ? " Alpha-linolenic and gamma-linolenic acid as % of total blood fatty acids have no matching LOINC term (LOINC only has entitic-substance RBC and serum/plasma molar terms)." : ""}`,
-    `- **Units:** conventional US units only. SI conversions (mmol/L, nmol/L) are not included yet.`,
+    `- **Units:** ${withSi} of ${biomarkers.length} biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.`,
     `- **Calculations:** ${calculations.length} derived calculation${calculations.length === 1 ? "" : "s"} with a sourced formula.`,
   ].join("\n");
 

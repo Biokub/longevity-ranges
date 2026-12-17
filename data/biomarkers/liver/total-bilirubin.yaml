@@ -5,6 +5,15 @@ abbreviation: "TBIL"
 category: liver
 unit: "mg/dL"
 loinc: "1975-2"
+si:
+  unit: "µmol/L"
+  factor: 17.1
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Bilirubin, serum total mg/dL 17.1 μmol/L 0.0585"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

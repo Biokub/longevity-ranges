@@ -5,6 +5,15 @@ abbreviation: "Hg"
 category: toxic-metals
 unit: "µg/L"
 loinc: "5685-3"
+si:
+  unit: "µmol/L"
+  factor: 0.005
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Mercury blood μg/L 0.005 μmol/L 200"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }
