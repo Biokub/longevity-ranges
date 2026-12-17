@@ -79,8 +79,10 @@ export const REPO = "Biokub/longevity-ranges";
 export const JSON_PATH = "dist/longevity-ranges.json";
 export const CSV_PATH = "dist/longevity-ranges.csv";
 export const CALC_CSV_PATH = "dist/longevity-ranges-calculations.csv";
+export const FHIR_PATH = "dist/longevity-ranges.fhir.json";
 export const README_PATH = "README.md";
 
+const FHIR_BASE = `https://github.com/${REPO}/fhir/StructureDefinition`;
 const DISCLAIMER = "Educational reference for adults. Not medical advice.";
 
 // ─── SI conversions ───────────────────────────────────────────────────────
@@ -434,6 +436,125 @@ export function toCalculationsCsv(calculations: Calculation[]): string {
   return lines.join("\n") + "\n";
 }
 
+// ─── FHIR R4 export ───────────────────────────────────────────────────────
+
+const UCUM_MAP: Record<string, string> = {
+  "mg/dL": "mg/dL",
+  "mg/L": "mg/L",
+  "g/dL": "g/dL",
+  "g/L": "g/L",
+  "pg/mL": "pg/mL",
+  "ng/mL": "ng/mL",
+  "ng/dL": "ng/dL",
+  "µg/dL": "ug/dL",
+  "µg/L": "ug/L",
+  "µg/mL": "ug/mL",
+  "mmol/L": "mmol/L",
+  "µmol/L": "umol/L",
+  "nmol/L": "nmol/L",
+  "pmol/L": "pmol/L",
+  "mIU/mL": "m[IU]/mL",
+  "µIU/mL": "u[IU]/mL",
+  "mIU/L": "m[IU]/L",
+  "IU/L": "IU/L",
+  "U/L": "U/L",
+  "10^3/µL": "10*3/uL",
+  "10^6/µL": "10*6/uL",
+  "fL": "fL",
+  "pg": "pg",
+  "%": "%",
+  "ratio": "1",
+  "mL/min/1.73m²": "mL/min/{1.73_m2}",
+};
+
+function ucumQuantity(value: number, unit: string): Record<string, unknown> {
+  const code = UCUM_MAP[unit];
+  return code
+    ? { value, unit, system: "http://unitsofmeasure.org", code }
+    : { value, unit };
+}
+
+function sourceExtension(s: Source): Record<string, unknown> {
+  return {
+    url: `${FHIR_BASE}/source`,
+    extension: [
+      { url: "citation", valueString: s.citation },
+      ...s.urls.map((u) => ({ url: "url", valueUrl: u })),
+      { url: "quote", valueString: s.quote },
+      { url: "accessed", valueDate: s.accessed },
+    ],
+  };
+}
+
+export function toFhir(biomarkers: Biomarker[], populations: Population[]): string {
+  const popName = new Map(populations.map((p) => [p.id, p.name.en]));
+  const version = pkgVersion();
+  const bundle = {
+    resourceType: "Bundle",
+    type: "collection",
+    meta: {
+      tag: [
+        {
+          system: `https://github.com/${REPO}/dataset`,
+          code: "longevity-ranges",
+          display: `Longevity Ranges ${version}`,
+        },
+      ],
+    },
+    extension: [{ url: `${FHIR_BASE}/disclaimer`, valueString: DISCLAIMER }],
+    entry: biomarkers.map((b) => {
+      const coding = [] as Record<string, unknown>[];
+      if (b.loinc) coding.push({ system: "http://loinc.org", code: b.loinc, display: b.name.en });
+      coding.push({
+        system: `https://github.com/${REPO}/CodeSystem/biomarkers`,
+        code: b.code,
+        display: b.name.en,
+      });
+      return {
+        resource: {
+          resourceType: "ObservationDefinition",
+          id: b.id,
+          status: "active",
+          experimental: true,
+          publisher: "Biokub",
+          title: b.name.en,
+          ...(b.description ? { description: b.description } : {}),
+          code: { coding, text: b.name.en },
+          qualifiedInterval: b.ranges.map((r) => {
+            const range: Record<string, unknown> = {};
+            if (r.optimal.min !== null) range.low = ucumQuantity(r.optimal.min, b.unit);
+            if (r.optimal.max !== null) range.high = ucumQuantity(r.optimal.max, b.unit);
+            const ageQty = (value: number) => ({
+              value,
+              unit: "years",
+              system: "http://unitsofmeasure.org",
+              code: "a",
+            });
+            const age: Record<string, unknown> = {};
+            if (r.age.min !== null) age.low = ageQty(r.age.min);
+            if (r.age.max !== null) age.high = ageQty(r.age.max);
+            const extension = [sourceExtension(r.source)];
+            if (r.note) extension.push({ url: `${FHIR_BASE}/note`, valueString: r.note });
+            return {
+              category: {
+                coding: [{ system: `https://github.com/${REPO}/CodeSystem/basis`, code: r.basis, display: r.basis }],
+              },
+              ...(r.sex !== "all" ? { gender: r.sex } : {}),
+              ...(r.age.min !== null || r.age.max !== null ? { age } : {}),
+              ...(r.ancestry !== "all"
+                ? { appliesTo: [{ text: popName.get(r.ancestry) ?? r.ancestry }] }
+                : {}),
+              range,
+              extension,
+            };
+          }),
+        },
+      };
+    }),
+  };
+  return JSON.stringify(bundle, null, 2) + "\n";
+}
+
 // ─── README blocks ────────────────────────────────────────────────────────
 
 export const BASIS_LABEL: Record<Basis, string> = {
@@ -617,6 +738,7 @@ export function render() {
       [JSON_PATH]: toJson(categories, populations, biomarkers, calculations),
       [CSV_PATH]: toCsv(biomarkers),
       [CALC_CSV_PATH]: toCalculationsCsv(calculations),
+      [FHIR_PATH]: toFhir(biomarkers, populations),
       [README_PATH]: applyBlocks(
         readFileSync(README_PATH, "utf8"),
         readmeBlocks(categories, populations, biomarkers, calculations),
