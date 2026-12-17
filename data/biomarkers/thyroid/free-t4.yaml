@@ -5,6 +5,15 @@ abbreviation: "FT4"
 category: thyroid
 unit: "ng/dL"
 loinc: "3024-7"
+si:
+  unit: "pmol/L"
+  factor: 12.9
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Thyroxine, free (FT4) ng/dL 12.9 pmol/L 0.0775"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

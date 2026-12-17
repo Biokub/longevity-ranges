@@ -5,6 +5,15 @@ abbreviation: "TT"
 category: sex-hormones
 unit: "ng/dL"
 loinc: "2986-8"
+si:
+  unit: "nmol/L"
+  factor: 0.0347
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Testosterone ng/dL 0.0347 nmol/L 28.8"
+    accessed: "2026-12-17"
 ranges:
   - sex: male
     age: { min: null, max: null }

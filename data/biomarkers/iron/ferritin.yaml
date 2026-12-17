@@ -5,6 +5,15 @@ abbreviation: "Ferritin"
 category: iron
 unit: "ng/mL"
 loinc: "2276-4"
+si:
+  unit: "µg/L"
+  factor: 1
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Ferritin, serum ng/mL 1 μg/L 1"
+    accessed: "2026-12-17"
 ranges:
   - sex: male
     age: { min: null, max: null }

@@ -5,6 +5,15 @@ abbreviation: "RBC folate"
 category: vitamins
 unit: "ng/mL"
 loinc: "2283-0"
+si:
+  unit: "nmol/L"
+  factor: 2.265
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Folate red cell ng/mL 2.265 nmol/L 0.442"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

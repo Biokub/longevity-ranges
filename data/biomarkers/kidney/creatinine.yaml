@@ -5,6 +5,15 @@ abbreviation: "CREA"
 category: kidney
 unit: "mg/dL"
 loinc: "2160-0"
+si:
+  unit: "µmol/L"
+  factor: 88.4
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Creatinine serum mg/dL 88.4 μmol/L 0.0113"
+    accessed: "2026-12-17"
 ranges:
   - sex: male
     age: { min: null, max: null }

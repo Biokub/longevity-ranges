@@ -5,6 +5,15 @@ abbreviation: "DHEA-S"
 category: adrenal-growth
 unit: "µg/dL"
 loinc: "2191-5"
+si:
+  unit: "µmol/L"
+  factor: 0.026
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "DHEA sulfate μg/dL 0.026 μmol/L 38"
+    accessed: "2026-12-17"
 ranges:
   - sex: male
     age: { min: null, max: null }

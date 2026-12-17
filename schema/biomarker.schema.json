@@ -41,6 +41,41 @@
       "minLength": 1,
       "description": "Unit every range of this biomarker is expressed in."
     },
+    "si": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "source"
+      ],
+      "properties": {
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SI unit every range converts to."
+        },
+        "factor": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Linear conversion: value in SI = value * factor."
+        },
+        "formula": {
+          "enum": [
+            "hba1c-ngsp-to-ifcc"
+          ],
+          "description": "Named non-linear conversion."
+        },
+        "approximate": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "https://github.com/Biokub/longevity-ranges/schema/defs.schema.json#/$defs/source"
+        }
+      }
+    },
     "loinc": {
       "type": [
         "string",

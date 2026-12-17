@@ -5,6 +5,15 @@ abbreviation: "Tf"
 category: iron
 unit: "mg/dL"
 loinc: "3034-6"
+si:
+  unit: "g/L"
+  factor: 0.01
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Transferrin mg/dL 0.01 g/L 100"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }

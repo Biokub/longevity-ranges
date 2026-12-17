@@ -5,6 +5,15 @@ abbreviation: "Fe"
 category: iron
 unit: "µg/dL"
 loinc: "2498-4"
+si:
+  unit: "µmol/L"
+  factor: 0.179
+  source:
+    citation: "Labcorp, SI Unit Conversion Table (Conventional to SI)"
+    urls:
+      - https://www.labcorp.com/test-menu/resources/si-unit-conversion-table
+    quote: "Iron μg/dL 0.179 μmol/L 5.587"
+    accessed: "2026-12-17"
 ranges:
   - sex: all
     age: { min: null, max: null }
