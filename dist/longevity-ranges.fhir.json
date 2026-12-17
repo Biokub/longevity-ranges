@@ -13903,6 +13903,160 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "salivary-cortisol-late-night",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Salivary cortisol (late night)",
+        "description": "Free cortisol in saliva collected between 11 p.m. and midnight, at the low point of the cortisol rhythm; the first-line screen for Cushing syndrome.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "58642-0",
+              "display": "Salivary cortisol (late night)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "SALIVARY_CORTISOL_LATE_NIGHT",
+              "display": "Salivary cortisol (late night)"
+            }
+          ],
+          "text": "Salivary cortisol (late night)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 0.1,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://ltd.aruplab.com/Tests/Pub/3016866"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "11 p.m. to midnight: <0.1 ug/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Collected between 11 p.m. and midnight with a Salivette device. Values at or above the limit call for a repeat test; not a diagnosis on their own."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "salivary-cortisol-morning",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Salivary cortisol (morning)",
+        "description": "Free cortisol in saliva collected between 7 and 9 a.m.; reflects the morning peak of the cortisol rhythm.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "58674-3",
+              "display": "Salivary cortisol (morning)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "SALIVARY_CORTISOL_AM",
+              "display": "Salivary cortisol (morning)"
+            }
+          ],
+          "text": "Salivary cortisol (morning)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 0.1,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 0.75,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://ltd.aruplab.com/Tests/Pub/3016866"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "7 a.m. to 9 a.m.: 0.1-0.75 ug/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Collected between 7 and 9 a.m. with a Salivette device. Saliva values are about ten times lower than serum: do not compare with serum cortisol."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "vitamin-d",
         "status": "active",
         "experimental": true,
@@ -14846,7 +15000,7 @@
             },
             "range": {
               "low": {
-                "value": 8.6,
+                "value": 9.2,
                 "unit": "mg/dL",
                 "system": "http://unitsofmeasure.org",
                 "code": "mg/dL"
@@ -14864,7 +15018,11 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Rupa Health, Optimal Ranges (Access Medical Labs column)"
+                    "valueString": "Hou et al. 2023, Front Nutr (NHANES 1999-2018, 51,042 adults; L-shaped serum calcium mortality; lower bound) / Rupa Health, Optimal Ranges, Access Medical Labs column (upper bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36687714/"
                   },
                   {
                     "url": "url",
@@ -14872,7 +15030,7 @@
                   },
                   {
                     "url": "quote",
-                    "valueString": "Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90"
+                    "valueString": "Compared with participants in the first quartile (Q1) of serum calcium level [≤2.299 mmol/L], the risk of all-cause mortality was lower for participants in the second quartile (Q2) [2.300-2.349 mmol/L] / Calcium mg/dL Access Medical Labs Below Optimal: < 8.60 Above Optimal: > 9.90"
                   },
                   {
                     "url": "accessed",
@@ -14882,7 +15040,7 @@
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Total calcium. Labcorp and Boston Heart columns give only the upper bound (> 9.90 mg/dL)."
+                "valueString": "Total serum calcium. Lower bound: all-cause mortality is higher in the bottom quartile (≤2.299 mmol/L); 2.300 mmol/L = 9.2 mg/dL at 0.25 mmol/L per mg/dL. Mortality did not change further above the median (2.350 mmol/L, 9.4 mg/dL). No outcome source supports a higher upper bound."
               }
             ]
           }
@@ -15779,14 +15937,14 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "longevity",
-                  "display": "longevity"
+                  "code": "functional",
+                  "display": "functional"
                 }
               ]
             },
             "range": {
               "low": {
-                "value": 13,
+                "value": 11.8,
                 "unit": "µg/dL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ug/dL"
@@ -15804,7 +15962,11 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality)"
+                    "valueString": "Hurst et al. 2010, Am J Clin Nutr (RCT, plasma selenium at which selenoprotein P was optimised; lower bound) / Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality; upper bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/20181815/"
                   },
                   {
                     "url": "url",
@@ -15812,7 +15974,7 @@
                   },
                   {
                     "url": "quote",
-                    "valueString": "However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL)."
+                    "valueString": "steady state concentrations of 118.3 +/- 13.1, 152.0 +/- 24.3, and 177.4 +/- 26.3 ng/mL in those who consumed 50, 100, or 200 microg Se-yeast/d, respectively / However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL)."
                   },
                   {
                     "url": "accessed",
@@ -15822,7 +15984,7 @@
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "130–150 ng/mL = 13–15 µg/dL."
+                "valueString": "Lower bound: plasma selenium reached with the 50 µg/d dose, the dose the trial found necessary to optimise selenoprotein P (118.3 ng/mL = 11.8 µg/dL). Upper bound: mortality rises above 150 ng/mL (15 µg/dL)."
               }
             ]
           }

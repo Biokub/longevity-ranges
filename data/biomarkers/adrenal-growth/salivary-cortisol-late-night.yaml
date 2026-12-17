@@ -1,0 +1,20 @@
+id: salivary-cortisol-late-night
+code: SALIVARY_CORTISOL_LATE_NIGHT
+name: { en: "Salivary cortisol (late night)", fr: "Cortisol salivaire (fin de soirée)" }
+abbreviation: "LNSC"
+category: adrenal-growth
+unit: "µg/dL"
+loinc: "58642-0"
+description: "Free cortisol in saliva collected between 11 p.m. and midnight, at the low point of the cortisol rhythm; the first-line screen for Cushing syndrome."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 0.1 }
+    basis: lab-reference
+    source:
+      citation: "ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS)"
+      urls:
+        - https://ltd.aruplab.com/Tests/Pub/3016866
+      quote: "11 p.m. to midnight: <0.1 ug/dL"
+      accessed: "2026-12-17"
+    note: "Collected between 11 p.m. and midnight with a Salivette device. Values at or above the limit call for a repeat test; not a diagnosis on their own."
