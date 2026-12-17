@@ -17,25 +17,23 @@ si:
 ranges:
   - sex: male
     age: { min: null, max: null }
-    optimal: { min: 50, max: 80 }
+    optimal: { min: 54, max: 77 }
     basis: longevity
     source:
-      citation: "U-shaped HDL-C mortality curve (nadir ~50-60 mg/dL men, risk inflection ~80; PubMed 37971636, 41284745, 28419274)"
+      citation: "Madsen et al. 2017, Eur Heart J (lowest all-cause mortality concentration, 116,508 adults)"
       urls:
-        - https://pubmed.ncbi.nlm.nih.gov/37971636/
-        - https://pubmed.ncbi.nlm.nih.gov/41284745/
         - https://pubmed.ncbi.nlm.nih.gov/28419274/
-      quote: "very-high HDL-cholesterol (≥ 80 mg/dL in men) are associated with a higher risk / 50-60 mg/dL in males"
+      quote: "The concentration of HDL cholesterol associated with the lowest all-cause mortality was 1.9 mmol/L (95% CI: 1.4-2.0) (73 mg/dL (54-77)) in men and 2.4 mmol/L (1.8-2.5) (93 mg/dL (69-97)) in women."
       accessed: "2026-12-17"
+    note: "Bounds are the 95% CI around the concentration associated with lowest all-cause mortality; HDL-C shows a U-shaped mortality association and extreme high values are not protective."
   - sex: female
     age: { min: null, max: null }
-    optimal: { min: 58, max: 115 }
+    optimal: { min: 69, max: 97 }
     basis: longevity
     source:
-      citation: "U-shaped HDL-C mortality curve: lowest death risk at 58-74 mg/dL in women; excess mortality from 116 mg/dL in women (Madsen et al. 2017, Eur Heart J)"
+      citation: "Madsen et al. 2017, Eur Heart J (lowest all-cause mortality concentration, 116,508 adults)"
       urls:
-        - https://pubmed.ncbi.nlm.nih.gov/37971636/
-        - https://pubmed.ncbi.nlm.nih.gov/41284745/
         - https://pubmed.ncbi.nlm.nih.gov/28419274/
-      quote: "58-74 mg/dL in females / 3.0-3.49 mmol/L (116-134 mg/dL)"
+      quote: "The concentration of HDL cholesterol associated with the lowest all-cause mortality was 1.9 mmol/L (95% CI: 1.4-2.0) (73 mg/dL (54-77)) in men and 2.4 mmol/L (1.8-2.5) (93 mg/dL (69-97)) in women."
       accessed: "2026-12-17"
+    note: "Bounds are the 95% CI around the concentration associated with lowest all-cause mortality; HDL-C shows a U-shaped mortality association and extreme high values are not protective."

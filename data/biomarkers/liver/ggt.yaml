@@ -9,10 +9,11 @@ ranges:
   - sex: all
     age: { min: null, max: null }
     optimal: { min: null, max: 25 }
-    basis: functional
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: GGT (functional medicine optimal range)"
+      citation: "Emdin et al. 2009, Int J Cardiol (GGT and cardiac mortality in coronary artery disease)"
       urls:
-        - https://lamkinclinic.com/ggt/
-      quote: "FM Optimal Below 25 U/L"
+        - https://pubmed.ncbi.nlm.nih.gov/18656271/
+      quote: "At a 3-year follow-up, cardiac mortality was 9% in patients with serum GGT activity >25 U/L vs. 3.5% in those with serum GGT<25 U/L (p=0.028)."
       accessed: "2026-12-17"
+    note: "Outcome cohort was patients with angiographic coronary artery disease; the 25 U/L threshold corresponds to the functional-medicine optimal range."

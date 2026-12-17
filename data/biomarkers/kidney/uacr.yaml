@@ -9,12 +9,12 @@ description: "Spot urine ratio used to detect albuminuria and early kidney damag
 ranges:
   - sex: all
     age: { min: null, max: null }
-    optimal: { min: null, max: 30 }
-    basis: lab-reference
+    optimal: { min: null, max: 10 }
+    basis: longevity
     source:
-      citation: "National Kidney Foundation, Urine Albumin-Creatinine Ratio (uACR)"
+      citation: "Chronic Kidney Disease Prognosis Consortium 2010, Lancet (ACR and mortality)"
       urls:
-        - https://www.kidney.org/kidney-failure-risk-factor-urine-albumin-creatinine-ratio-uacr
-      quote: "A normal amount of albumin in your urine is less than 30 mg/g."
+        - https://pubmed.ncbi.nlm.nih.gov/20483451/
+      quote: "ACR 1.1 mg/mmol (10 mg/g) or more are independent predictors of mortality risk in the general population."
       accessed: "2026-12-17"
-    note: "Spot urine test; transient elevation can occur with exercise, fever or urinary infection. Confirm abnormal results on repeat testing."
+    note: "1.1 mg/mmol = 10 mg/g. The 30 mg/g microalbuminuria threshold is a clinical cutoff, not the risk-minimizing level; risk rises continuously. Spot urine test; transient elevation can occur with exercise, fever or urinary infection. Confirm abnormal results on repeat testing."
