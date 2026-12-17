@@ -552,7 +552,7 @@ The data is published as JSON, CSV, an experimental FHIR R4 export and a self-co
 
 The JSON carries `biomarkers`, derived `calculations`, and the declared `populations`. The FHIR export is a lossy convenience mapping (`ObservationDefinition.qualifiedInterval`): `optimal` is not a laboratory reference interval, open bounds and the sex/ancestry override rules are not native FHIR concepts, and sources sit in custom extensions.
 
-Pin a release tag instead of `main` (for example `@v1.1.0`) if you need stable values.
+Pin a release tag instead of `main` (for example `@v1.2.0`) if you need stable values.
 
 The same files are published on npm as [`longevity-ranges`](https://www.npmjs.com/package/longevity-ranges):
 
@@ -618,7 +618,9 @@ Each biomarker looks like this:
 
 - full-text search and filters over biomarker, metric and calculation entries (name in English and French, abbreviation, id, code, LOINC, category, kind and basis);
 - sex, age and ancestry profile controls that highlight the matching sex/age/ancestry range and show every optimal range with its basis, applies-to, source citation, verbatim quote, links and accessed date;
-- a private lab panel that stores measured values in the browser's `localStorage`, compares each value with the matching optimal range (below, within or above), shows the distance to the optimal bounds, groups entries by status priority or category, and produces a printable report with the target and source quote for each value. Derived calculations are computed from the values already in the panel and the profile's age and sex, using the same generated functions as `dist/calculations.js`; a value typed by hand overrides the computed one. Share links encode the panel in the URL fragment so no data leaves the browser.
+- an EN/FR switch for the interface and the bilingual labels (entry, category and ancestry names, calculation interpretations). It defaults to the browser language, can be forced with `?lang=en` or `?lang=fr`, and is remembered in `localStorage`. Descriptions, range notes, citations and quotes are published in English only and stay in English;
+- a PhenoAge tab: enter the 9 routine blood tests and see Levine phenotypic age and its gap with the profile age, computed with the same function as `dist/calculations.js`. Values are shared with the "My results" tab;
+- a private "My results" tab (lab panel) that stores measured values in the browser's `localStorage`, compares each value with the matching optimal range (below, within or above), shows the distance to the optimal bounds, and groups entries by status priority or category. Derived calculations are computed from the values already in the panel and the profile's age and sex, using the same generated functions as `dist/calculations.js`; a value typed by hand overrides the computed one. Nothing is sent anywhere: the panel and profile stay in this browser until cleared.
 
 Because the dataset has no population standard deviation or risk model, the panel reports range distances only; it does not compute z-scores or modeled hazard ratios.
 
