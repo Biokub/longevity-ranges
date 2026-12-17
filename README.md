@@ -7,7 +7,7 @@ An open, machine-readable reference for clinicians, coaches, researchers and dev
 
 <!-- generated:badges:start -->
 [![Biomarkers](https://img.shields.io/badge/biomarkers-149-2f855a)](#the-ranges)
-[![Ranges](https://img.shields.io/badge/ranges-246-2b6cb0)](#the-ranges)
+[![Ranges](https://img.shields.io/badge/ranges-247-2b6cb0)](#the-ranges)
 [![Calculations](https://img.shields.io/badge/calculations-5-805ad5)](#derived-calculations)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE)
@@ -61,7 +61,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | [Body composition](#body-composition) | 1 | 1 |
 | [Vital signs](#vital-signs) | 2 | 2 |
 | [Physical function](#physical-function) | 2 | 50 |
-| [Liver, pancreas & enzymes](#liver-pancreas--enzymes) | 12 | 13 |
+| [Liver, pancreas & enzymes](#liver-pancreas--enzymes) | 12 | 14 |
 | [Kidney](#kidney) | 5 | 6 |
 | [Thyroid](#thyroid) | 7 | 7 |
 | [Sex hormones](#sex-hormones) | 11 | 27 |
@@ -74,7 +74,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | [Prostate](#prostate) | 3 | 9 |
 | [Toxic metals](#toxic-metals) | 5 | 5 |
 | [Derived calculations](#derived-calculations) | — | 5 |
-| **Total** | **149** | **246** |
+| **Total** | **149** | **247** |
 <!-- generated:index:end -->
 
 <!-- generated:tables:start -->
@@ -217,7 +217,8 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | **ALB**<br><sub>Albumin</sub><br><sub>[1751-7](https://loinc.org/1751-7/)</sub> | **4.5&nbsp;–&#8288;&nbsp;5** | g/dL<br><sub>SI: g/L</sub> | All adults | 🔵&nbsp;Functional | [44](#ref-44) |
 | **ALP**<br><sub>Alkaline phosphatase</sub><br><sub>[6768-6](https://loinc.org/6768-6/)</sub> | **≤&nbsp;80** | U/L | All adults | 🔵&nbsp;Functional | [45](#ref-45) |
-| **ALT**<br><sub>Alanine aminotransferase</sub><br><sub>[1742-6](https://loinc.org/1742-6/)</sub> | **≤&nbsp;25** | U/L | All adults | 🔵&nbsp;Functional | [46](#ref-46) |
+| **ALT**<br><sub>Alanine aminotransferase</sub><br><sub>[1742-6](https://loinc.org/1742-6/)</sub> | **≤&nbsp;30** | U/L | Men | 🟢&nbsp;Longevity | [46](#ref-46) |
+|  | **≤&nbsp;20** | U/L | Women | 🟢&nbsp;Longevity | [46](#ref-46) |
 | **AST**<br><sub>Aspartate aminotransferase</sub><br><sub>[1920-8](https://loinc.org/1920-8/)</sub> | **≤&nbsp;25** | U/L | All adults | 🔵&nbsp;Functional | [47](#ref-47) |
 | **CK**<br><sub>Creatine kinase</sub><br><sub>[2157-6](https://loinc.org/2157-6/)</sub> | **39&nbsp;–&#8288;&nbsp;308** | U/L | Men | ⚪&nbsp;Lab&nbsp;reference | [48](#ref-48) |
 |  | **26&nbsp;–&#8288;&nbsp;192** | U/L | Women | ⚪&nbsp;Lab&nbsp;reference | [48](#ref-48) |
@@ -335,7 +336,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | **P**<br><sub>Phosphorus</sub><br><sub>[2777-1](https://loinc.org/2777-1/)</sub> | **3.13&nbsp;–&#8288;&nbsp;3.87** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [106](#ref-106) |
 | **PTH**<br><sub>Parathyroid hormone</sub><br><sub>[2731-8](https://loinc.org/2731-8/)</sub> | **27.9&nbsp;–&#8288;&nbsp;47** | pg/mL | All adults | 🔵&nbsp;Functional | [82](#ref-82) |
 | **RBC Mg**<br><sub>Red blood cell magnesium</sub><br><sub>[26746-8](https://loinc.org/26746-8/)</sub> | **5.5&nbsp;–&#8288;&nbsp;6.4** | mg/dL | All adults | 🔵&nbsp;Functional | [107](#ref-107) |
-| **Se**<br><sub>Selenium</sub><br><sub>[5724-0](https://loinc.org/5724-0/)</sub> | **11&nbsp;–&#8288;&nbsp;15** | µg/dL | All adults | 🔵&nbsp;Functional | [108](#ref-108) |
+| **Se**<br><sub>Selenium</sub><br><sub>[5724-0](https://loinc.org/5724-0/)</sub> | **13&nbsp;–&#8288;&nbsp;15** | µg/dL | All adults | 🟢&nbsp;Longevity | [108](#ref-108) |
 | **Zn**<br><sub>Zinc</sub><br><sub>[5763-8](https://loinc.org/5763-8/)</sub> | **80&nbsp;–&#8288;&nbsp;110** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [109](#ref-109) |
 
 ### Iron status
@@ -517,8 +518,8 @@ Other open resources that overlap with, or complement, this repository:
 Each range was checked against the page it cites. Where the source did not state the number, the range was aligned to the source or given a source that does. The rule is strict: **every bound appears, word for word, in a cited source**, and each range carries that quote and the date it was checked. If a source gives only an upper limit, the lower bound is left open rather than invented. Where several sources disagree, the range follows the one it cites, not an average. Derived calculations follow the same rule for their formula and constants: the formula cites a source with a verbatim quote, and its optimal range cites its own source. SI conversion factors are cited per biomarker.
 
 <!-- generated:gaps:start -->
-- **Basis mix:** 83 ranges 🟢 longevity, 73 🔵 functional, 90 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
-- **Source links:** all 246 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
+- **Basis mix:** 86 ranges 🟢 longevity, 71 🔵 functional, 90 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
+- **Source links:** all 247 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
 - **LOINC:** 147 of 149 biomarkers carry a LOINC code. Missing: `klotho`, `vitamin-k2`.
 - **Units:** 37 of 149 biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.
 - **Calculations:** 5 derived calculations with a sourced formula.
@@ -575,7 +576,7 @@ Help closing these gaps is the most valuable contribution you can make.
 43. <a id="ref-43"></a>Mandsager et al. 2018, JAMA Network Open: cardiorespiratory fitness and long-term mortality (elite ≥97.7th percentile estimated METs) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/)
 44. <a id="ref-44"></a>OptimalDX, Protein Biomarkers: Albumin (ODX functional optimal range) · [optimaldx.com](https://www.optimaldx.com/research-blog/protein-biomarkers-albumin)
 45. <a id="ref-45"></a>Lamkin Clinic, Lab Reference Library: ALP (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/alp/)
-46. <a id="ref-46"></a>Lamkin Clinic, Lab Reference Library: ALT (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/alt/)
+46. <a id="ref-46"></a>Männistö et al. 2024, JHEP Rep (general population cohort; ALT thresholds for steatotic liver disease) · [PubMed 39430577](https://pubmed.ncbi.nlm.nih.gov/39430577/)
 47. <a id="ref-47"></a>Lamkin Clinic, Lab Reference Library: AST (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/ast/)
 48. <a id="ref-48"></a>Mayo Clinic Laboratories, Creatine Kinase (CK), Serum (adult reference values) · [mayocliniclabs.com](https://www.mayocliniclabs.com/test-catalog/overview/8336)
 49. <a id="ref-49"></a>Mayo Clinic Laboratories, Bilirubin, Direct, Serum (adult reference values) · [mayocliniclabs.com](https://www.mayocliniclabs.com/test-catalog/overview/81787/bilirubin-direct-serum)
@@ -637,7 +638,7 @@ Help closing these gaps is the most valuable contribution you can make.
 105. <a id="ref-105"></a>MaGNet 2022 (0.85-0.95 mmol/L = 2.07-2.31 mg/dL; Rosanoff et al., Eur J Nutr); Rotterdam Study (lowest risk 1.97-2.14 mg/dL; Kieboom 2016 JAHA) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC9186275/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4859391/)
 106. <a id="ref-106"></a>Hayward et al. 2017, PLoS One: U-shaped relationship between serum phosphate and cardiovascular risk (lowest event frequency at phosphate 1.01-1.25 mmol/L) · [journals.plos.org](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0184774)
 107. <a id="ref-107"></a>Lamkin Clinic, Lab Reference Library: RBC Magnesium (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/rbc-magnesium/)
-108. <a id="ref-108"></a>Lamkin Clinic, Lab Reference Library: Selenium (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/selenium/)
+108. <a id="ref-108"></a>Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality) · [PubMed 18299496](https://pubmed.ncbi.nlm.nih.gov/18299496/)
 109. <a id="ref-109"></a>Lamkin Clinic, Lab Reference Library: Zinc (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/zinc/)
 110. <a id="ref-110"></a>Lamkin Clinic, Lab Reference Library: Iron (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/iron/)
 111. <a id="ref-111"></a>Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/ferritin/)

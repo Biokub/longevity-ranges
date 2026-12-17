@@ -6782,14 +6782,15 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
+            "gender": "male",
             "range": {
               "high": {
-                "value": 25,
+                "value": 30,
                 "unit": "U/L",
                 "system": "http://unitsofmeasure.org",
                 "code": "U/L"
@@ -6801,21 +6802,72 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: ALT (functional medicine optimal range)"
+                    "valueString": "Männistö et al. 2024, JHEP Rep (general population cohort; ALT thresholds for steatotic liver disease)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/alt/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/39430577/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal Below 25 U/L"
+                    "valueString": "SLD was identified by alanine aminotransferase (ALT) levels >20 U/L in women and >30 U/L in men (primary analysis)"
                   },
                   {
                     "url": "accessed",
                     "valueDate": "2026-12-17"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "high": {
+                "value": 20,
+                "unit": "U/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "U/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Männistö et al. 2024, JHEP Rep (general population cohort; ALT thresholds for steatotic liver disease)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/39430577/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "SLD was identified by alanine aminotransferase (ALT) levels >20 U/L in women and >30 U/L in men (primary analysis)"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established."
               }
             ]
           }
@@ -13004,14 +13056,14 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
             "range": {
               "low": {
-                "value": 11,
+                "value": 13,
                 "unit": "µg/dL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ug/dL"
@@ -13029,15 +13081,15 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Selenium (functional medicine optimal range)"
+                    "valueString": "Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/selenium/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/18299496/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal 110 to 150 ng/mL"
+                    "valueString": "However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL)."
                   },
                   {
                     "url": "accessed",
@@ -13047,7 +13099,7 @@
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "110-150 ng/mL = 11-15 µg/dL."
+                "valueString": "130–150 ng/mL = 13–15 µg/dL."
               }
             ]
           }

@@ -8,12 +8,12 @@ loinc: "5724-0"
 ranges:
   - sex: all
     age: { min: null, max: null }
-    optimal: { min: 11, max: 15 }
-    basis: functional
+    optimal: { min: 13, max: 15 }
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: Selenium (functional medicine optimal range)"
+      citation: "Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality)"
       urls:
-        - https://lamkinclinic.com/selenium/
-      quote: "FM Optimal 110 to 150 ng/mL"
+        - https://pubmed.ncbi.nlm.nih.gov/18299496/
+      quote: "However, based on spline regression models, the association between serum selenium levels and all-cause and cancer mortality was nonlinear, with an inverse association at low selenium levels (< 130 ng/mL) and a modest increase in mortality at high selenium levels (> 150 ng/mL)."
       accessed: "2026-12-17"
-    note: "110-150 ng/mL = 11-15 µg/dL."
+    note: "130–150 ng/mL = 13–15 µg/dL."
