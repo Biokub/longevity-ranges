@@ -52,6 +52,20 @@ export interface TygBmiInputs {
 }
 export function tygBmi(inputs: TygBmiInputs): number;
 
+export interface PhenoageAdvanceInputs {
+  alb: number;
+  creat: number;
+  glu: number;
+  crp: number;
+  lymph: number;
+  mcv: number;
+  rdw: number;
+  alp: number;
+  wbc: number;
+  age: number;
+}
+export function phenoageAdvance(inputs: PhenoageAdvanceInputs): number;
+
 export interface Fib4Inputs {
   ast: number;
   alt: number;
@@ -59,6 +73,14 @@ export interface Fib4Inputs {
   age: number;
 }
 export function fib4(inputs: Fib4Inputs): number;
+
+export interface FattyLiverIndexInputs {
+  tg: number;
+  bmi: number;
+  ggt: number;
+  waist: number;
+}
+export function fattyLiverIndex(inputs: FattyLiverIndexInputs): number;
 
 export interface EgfrCreatinineCystatinCInputs {
   cr: number;

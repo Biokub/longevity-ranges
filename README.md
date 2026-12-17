@@ -8,8 +8,8 @@ An open, machine-readable reference for clinicians, coaches, researchers and dev
 <!-- generated:badges:start -->
 [![Biomarkers](https://img.shields.io/badge/biomarkers-155-2f855a)](#biomarkers)
 [![Longevity metrics](https://img.shields.io/badge/longevity%20metrics-17-6b46c1)](#longevity-metrics)
-[![Ranges](https://img.shields.io/badge/ranges-295-2b6cb0)](#the-ranges)
-[![Calculations](https://img.shields.io/badge/calculations-14-805ad5)](#derived-calculations)
+[![Ranges](https://img.shields.io/badge/ranges-297-2b6cb0)](#the-ranges)
+[![Calculations](https://img.shields.io/badge/calculations-16-805ad5)](#derived-calculations)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE)
 [![CI](https://github.com/Biokub/longevity-ranges/actions/workflows/ci.yml/badge.svg)](https://github.com/Biokub/longevity-ranges/actions/workflows/ci.yml)
@@ -95,9 +95,9 @@ Where a source gives a distinct threshold for a defined population, a range carr
 
 | Calculation set | Ranges |
 | :-- | --: |
-| [Derived calculations](#derived-calculations) | 14 |
+| [Derived calculations](#derived-calculations) | 16 |
 
-**Total: 172 entries (155 biomarkers, 17 longevity metrics), 295 ranges.**
+**Total: 172 entries (155 biomarkers, 17 longevity metrics), 297 ranges.**
 <!-- generated:index:end -->
 
 <!-- generated:tables:start -->
@@ -522,12 +522,14 @@ Non-blood measures, not diagnostic laboratory tests.
 | [**TG/HDL**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/metabolic/triglyceride-hdl-ratio.yaml)<br><sub>Triglyceride/HDL cholesterol ratio</sub> | `tg / hdl`<br><sub>tg ← `triglycerides` (mg/dL), hdl ← `hdl-cholesterol` (mg/dL) · [159](#ref-159)</sub> | **≤&nbsp;2** | ratio | All adults | 🔵&nbsp;Functional | [160](#ref-160) |
 | [**TyG**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/metabolic/tyg.yaml)<br><sub>Triglyceride-glucose index</sub> | `log10(tg * glucose / 2) * 2.302585093`<br><sub>tg ← `triglycerides` (mg/dL), glucose ← `fasting-glucose` (mg/dL) · [161](#ref-161)</sub> | **≤&nbsp;8.85** | index | All adults | 🟢&nbsp;Longevity | [162](#ref-162) |
 | [**TyG-BMI**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/metabolic/tyg-bmi.yaml)<br><sub>Triglyceride-glucose-body mass index</sub> | `log10(tg * glucose / 2) * 2.302585093 * bmi`<br><sub>tg ← `triglycerides` (mg/dL), glucose ← `fasting-glucose` (mg/dL), bmi ← `bmi` (kg/m²) · [163](#ref-163)</sub> | **≤&nbsp;240.5033** | index | All adults | 🟢&nbsp;Longevity | [164](#ref-164) |
-| [**FIB-4**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/liver/fib-4.yaml)<br><sub>Fibrosis-4 index</sub><br><sub>[98488-0](https://loinc.org/98488-0/)</sub> | `(age * ast) / (platelets * pow(alt, 0.5))`<br><sub>ast ← `ast` (U/L), alt ← `alt` (U/L), platelets ← `platelets` (10^3/µL) · [165](#ref-165)</sub> | **≤&nbsp;1.3** | index | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [166](#ref-166) |
-| [**eGFRcr-cys**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/kidney/egfr-creatinine-cystatin-c.yaml)<br><sub>Estimated GFR (creatinine-cystatin C)</sub> | `135 * pow(min(cr / (0.7 + sex * 0.2), 1), -0.219 + sex * 0.075) * pow(max(cr / (0.7 + sex * 0.2), 1), -0.544) * pow(min(cys / 0.8, 1), -0.323) * pow(max(cys / 0.8, 1), -0.778) * pow(0.9961, age) * (0.963 + sex * 0.037)`<br><sub>cr ← `creatinine` (mg/dL), cys ← `cystatin-c` (mg/L) · [167](#ref-167)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [75](#ref-75) |
-| [**eGFRcys**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/kidney/egfr-cystatin-c.yaml)<br><sub>Estimated GFR (cystatin C)</sub> | `133 * pow(min(cys / 0.8, 1), -0.499) * pow(max(cys / 0.8, 1), -1.328) * pow(0.996, age) * (0.932 + sex * 0.068)`<br><sub>cys ← `cystatin-c` (mg/L) · [168](#ref-168)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [75](#ref-75) |
-| [**FT3/FT4**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/thyroid/free-t3-free-t4-ratio.yaml)<br><sub>Free T3 to free T4 ratio</sub> | `ft3 / ft4`<br><sub>ft3 ← `free-t3` (pg/mL), ft4 ← `free-t4` (ng/dL) · [169](#ref-169)</sub> | **≥&nbsp;2** | ratio | All adults | 🔵&nbsp;Functional | [170](#ref-170) |
-| [**FT3/rT3**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/thyroid/free-t3-reverse-t3-ratio.yaml)<br><sub>Free T3 to reverse T3 ratio</sub> | `(ft3 * 100) / rt3`<br><sub>ft3 ← `free-t3` (pg/mL), rt3 ← `reverse-t3` (ng/dL) · [171](#ref-171)</sub> | **≥&nbsp;20** | ratio | All adults | 🔵&nbsp;Functional | [172](#ref-172) |
-| [**TSAT**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/iron/transferrin-saturation.yaml)<br><sub>Transferrin saturation</sub><br><sub>[2502-3](https://loinc.org/2502-3/)</sub> | `(iron / tibc) * 100`<br><sub>iron ← `serum-iron` (µg/dL), tibc ← `tibc` (µg/dL) · [173](#ref-173)</sub> | **25&nbsp;–&#8288;&nbsp;40** | % | All adults | 🔵&nbsp;Functional | [174](#ref-174) |
+| [**PhenoAge Δ**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/longevity/phenoage-advance.yaml)<br><sub>PhenoAge advance (phenotypic minus chronological age)</sub> | `ln(-0.0055305 * ln(1 - (1 - exp(-1.51714 * exp(-19.90667 - 0.03359355 * alb * 10 + 0.009506491 * creat * 88.4 + 0.1953192 * glu * 0.0555 + 0.09536762 * ln(crp / 10) - 0.01199984 * lymph / wbc * 100 + 0.02676401 * mcv + 0.3306156 * rdw + 0.001868778 * alp + 0.05542406 * wbc + 0.08035356 * age) / 0.007692696)))) / 0.090165 + 141.50225 - age`<br><sub>alb ← `albumin` (g/dL), creat ← `creatinine` (mg/dL), glu ← `fasting-glucose` (mg/dL), crp ← `hs-crp` (mg/L), lymph ← `lymphocytes` (10^3/µL), mcv ← `mcv` (fL), rdw ← `rdw` (%), alp ← `alp` (U/L), wbc ← `white-blood-cells` (10^3/µL) · [165](#ref-165)</sub> | **≤&nbsp;0** | years | All, 20+&nbsp;y | 🟢&nbsp;Longevity | [166](#ref-166) |
+| [**FIB-4**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/liver/fib-4.yaml)<br><sub>Fibrosis-4 index</sub><br><sub>[98488-0](https://loinc.org/98488-0/)</sub> | `(age * ast) / (platelets * pow(alt, 0.5))`<br><sub>ast ← `ast` (U/L), alt ← `alt` (U/L), platelets ← `platelets` (10^3/µL) · [167](#ref-167)</sub> | **≤&nbsp;1.3** | index | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [168](#ref-168) |
+| [**FLI**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/liver/fatty-liver-index.yaml)<br><sub>Fatty liver index</sub> | `exp(0.953 * ln(tg) + 0.139 * bmi + 0.718 * ln(ggt) + 0.053 * waist - 15.745) / (1 + exp(0.953 * ln(tg) + 0.139 * bmi + 0.718 * ln(ggt) + 0.053 * waist - 15.745)) * 100`<br><sub>tg ← `triglycerides` (mg/dL), bmi ← `bmi` (kg/m²), ggt ← `ggt` (U/L), waist ← `waist-circumference` (cm) · [169](#ref-169)</sub> | **≤&nbsp;30** | score (0–100) | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [169](#ref-169) |
+| [**eGFRcr-cys**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/kidney/egfr-creatinine-cystatin-c.yaml)<br><sub>Estimated GFR (creatinine-cystatin C)</sub> | `135 * pow(min(cr / (0.7 + sex * 0.2), 1), -0.219 + sex * 0.075) * pow(max(cr / (0.7 + sex * 0.2), 1), -0.544) * pow(min(cys / 0.8, 1), -0.323) * pow(max(cys / 0.8, 1), -0.778) * pow(0.9961, age) * (0.963 + sex * 0.037)`<br><sub>cr ← `creatinine` (mg/dL), cys ← `cystatin-c` (mg/L) · [170](#ref-170)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [75](#ref-75) |
+| [**eGFRcys**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/kidney/egfr-cystatin-c.yaml)<br><sub>Estimated GFR (cystatin C)</sub> | `133 * pow(min(cys / 0.8, 1), -0.499) * pow(max(cys / 0.8, 1), -1.328) * pow(0.996, age) * (0.932 + sex * 0.068)`<br><sub>cys ← `cystatin-c` (mg/L) · [171](#ref-171)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [75](#ref-75) |
+| [**FT3/FT4**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/thyroid/free-t3-free-t4-ratio.yaml)<br><sub>Free T3 to free T4 ratio</sub> | `ft3 / ft4`<br><sub>ft3 ← `free-t3` (pg/mL), ft4 ← `free-t4` (ng/dL) · [172](#ref-172)</sub> | **≥&nbsp;2** | ratio | All adults | 🔵&nbsp;Functional | [173](#ref-173) |
+| [**FT3/rT3**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/thyroid/free-t3-reverse-t3-ratio.yaml)<br><sub>Free T3 to reverse T3 ratio</sub> | `(ft3 * 100) / rt3`<br><sub>ft3 ← `free-t3` (pg/mL), rt3 ← `reverse-t3` (ng/dL) · [174](#ref-174)</sub> | **≥&nbsp;20** | ratio | All adults | 🔵&nbsp;Functional | [175](#ref-175) |
+| [**TSAT**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/iron/transferrin-saturation.yaml)<br><sub>Transferrin saturation</sub><br><sub>[2502-3](https://loinc.org/2502-3/)</sub> | `(iron / tibc) * 100`<br><sub>iron ← `serum-iron` (µg/dL), tibc ← `tibc` (µg/dL) · [176](#ref-176)</sub> | **25&nbsp;–&#8288;&nbsp;40** | % | All adults | 🔵&nbsp;Functional | [177](#ref-177) |
 <!-- generated:calculations:end -->
 
 ## Use the data
@@ -646,11 +648,11 @@ Other open resources that overlap with, or complement, this repository:
 Each range was checked against the page it cites. Where the source did not state the number, the range was aligned to the source or given a source that does. The rule is strict: **every bound appears, word for word, in a cited source**, and each range carries that quote and the date it was checked. If a source gives only an upper limit, the lower bound is left open rather than invented. Where several sources disagree, the range follows the one it cites, not an average. Derived calculations follow the same rule for their formula and constants: the formula cites a source with a verbatim quote, and its optimal range cites its own source. SI conversion factors are cited per biomarker.
 
 <!-- generated:gaps:start -->
-- **Basis mix:** 108 ranges 🟢 longevity, 76 🔵 functional, 111 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
-- **Source links:** all 295 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
+- **Basis mix:** 110 ranges 🟢 longevity, 76 🔵 functional, 111 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
+- **Source links:** all 297 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
 - **LOINC:** 153 of 155 biomarkers and 11 of 17 longevity metrics carry a LOINC code. Missing: `klotho`, `waist-to-hip-ratio`, `waist-to-height-ratio`, `bone-mineral-density`, `coronary-artery-calcium`, `sleep-efficiency`, `sleep-regularity-index`, `vitamin-k2`.
 - **Units:** 37 of 155 biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.
-- **Calculations:** 14 derived calculations with a sourced formula.
+- **Calculations:** 16 derived calculations with a sourced formula.
 - **Ancestry:** 4 ancestry-specific ranges among 4 declared populations (see data/populations.yaml).
 <!-- generated:gaps:end -->
 
@@ -823,16 +825,19 @@ Help closing these gaps is the most valuable contribution you can make.
 162. <a id="ref-162"></a>Kurniawan 2024, EJIFCC (review of TyG index cutoffs; Chinese metabolic syndrome cohort) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11063788/)
 163. <a id="ref-163"></a>Er et al. 2016, PLoS One (TyG-BMI); Tao et al. 2026, Diabetes Metab Syndr Obes (formula) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC13654282/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/)
 164. <a id="ref-164"></a>Tao et al. 2026, Diabetes Metab Syndr Obes (TyG-BMI optimal cutoff for MAFLD in overweight/obese adults with type 2 diabetes) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC13654282/)
-165. <a id="ref-165"></a>University of Washington, Hepatitis C Online: Fibrosis-4 (FIB-4) Calculator · [hepatitisc.uw.edu](https://www.hepatitisc.uw.edu/page/clinical-calculators/fib-4)
-166. <a id="ref-166"></a>AASLD Liver Fellow Network, Why are non-invasive risk scores such as FIB-4 used in clinical practice? · [aasld.org](https://www.aasld.org/liver-fellow-network/core-series/why-series/why-are-non-invasive-risk-scores-such-fib-4-used)
-167. <a id="ref-167"></a>Inker et al. 2021, NEJM (CKD-EPI 2021 creatinine-cystatin C equation); NIDDK, eGFR Equations for Adults · [niddk.nih.gov](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults)
-168. <a id="ref-168"></a>Inker et al. 2012, NEJM (CKD-EPI cystatin C equation); NIDDK, eGFR Equations for Adults · [niddk.nih.gov](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults)
-169. <a id="ref-169"></a>OptimalDX, Free T3 : Free T4 ratio (formula and units) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-free-t4-ratio)
-170. <a id="ref-170"></a>OptimalDX, Free T3 : Free T4 ratio (low T3 syndrome threshold) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-free-t4-ratio)
-171. <a id="ref-171"></a>OptimalDX, Free T3 : Reverse T3 Ratio (formula and units) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-reverse-t3-ratio)
-172. <a id="ref-172"></a>OptimalDX, Free T3 : Reverse T3 Ratio (functional ideal threshold) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-reverse-t3-ratio)
-173. <a id="ref-173"></a>Lamkin Clinic, Lab Reference Library: Transferrin Saturation · [lamkinclinic.com](https://lamkinclinic.com/iron-saturation/)
-174. <a id="ref-174"></a>Lamkin Clinic, Lab Reference Library: Transferrin Saturation (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/iron-saturation/)
+165. <a id="ref-165"></a>Levine et al. 2018, Aging (Phenotypic Age, Table 1); Kwon & Belsky 2021, BioAge R package, phenoage_calc.R (original Levine constants) · [github.com](https://github.com/dayoonkwon/BioAge/blob/master/R/phenoage_calc.R) · [PubMed 29676998](https://pubmed.ncbi.nlm.nih.gov/29676998/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC5940111/)
+166. <a id="ref-166"></a>Liu et al. 2018, PLoS Medicine (PhenoAgeAccel in NHANES IV); Levine et al. 2018, Aging (phenotypic age and mortality in NHANES III) · [PubMed 30596641](https://pubmed.ncbi.nlm.nih.gov/30596641/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC6312200/) · [PubMed 29676998](https://pubmed.ncbi.nlm.nih.gov/29676998/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC5940111/)
+167. <a id="ref-167"></a>University of Washington, Hepatitis C Online: Fibrosis-4 (FIB-4) Calculator · [hepatitisc.uw.edu](https://www.hepatitisc.uw.edu/page/clinical-calculators/fib-4)
+168. <a id="ref-168"></a>AASLD Liver Fellow Network, Why are non-invasive risk scores such as FIB-4 used in clinical practice? · [aasld.org](https://www.aasld.org/liver-fellow-network/core-series/why-series/why-are-non-invasive-risk-scores-such-fib-4-used)
+169. <a id="ref-169"></a>Bedogni et al. 2006, BMC Gastroenterology: The Fatty Liver Index · [PubMed 17081293](https://pubmed.ncbi.nlm.nih.gov/17081293/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC1636651/)
+170. <a id="ref-170"></a>Inker et al. 2021, NEJM (CKD-EPI 2021 creatinine-cystatin C equation); NIDDK, eGFR Equations for Adults · [niddk.nih.gov](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults)
+171. <a id="ref-171"></a>Inker et al. 2012, NEJM (CKD-EPI cystatin C equation); NIDDK, eGFR Equations for Adults · [niddk.nih.gov](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults)
+172. <a id="ref-172"></a>OptimalDX, Free T3 : Free T4 ratio (formula and units) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-free-t4-ratio)
+173. <a id="ref-173"></a>OptimalDX, Free T3 : Free T4 ratio (low T3 syndrome threshold) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-free-t4-ratio)
+174. <a id="ref-174"></a>OptimalDX, Free T3 : Reverse T3 Ratio (formula and units) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-reverse-t3-ratio)
+175. <a id="ref-175"></a>OptimalDX, Free T3 : Reverse T3 Ratio (functional ideal threshold) · [optimaldx.com](https://www.optimaldx.com/blog/free-t3-reverse-t3-ratio)
+176. <a id="ref-176"></a>Lamkin Clinic, Lab Reference Library: Transferrin Saturation · [lamkinclinic.com](https://lamkinclinic.com/iron-saturation/)
+177. <a id="ref-177"></a>Lamkin Clinic, Lab Reference Library: Transferrin Saturation (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/iron-saturation/)
 <!-- generated:references:end -->
 
 ## Contributing

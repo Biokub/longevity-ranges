@@ -79,7 +79,7 @@ ranges:
     source: ...               # same shape as a biomarker range source
 ```
 
-The formulas accept numbers, input variable names, `age`/`sex` when listed in `demographics`, `+ - * / **`, parentheses, and `min`, `max`, `pow`, `abs`, `log10`. When an input unit differs from the formula's needs, convert explicitly in the formula and document the constant in `formula_source`.
+The formulas accept numbers, input variable names, `age`/`sex` when listed in `demographics`, `+ - * / **`, parentheses, and `min`, `max`, `pow`, `abs`, `log10`, `ln`, `exp`. When an input unit differs from the formula's needs, convert explicitly in the formula and document the constant in `formula_source`.
 
 The full contracts are [`schema/biomarker.schema.json`](schema/biomarker.schema.json), [`schema/calculation.schema.json`](schema/calculation.schema.json) and [`schema/defs.schema.json`](schema/defs.schema.json).
 

@@ -10061,6 +10061,112 @@
       "loinc": null
     },
     {
+      "id": "phenoage-advance",
+      "code": "PHENOAGE_ADVANCE",
+      "name": {
+        "en": "PhenoAge advance (phenotypic minus chronological age)",
+        "fr": "Avance PhenoAge (âge phénotypique moins âge chronologique)"
+      },
+      "abbreviation": "PhenoAge Δ",
+      "category": "longevity",
+      "unit": "years",
+      "description": "Levine Phenotypic Age, a mortality-based biological age built from 9 routine blood markers and chronological age, minus chronological age. Phenotypic Age itself is the result plus age.",
+      "inputs": [
+        {
+          "ref": "albumin",
+          "as": "alb",
+          "unit": "g/dL"
+        },
+        {
+          "ref": "creatinine",
+          "as": "creat",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "fasting-glucose",
+          "as": "glu",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "hs-crp",
+          "as": "crp",
+          "unit": "mg/L"
+        },
+        {
+          "ref": "lymphocytes",
+          "as": "lymph",
+          "unit": "10^3/µL"
+        },
+        {
+          "ref": "mcv",
+          "as": "mcv",
+          "unit": "fL"
+        },
+        {
+          "ref": "rdw",
+          "as": "rdw",
+          "unit": "%"
+        },
+        {
+          "ref": "alp",
+          "as": "alp",
+          "unit": "U/L"
+        },
+        {
+          "ref": "white-blood-cells",
+          "as": "wbc",
+          "unit": "10^3/µL"
+        }
+      ],
+      "demographics": [
+        "age"
+      ],
+      "formula": "ln(-0.0055305 * ln(1 - (1 - exp(-1.51714 * exp(-19.90667 - 0.03359355 * alb * 10 + 0.009506491 * creat * 88.4 + 0.1953192 * glu * 0.0555 + 0.09536762 * ln(crp / 10) - 0.01199984 * lymph / wbc * 100 + 0.02676401 * mcv + 0.3306156 * rdw + 0.001868778 * alp + 0.05542406 * wbc + 0.08035356 * age) / 0.007692696)))) / 0.090165 + 141.50225 - age",
+      "formula_source": {
+        "citation": "Levine et al. 2018, Aging (Phenotypic Age, Table 1); Kwon & Belsky 2021, BioAge R package, phenoage_calc.R (original Levine constants)",
+        "urls": [
+          "https://github.com/dayoonkwon/BioAge/blob/master/R/phenoage_calc.R",
+          "https://pubmed.ncbi.nlm.nih.gov/29676998/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5940111/"
+        ],
+        "quote": "dat$phenoage0 = ((log(-.0055305 * (log(1 - m_orig))) / .090165) + 141.50225)",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": 20,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 0
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Liu et al. 2018, PLoS Medicine (PhenoAgeAccel in NHANES IV); Levine et al. 2018, Aging (phenotypic age and mortality in NHANES III)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/30596641/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6312200/",
+              "https://pubmed.ncbi.nlm.nih.gov/29676998/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC5940111/"
+            ],
+            "quote": "A score of 0 suggests a Phenotypic Age that is consistent with what is expected based on an individual’s chronological age, whereas a positive value suggests that the person has clinical chemistry biomarkers that characterize an older person / a one-year increase in phenotypic age is associated with a 9% increase in the risk of all-cause mortality",
+            "accessed": "2026-12-17"
+          },
+          "note": "0 means a Phenotypic Age equal to chronological age. The sources support lower is better (about 9 % higher all-cause mortality risk per year of phenotypic age at a given chronological age), not a specific cutoff below 0.",
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Negative values mean a blood profile typical of a younger person, positive values of an older one.",
+        "fr": "Une valeur négative signifie un profil sanguin typique d'une personne plus jeune, une valeur positive d'une personne plus âgée."
+      },
+      "note": "Original 2018 Levine coefficients, with the Gompertz step that converts the linear predictor into 10-year mortality and then into years. Inputs are converted to the units of the model: albumin g/L, creatinine µmol/L, glucose mmol/L, CRP mg/dL (natural log), lymphocytes as % of white cells. Uses hs-CRP; a CRP reported as 0 or below the detection limit cannot be log-transformed. The published equation in Liu et al. 2018 (PLoS Med) has typographical errors in the glucose and RDW coefficients and omits the Gompertz step; this entry follows the original constants. Levine's PhenoAgeAccel is the residual of Phenotypic Age regressed on age in the study population; this entry uses the simple difference, as the BioAge package does (phenoage_advance).",
+      "loinc": null
+    },
+    {
       "id": "fib-4",
       "code": "FIB4",
       "name": {
@@ -10125,6 +10231,80 @@
           "ancestry": "all"
         }
       ]
+    },
+    {
+      "id": "fatty-liver-index",
+      "code": "FLI",
+      "name": {
+        "en": "Fatty liver index",
+        "fr": "Fatty liver index (indice de stéatose hépatique)"
+      },
+      "abbreviation": "FLI",
+      "category": "liver",
+      "unit": "score (0–100)",
+      "description": "Non-invasive score for hepatic steatosis combining triglycerides, BMI, GGT and waist circumference.",
+      "inputs": [
+        {
+          "ref": "triglycerides",
+          "as": "tg",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "bmi",
+          "as": "bmi",
+          "unit": "kg/m²"
+        },
+        {
+          "ref": "ggt",
+          "as": "ggt",
+          "unit": "U/L"
+        },
+        {
+          "ref": "waist-circumference",
+          "as": "waist",
+          "unit": "cm"
+        }
+      ],
+      "formula": "exp(0.953 * ln(tg) + 0.139 * bmi + 0.718 * ln(ggt) + 0.053 * waist - 15.745) / (1 + exp(0.953 * ln(tg) + 0.139 * bmi + 0.718 * ln(ggt) + 0.053 * waist - 15.745)) * 100",
+      "formula_source": {
+        "citation": "Bedogni et al. 2006, BMC Gastroenterology: The Fatty Liver Index",
+        "urls": [
+          "https://pubmed.ncbi.nlm.nih.gov/17081293/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC1636651/"
+        ],
+        "quote": "FLI = (e 0.953*loge (triglycerides) + 0.139*BMI + 0.718*loge (ggt) + 0.053*waist circumference - 15.745 ) / (1 + e 0.953*loge (triglycerides) + 0.139*BMI + 0.718*loge (ggt) + 0.053*waist circumference - 15.745 ) * 100",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": 18,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 30
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Bedogni et al. 2006, BMC Gastroenterology: The Fatty Liver Index",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/17081293/",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC1636651/"
+            ],
+            "quote": "A FLI < 30 (negative likelihood ratio = 0.2) rules out and a FLI ≥ 60 (positive likelihood ratio = 4.3) rules in fatty liver.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Rule-out threshold for hepatic steatosis on ultrasound, not a longevity outcome target. 30 to 59 is indeterminate; 60 or more rules in fatty liver. Derived in an Italian general-population cohort.",
+          "ancestry": "all"
+        }
+      ],
+      "interpretation": {
+        "en": "Higher values indicate a higher probability of fatty liver.",
+        "fr": "Une valeur élevée indique une probabilité plus forte de stéatose hépatique."
+      },
+      "loinc": null
     },
     {
       "id": "egfr-creatinine-cystatin-c",

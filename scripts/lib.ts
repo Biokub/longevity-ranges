@@ -117,6 +117,8 @@ const FORMULA_FUNCTIONS: Record<string, { arity: number; jsName: string; fn: (a:
   pow: { arity: 2, jsName: "Math.pow", fn: (a) => Math.pow(a[0], a[1]) },
   abs: { arity: 1, jsName: "Math.abs", fn: (a) => Math.abs(a[0]) },
   log10: { arity: 1, jsName: "Math.log10", fn: (a) => Math.log10(a[0]) },
+  ln: { arity: 1, jsName: "Math.log", fn: (a) => Math.log(a[0]) },
+  exp: { arity: 1, jsName: "Math.exp", fn: (a) => Math.exp(a[0]) },
 };
 
 function parseFormula(expr: string): FormulaNode {

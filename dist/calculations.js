@@ -42,9 +42,19 @@ export function tygBmi(inputs) {
   return ((Math.log10(((tg * glucose) / 2)) * 2.302585093) * bmi);
 }
 
+export function phenoageAdvance(inputs) {
+  const { alb, creat, glu, crp, lymph, mcv, rdw, alp, wbc, age } = inputs;
+  return (((Math.log(((-0.0055305) * Math.log((1 - (1 - Math.exp((((-1.51714) * Math.exp((((((((((((-19.90667) - ((0.03359355 * alb) * 10)) + ((0.009506491 * creat) * 88.4)) + ((0.1953192 * glu) * 0.0555)) + (0.09536762 * Math.log((crp / 10)))) - (((0.01199984 * lymph) / wbc) * 100)) + (0.02676401 * mcv)) + (0.3306156 * rdw)) + (0.001868778 * alp)) + (0.05542406 * wbc)) + (0.08035356 * age)))) / 0.007692696))))))) / 0.090165) + 141.50225) - age);
+}
+
 export function fib4(inputs) {
   const { ast, alt, platelets, age } = inputs;
   return ((age * ast) / (platelets * Math.pow(alt, 0.5)));
+}
+
+export function fattyLiverIndex(inputs) {
+  const { tg, bmi, ggt, waist } = inputs;
+  return ((Math.exp((((((0.953 * Math.log(tg)) + (0.139 * bmi)) + (0.718 * Math.log(ggt))) + (0.053 * waist)) - 15.745)) / (1 + Math.exp((((((0.953 * Math.log(tg)) + (0.139 * bmi)) + (0.718 * Math.log(ggt))) + (0.053 * waist)) - 15.745)))) * 100);
 }
 
 export function egfrCreatinineCystatinC(inputs) {
