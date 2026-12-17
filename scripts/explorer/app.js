@@ -1481,7 +1481,7 @@ ${phenoResultHtml(status)}
   // Applies the active language to the static page text, the selects and the dataset header.
   function applyLanguage() {
     document.documentElement.lang = lang;
-    document.title = lang === "fr" ? "Explorateur Longevity Ranges · Biokub" : "Longevity Ranges Explorer · Biokub";
+    document.title = lang === "fr" ? "Explorateur Longevity Ranges" : "Longevity Ranges Explorer";
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       el.textContent = t(el.dataset.i18n);
     });

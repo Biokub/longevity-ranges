@@ -5,7 +5,7 @@ const HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Longevity Ranges Explorer · Biokub</title>
+<title>Longevity Ranges Explorer</title>
 <meta name="description" content="Searchable, sourced optimal biomarker ranges, longevity metrics and derived calculations, with a private browser-only lab panel.">
 <meta name="theme-color" content="#0F1519">
 <style>__CSS__</style>
