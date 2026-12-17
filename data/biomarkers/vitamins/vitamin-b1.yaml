@@ -1,0 +1,20 @@
+id: vitamin-b1
+code: VITAMIN_B1
+name: { en: "Vitamin B1", fr: "Vitamine B1 (thiamine)" }
+abbreviation: "B1"
+category: vitamins
+unit: "µg/dL"
+loinc: "2998-3"
+description: "Thiamine, an essential cofactor in carbohydrate metabolism and neurological function."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 4, max: 7 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Vitamin B1 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/vitb1/
+      quote: "FM Optimal 4 to 7 mcg/dL"
+      accessed: "2026-12-17"
+    note: "1 mcg/dL = 1 µg/dL. Whole-blood and serum assays differ; interpret with lab method and symptoms."

@@ -1,0 +1,20 @@
+id: parathyroid-hormone
+code: PTH
+name: { en: "Parathyroid hormone", fr: "Hormone parathyroïdienne (PTH)" }
+abbreviation: "PTH"
+category: minerals
+unit: "pg/mL"
+loinc: "2731-8"
+description: "Intact parathyroid hormone regulating calcium and phosphate balance."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 27.9, max: 47 }
+    basis: functional
+    source:
+      citation: "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)"
+      urls:
+        - https://www.rupahealth.com/optimal-ranges
+      quote: "Parathyroid Hormone pg/mL Labcorp Below Optimal: < 27.90 Above Optimal: > 47.00"
+      accessed: "2026-12-17"
+    note: "Intact PTH. Interpret with calcium, phosphate, magnesium and vitamin D."

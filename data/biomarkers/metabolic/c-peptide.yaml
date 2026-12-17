@@ -1,0 +1,20 @@
+id: c-peptide
+code: C_PEPTIDE
+name: { en: "C-peptide", fr: "Peptide C" }
+abbreviation: "C-peptide"
+category: metabolic
+unit: "ng/mL"
+loinc: "1986-9"
+description: "Marker of endogenous insulin secretion, used with fasting insulin and glucose to assess beta-cell function."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 1, max: 2.5 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: C-Peptide (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/c-peptide/
+      quote: "FM Optimal (Fasting) 1.0 to 2.5 ng/mL"
+      accessed: "2026-12-17"
+    note: "Fasting sample. Values are assay-dependent and should be interpreted with fasting glucose and insulin."

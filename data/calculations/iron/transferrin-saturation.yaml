@@ -1,0 +1,34 @@
+id: transferrin-saturation
+code: TSAT
+name: { en: "Transferrin saturation", fr: "Saturation de la transferrine" }
+abbreviation: "TSAT"
+category: iron
+unit: "%"
+loinc: "2502-3"
+description: "Percentage of transferrin iron-binding sites occupied, calculated from serum iron and TIBC."
+inputs:
+  - ref: serum-iron
+    as: iron
+    unit: "µg/dL"
+  - ref: tibc
+    as: tibc
+    unit: "µg/dL"
+formula: "(iron / tibc) * 100"
+formula_source:
+  citation: "Lamkin Clinic, Lab Reference Library: Transferrin Saturation"
+  urls:
+    - https://lamkinclinic.com/iron-saturation/
+  quote: "Transferrin saturation (TSAT) is calculated by dividing serum iron by TIBC multiplied by 100"
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 25, max: 40 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Transferrin Saturation (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/iron-saturation/
+      quote: "FM Optimal 25 to 40%"
+      accessed: "2026-12-17"
+    note: "Draw fasting in the morning without same-day iron supplementation for the most accurate result. Interpret with ferritin and serum iron."

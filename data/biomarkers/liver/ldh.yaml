@@ -1,0 +1,20 @@
+id: ldh
+code: LDH
+name: { en: "Lactate dehydrogenase", fr: "Lactate déshydrogénase (LDH)" }
+abbreviation: "LDH"
+category: liver
+unit: "U/L"
+loinc: "2532-0"
+description: "Intracellular enzyme released by tissue damage; present in liver, muscle, blood cells and other tissues."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 140, max: 200 }
+    basis: functional
+    source:
+      citation: "OptimalDX, Biomarkers of Liver and Gallbladder Function: LDH (ODX functional optimal range)"
+      urls:
+        - https://www.optimaldx.com/research-blog/biomarkers-of-liver-and-gallbladder-function-ldh
+      quote: "The ODX Range: 140.00 - 200.00 IU/L"
+      accessed: "2026-12-17"
+    note: "1 IU/L = 1 U/L. Elevated LDH is non-specific; interpret with AST, ALT and clinical context."

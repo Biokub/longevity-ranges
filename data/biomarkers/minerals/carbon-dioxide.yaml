@@ -1,0 +1,20 @@
+id: carbon-dioxide
+code: CO2
+name: { en: "Carbon dioxide (bicarbonate)", fr: "Dioxyde de carbone (bicarbonate)" }
+abbreviation: "CO2"
+category: minerals
+unit: "mmol/L"
+loinc: "2028-9"
+description: "Serum total carbon dioxide, mainly bicarbonate, reflecting acid-base balance."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 23, max: 30 }
+    basis: functional
+    source:
+      citation: "Rupa Health, Optimal Ranges (Access Medical Labs column; Labcorp and Boston Heart list only the lower bound)"
+      urls:
+        - https://www.rupahealth.com/optimal-ranges
+      quote: "Carbon Dioxide mmol/L Access Medical Labs Below Optimal: < 23.00 Above Optimal: > 30.00"
+      accessed: "2026-12-17"
+    note: "Part of the basic/comprehensive metabolic panel; interpret with chloride, sodium and kidney function."

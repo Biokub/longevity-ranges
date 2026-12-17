@@ -1,0 +1,20 @@
+id: interleukin-6
+code: IL6
+name: { en: "Interleukin-6", fr: "Interleukine-6 (IL-6)" }
+abbreviation: "IL-6"
+category: inflammation
+unit: "pg/mL"
+loinc: "26881-3"
+description: "Pro-inflammatory cytokine associated with cardiometabolic risk and inflammaging."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 3.5 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Interleukin-6 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/interleukin-6/
+      quote: "FM Optimal Below 3.5 pg/mL"
+      accessed: "2026-12-17"
+    note: "Assay-dependent; acute infection or inflammation can raise values transiently."

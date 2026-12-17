@@ -1,0 +1,20 @@
+id: reverse-t3
+code: REVERSE_T3
+name: { en: "Reverse triiodothyronine", fr: "Triiodothyronine inverse (rT3)" }
+abbreviation: "rT3"
+category: thyroid
+unit: "ng/dL"
+loinc: "3052-8"
+description: "Inactive thyroid metabolite produced from T4; used in functional thyroid assessment."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 15 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Reverse T3 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/reverse-t3/
+      quote: "FM Optimal < 15 ng/dL"
+      accessed: "2026-12-17"
+    note: "Assay-dependent; interpret with free T3, free T4 and TSH."

@@ -1,0 +1,20 @@
+id: gdf-15
+code: GDF15
+name: { en: "Growth differentiation factor 15", fr: "Facteur de différenciation de croissance 15 (GDF-15)" }
+abbreviation: "GDF-15"
+category: longevity
+unit: "pg/mL"
+loinc: "92665-9"
+description: "Stress-responsive cytokine associated with aging, inflammation, cardiometabolic disease and mortality risk."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 600 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: GDF-15 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/gdf-15/
+      quote: "FM Optimal Below 600 pg/mL"
+      accessed: "2026-12-17"
+    note: "Assay-dependent and strongly age-related; interpret in clinical context."

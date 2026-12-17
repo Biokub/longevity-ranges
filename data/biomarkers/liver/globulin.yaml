@@ -1,0 +1,20 @@
+id: globulin
+code: GLOBULIN
+name: { en: "Globulin", fr: "Globuline" }
+abbreviation: "Globulin"
+category: liver
+unit: "g/dL"
+loinc: "2336-6"
+description: "Plasma protein fraction including immunoglobulins and transport proteins; often derived as total protein minus albumin."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 2.4, max: 2.8 }
+    basis: functional
+    source:
+      citation: "OptimalDX, Protein Biomarkers: Total Globulin (ODX functional optimal range)"
+      urls:
+        - https://www.optimaldx.com/research-blog/protein-biomarkers-total-globulin
+      quote: "The ODX Range: 2.40 – 2.80 g/dL (24.00 – 28.00 g/L)"
+      accessed: "2026-12-17"
+    note: "Can be calculated as total protein minus albumin; interpret with albumin and the A/G ratio."

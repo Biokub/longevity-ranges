@@ -1,0 +1,20 @@
+id: vitamin-k2
+code: VITAMIN_K2
+name: { en: "Vitamin K2 (MK-7)", fr: "Vitamine K2 (MK-7)" }
+abbreviation: "K2"
+category: vitamins
+unit: "ng/mL"
+loinc: null
+description: "Menaquinone-7, a vitamin K2 form involved in carboxylation of matrix Gla protein and bone proteins."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 1, max: null }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Vitamin K2 (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/vitk2/
+      quote: "FM Optimal Above 1.0 ng/mL"
+      accessed: "2026-12-17"
+    note: "Assay availability and standardization vary; no LOINC code found for serum MK-7."

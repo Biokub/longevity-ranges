@@ -398,6 +398,80 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "lp-pla2",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Lipoprotein-associated phospholipase A2",
+        "description": "Vascular inflammatory enzyme carried mainly on LDL particles.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "39804-0",
+              "display": "Lipoprotein-associated phospholipase A2"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "LP_PLA2",
+              "display": "Lipoprotein-associated phospholipase A2"
+            }
+          ],
+          "text": "Lipoprotein-associated phospholipase A2"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 100,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Lp-PLA2 (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/lp-pla2/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal < 100 ng/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay and units vary; some labs report nmol/min/mL."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "lipoprotein-a",
         "status": "active",
         "experimental": true,
@@ -544,6 +618,80 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "small-dense-ldl",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Small dense LDL cholesterol",
+        "description": "Cholesterol carried by small, dense LDL particles, a more atherogenic LDL subfraction.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "90364-1",
+              "display": "Small dense LDL cholesterol"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "SMALL_DENSE_LDL",
+              "display": "Small dense LDL cholesterol"
+            }
+          ],
+          "text": "Small dense LDL cholesterol"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 20,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Small Dense LDL (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/small-dense-ldl/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal Below 20 mg/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Not universally standardized; availability and reference ranges vary by lab."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "total-cholesterol",
         "status": "active",
         "experimental": true,
@@ -673,6 +821,278 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "tmao",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Trimethylamine N-oxide",
+        "description": "Gut microbiome-derived metabolite associated with cardiovascular risk.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "90360-9",
+              "display": "Trimethylamine N-oxide"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "TMAO",
+              "display": "Trimethylamine N-oxide"
+            }
+          ],
+          "text": "Trimethylamine N-oxide"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 6.2,
+                "unit": "µmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "umol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "FMP Essentials, TMAO and Cardiovascular Risk: A Clinician's Guide (interpretation ranges)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.fmpessentials.com/blog/tmao-gut-heart-connection"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Less than 6.2 µmol/L: Low risk"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Risk-stratification threshold from a functional medicine guide; fasting sample and assay vary. Dietary intake affects results."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "adiponectin",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Adiponectin",
+        "description": "Insulin-sensitizing adipokine; higher levels are generally favourable metabolically.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "47828-9",
+              "display": "Adiponectin"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "ADIPONECTIN",
+              "display": "Adiponectin"
+            }
+          ],
+          "text": "Adiponectin"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "gender": "male",
+            "range": {
+              "low": {
+                "value": 10,
+                "unit": "µg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Adiponectin (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/adiponectin/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal (M) Above 10 mcg/mL FM Optimal (W) Above 12 mcg/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "low": {
+                "value": 12,
+                "unit": "µg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Adiponectin (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/adiponectin/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal (M) Above 10 mcg/mL FM Optimal (W) Above 12 mcg/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Sex-specific threshold; 1 mcg/mL = 1 µg/mL. No upper bound is stated."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "c-peptide",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "C-peptide",
+        "description": "Marker of endogenous insulin secretion, used with fasting insulin and glucose to assess beta-cell function.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "1986-9",
+              "display": "C-peptide"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "C_PEPTIDE",
+              "display": "C-peptide"
+            }
+          ],
+          "text": "C-peptide"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 1,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              },
+              "high": {
+                "value": 2.5,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: C-Peptide (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/c-peptide/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal (Fasting) 1.0 to 2.5 ng/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Fasting sample. Values are assay-dependent and should be interpreted with fasting glucose and insulin."
               }
             ]
           }
@@ -836,6 +1256,86 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "fructosamine",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Fructosamine",
+        "description": "Glycated serum protein marker reflecting average glucose over roughly two to three weeks.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "33805-3",
+              "display": "Fructosamine"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "FRUCTOSAMINE",
+              "display": "Fructosamine"
+            }
+          ],
+          "text": "Fructosamine"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 200,
+                "unit": "µmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "umol/L"
+              },
+              "high": {
+                "value": 285,
+                "unit": "µmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "umol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lilium Diagnostics, Fructosamine Blood Test (laboratory reference range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.liliumdiagnostics.ca/products/fructosamine"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Normal reference ranges for fructosamine levels vary slightly among laboratories but typically fall between 200 and 285 micromoles per litre (mol/L)."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay-dependent reference interval; no established longevity-specific optimum. Values are affected by serum protein turnover."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "hba1c",
         "status": "active",
         "experimental": true,
@@ -977,6 +1477,136 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "leptin",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Leptin",
+        "description": "Adipocyte hormone involved in energy balance and satiety.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21365-2",
+              "display": "Leptin"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "LEPTIN",
+              "display": "Leptin"
+            }
+          ],
+          "text": "Leptin"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "range": {
+              "low": {
+                "value": 0.5,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              },
+              "high": {
+                "value": 12.5,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Leptin (standard range for normal BMI)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/leptin/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Men (normal BMI) 0.5 to 12.5 ng/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "low": {
+                "value": 0.5,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              },
+              "high": {
+                "value": 15.2,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Leptin (standard range for normal BMI)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/leptin/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Women (normal BMI) 0.5 to 15.2 ng/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Standard range shown for normal BMI; no functional target is given. Interpretation depends strongly on body composition."
               }
             ]
           }
@@ -1132,6 +1762,208 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "esr",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Erythrocyte sedimentation rate",
+        "description": "Non-specific marker of systemic inflammation measured as red-cell settling rate.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4537-7",
+              "display": "Erythrocyte sedimentation rate"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "ESR",
+              "display": "Erythrocyte sedimentation rate"
+            }
+          ],
+          "text": "Erythrocyte sedimentation rate"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "gender": "male",
+            "range": {
+              "low": {
+                "value": 0,
+                "unit": "mm/h"
+              },
+              "high": {
+                "value": 5,
+                "unit": "mm/h"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "OptimalDX, Biomarkers of Inflammation and Oxidation: ESR (ODX functional optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.optimaldx.com/research-blog/biomarkers-of-inflammation-and-oxidation-esr"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "The ODX Range: Male: 0.00 - 5.00 mm/hr Female: 0.00 - 10.00 mm/hr"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "low": {
+                "value": 0,
+                "unit": "mm/h"
+              },
+              "high": {
+                "value": 10,
+                "unit": "mm/h"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "OptimalDX, Biomarkers of Inflammation and Oxidation: ESR (ODX functional optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.optimaldx.com/research-blog/biomarkers-of-inflammation-and-oxidation-esr"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "The ODX Range: Male: 0.00 - 5.00 mm/hr Female: 0.00 - 10.00 mm/hr"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Age and anemia affect ESR; acute inflammation and some medications raise it."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "fibrinogen",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Fibrinogen",
+        "description": "Coagulation factor and acute-phase protein; higher levels track inflammation and cardiovascular risk.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "3255-7",
+              "display": "Fibrinogen"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "FIBRINOGEN",
+              "display": "Fibrinogen"
+            }
+          ],
+          "text": "Fibrinogen"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 200,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
+              "high": {
+                "value": 300,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Fibrinogen (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/fibrinogen/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal 200 to 300 mg/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Acute inflammation, pregnancy and some medications can raise fibrinogen independently of chronic risk."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "hs-crp",
         "status": "active",
         "experimental": true,
@@ -1196,6 +2028,745 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "interleukin-6",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Interleukin-6",
+        "description": "Pro-inflammatory cytokine associated with cardiometabolic risk and inflammaging.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "26881-3",
+              "display": "Interleukin-6"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "IL6",
+              "display": "Interleukin-6"
+            }
+          ],
+          "text": "Interleukin-6"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 3.5,
+                "unit": "pg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "pg/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Interleukin-6 (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/interleukin-6/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal Below 3.5 pg/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay-dependent; acute infection or inflammation can raise values transiently."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "myeloperoxidase",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Myeloperoxidase",
+        "description": "Neutrophil enzyme and oxidative-stress marker associated with vascular inflammation.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "99407-9",
+              "display": "Myeloperoxidase"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "MPO",
+              "display": "Myeloperoxidase"
+            }
+          ],
+          "text": "Myeloperoxidase"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 300,
+                "unit": "pmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "pmol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Myeloperoxidase (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/myeloperoxidase/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal Below 300 pmol/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay-dependent; elevated values can reflect acute inflammation as well as chronic vascular risk."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "tnf-alpha",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Tumor necrosis factor alpha",
+        "description": "Pro-inflammatory cytokine involved in immune activation and chronic inflammatory states.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "3074-2",
+              "display": "Tumor necrosis factor alpha"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "TNF_ALPHA",
+              "display": "Tumor necrosis factor alpha"
+            }
+          ],
+          "text": "Tumor necrosis factor alpha"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 7.2,
+                "unit": "pg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "pg/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "OptimalDX, Inflammation Part 7: Establishing Cytokine Ranges (Mayo Clinic cytokine panel reference values)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.optimaldx.com/research-blog/inflammation-cytokines-part-5"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Tumor Necrosis Factor-alpha 7.2 pg/mL or less"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Reference value from a cytokine panel; assays and reference ranges differ substantially. No longevity-specific target established."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "gdf-15",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Growth differentiation factor 15",
+        "description": "Stress-responsive cytokine associated with aging, inflammation, cardiometabolic disease and mortality risk.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "92665-9",
+              "display": "Growth differentiation factor 15"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "GDF15",
+              "display": "Growth differentiation factor 15"
+            }
+          ],
+          "text": "Growth differentiation factor 15"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 600,
+                "unit": "pg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "pg/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: GDF-15 (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/gdf-15/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal Below 600 pg/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay-dependent and strongly age-related; interpret in clinical context."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "klotho",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Soluble alpha-klotho",
+        "description": "Soluble klotho protein involved in phosphate, vitamin D and insulin signalling; studied as an aging marker.",
+        "code": {
+          "coding": [
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "KLOTHO",
+              "display": "Soluble alpha-klotho"
+            }
+          ],
+          "text": "Soluble alpha-klotho"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 700,
+                "unit": "pg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "pg/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Klotho (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/klotho/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal Above 700 pg/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Research/specialty assay; no LOINC code found. Values decline with age and assay standardization varies."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "bmi",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Body mass index",
+        "description": "Weight-for-height screening index. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "39156-5",
+              "display": "Body mass index"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "BMI",
+              "display": "Body mass index"
+            }
+          ],
+          "text": "Body mass index"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 18.5,
+                "unit": "kg/m²"
+              },
+              "high": {
+                "value": 24.9,
+                "unit": "kg/m²"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "NHLBI, Calculate Your BMI: Standard BMI Calculator (BMI categories)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Healthy (18.5 – 24.9) 18.5 – 24.9"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Population screening category; does not distinguish fat mass from muscle mass or reflect fat distribution."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "diastolic-blood-pressure",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Diastolic blood pressure",
+        "description": "Lower blood pressure reading measured at rest. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8462-4",
+              "display": "Diastolic blood pressure"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "DIASTOLIC_BP",
+              "display": "Diastolic blood pressure"
+            }
+          ],
+          "text": "Diastolic blood pressure"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 80,
+                "unit": "mmHg"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "American Heart Association, Understanding Blood Pressure Readings (blood pressure categories)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "NORMAL LESS THAN 120 and LESS THAN 80"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Resting office reading; normal category from AHA/ACC blood pressure classification. Single readings are not diagnostic."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "systolic-blood-pressure",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Systolic blood pressure",
+        "description": "Upper blood pressure reading measured at rest. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8480-6",
+              "display": "Systolic blood pressure"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "SYSTOLIC_BP",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 120,
+                "unit": "mmHg"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "American Heart Association, Understanding Blood Pressure Readings (blood pressure categories)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "NORMAL LESS THAN 120 and LESS THAN 80"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Resting office reading; normal category from AHA/ACC blood pressure classification. Single readings are not diagnostic."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "grip-strength",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Handgrip strength",
+        "description": "Maximal handgrip strength measured with a dynamometer. Non-blood longevity metric, not a lab biomarker.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "52508-9",
+              "display": "Handgrip strength"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "GRIP_STRENGTH",
+              "display": "Handgrip strength"
+            }
+          ],
+          "text": "Handgrip strength"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 27,
+                "unit": "kg"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Cruz-Jentoft et al. 2019, Age and Ageing: EWGSOP2 consensus on definition and diagnosis of sarcopenia"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Grip strength <27 kg <16 kg"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 16,
+                "unit": "kg"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Cruz-Jentoft et al. 2019, Age and Ageing: EWGSOP2 consensus on definition and diagnosis of sarcopenia"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Grip strength <27 kg <16 kg"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "EWGSOP2 low-strength cutoffs; use a calibrated Jamar-style dynamometer under standardized conditions."
               }
             ]
           }
@@ -1760,6 +3331,166 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "globulin",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Globulin",
+        "description": "Plasma protein fraction including immunoglobulins and transport proteins; often derived as total protein minus albumin.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2336-6",
+              "display": "Globulin"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "GLOBULIN",
+              "display": "Globulin"
+            }
+          ],
+          "text": "Globulin"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 2.4,
+                "unit": "g/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "g/dL"
+              },
+              "high": {
+                "value": 2.8,
+                "unit": "g/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "g/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "OptimalDX, Protein Biomarkers: Total Globulin (ODX functional optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.optimaldx.com/research-blog/protein-biomarkers-total-globulin"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "The ODX Range: 2.40 – 2.80 g/dL (24.00 – 28.00 g/L)"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Can be calculated as total protein minus albumin; interpret with albumin and the A/G ratio."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "ldh",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Lactate dehydrogenase",
+        "description": "Intracellular enzyme released by tissue damage; present in liver, muscle, blood cells and other tissues.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2532-0",
+              "display": "Lactate dehydrogenase"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "LDH",
+              "display": "Lactate dehydrogenase"
+            }
+          ],
+          "text": "Lactate dehydrogenase"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 140,
+                "unit": "U/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "U/L"
+              },
+              "high": {
+                "value": 200,
+                "unit": "U/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "U/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "OptimalDX, Biomarkers of Liver and Gallbladder Function: LDH (ODX functional optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.optimaldx.com/research-blog/biomarkers-of-liver-and-gallbladder-function-ldh"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "The ODX Range: 140.00 - 200.00 IU/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "1 IU/L = 1 U/L. Elevated LDH is non-specific; interpret with AST, ALT and clinical context."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "lipase",
         "status": "active",
         "experimental": true,
@@ -2189,6 +3920,80 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "cystatin-c",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Cystatin C",
+        "description": "Kidney function marker less dependent on muscle mass than creatinine; used for cystatin-C-based eGFR.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "33863-2",
+              "display": "Cystatin C"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "CYSTATIN_C",
+              "display": "Cystatin C"
+            }
+          ],
+          "text": "Cystatin C"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 0.9,
+                "unit": "mg/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Cystatin C (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/cystatin-c/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal Below 0.90 mg/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay and standardization vary. Useful with creatinine for CKD-EPI 2021 eGFRcr-cys."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "egfr",
         "status": "active",
         "experimental": true,
@@ -2253,6 +4058,78 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "No upper bound: 120 is a reporting cap used by some labs, not a risk threshold. CKD-EPI 2021 is race-free; no ancestry-specific adjustment is applied."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "uacr",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Urine albumin-to-creatinine ratio",
+        "description": "Spot urine ratio used to detect albuminuria and early kidney damage.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9318-7",
+              "display": "Urine albumin-to-creatinine ratio"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "UACR",
+              "display": "Urine albumin-to-creatinine ratio"
+            }
+          ],
+          "text": "Urine albumin-to-creatinine ratio"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 30,
+                "unit": "mg/g"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "National Kidney Foundation, Urine Albumin-Creatinine Ratio (uACR)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.kidney.org/kidney-failure-risk-factor-urine-albumin-creatinine-ratio-uacr"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "A normal amount of albumin in your urine is less than 30 mg/g."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Spot urine test; transient elevation can occur with exercise, fever or urinary infection. Confirm abnormal results on repeat testing."
               }
             ]
           }
@@ -2403,6 +4280,224 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "reverse-t3",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Reverse triiodothyronine",
+        "description": "Inactive thyroid metabolite produced from T4; used in functional thyroid assessment.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "3052-8",
+              "display": "Reverse triiodothyronine"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "REVERSE_T3",
+              "display": "Reverse triiodothyronine"
+            }
+          ],
+          "text": "Reverse triiodothyronine"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 15,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Reverse T3 (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/reverse-t3/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal < 15 ng/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay-dependent; interpret with free T3, free T4 and TSH."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "thyroglobulin-antibodies",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Thyroglobulin antibodies",
+        "description": "Autoantibody against thyroglobulin, associated with autoimmune thyroid disease.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8098-6",
+              "display": "Thyroglobulin antibodies"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "TG_AB",
+              "display": "Thyroglobulin antibodies"
+            }
+          ],
+          "text": "Thyroglobulin antibodies"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 2,
+                "unit": "IU/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Thyroglobulin Antibodies (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/thyroglobulin-antibodies/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal < 2 IU/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay-dependent; interpret together with TPO antibodies, TSH and free T4."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "tpo-antibodies",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Thyroid peroxidase antibodies",
+        "description": "Autoantibody against thyroid peroxidase, associated with autoimmune thyroid disease.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8099-4",
+              "display": "Thyroid peroxidase antibodies"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "TPO_AB",
+              "display": "Thyroid peroxidase antibodies"
+            }
+          ],
+          "text": "Thyroid peroxidase antibodies"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 9,
+                "unit": "IU/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Thyroid Peroxidase Antibodies (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/tpo-antibodies/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal < 9 IU/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay-dependent; a positive result should be interpreted with TSH and free T4."
               }
             ]
           }
@@ -2887,6 +4982,130 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Women not on oral estrogen. On oral estrogen: 0.80-4.0 ng/dL."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "dht",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Dihydrotestosterone",
+        "description": "Potent androgen produced from testosterone by 5-alpha-reductase.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "1848-1",
+              "display": "Dihydrotestosterone"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "DHT",
+              "display": "Dihydrotestosterone"
+            }
+          ],
+          "text": "Dihydrotestosterone"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "gender": "male",
+            "range": {
+              "low": {
+                "value": 30,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              },
+              "high": {
+                "value": 50,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Dihydrotestosterone (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/dht/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal 30 to 50 ng/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "high": {
+                "value": 19,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Dihydrotestosterone (female reference range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/dht/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Women Reference Less than 19 ng/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Male range is a functional target; female range is the standard reference cutoff. Assay-dependent."
               }
             ]
           }
@@ -3688,6 +5907,124 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "prolactin",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Prolactin",
+        "description": "Pituitary hormone that regulates lactation and can suppress gonadotropin secretion when elevated.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2842-3",
+              "display": "Prolactin"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "PROLACTIN",
+              "display": "Prolactin"
+            }
+          ],
+          "text": "Prolactin"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "high": {
+                "value": 15,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Prolactin (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/prolactin/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Women FM Optimal Below 15 ng/mL Men FM Optimal Below 10 ng/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "gender": "male",
+            "range": {
+              "high": {
+                "value": 10,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Prolactin (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/prolactin/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Women FM Optimal Below 15 ng/mL Men FM Optimal Below 10 ng/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Non-pregnant, non-lactating adults. Draw after rest; stress, sleep and some medications can raise prolactin."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "shbg",
         "status": "active",
         "experimental": true,
@@ -4000,6 +6337,86 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "aldosterone",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Aldosterone",
+        "description": "Mineralocorticoid hormone regulating sodium retention and potassium excretion.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "1763-2",
+              "display": "Aldosterone"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "ALDOSTERONE",
+              "display": "Aldosterone"
+            }
+          ],
+          "text": "Aldosterone"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 7,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              },
+              "high": {
+                "value": 15.3,
+                "unit": "ng/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.rupahealth.com/optimal-ranges"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Aldosterone ng/dL Labcorp Below Optimal: < 7.00 Above Optimal: > 15.30"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Interpret with plasma renin activity/concentration and potassium; posture, sodium intake and medications affect results."
               }
             ]
           }
@@ -4593,6 +7010,286 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "igfbp-3",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Insulin-like growth factor-binding protein 3",
+        "description": "Main circulating IGF-1 binding protein; interpreted alongside IGF-1 and age-specific norms.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2483-6",
+              "display": "Insulin-like growth factor-binding protein 3"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "IGFBP3",
+              "display": "Insulin-like growth factor-binding protein 3"
+            }
+          ],
+          "text": "Insulin-like growth factor-binding protein 3"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 18,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 25,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 5,
+                "unit": "mg/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/L"
+              },
+              "high": {
+                "value": 7.8,
+                "unit": "mg/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/igfbp-3/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Adults 18 to 25 3.4 to 7.8 mg/L Upper half of range (5.0 to 7.8)"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 26,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 35,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 4.5,
+                "unit": "mg/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/L"
+              },
+              "high": {
+                "value": 7.5,
+                "unit": "mg/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/igfbp-3/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Adults 26 to 35 3.1 to 7.5 mg/L 4.5 to 7.5 mg/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 36,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 50,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 4,
+                "unit": "mg/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/L"
+              },
+              "high": {
+                "value": 7,
+                "unit": "mg/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/igfbp-3/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Adults 36 to 50 2.6 to 7.0 mg/L 4.0 to 7.0 mg/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "age": {
+              "low": {
+                "value": 51,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 65,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 3.5,
+                "unit": "mg/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/L"
+              },
+              "high": {
+                "value": 5.9,
+                "unit": "mg/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/igfbp-3/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Adults 51 to 65 1.8 to 5.9 mg/L 3.5 to 5.9 mg/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Age, sex and assay dependent. Above 65 the source gives only an age-matched median target, not a fixed numeric range."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "vitamin-d",
         "status": "active",
         "experimental": true,
@@ -4667,6 +7364,86 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "vitamin-b1",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Vitamin B1",
+        "description": "Thiamine, an essential cofactor in carbohydrate metabolism and neurological function.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2998-3",
+              "display": "Vitamin B1"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "VITAMIN_B1",
+              "display": "Vitamin B1"
+            }
+          ],
+          "text": "Vitamin B1"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 4,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 7,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Vitamin B1 (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/vitb1/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal 4 to 7 mcg/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "1 mcg/dL = 1 µg/dL. Whole-blood and serum assays differ; interpret with lab method and symptoms."
               }
             ]
           }
@@ -5037,6 +7814,149 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "vitamin-k2",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Vitamin K2 (MK-7)",
+        "description": "Menaquinone-7, a vitamin K2 form involved in carboxylation of matrix Gla protein and bone proteins.",
+        "code": {
+          "coding": [
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "VITAMIN_K2",
+              "display": "Vitamin K2 (MK-7)"
+            }
+          ],
+          "text": "Vitamin K2 (MK-7)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 1,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Vitamin K2 (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/vitk2/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal Above 1.0 ng/mL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay availability and standardization vary; no LOINC code found for serum MK-7."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "methylmalonic-acid",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Methylmalonic acid",
+        "description": "Functional marker of vitamin B12 status that rises early in B12 deficiency.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "13964-2",
+              "display": "Methylmalonic acid"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "MMA",
+              "display": "Methylmalonic acid"
+            }
+          ],
+          "text": "Methylmalonic acid"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 0.2,
+                "unit": "µmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "umol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Methylmalonic Acid (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/methylmalonic-acid/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal Below 0.20 mcmol/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "1 mcmol/L = 1 µmol/L. Renal impairment and assay differences can raise MMA."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "rbc-folate",
         "status": "active",
         "experimental": true,
@@ -5189,6 +8109,86 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "ceruloplasmin",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Ceruloplasmin",
+        "description": "Copper-carrying plasma protein and ferroxidase; also an acute-phase reactant.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2064-4",
+              "display": "Ceruloplasmin"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "CERULOPLASMIN",
+              "display": "Ceruloplasmin"
+            }
+          ],
+          "text": "Ceruloplasmin"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 20,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
+              "high": {
+                "value": 30,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: Ceruloplasmin (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/ceruloplasmin/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal 20 to 30 mg/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Interpret with serum copper; inflammation and estrogen can raise ceruloplasmin."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "chloride",
         "status": "active",
         "experimental": true,
@@ -5255,6 +8255,86 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "carbon-dioxide",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Carbon dioxide (bicarbonate)",
+        "description": "Serum total carbon dioxide, mainly bicarbonate, reflecting acid-base balance.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2028-9",
+              "display": "Carbon dioxide (bicarbonate)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "CO2",
+              "display": "Carbon dioxide (bicarbonate)"
+            }
+          ],
+          "text": "Carbon dioxide (bicarbonate)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 23,
+                "unit": "mmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mmol/L"
+              },
+              "high": {
+                "value": 30,
+                "unit": "mmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "mmol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Rupa Health, Optimal Ranges (Access Medical Labs column; Labcorp and Boston Heart list only the lower bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.rupahealth.com/optimal-ranges"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Carbon Dioxide mmol/L Access Medical Labs Below Optimal: < 23.00 Above Optimal: > 30.00"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Part of the basic/comprehensive metabolic panel; interpret with chloride, sodium and kidney function."
               }
             ]
           }
@@ -5721,6 +8801,166 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "1.01–1.25 mmol/L × 3.097 = 3.13–3.87 mg/dL. Outcome was a composite of myocardial infarction, acute coronary syndrome or revascularisation in a UK primary care cohort (n = 113,993); both low and high extremes carried higher risk."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "parathyroid-hormone",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Parathyroid hormone",
+        "description": "Intact parathyroid hormone regulating calcium and phosphate balance.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2731-8",
+              "display": "Parathyroid hormone"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "PTH",
+              "display": "Parathyroid hormone"
+            }
+          ],
+          "text": "Parathyroid hormone"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 27.9,
+                "unit": "pg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "pg/mL"
+              },
+              "high": {
+                "value": 47,
+                "unit": "pg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "pg/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.rupahealth.com/optimal-ranges"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Parathyroid Hormone pg/mL Labcorp Below Optimal: < 27.90 Above Optimal: > 47.00"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Intact PTH. Interpret with calcium, phosphate, magnesium and vitamin D."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "rbc-magnesium",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Red blood cell magnesium",
+        "description": "Intracellular magnesium measured in red blood cells, less affected by transient serum shifts.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "26746-8",
+              "display": "Red blood cell magnesium"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "RBC_MAGNESIUM",
+              "display": "Red blood cell magnesium"
+            }
+          ],
+          "text": "Red blood cell magnesium"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 5.5,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
+              "high": {
+                "value": 6.4,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic, Lab Reference Library: RBC Magnesium (functional medicine optimal range)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/rbc-magnesium/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "FM Optimal 5.5 to 6.4 mg/dL"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Specialty assay; compare with the lab's method-specific reference interval."
               }
             ]
           }
@@ -7779,6 +11019,86 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "mpv",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Mean platelet volume",
+        "description": "Average size of circulating platelets; part of the automated complete blood count.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "32623-1",
+              "display": "Mean platelet volume"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "MPV",
+              "display": "Mean platelet volume"
+            }
+          ],
+          "text": "Mean platelet volume"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 7.67,
+                "unit": "fL",
+                "system": "http://unitsofmeasure.org",
+                "code": "fL"
+              },
+              "high": {
+                "value": 8.1,
+                "unit": "fL",
+                "system": "http://unitsofmeasure.org",
+                "code": "fL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.rupahealth.com/optimal-ranges"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Mean Platelet Volume fL Labcorp Below Optimal: < 7.67 Above Optimal: > 8.10"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay and anticoagulant dependent; interpret with platelet count."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "neutrophils",
         "status": "active",
         "experimental": true,
@@ -8813,6 +12133,80 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "aluminum",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Aluminum (serum)",
+        "description": "Blood aluminum level used to assess exposure and overload, particularly in kidney disease.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "5574-9",
+              "display": "Aluminum (serum)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "ALUMINUM",
+              "display": "Aluminum (serum)"
+            }
+          ],
+          "text": "Aluminum (serum)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 15,
+                "unit": "µg/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "ARUP Laboratories, Aluminum, Serum (reference interval)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://ltd.aruplab.com/Tests/Pub/0099266"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "0.0-15.0 µg/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Reference interval; ARUP notes serum aluminum greater than 50.0 µg/L is consistent with overload. Lower is better; avoid unnecessary exposure."
               }
             ]
           }

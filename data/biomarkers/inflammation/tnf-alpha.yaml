@@ -1,0 +1,20 @@
+id: tnf-alpha
+code: TNF_ALPHA
+name: { en: "Tumor necrosis factor alpha", fr: "Facteur de nécrose tumorale alpha (TNF-α)" }
+abbreviation: "TNF-α"
+category: inflammation
+unit: "pg/mL"
+loinc: "3074-2"
+description: "Pro-inflammatory cytokine involved in immune activation and chronic inflammatory states."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 7.2 }
+    basis: lab-reference
+    source:
+      citation: "OptimalDX, Inflammation Part 7: Establishing Cytokine Ranges (Mayo Clinic cytokine panel reference values)"
+      urls:
+        - https://www.optimaldx.com/research-blog/inflammation-cytokines-part-5
+      quote: "Tumor Necrosis Factor-alpha 7.2 pg/mL or less"
+      accessed: "2026-12-17"
+    note: "Reference value from a cytokine panel; assays and reference ranges differ substantially. No longevity-specific target established."

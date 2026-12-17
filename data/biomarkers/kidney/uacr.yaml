@@ -1,0 +1,20 @@
+id: uacr
+code: UACR
+name: { en: "Urine albumin-to-creatinine ratio", fr: "Ratio albumine/créatinine urinaire (RAC)" }
+abbreviation: "uACR"
+category: kidney
+unit: "mg/g"
+loinc: "9318-7"
+description: "Spot urine ratio used to detect albuminuria and early kidney damage."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 30 }
+    basis: lab-reference
+    source:
+      citation: "National Kidney Foundation, Urine Albumin-Creatinine Ratio (uACR)"
+      urls:
+        - https://www.kidney.org/kidney-failure-risk-factor-urine-albumin-creatinine-ratio-uacr
+      quote: "A normal amount of albumin in your urine is less than 30 mg/g."
+      accessed: "2026-12-17"
+    note: "Spot urine test; transient elevation can occur with exercise, fever or urinary infection. Confirm abnormal results on repeat testing."

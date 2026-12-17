@@ -1,0 +1,20 @@
+id: small-dense-ldl
+code: SMALL_DENSE_LDL
+name: { en: "Small dense LDL cholesterol", fr: "Cholestérol LDL petites et denses" }
+abbreviation: "sdLDL"
+category: lipids
+unit: "mg/dL"
+loinc: "90364-1"
+description: "Cholesterol carried by small, dense LDL particles, a more atherogenic LDL subfraction."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 20 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Small Dense LDL (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/small-dense-ldl/
+      quote: "FM Optimal Below 20 mg/dL"
+      accessed: "2026-12-17"
+    note: "Not universally standardized; availability and reference ranges vary by lab."

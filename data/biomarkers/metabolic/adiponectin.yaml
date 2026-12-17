@@ -1,0 +1,30 @@
+id: adiponectin
+code: ADIPONECTIN
+name: { en: "Adiponectin", fr: "Adiponectine" }
+abbreviation: "Adiponectin"
+category: metabolic
+unit: "µg/mL"
+loinc: "47828-9"
+description: "Insulin-sensitizing adipokine; higher levels are generally favourable metabolically."
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 10, max: null }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Adiponectin (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/adiponectin/
+      quote: "FM Optimal (M) Above 10 mcg/mL FM Optimal (W) Above 12 mcg/mL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 12, max: null }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Adiponectin (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/adiponectin/
+      quote: "FM Optimal (M) Above 10 mcg/mL FM Optimal (W) Above 12 mcg/mL"
+      accessed: "2026-12-17"
+    note: "Sex-specific threshold; 1 mcg/mL = 1 µg/mL. No upper bound is stated."

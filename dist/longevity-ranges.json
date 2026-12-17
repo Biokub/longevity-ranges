@@ -27,6 +27,34 @@
       }
     },
     {
+      "id": "longevity",
+      "name": {
+        "en": "Longevity & aging",
+        "fr": "Longévité et vieillissement"
+      }
+    },
+    {
+      "id": "body-composition",
+      "name": {
+        "en": "Body composition",
+        "fr": "Composition corporelle"
+      }
+    },
+    {
+      "id": "vital-signs",
+      "name": {
+        "en": "Vital signs",
+        "fr": "Signes vitaux"
+      }
+    },
+    {
+      "id": "fitness",
+      "name": {
+        "en": "Physical function",
+        "fr": "Fonction physique"
+      }
+    },
+    {
       "id": "liver",
       "name": {
         "en": "Liver, pancreas & enzymes",
@@ -354,6 +382,43 @@
       ]
     },
     {
+      "id": "lp-pla2",
+      "code": "LP_PLA2",
+      "name": {
+        "en": "Lipoprotein-associated phospholipase A2",
+        "fr": "Phospholipase A2 associée aux lipoprotéines (Lp-PLA2)"
+      },
+      "abbreviation": "Lp-PLA2",
+      "category": "lipids",
+      "unit": "ng/mL",
+      "loinc": "39804-0",
+      "description": "Vascular inflammatory enzyme carried mainly on LDL particles.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 100
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Lp-PLA2 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/lp-pla2/"
+            ],
+            "quote": "FM Optimal < 100 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay and units vary; some labs report nmol/min/mL.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "lipoprotein-a",
       "code": "LP_A",
       "name": {
@@ -421,6 +486,43 @@
             "quote": "FM Optimal Below 40 U/L",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "small-dense-ldl",
+      "code": "SMALL_DENSE_LDL",
+      "name": {
+        "en": "Small dense LDL cholesterol",
+        "fr": "Cholestérol LDL petites et denses"
+      },
+      "abbreviation": "sdLDL",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "loinc": "90364-1",
+      "description": "Cholesterol carried by small, dense LDL particles, a more atherogenic LDL subfraction.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 20
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Small Dense LDL (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/small-dense-ldl/"
+            ],
+            "quote": "FM Optimal Below 20 mg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Not universally standardized; availability and reference ranges vary by lab.",
           "ancestry": "all"
         }
       ]
@@ -528,6 +630,138 @@
       ]
     },
     {
+      "id": "tmao",
+      "code": "TMAO",
+      "name": {
+        "en": "Trimethylamine N-oxide",
+        "fr": "Oxyde de triméthylamine (TMAO)"
+      },
+      "abbreviation": "TMAO",
+      "category": "lipids",
+      "unit": "µmol/L",
+      "loinc": "90360-9",
+      "description": "Gut microbiome-derived metabolite associated with cardiovascular risk.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 6.2
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "FMP Essentials, TMAO and Cardiovascular Risk: A Clinician's Guide (interpretation ranges)",
+            "urls": [
+              "https://www.fmpessentials.com/blog/tmao-gut-heart-connection"
+            ],
+            "quote": "Less than 6.2 µmol/L: Low risk",
+            "accessed": "2026-12-17"
+          },
+          "note": "Risk-stratification threshold from a functional medicine guide; fasting sample and assay vary. Dietary intake affects results.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "adiponectin",
+      "code": "ADIPONECTIN",
+      "name": {
+        "en": "Adiponectin",
+        "fr": "Adiponectine"
+      },
+      "abbreviation": "Adiponectin",
+      "category": "metabolic",
+      "unit": "µg/mL",
+      "loinc": "47828-9",
+      "description": "Insulin-sensitizing adipokine; higher levels are generally favourable metabolically.",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 10,
+            "max": null
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Adiponectin (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/adiponectin/"
+            ],
+            "quote": "FM Optimal (M) Above 10 mcg/mL FM Optimal (W) Above 12 mcg/mL",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 12,
+            "max": null
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Adiponectin (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/adiponectin/"
+            ],
+            "quote": "FM Optimal (M) Above 10 mcg/mL FM Optimal (W) Above 12 mcg/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Sex-specific threshold; 1 mcg/mL = 1 µg/mL. No upper bound is stated.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "c-peptide",
+      "code": "C_PEPTIDE",
+      "name": {
+        "en": "C-peptide",
+        "fr": "Peptide C"
+      },
+      "abbreviation": "C-peptide",
+      "category": "metabolic",
+      "unit": "ng/mL",
+      "loinc": "1986-9",
+      "description": "Marker of endogenous insulin secretion, used with fasting insulin and glucose to assess beta-cell function.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1,
+            "max": 2.5
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: C-Peptide (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/c-peptide/"
+            ],
+            "quote": "FM Optimal (Fasting) 1.0 to 2.5 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Fasting sample. Values are assay-dependent and should be interpreted with fasting glucose and insulin.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "cgm-glucose",
       "code": "GLUCOSE_CGM",
       "name": {
@@ -627,6 +861,43 @@
             "min": 4,
             "max": 4.72
           }
+        }
+      ]
+    },
+    {
+      "id": "fructosamine",
+      "code": "FRUCTOSAMINE",
+      "name": {
+        "en": "Fructosamine",
+        "fr": "Fructosamine"
+      },
+      "abbreviation": "Fructosamine",
+      "category": "metabolic",
+      "unit": "µmol/L",
+      "loinc": "33805-3",
+      "description": "Glycated serum protein marker reflecting average glucose over roughly two to three weeks.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 200,
+            "max": 285
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Lilium Diagnostics, Fructosamine Blood Test (laboratory reference range)",
+            "urls": [
+              "https://www.liliumdiagnostics.ca/products/fructosamine"
+            ],
+            "quote": "Normal reference ranges for fructosamine levels vary slightly among laboratories but typically fall between 200 and 285 micromoles per litre (mol/L).",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay-dependent reference interval; no established longevity-specific optimum. Values are affected by serum protein turnover.",
+          "ancestry": "all"
         }
       ]
     },
@@ -733,6 +1004,64 @@
       ]
     },
     {
+      "id": "leptin",
+      "code": "LEPTIN",
+      "name": {
+        "en": "Leptin",
+        "fr": "Leptine"
+      },
+      "abbreviation": "Leptin",
+      "category": "metabolic",
+      "unit": "ng/mL",
+      "loinc": "21365-2",
+      "description": "Adipocyte hormone involved in energy balance and satiety.",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.5,
+            "max": 12.5
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Leptin (standard range for normal BMI)",
+            "urls": [
+              "https://lamkinclinic.com/leptin/"
+            ],
+            "quote": "Men (normal BMI) 0.5 to 12.5 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0.5,
+            "max": 15.2
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Leptin (standard range for normal BMI)",
+            "urls": [
+              "https://lamkinclinic.com/leptin/"
+            ],
+            "quote": "Women (normal BMI) 0.5 to 15.2 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Standard range shown for normal BMI; no functional target is given. Interpretation depends strongly on body composition.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "uric-acid",
       "code": "URIC_ACID",
       "name": {
@@ -821,6 +1150,101 @@
       ]
     },
     {
+      "id": "esr",
+      "code": "ESR",
+      "name": {
+        "en": "Erythrocyte sedimentation rate",
+        "fr": "Vitesse de sédimentation érythrocytaire (VS)"
+      },
+      "abbreviation": "ESR",
+      "category": "inflammation",
+      "unit": "mm/h",
+      "loinc": "4537-7",
+      "description": "Non-specific marker of systemic inflammation measured as red-cell settling rate.",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0,
+            "max": 5
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "OptimalDX, Biomarkers of Inflammation and Oxidation: ESR (ODX functional optimal range)",
+            "urls": [
+              "https://www.optimaldx.com/research-blog/biomarkers-of-inflammation-and-oxidation-esr"
+            ],
+            "quote": "The ODX Range: Male: 0.00 - 5.00 mm/hr Female: 0.00 - 10.00 mm/hr",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 0,
+            "max": 10
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "OptimalDX, Biomarkers of Inflammation and Oxidation: ESR (ODX functional optimal range)",
+            "urls": [
+              "https://www.optimaldx.com/research-blog/biomarkers-of-inflammation-and-oxidation-esr"
+            ],
+            "quote": "The ODX Range: Male: 0.00 - 5.00 mm/hr Female: 0.00 - 10.00 mm/hr",
+            "accessed": "2026-12-17"
+          },
+          "note": "Age and anemia affect ESR; acute inflammation and some medications raise it.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "fibrinogen",
+      "code": "FIBRINOGEN",
+      "name": {
+        "en": "Fibrinogen",
+        "fr": "Fibrinogène"
+      },
+      "abbreviation": "Fibrinogen",
+      "category": "inflammation",
+      "unit": "mg/dL",
+      "loinc": "3255-7",
+      "description": "Coagulation factor and acute-phase protein; higher levels track inflammation and cardiovascular risk.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 200,
+            "max": 300
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Fibrinogen (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/fibrinogen/"
+            ],
+            "quote": "FM Optimal 200 to 300 mg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Acute inflammation, pregnancy and some medications can raise fibrinogen independently of chronic risk.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "hs-crp",
       "code": "CRP_HS",
       "name": {
@@ -852,6 +1276,360 @@
             "quote": "The cutpoints of low risk (<1.0 mg/L), average risk (1.0 to 3.0 mg/L), and high risk (>3.0 mg/L)",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "interleukin-6",
+      "code": "IL6",
+      "name": {
+        "en": "Interleukin-6",
+        "fr": "Interleukine-6 (IL-6)"
+      },
+      "abbreviation": "IL-6",
+      "category": "inflammation",
+      "unit": "pg/mL",
+      "loinc": "26881-3",
+      "description": "Pro-inflammatory cytokine associated with cardiometabolic risk and inflammaging.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 3.5
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Interleukin-6 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/interleukin-6/"
+            ],
+            "quote": "FM Optimal Below 3.5 pg/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay-dependent; acute infection or inflammation can raise values transiently.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "myeloperoxidase",
+      "code": "MPO",
+      "name": {
+        "en": "Myeloperoxidase",
+        "fr": "Myéloperoxydase (MPO)"
+      },
+      "abbreviation": "MPO",
+      "category": "inflammation",
+      "unit": "pmol/L",
+      "loinc": "99407-9",
+      "description": "Neutrophil enzyme and oxidative-stress marker associated with vascular inflammation.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 300
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Myeloperoxidase (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/myeloperoxidase/"
+            ],
+            "quote": "FM Optimal Below 300 pmol/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay-dependent; elevated values can reflect acute inflammation as well as chronic vascular risk.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "tnf-alpha",
+      "code": "TNF_ALPHA",
+      "name": {
+        "en": "Tumor necrosis factor alpha",
+        "fr": "Facteur de nécrose tumorale alpha (TNF-α)"
+      },
+      "abbreviation": "TNF-α",
+      "category": "inflammation",
+      "unit": "pg/mL",
+      "loinc": "3074-2",
+      "description": "Pro-inflammatory cytokine involved in immune activation and chronic inflammatory states.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 7.2
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "OptimalDX, Inflammation Part 7: Establishing Cytokine Ranges (Mayo Clinic cytokine panel reference values)",
+            "urls": [
+              "https://www.optimaldx.com/research-blog/inflammation-cytokines-part-5"
+            ],
+            "quote": "Tumor Necrosis Factor-alpha 7.2 pg/mL or less",
+            "accessed": "2026-12-17"
+          },
+          "note": "Reference value from a cytokine panel; assays and reference ranges differ substantially. No longevity-specific target established.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "gdf-15",
+      "code": "GDF15",
+      "name": {
+        "en": "Growth differentiation factor 15",
+        "fr": "Facteur de différenciation de croissance 15 (GDF-15)"
+      },
+      "abbreviation": "GDF-15",
+      "category": "longevity",
+      "unit": "pg/mL",
+      "loinc": "92665-9",
+      "description": "Stress-responsive cytokine associated with aging, inflammation, cardiometabolic disease and mortality risk.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 600
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: GDF-15 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/gdf-15/"
+            ],
+            "quote": "FM Optimal Below 600 pg/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay-dependent and strongly age-related; interpret in clinical context.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "klotho",
+      "code": "KLOTHO",
+      "name": {
+        "en": "Soluble alpha-klotho",
+        "fr": "Alpha-klotho soluble"
+      },
+      "abbreviation": "Klotho",
+      "category": "longevity",
+      "unit": "pg/mL",
+      "loinc": null,
+      "description": "Soluble klotho protein involved in phosphate, vitamin D and insulin signalling; studied as an aging marker.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 700,
+            "max": null
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Klotho (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/klotho/"
+            ],
+            "quote": "FM Optimal Above 700 pg/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Research/specialty assay; no LOINC code found. Values decline with age and assay standardization varies.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "bmi",
+      "code": "BMI",
+      "name": {
+        "en": "Body mass index",
+        "fr": "Indice de masse corporelle (IMC)"
+      },
+      "abbreviation": "BMI",
+      "category": "body-composition",
+      "unit": "kg/m²",
+      "loinc": "39156-5",
+      "description": "Weight-for-height screening index. Non-blood longevity metric, not a lab biomarker.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": 18,
+            "max": null
+          },
+          "optimal": {
+            "min": 18.5,
+            "max": 24.9
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "NHLBI, Calculate Your BMI: Standard BMI Calculator (BMI categories)",
+            "urls": [
+              "https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm"
+            ],
+            "quote": "Healthy (18.5 – 24.9) 18.5 – 24.9",
+            "accessed": "2026-12-17"
+          },
+          "note": "Population screening category; does not distinguish fat mass from muscle mass or reflect fat distribution.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "diastolic-blood-pressure",
+      "code": "DIASTOLIC_BP",
+      "name": {
+        "en": "Diastolic blood pressure",
+        "fr": "Pression artérielle diastolique"
+      },
+      "abbreviation": "DBP",
+      "category": "vital-signs",
+      "unit": "mmHg",
+      "loinc": "8462-4",
+      "description": "Lower blood pressure reading measured at rest. Non-blood longevity metric, not a lab biomarker.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": 18,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 80
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "American Heart Association, Understanding Blood Pressure Readings (blood pressure categories)",
+            "urls": [
+              "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings"
+            ],
+            "quote": "NORMAL LESS THAN 120 and LESS THAN 80",
+            "accessed": "2026-12-17"
+          },
+          "note": "Resting office reading; normal category from AHA/ACC blood pressure classification. Single readings are not diagnostic.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "systolic-blood-pressure",
+      "code": "SYSTOLIC_BP",
+      "name": {
+        "en": "Systolic blood pressure",
+        "fr": "Pression artérielle systolique"
+      },
+      "abbreviation": "SBP",
+      "category": "vital-signs",
+      "unit": "mmHg",
+      "loinc": "8480-6",
+      "description": "Upper blood pressure reading measured at rest. Non-blood longevity metric, not a lab biomarker.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": 18,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 120
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "American Heart Association, Understanding Blood Pressure Readings (blood pressure categories)",
+            "urls": [
+              "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings"
+            ],
+            "quote": "NORMAL LESS THAN 120 and LESS THAN 80",
+            "accessed": "2026-12-17"
+          },
+          "note": "Resting office reading; normal category from AHA/ACC blood pressure classification. Single readings are not diagnostic.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "grip-strength",
+      "code": "GRIP_STRENGTH",
+      "name": {
+        "en": "Handgrip strength",
+        "fr": "Force de préhension"
+      },
+      "abbreviation": "Grip",
+      "category": "fitness",
+      "unit": "kg",
+      "loinc": "52508-9",
+      "description": "Maximal handgrip strength measured with a dynamometer. Non-blood longevity metric, not a lab biomarker.",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": 18,
+            "max": null
+          },
+          "optimal": {
+            "min": 27,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Cruz-Jentoft et al. 2019, Age and Ageing: EWGSOP2 consensus on definition and diagnosis of sarcopenia",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/"
+            ],
+            "quote": "Grip strength <27 kg <16 kg",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 18,
+            "max": null
+          },
+          "optimal": {
+            "min": 16,
+            "max": null
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Cruz-Jentoft et al. 2019, Age and Ageing: EWGSOP2 consensus on definition and diagnosis of sarcopenia",
+            "urls": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/"
+            ],
+            "quote": "Grip strength <27 kg <16 kg",
+            "accessed": "2026-12-17"
+          },
+          "note": "EWGSOP2 low-strength cutoffs; use a calibrated Jamar-style dynamometer under standardized conditions.",
           "ancestry": "all"
         }
       ]
@@ -1156,6 +1934,80 @@
       ]
     },
     {
+      "id": "globulin",
+      "code": "GLOBULIN",
+      "name": {
+        "en": "Globulin",
+        "fr": "Globuline"
+      },
+      "abbreviation": "Globulin",
+      "category": "liver",
+      "unit": "g/dL",
+      "loinc": "2336-6",
+      "description": "Plasma protein fraction including immunoglobulins and transport proteins; often derived as total protein minus albumin.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 2.4,
+            "max": 2.8
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "OptimalDX, Protein Biomarkers: Total Globulin (ODX functional optimal range)",
+            "urls": [
+              "https://www.optimaldx.com/research-blog/protein-biomarkers-total-globulin"
+            ],
+            "quote": "The ODX Range: 2.40 – 2.80 g/dL (24.00 – 28.00 g/L)",
+            "accessed": "2026-12-17"
+          },
+          "note": "Can be calculated as total protein minus albumin; interpret with albumin and the A/G ratio.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "ldh",
+      "code": "LDH",
+      "name": {
+        "en": "Lactate dehydrogenase",
+        "fr": "Lactate déshydrogénase (LDH)"
+      },
+      "abbreviation": "LDH",
+      "category": "liver",
+      "unit": "U/L",
+      "loinc": "2532-0",
+      "description": "Intracellular enzyme released by tissue damage; present in liver, muscle, blood cells and other tissues.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 140,
+            "max": 200
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "OptimalDX, Biomarkers of Liver and Gallbladder Function: LDH (ODX functional optimal range)",
+            "urls": [
+              "https://www.optimaldx.com/research-blog/biomarkers-of-liver-and-gallbladder-function-ldh"
+            ],
+            "quote": "The ODX Range: 140.00 - 200.00 IU/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "1 IU/L = 1 U/L. Elevated LDH is non-specific; interpret with AST, ALT and clinical context.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "lipase",
       "code": "LIPASE",
       "name": {
@@ -1405,6 +2257,43 @@
       ]
     },
     {
+      "id": "cystatin-c",
+      "code": "CYSTATIN_C",
+      "name": {
+        "en": "Cystatin C",
+        "fr": "Cystatine C"
+      },
+      "abbreviation": "Cystatin C",
+      "category": "kidney",
+      "unit": "mg/L",
+      "loinc": "33863-2",
+      "description": "Kidney function marker less dependent on muscle mass than creatinine; used for cystatin-C-based eGFR.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 0.9
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Cystatin C (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/cystatin-c/"
+            ],
+            "quote": "FM Optimal Below 0.90 mg/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay and standardization vary. Useful with creatinine for CKD-EPI 2021 eGFRcr-cys.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "egfr",
       "code": "EGFR",
       "name": {
@@ -1436,6 +2325,43 @@
             "accessed": "2026-12-17"
           },
           "note": "No upper bound: 120 is a reporting cap used by some labs, not a risk threshold. CKD-EPI 2021 is race-free; no ancestry-specific adjustment is applied.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "uacr",
+      "code": "UACR",
+      "name": {
+        "en": "Urine albumin-to-creatinine ratio",
+        "fr": "Ratio albumine/créatinine urinaire (RAC)"
+      },
+      "abbreviation": "uACR",
+      "category": "kidney",
+      "unit": "mg/g",
+      "loinc": "9318-7",
+      "description": "Spot urine ratio used to detect albuminuria and early kidney damage.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 30
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "National Kidney Foundation, Urine Albumin-Creatinine Ratio (uACR)",
+            "urls": [
+              "https://www.kidney.org/kidney-failure-risk-factor-urine-albumin-creatinine-ratio-uacr"
+            ],
+            "quote": "A normal amount of albumin in your urine is less than 30 mg/g.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Spot urine test; transient elevation can occur with exercise, fever or urinary infection. Confirm abnormal results on repeat testing.",
           "ancestry": "all"
         }
       ]
@@ -1523,6 +2449,117 @@
             "min": 14.2,
             "max": 23.2
           }
+        }
+      ]
+    },
+    {
+      "id": "reverse-t3",
+      "code": "REVERSE_T3",
+      "name": {
+        "en": "Reverse triiodothyronine",
+        "fr": "Triiodothyronine inverse (rT3)"
+      },
+      "abbreviation": "rT3",
+      "category": "thyroid",
+      "unit": "ng/dL",
+      "loinc": "3052-8",
+      "description": "Inactive thyroid metabolite produced from T4; used in functional thyroid assessment.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 15
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Reverse T3 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/reverse-t3/"
+            ],
+            "quote": "FM Optimal < 15 ng/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay-dependent; interpret with free T3, free T4 and TSH.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "thyroglobulin-antibodies",
+      "code": "TG_AB",
+      "name": {
+        "en": "Thyroglobulin antibodies",
+        "fr": "Anticorps anti-thyroglobuline (anti-Tg)"
+      },
+      "abbreviation": "TgAb",
+      "category": "thyroid",
+      "unit": "IU/mL",
+      "loinc": "8098-6",
+      "description": "Autoantibody against thyroglobulin, associated with autoimmune thyroid disease.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 2
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Thyroglobulin Antibodies (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/thyroglobulin-antibodies/"
+            ],
+            "quote": "FM Optimal < 2 IU/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay-dependent; interpret together with TPO antibodies, TSH and free T4.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "tpo-antibodies",
+      "code": "TPO_AB",
+      "name": {
+        "en": "Thyroid peroxidase antibodies",
+        "fr": "Anticorps anti-thyroperoxydase (anti-TPO)"
+      },
+      "abbreviation": "TPO-Ab",
+      "category": "thyroid",
+      "unit": "IU/mL",
+      "loinc": "8099-4",
+      "description": "Autoantibody against thyroid peroxidase, associated with autoimmune thyroid disease.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 9
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Thyroid Peroxidase Antibodies (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/tpo-antibodies/"
+            ],
+            "quote": "FM Optimal < 9 IU/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay-dependent; a positive result should be interpreted with TSH and free T4.",
+          "ancestry": "all"
         }
       ]
     },
@@ -1698,6 +2735,64 @@
             "accessed": "2026-12-17"
           },
           "note": "Women not on oral estrogen. On oral estrogen: 0.80-4.0 ng/dL.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "dht",
+      "code": "DHT",
+      "name": {
+        "en": "Dihydrotestosterone",
+        "fr": "Dihydrotestostérone (DHT)"
+      },
+      "abbreviation": "DHT",
+      "category": "sex-hormones",
+      "unit": "ng/dL",
+      "loinc": "1848-1",
+      "description": "Potent androgen produced from testosterone by 5-alpha-reductase.",
+      "ranges": [
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 30,
+            "max": 50
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Dihydrotestosterone (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/dht/"
+            ],
+            "quote": "FM Optimal 30 to 50 ng/dL",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 19
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Dihydrotestosterone (female reference range)",
+            "urls": [
+              "https://lamkinclinic.com/dht/"
+            ],
+            "quote": "Women Reference Less than 19 ng/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Male range is a functional target; female range is the standard reference cutoff. Assay-dependent.",
           "ancestry": "all"
         }
       ]
@@ -2144,6 +3239,64 @@
       ]
     },
     {
+      "id": "prolactin",
+      "code": "PROLACTIN",
+      "name": {
+        "en": "Prolactin",
+        "fr": "Prolactine"
+      },
+      "abbreviation": "PRL",
+      "category": "sex-hormones",
+      "unit": "ng/mL",
+      "loinc": "2842-3",
+      "description": "Pituitary hormone that regulates lactation and can suppress gonadotropin secretion when elevated.",
+      "ranges": [
+        {
+          "sex": "female",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 15
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Prolactin (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/prolactin/"
+            ],
+            "quote": "Women FM Optimal Below 15 ng/mL Men FM Optimal Below 10 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 10
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Prolactin (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/prolactin/"
+            ],
+            "quote": "Women FM Optimal Below 15 ng/mL Men FM Optimal Below 10 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Non-pregnant, non-lactating adults. Draw after rest; stress, sleep and some medications can raise prolactin.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "shbg",
       "code": "SHBG",
       "name": {
@@ -2297,6 +3450,43 @@
             "min": 0.101,
             "max": 1.39
           }
+        }
+      ]
+    },
+    {
+      "id": "aldosterone",
+      "code": "ALDOSTERONE",
+      "name": {
+        "en": "Aldosterone",
+        "fr": "Aldostérone"
+      },
+      "abbreviation": "Aldosterone",
+      "category": "adrenal-growth",
+      "unit": "ng/dL",
+      "loinc": "1763-2",
+      "description": "Mineralocorticoid hormone regulating sodium retention and potassium excretion.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 7,
+            "max": 15.3
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)",
+            "urls": [
+              "https://www.rupahealth.com/optimal-ranges"
+            ],
+            "quote": "Aldosterone ng/dL Labcorp Below Optimal: < 7.00 Above Optimal: > 15.30",
+            "accessed": "2026-12-17"
+          },
+          "note": "Interpret with plasma renin activity/concentration and potassium; posture, sodium intake and medications affect results.",
+          "ancestry": "all"
         }
       ]
     },
@@ -2584,6 +3774,106 @@
       ]
     },
     {
+      "id": "igfbp-3",
+      "code": "IGFBP3",
+      "name": {
+        "en": "Insulin-like growth factor-binding protein 3",
+        "fr": "Protéine de liaison 3 des facteurs de croissance analogues à l'insuline (IGFBP-3)"
+      },
+      "abbreviation": "IGFBP-3",
+      "category": "adrenal-growth",
+      "unit": "mg/L",
+      "loinc": "2483-6",
+      "description": "Main circulating IGF-1 binding protein; interpreted alongside IGF-1 and age-specific norms.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": 18,
+            "max": 25
+          },
+          "optimal": {
+            "min": 5,
+            "max": 7.8
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)",
+            "urls": [
+              "https://lamkinclinic.com/igfbp-3/"
+            ],
+            "quote": "Adults 18 to 25 3.4 to 7.8 mg/L Upper half of range (5.0 to 7.8)",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        },
+        {
+          "sex": "all",
+          "age": {
+            "min": 26,
+            "max": 35
+          },
+          "optimal": {
+            "min": 4.5,
+            "max": 7.5
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)",
+            "urls": [
+              "https://lamkinclinic.com/igfbp-3/"
+            ],
+            "quote": "Adults 26 to 35 3.1 to 7.5 mg/L 4.5 to 7.5 mg/L",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        },
+        {
+          "sex": "all",
+          "age": {
+            "min": 36,
+            "max": 50
+          },
+          "optimal": {
+            "min": 4,
+            "max": 7
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)",
+            "urls": [
+              "https://lamkinclinic.com/igfbp-3/"
+            ],
+            "quote": "Adults 36 to 50 2.6 to 7.0 mg/L 4.0 to 7.0 mg/L",
+            "accessed": "2026-12-17"
+          },
+          "ancestry": "all"
+        },
+        {
+          "sex": "all",
+          "age": {
+            "min": 51,
+            "max": 65
+          },
+          "optimal": {
+            "min": 3.5,
+            "max": 5.9
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target)",
+            "urls": [
+              "https://lamkinclinic.com/igfbp-3/"
+            ],
+            "quote": "Adults 51 to 65 1.8 to 5.9 mg/L 3.5 to 5.9 mg/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "Age, sex and assay dependent. Above 65 the source gives only an age-matched median target, not a fixed numeric range.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "vitamin-d",
       "code": "VITAMIN_D",
       "name": {
@@ -2616,6 +3906,43 @@
             "quote": "a minimum of 30 ng/mL with a range 40 ng/mL to 60 ng/mL as optimal",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "vitamin-b1",
+      "code": "VITAMIN_B1",
+      "name": {
+        "en": "Vitamin B1",
+        "fr": "Vitamine B1 (thiamine)"
+      },
+      "abbreviation": "B1",
+      "category": "vitamins",
+      "unit": "µg/dL",
+      "loinc": "2998-3",
+      "description": "Thiamine, an essential cofactor in carbohydrate metabolism and neurological function.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 4,
+            "max": 7
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Vitamin B1 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/vitb1/"
+            ],
+            "quote": "FM Optimal 4 to 7 mcg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "1 mcg/dL = 1 µg/dL. Whole-blood and serum assays differ; interpret with lab method and symptoms.",
           "ancestry": "all"
         }
       ]
@@ -2829,6 +4156,80 @@
       ]
     },
     {
+      "id": "vitamin-k2",
+      "code": "VITAMIN_K2",
+      "name": {
+        "en": "Vitamin K2 (MK-7)",
+        "fr": "Vitamine K2 (MK-7)"
+      },
+      "abbreviation": "K2",
+      "category": "vitamins",
+      "unit": "ng/mL",
+      "loinc": null,
+      "description": "Menaquinone-7, a vitamin K2 form involved in carboxylation of matrix Gla protein and bone proteins.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 1,
+            "max": null
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Vitamin K2 (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/vitk2/"
+            ],
+            "quote": "FM Optimal Above 1.0 ng/mL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay availability and standardization vary; no LOINC code found for serum MK-7.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "methylmalonic-acid",
+      "code": "MMA",
+      "name": {
+        "en": "Methylmalonic acid",
+        "fr": "Acide méthylmalonique (MMA)"
+      },
+      "abbreviation": "MMA",
+      "category": "vitamins",
+      "unit": "µmol/L",
+      "loinc": "13964-2",
+      "description": "Functional marker of vitamin B12 status that rises early in B12 deficiency.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 0.2
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Methylmalonic Acid (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/methylmalonic-acid/"
+            ],
+            "quote": "FM Optimal Below 0.20 mcmol/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "1 mcmol/L = 1 µmol/L. Renal impairment and assay differences can raise MMA.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "rbc-folate",
       "code": "FOLATE_ERYTHROCYTE",
       "name": {
@@ -2933,6 +4334,43 @@
       ]
     },
     {
+      "id": "ceruloplasmin",
+      "code": "CERULOPLASMIN",
+      "name": {
+        "en": "Ceruloplasmin",
+        "fr": "Céruloplasmine"
+      },
+      "abbreviation": "Ceruloplasmin",
+      "category": "minerals",
+      "unit": "mg/dL",
+      "loinc": "2064-4",
+      "description": "Copper-carrying plasma protein and ferroxidase; also an acute-phase reactant.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 20,
+            "max": 30
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Ceruloplasmin (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/ceruloplasmin/"
+            ],
+            "quote": "FM Optimal 20 to 30 mg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Interpret with serum copper; inflammation and estrogen can raise ceruloplasmin.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "chloride",
       "code": "CHLORIDE",
       "name": {
@@ -2963,6 +4401,43 @@
             "quote": "> or =18 years: 98-107 mmol/L",
             "accessed": "2026-12-17"
           },
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "carbon-dioxide",
+      "code": "CO2",
+      "name": {
+        "en": "Carbon dioxide (bicarbonate)",
+        "fr": "Dioxyde de carbone (bicarbonate)"
+      },
+      "abbreviation": "CO2",
+      "category": "minerals",
+      "unit": "mmol/L",
+      "loinc": "2028-9",
+      "description": "Serum total carbon dioxide, mainly bicarbonate, reflecting acid-base balance.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 23,
+            "max": 30
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Rupa Health, Optimal Ranges (Access Medical Labs column; Labcorp and Boston Heart list only the lower bound)",
+            "urls": [
+              "https://www.rupahealth.com/optimal-ranges"
+            ],
+            "quote": "Carbon Dioxide mmol/L Access Medical Labs Below Optimal: < 23.00 Above Optimal: > 30.00",
+            "accessed": "2026-12-17"
+          },
+          "note": "Part of the basic/comprehensive metabolic panel; interpret with chloride, sodium and kidney function.",
           "ancestry": "all"
         }
       ]
@@ -3210,6 +4685,80 @@
             "min": 1.01,
             "max": 1.25
           }
+        }
+      ]
+    },
+    {
+      "id": "parathyroid-hormone",
+      "code": "PTH",
+      "name": {
+        "en": "Parathyroid hormone",
+        "fr": "Hormone parathyroïdienne (PTH)"
+      },
+      "abbreviation": "PTH",
+      "category": "minerals",
+      "unit": "pg/mL",
+      "loinc": "2731-8",
+      "description": "Intact parathyroid hormone regulating calcium and phosphate balance.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 27.9,
+            "max": 47
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)",
+            "urls": [
+              "https://www.rupahealth.com/optimal-ranges"
+            ],
+            "quote": "Parathyroid Hormone pg/mL Labcorp Below Optimal: < 27.90 Above Optimal: > 47.00",
+            "accessed": "2026-12-17"
+          },
+          "note": "Intact PTH. Interpret with calcium, phosphate, magnesium and vitamin D.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "rbc-magnesium",
+      "code": "RBC_MAGNESIUM",
+      "name": {
+        "en": "Red blood cell magnesium",
+        "fr": "Magnésium érythrocytaire"
+      },
+      "abbreviation": "RBC Mg",
+      "category": "minerals",
+      "unit": "mg/dL",
+      "loinc": "26746-8",
+      "description": "Intracellular magnesium measured in red blood cells, less affected by transient serum shifts.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 5.5,
+            "max": 6.4
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: RBC Magnesium (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/rbc-magnesium/"
+            ],
+            "quote": "FM Optimal 5.5 to 6.4 mg/dL",
+            "accessed": "2026-12-17"
+          },
+          "note": "Specialty assay; compare with the lab's method-specific reference interval.",
+          "ancestry": "all"
         }
       ]
     },
@@ -4219,6 +5768,43 @@
       ]
     },
     {
+      "id": "mpv",
+      "code": "MPV",
+      "name": {
+        "en": "Mean platelet volume",
+        "fr": "Volume plaquettaire moyen (VPM)"
+      },
+      "abbreviation": "MPV",
+      "category": "blood-count",
+      "unit": "fL",
+      "loinc": "32623-1",
+      "description": "Average size of circulating platelets; part of the automated complete blood count.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 7.67,
+            "max": 8.1
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Rupa Health, Optimal Ranges (Labcorp column; Access Medical Labs and Boston Heart agree)",
+            "urls": [
+              "https://www.rupahealth.com/optimal-ranges"
+            ],
+            "quote": "Mean Platelet Volume fL Labcorp Below Optimal: < 7.67 Above Optimal: > 8.10",
+            "accessed": "2026-12-17"
+          },
+          "note": "Assay and anticoagulant dependent; interpret with platelet count.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "neutrophils",
       "code": "NEUTROPHILS",
       "name": {
@@ -4657,6 +6243,43 @@
       ]
     },
     {
+      "id": "aluminum",
+      "code": "ALUMINUM",
+      "name": {
+        "en": "Aluminum (serum)",
+        "fr": "Aluminium (sérum)"
+      },
+      "abbreviation": "Al",
+      "category": "toxic-metals",
+      "unit": "µg/L",
+      "loinc": "5574-9",
+      "description": "Blood aluminum level used to assess exposure and overload, particularly in kidney disease.",
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 15
+          },
+          "basis": "lab-reference",
+          "source": {
+            "citation": "ARUP Laboratories, Aluminum, Serum (reference interval)",
+            "urls": [
+              "https://ltd.aruplab.com/Tests/Pub/0099266"
+            ],
+            "quote": "0.0-15.0 µg/L",
+            "accessed": "2026-12-17"
+          },
+          "note": "Reference interval; ARUP notes serum aluminum greater than 50.0 µg/L is consistent with overload. Lower is better; avoid unnecessary exposure.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "arsenic",
       "code": "ARSENIC",
       "name": {
@@ -4836,6 +6459,64 @@
   ],
   "calculations": [
     {
+      "id": "non-hdl-cholesterol",
+      "code": "NON_HDL_C",
+      "name": {
+        "en": "Non-HDL cholesterol",
+        "fr": "Cholestérol non-HDL"
+      },
+      "abbreviation": "non-HDL-C",
+      "category": "lipids",
+      "unit": "mg/dL",
+      "loinc": "43396-1",
+      "description": "All atherogenic cholesterol carried by apoB-containing lipoproteins, calculated as total cholesterol minus HDL cholesterol.",
+      "inputs": [
+        {
+          "ref": "total-cholesterol",
+          "as": "tc",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "hdl-cholesterol",
+          "as": "hdl",
+          "unit": "mg/dL"
+        }
+      ],
+      "formula": "tc - hdl",
+      "formula_source": {
+        "citation": "OptimalDX, Lipid Biomarkers: Non-HDL Cholesterol",
+        "urls": [
+          "https://www.optimaldx.com/research-blog/lipid-biomarkers-non-hdl-cholesterol"
+        ],
+        "quote": "Non-HDL cholesterol is calculated by subtracting HDL-C from total cholesterol.",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 70,
+            "max": 99
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "OptimalDX, Lipid Biomarkers: Non-HDL Cholesterol (ODX functional optimal range)",
+            "urls": [
+              "https://www.optimaldx.com/research-blog/lipid-biomarkers-non-hdl-cholesterol"
+            ],
+            "quote": "The ODX Range: 70 – 99 mg/dL (1.18 – 2.56 mmol/L)",
+            "accessed": "2026-12-17"
+          },
+          "note": "Calculated from total cholesterol and HDL-C in mg/dL. Unlike LDL-C, non-HDL-C includes VLDL and remnant cholesterol.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
       "id": "homa-ir",
       "code": "HOMA_INDEX",
       "name": {
@@ -4897,6 +6578,188 @@
         "fr": "Plus la valeur est élevée, plus l'insulinorésistance est marquée. Ce n'est pas un seuil diagnostique."
       },
       "note": "Fasting sample required. The formula takes glucose in mg/dL and insulin in µIU/mL (1 mU/L = 1 µIU/mL); 405 = 22.5 × 18 for the mg/dL form."
+    },
+    {
+      "id": "triglyceride-hdl-ratio",
+      "code": "TG_HDL_RATIO",
+      "name": {
+        "en": "Triglyceride/HDL cholesterol ratio",
+        "fr": "Ratio triglycérides/HDL-cholestérol"
+      },
+      "abbreviation": "TG/HDL",
+      "category": "metabolic",
+      "unit": "ratio",
+      "description": "Simple surrogate of insulin resistance and small dense LDL derived from a fasting lipid panel.",
+      "inputs": [
+        {
+          "ref": "triglycerides",
+          "as": "tg",
+          "unit": "mg/dL"
+        },
+        {
+          "ref": "hdl-cholesterol",
+          "as": "hdl",
+          "unit": "mg/dL"
+        }
+      ],
+      "formula": "tg / hdl",
+      "formula_source": {
+        "citation": "Lamkin Clinic, Lab Reference Library: Triglyceride/HDL Ratio",
+        "urls": [
+          "https://lamkinclinic.com/triglyceride-hdl-ratio/"
+        ],
+        "quote": "TG/HDL Ratio = Fasting Triglycerides (mg/dL) divided by HDL Cholesterol (mg/dL)",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 2
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Triglyceride/HDL Ratio (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/triglyceride-hdl-ratio/"
+            ],
+            "quote": "FM Optimal < 2.0",
+            "accessed": "2026-12-17"
+          },
+          "note": "Requires fasting triglycerides and HDL-C in the same units (mg/dL here). Not interchangeable with mmol/L ratios without conversion.",
+          "ancestry": "all"
+        }
+      ],
+      "loinc": null
+    },
+    {
+      "id": "fib-4",
+      "code": "FIB4",
+      "name": {
+        "en": "Fibrosis-4 index",
+        "fr": "Indice FIB-4"
+      },
+      "abbreviation": "FIB-4",
+      "category": "liver",
+      "unit": "index",
+      "loinc": "98488-0",
+      "description": "Non-invasive liver fibrosis score combining age, AST, ALT and platelet count.",
+      "inputs": [
+        {
+          "ref": "ast",
+          "as": "ast",
+          "unit": "U/L"
+        },
+        {
+          "ref": "alt",
+          "as": "alt",
+          "unit": "U/L"
+        },
+        {
+          "ref": "platelets",
+          "as": "platelets",
+          "unit": "10^3/µL"
+        }
+      ],
+      "demographics": [
+        "age"
+      ],
+      "formula": "(age * ast) / (platelets * pow(alt, 0.5))",
+      "formula_source": {
+        "citation": "University of Washington, Hepatitis C Online: Fibrosis-4 (FIB-4) Calculator",
+        "urls": [
+          "https://www.hepatitisc.uw.edu/page/clinical-calculators/fib-4"
+        ],
+        "quote": "FIB-4 = Age (years) x AST Level (U/L) Platelet Count (10 9 /L) x √ ALT (U/L)",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": 18,
+            "max": null
+          },
+          "optimal": {
+            "min": null,
+            "max": 1.3
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "AASLD Liver Fellow Network, Why are non-invasive risk scores such as FIB-4 used in clinical practice?",
+            "urls": [
+              "https://www.aasld.org/liver-fellow-network/core-series/why-series/why-are-non-invasive-risk-scores-such-fib-4-used"
+            ],
+            "quote": "FIB-4 scores of less than 1.3 excluded the presence of advanced fibrosis in 89% of patients.",
+            "accessed": "2026-12-17"
+          },
+          "note": "Rule-out threshold for advanced fibrosis, not a longevity outcome target. Less reliable at ages below 35 or above 65. Platelets in 10^9/L are numerically equal to 10^3/µL.",
+          "ancestry": "all"
+        }
+      ]
+    },
+    {
+      "id": "transferrin-saturation",
+      "code": "TSAT",
+      "name": {
+        "en": "Transferrin saturation",
+        "fr": "Saturation de la transferrine"
+      },
+      "abbreviation": "TSAT",
+      "category": "iron",
+      "unit": "%",
+      "loinc": "2502-3",
+      "description": "Percentage of transferrin iron-binding sites occupied, calculated from serum iron and TIBC.",
+      "inputs": [
+        {
+          "ref": "serum-iron",
+          "as": "iron",
+          "unit": "µg/dL"
+        },
+        {
+          "ref": "tibc",
+          "as": "tibc",
+          "unit": "µg/dL"
+        }
+      ],
+      "formula": "(iron / tibc) * 100",
+      "formula_source": {
+        "citation": "Lamkin Clinic, Lab Reference Library: Transferrin Saturation",
+        "urls": [
+          "https://lamkinclinic.com/iron-saturation/"
+        ],
+        "quote": "Transferrin saturation (TSAT) is calculated by dividing serum iron by TIBC multiplied by 100",
+        "accessed": "2026-12-17"
+      },
+      "ranges": [
+        {
+          "sex": "all",
+          "age": {
+            "min": null,
+            "max": null
+          },
+          "optimal": {
+            "min": 25,
+            "max": 40
+          },
+          "basis": "functional",
+          "source": {
+            "citation": "Lamkin Clinic, Lab Reference Library: Transferrin Saturation (functional medicine optimal range)",
+            "urls": [
+              "https://lamkinclinic.com/iron-saturation/"
+            ],
+            "quote": "FM Optimal 25 to 40%",
+            "accessed": "2026-12-17"
+          },
+          "note": "Draw fasting in the morning without same-day iron supplementation for the most accurate result. Interpret with ferritin and serum iron.",
+          "ancestry": "all"
+        }
+      ]
     }
   ]
 }

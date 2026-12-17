@@ -1,0 +1,30 @@
+id: leptin
+code: LEPTIN
+name: { en: "Leptin", fr: "Leptine" }
+abbreviation: "Leptin"
+category: metabolic
+unit: "ng/mL"
+loinc: "21365-2"
+description: "Adipocyte hormone involved in energy balance and satiety."
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 0.5, max: 12.5 }
+    basis: lab-reference
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Leptin (standard range for normal BMI)"
+      urls:
+        - https://lamkinclinic.com/leptin/
+      quote: "Men (normal BMI) 0.5 to 12.5 ng/mL"
+      accessed: "2026-12-17"
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 0.5, max: 15.2 }
+    basis: lab-reference
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Leptin (standard range for normal BMI)"
+      urls:
+        - https://lamkinclinic.com/leptin/
+      quote: "Women (normal BMI) 0.5 to 15.2 ng/mL"
+      accessed: "2026-12-17"
+    note: "Standard range shown for normal BMI; no functional target is given. Interpretation depends strongly on body composition."

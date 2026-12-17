@@ -1,0 +1,20 @@
+id: cystatin-c
+code: CYSTATIN_C
+name: { en: "Cystatin C", fr: "Cystatine C" }
+abbreviation: "Cystatin C"
+category: kidney
+unit: "mg/L"
+loinc: "33863-2"
+description: "Kidney function marker less dependent on muscle mass than creatinine; used for cystatin-C-based eGFR."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 0.9 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: Cystatin C (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/cystatin-c/
+      quote: "FM Optimal Below 0.90 mg/L"
+      accessed: "2026-12-17"
+    note: "Assay and standardization vary. Useful with creatinine for CKD-EPI 2021 eGFRcr-cys."

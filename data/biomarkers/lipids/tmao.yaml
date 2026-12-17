@@ -1,0 +1,20 @@
+id: tmao
+code: TMAO
+name: { en: "Trimethylamine N-oxide", fr: "Oxyde de triméthylamine (TMAO)" }
+abbreviation: "TMAO"
+category: lipids
+unit: "µmol/L"
+loinc: "90360-9"
+description: "Gut microbiome-derived metabolite associated with cardiovascular risk."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 6.2 }
+    basis: functional
+    source:
+      citation: "FMP Essentials, TMAO and Cardiovascular Risk: A Clinician's Guide (interpretation ranges)"
+      urls:
+        - https://www.fmpessentials.com/blog/tmao-gut-heart-connection
+      quote: "Less than 6.2 µmol/L: Low risk"
+      accessed: "2026-12-17"
+    note: "Risk-stratification threshold from a functional medicine guide; fasting sample and assay vary. Dietary intake affects results."
