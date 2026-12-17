@@ -501,7 +501,7 @@ Non-blood measures, not diagnostic laboratory tests.
 
 ## Use the data
 
-The data is published as JSON, CSV and an experimental FHIR R4 export, regenerated from the YAML sources on every change:
+The data is published as JSON, CSV, an experimental FHIR R4 export and a self-contained explorer, regenerated from the YAML sources on every change:
 
 | Format | URL |
 | :-- | :-- |
@@ -510,6 +510,7 @@ The data is published as JSON, CSV and an experimental FHIR R4 export, regenerat
 | CSV (biomarkers) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges.csv` |
 | CSV (calculations) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges-calculations.csv` |
 | FHIR R4 (experimental) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges.fhir.json` |
+| Explorer + personal panel (self-contained HTML) | `https://cdn.jsdelivr.net/gh/Biokub/longevity-ranges@main/dist/explorer.html` |
 
 The JSON carries `biomarkers`, derived `calculations`, and the declared `populations`. The FHIR export is a lossy convenience mapping (`ObservationDefinition.qualifiedInterval`): `optimal` is not a laboratory reference interval, open bounds and the sex/ancestry override rules are not native FHIR concepts, and sources sit in custom extensions.
 
@@ -525,7 +526,8 @@ npm install longevity-ranges
 import data from "longevity-ranges/json" with { type: "json" };
 const { biomarkers } = data;
 // or: const { biomarkers } = require("longevity-ranges");
-// other files: "longevity-ranges/csv", "longevity-ranges/calculations.csv", "longevity-ranges/fhir.json"
+// other files: "longevity-ranges/csv", "longevity-ranges/calculations.csv", "longevity-ranges/fhir.json",
+// "longevity-ranges/calculations", "longevity-ranges/explorer.html"
 ```
 
 Or fetch the JSON directly:
@@ -571,6 +573,29 @@ Each biomarker looks like this:
 ```
 
 `null` bounds are open-ended. `ancestry` defaults to `all`; a specific row overrides it. When a biomarker has a sourced `si` conversion, its ranges also carry `optimal_si`. `loinc` is the [LOINC](https://loinc.org) code of the test, the international standard used by labs and health records, so you can match the data to lab results. The full contracts are in [`schema/biomarker.schema.json`](schema/biomarker.schema.json), [`schema/calculation.schema.json`](schema/calculation.schema.json) and [`schema/defs.schema.json`](schema/defs.schema.json).
+
+### Explorer and personal lab panel
+
+[`dist/explorer.html`](dist/explorer.html) is a single self-contained page generated from the dataset. Open it locally or from the CDN link above; it needs no backend and makes no network requests. It provides:
+
+- full-text search and filters over biomarker, metric and calculation entries (name in English and French, abbreviation, id, code, LOINC, category, kind and basis);
+- sex, age and ancestry profile controls that highlight the matching sex/age/ancestry range and show every optimal range with its basis, applies-to, source citation, verbatim quote, links and accessed date;
+- a private lab panel that stores measured values in the browser's `localStorage`, compares each value with the matching optimal range (below, within or above), shows the distance to the optimal bounds, groups entries by status priority or category, and produces a printable report with the target and source quote for each value. Share links encode the panel in the URL fragment so no data leaves the browser.
+
+Because the dataset has no population standard deviation or risk model, the panel reports range distances only; it does not compute z-scores or modeled hazard ratios.
+
+### Calculation formulas as code
+
+`npm install longevity-ranges` also exposes every derived calculation as a runtime-evaluable function with TypeScript types:
+
+```js
+import { homaIr, egfrCreatinineCystatinC } from "longevity-ranges/calculations";
+
+homaIr({ glucose: 90, insulin: 10 }); // 2.222...
+egfrCreatinineCystatinC({ cr: 1, cys: 1, age: 50, sex: "male" }); // 88.14...
+```
+
+Inputs use the variable names and units listed in the dataset (`inputs[].as` and `inputs[].unit`). Demographic formulas accept `age` in years and `sex` as `"male"`/`"female"` or `1`/`0`. The generated module uses the same parser and semantics as the dataset validator (`+ - * / **`, parentheses, `min`, `max`, `pow`, `abs`, `log10`).
 
 ## Related projects
 

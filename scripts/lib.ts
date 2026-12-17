@@ -3,6 +3,7 @@ import { basename, dirname } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { parse } from "yaml";
+import { toExplorer } from "./explorer.ts";
 
 export type Sex = "all" | "male" | "female";
 export type Basis = "longevity" | "functional" | "lab-reference";
@@ -81,6 +82,9 @@ export const JSON_PATH = "dist/longevity-ranges.json";
 export const CSV_PATH = "dist/longevity-ranges.csv";
 export const CALC_CSV_PATH = "dist/longevity-ranges-calculations.csv";
 export const FHIR_PATH = "dist/longevity-ranges.fhir.json";
+export const CALC_JS_PATH = "dist/calculations.js";
+export const CALC_DTS_PATH = "dist/calculations.d.ts";
+export const EXPLORER_PATH = "dist/explorer.html";
 export const README_PATH = "README.md";
 
 const FHIR_BASE = `https://github.com/${REPO}/fhir/StructureDefinition`;
@@ -98,86 +102,92 @@ export function toSiValue(si: Si, value: Bound): Bound {
   return Number(raw.toPrecision(3));
 }
 
-// ─── Formula validation ───────────────────────────────────────────────────
+// ─── Formula engine ───────────────────────────────────────────────────────
 
-function validateFormula(expr: string, allowed: Set<string>): string | null {
-  const env: Record<string, number> = {};
-  for (const v of allowed) env[v] = v === "age" ? 30 : 1;
+type FormulaNode =
+  | { type: "num"; value: number }
+  | { type: "var"; name: string; pos: number }
+  | { type: "unary"; op: "+" | "-"; arg: FormulaNode }
+  | { type: "binary"; op: "+" | "-" | "*" | "/" | "**"; left: FormulaNode; right: FormulaNode }
+  | { type: "call"; name: string; args: FormulaNode[]; pos: number };
+
+const FORMULA_FUNCTIONS: Record<string, { arity: number; jsName: string; fn: (a: number[]) => number }> = {
+  min: { arity: 2, jsName: "Math.min", fn: (a) => Math.min(a[0], a[1]) },
+  max: { arity: 2, jsName: "Math.max", fn: (a) => Math.max(a[0], a[1]) },
+  pow: { arity: 2, jsName: "Math.pow", fn: (a) => Math.pow(a[0], a[1]) },
+  abs: { arity: 1, jsName: "Math.abs", fn: (a) => Math.abs(a[0]) },
+  log10: { arity: 1, jsName: "Math.log10", fn: (a) => Math.log10(a[0]) },
+};
+
+function parseFormula(expr: string): FormulaNode {
   let i = 0;
   const skip = () => {
     while (i < expr.length && /\s/.test(expr[i])) i++;
   };
-  const FUNCTIONS: Record<string, { arity: number; fn: (a: number[]) => number }> = {
-    min: { arity: 2, fn: (a) => Math.min(a[0], a[1]) },
-    max: { arity: 2, fn: (a) => Math.max(a[0], a[1]) },
-    pow: { arity: 2, fn: (a) => Math.pow(a[0], a[1]) },
-    abs: { arity: 1, fn: (a) => Math.abs(a[0]) },
-    log10: { arity: 1, fn: (a) => Math.log10(a[0]) },
-  };
-  const parseExpr = (): number => {
-    let v = parseTerm();
+  const parseExpr = (): FormulaNode => {
+    let left = parseTerm();
     for (;;) {
       skip();
       if (expr[i] === "+" || expr[i] === "-") {
-        const op = expr[i++];
-        v = op === "+" ? v + parseTerm() : v - parseTerm();
-      } else return v;
+        const op = expr[i++] as "+" | "-";
+        left = { type: "binary", op, left, right: parseTerm() };
+      } else return left;
     }
   };
-  const parseTerm = (): number => {
-    let v = parsePower();
+  const parseTerm = (): FormulaNode => {
+    let left = parsePower();
     for (;;) {
       skip();
       if (expr[i] === "/") {
         i++;
-        v = v / parsePower();
+        left = { type: "binary", op: "/", left, right: parsePower() };
       } else if (expr[i] === "*" && expr[i + 1] !== "*") {
         i++;
-        v = v * parsePower();
-      } else return v;
+        left = { type: "binary", op: "*", left, right: parsePower() };
+      } else return left;
     }
   };
-  const parsePower = (): number => {
+  const parsePower = (): FormulaNode => {
     const base = parseUnary();
     skip();
     if (expr[i] === "*" && expr[i + 1] === "*") {
       i += 2;
-      return Math.pow(base, parsePower());
+      return { type: "binary", op: "**", left: base, right: parsePower() };
     }
     return base;
   };
-  const parseUnary = (): number => {
+  const parseUnary = (): FormulaNode => {
     skip();
     if (expr[i] === "-" || expr[i] === "+") {
-      const op = expr[i++];
-      const v = parseUnary();
-      return op === "-" ? -v : v;
+      const op = expr[i++] as "+" | "-";
+      return { type: "unary", op, arg: parseUnary() };
     }
     return parsePrimary();
   };
-  const parsePrimary = (): number => {
+  const parsePrimary = (): FormulaNode => {
     skip();
     if (expr[i] === "(") {
       i++;
-      const v = parseExpr();
+      const node = parseExpr();
       skip();
-      if (expr[i] !== ")") throw new Error("expected ')'");
+      if (expr[i] !== ")") throw new Error(`expected ')' at position ${i}`);
       i++;
-      return v;
+      return node;
     }
     const num = /^[0-9]+(?:\.[0-9]+)?/.exec(expr.slice(i));
     if (num) {
       i += num[0].length;
-      return Number(num[0]);
+      return { type: "num", value: Number(num[0]) };
     }
     const id = /^[a-zA-Z][a-zA-Z0-9_]*/.exec(expr.slice(i));
     if (id) {
+      const pos = i;
       i += id[0].length;
       const name = id[0];
       skip();
       if (expr[i] === "(") {
         i++;
-        const args: number[] = [];
+        const args: FormulaNode[] = [];
         skip();
         if (expr[i] !== ")") {
           args.push(parseExpr());
@@ -190,26 +200,138 @@ function validateFormula(expr: string, allowed: Set<string>): string | null {
           }
         }
         skip();
-        if (expr[i] !== ")") throw new Error("expected ')' after arguments");
+        if (expr[i] !== ")") throw new Error(`expected ')' after arguments at position ${i}`);
         i++;
-        const fn = FUNCTIONS[name];
-        if (!fn) throw new Error(`unknown function "${name}"`);
-        if (args.length !== fn.arity) throw new Error(`"${name}" expects ${fn.arity} argument(s)`);
-        return fn.fn(args);
+        return { type: "call", name, args, pos };
       }
-      if (!allowed.has(name)) throw new Error(`unknown variable "${name}"`);
-      return env[name];
+      return { type: "var", name, pos };
     }
-    throw new Error("unexpected token");
+    throw new Error(`unexpected token at position ${i}`);
   };
-  try {
-    parseExpr();
-    skip();
-    if (i < expr.length) return `unexpected trailing input at position ${i}`;
-    return null;
-  } catch (e) {
-    return `${(e as Error).message} at position ${i}`;
+  const node = parseExpr();
+  skip();
+  if (i < expr.length) throw new Error(`unexpected trailing input at position ${i}`);
+  return node;
+}
+
+function validateFormulaNode(node: FormulaNode, allowed: Set<string>): string | null {
+  switch (node.type) {
+    case "num":
+      return null;
+    case "var":
+      return allowed.has(node.name) ? null : `unknown variable "${node.name}" at position ${node.pos}`;
+    case "unary":
+      return validateFormulaNode(node.arg, allowed);
+    case "binary":
+      return validateFormulaNode(node.left, allowed) ?? validateFormulaNode(node.right, allowed);
+    case "call": {
+      const fn = FORMULA_FUNCTIONS[node.name];
+      if (!fn) return `unknown function "${node.name}" at position ${node.pos}`;
+      if (node.args.length !== fn.arity) {
+        return `"${node.name}" expects ${fn.arity} argument(s) at position ${node.pos}`;
+      }
+      for (const arg of node.args) {
+        const err = validateFormulaNode(arg, allowed);
+        if (err) return err;
+      }
+      return null;
+    }
   }
+}
+
+function validateFormula(expr: string, allowed: Set<string>): string | null {
+  try {
+    return validateFormulaNode(parseFormula(expr), allowed);
+  } catch (e) {
+    return (e as Error).message;
+  }
+}
+
+export function evaluateFormula(expr: string, env: Record<string, number>): number {
+  const ast = parseFormula(expr);
+  const error = validateFormulaNode(ast, new Set(Object.keys(env)));
+  if (error) throw new Error(error);
+  const evalNode = (node: FormulaNode): number => {
+    switch (node.type) {
+      case "num":
+        return node.value;
+      case "var":
+        return env[node.name];
+      case "unary":
+        return node.op === "-" ? -evalNode(node.arg) : evalNode(node.arg);
+      case "binary": {
+        const left = evalNode(node.left);
+        const right = evalNode(node.right);
+        switch (node.op) {
+          case "+":
+            return left + right;
+          case "-":
+            return left - right;
+          case "*":
+            return left * right;
+          case "/":
+            return left / right;
+          case "**":
+            return left ** right;
+        }
+      }
+      case "call":
+        return FORMULA_FUNCTIONS[node.name].fn(node.args.map(evalNode));
+    }
+  };
+  return evalNode(ast);
+}
+
+export function calculationFunctionName(id: string): string {
+  return id.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+}
+
+function renderFormulaJs(node: FormulaNode): string {
+  switch (node.type) {
+    case "num":
+      return String(node.value);
+    case "var":
+      return node.name;
+    case "unary":
+      return `(${node.op}${renderFormulaJs(node.arg)})`;
+    case "binary":
+      return `(${renderFormulaJs(node.left)} ${node.op} ${renderFormulaJs(node.right)})`;
+    case "call":
+      return `${FORMULA_FUNCTIONS[node.name].jsName}(${node.args.map(renderFormulaJs).join(", ")})`;
+  }
+}
+
+export function toCalculationModule(calculations: Calculation[]): { js: string; dts: string } {
+  const needsSex = calculations.some((c) => c.demographics?.includes("sex"));
+  const js: string[] = ["// Generated by scripts/build.ts from data/calculations. Do not edit."];
+  const dts: string[] = ["// Generated by scripts/build.ts from data/calculations. Do not edit."];
+  if (needsSex) {
+    js.push("", 'const toSexValue = (sex) => (sex === "male" ? 1 : sex === "female" ? 0 : sex);');
+    dts.push("", 'export type SexInput = "male" | "female" | 1 | 0;');
+  }
+  for (const c of calculations) {
+    const allowed = new Set<string>(c.demographics ?? []);
+    for (const input of c.inputs) allowed.add(input.as);
+    const ast = parseFormula(c.formula);
+    const error = validateFormulaNode(ast, allowed);
+    if (error) throw new Error(`calculation "${c.id}" has an invalid formula: ${error}`);
+    const fnName = calculationFunctionName(c.id);
+    const interfaceName = `${fnName[0].toUpperCase()}${fnName.slice(1)}Inputs`;
+    const hasSex = c.demographics?.includes("sex") ?? false;
+    const destructured = [
+      ...new Set([...c.inputs.map((i) => i.as), ...(c.demographics ?? []).filter((d) => d !== "sex")]),
+    ];
+    js.push("", `export function ${fnName}(inputs) {`);
+    if (destructured.length) js.push(`  const { ${destructured.join(", ")} } = inputs;`);
+    if (hasSex) js.push("  const sex = toSexValue(inputs.sex);");
+    js.push(`  return ${renderFormulaJs(ast)};`, "}");
+    dts.push("", `export interface ${interfaceName} {`);
+    for (const input of c.inputs) dts.push(`  ${input.as}: number;`);
+    if (c.demographics?.includes("age")) dts.push("  age: number;");
+    if (hasSex) dts.push("  sex: SexInput;");
+    dts.push("}", `export function ${fnName}(inputs: ${interfaceName}): number;`);
+  }
+  return { js: js.join("\n") + "\n", dts: dts.join("\n") + "\n" };
 }
 
 // ─── Load & validate ──────────────────────────────────────────────────────
@@ -357,13 +479,13 @@ export function load(): {
 
 const pkgVersion = () => JSON.parse(readFileSync("package.json", "utf8")).version as string;
 
-export function toJson(
+export function toJsonDoc(
   categories: Category[],
   populations: Population[],
   biomarkers: Biomarker[],
   calculations: Calculation[],
-): string {
-  const doc = {
+) {
+  return {
     name: "longevity-ranges",
     version: pkgVersion(),
     homepage: `https://github.com/${REPO}`,
@@ -383,7 +505,15 @@ export function toJson(
     })),
     calculations: calculations.map((c) => ({ ...c, loinc: c.loinc ?? null })),
   };
-  return JSON.stringify(doc, null, 2) + "\n";
+}
+
+export function toJson(
+  categories: Category[],
+  populations: Population[],
+  biomarkers: Biomarker[],
+  calculations: Calculation[],
+): string {
+  return JSON.stringify(toJsonDoc(categories, populations, biomarkers, calculations), null, 2) + "\n";
 }
 
 const csvCell = (v: unknown) => {
@@ -774,14 +904,19 @@ export function applyBlocks(readme: string, blocks: Record<string, string>): str
 
 export function render() {
   const { categories, populations, biomarkers, calculations } = load();
+  const doc = toJsonDoc(categories, populations, biomarkers, calculations);
+  const calcModule = toCalculationModule(calculations);
   return {
     biomarkers,
     calculations,
     files: {
-      [JSON_PATH]: toJson(categories, populations, biomarkers, calculations),
+      [JSON_PATH]: JSON.stringify(doc, null, 2) + "\n",
       [CSV_PATH]: toCsv(biomarkers),
       [CALC_CSV_PATH]: toCalculationsCsv(calculations),
       [FHIR_PATH]: toFhir(biomarkers, populations),
+      [CALC_JS_PATH]: calcModule.js,
+      [CALC_DTS_PATH]: calcModule.dts,
+      [EXPLORER_PATH]: toExplorer(doc),
       [README_PATH]: applyBlocks(
         readFileSync(README_PATH, "utf8"),
         readmeBlocks(categories, populations, biomarkers, calculations),
