@@ -7,24 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-18
+
 ### Added
 
-- GitHub issue templates for proposing or verifying a source, correcting a bound, and adding a biomarker, plus a pull request checklist.
-- `npm run gaps` freshness and gaps report script with Markdown and `--json` output.
-- Changelog and contributing pointers to the templates and gaps report.
-- Explorer: EN/FR language switch for the interface and bilingual labels (browser language by default, `?lang=` override, remembered locally).
-- Explorer: PhenoAge tab with a form for the 9 blood tests that shows phenotypic age and its gap with chronological age; values are shared with the "My results" tab.
-- Explorer: calculation cards list their inputs by name and offer "Add with its inputs"; the formula and source move into a collapsible section.
+- `longevity-ranges/calculations`: generated, typed functions for every derived calculation, checked against known-value cases (`npm test`).
+- PhenoAge advance (Levine 2018 phenotypic age minus chronological age) and fatty liver index (Bedogni 2006) calculations; the formula engine gains `ln` and `exp`.
+- `aliases` (English and French names seen on lab reports), `specimen`, `fasting` (only where a source states it) and `direction` on entries, with matching CSV columns. The build fails when a name, abbreviation or alias points to two entries.
+- Salivary cortisol (morning and late night), IgG, IgM, IgA, complement C3 and C4, rheumatoid factor, CA-125, calcitonin and vitamin A, with new "immune" and "tumor-markers" categories.
+- Explorer (`longevity-ranges/explorer.html`, also on https://explorer.biokub.com/): a self-contained page to search every entry, set a sex, age and ancestry profile, and track personal values in "My results", with derived calculations computed from the values entered. Nothing leaves the browser.
+- Explorer: EN/FR switch for the interface and bilingual labels (browser language by default, `?lang=` override, remembered locally).
+- Explorer: PhenoAge tab with a form for the 9 blood tests that shows phenotypic age and its gap with chronological age.
+- GitHub issue templates, a pull request checklist and `npm run gaps`, a freshness and gaps report with Markdown and `--json` output.
 
 ### Changed
 
-- Explorer: the lab panel tab is renamed "My results" ("Mes résultats" in French).
-- Explorer: restyled to the Biokub brand (dark header band with the Biokub wordmark, League Spartan inlined under the SIL Open Font License, single burnt-orange accent).
-
-### Removed
-
-- Explorer: the Report tab and its "Print report" button.
-- Explorer: panel share links. Panel data from an old `#panel=` link is ignored and removed from the address bar.
+- Total testosterone (men) uses age bands instead of a single row: 5-year bands for 20-39 y (Zhu et al. 2022) and decades for 40-79 y (Mohr et al. 2005).
+- Selenium lower bound 13 -> 11.8 µg/dL (Hurst et al. 2010) and calcium lower bound 8.6 -> 9.2 mg/dL (Hou et al. 2023).
+- NT-proBNP and hs-cTnT ranges use mortality data.
+- README: biomarker names link to their YAML files; LOINC links removed from the tables.
 
 ## [1.1.0] - 2026-12-17
 
@@ -53,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Derived calculations with schema and formula validation, starting with HOMA-IR.
 - Publish the dataset on npm.
 
-[Unreleased]: https://github.com/Biokub/longevity-ranges/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Biokub/longevity-ranges/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Biokub/longevity-ranges/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Biokub/longevity-ranges/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Biokub/longevity-ranges/releases/tag/v1.0.0
