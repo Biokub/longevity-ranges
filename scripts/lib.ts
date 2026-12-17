@@ -681,7 +681,10 @@ export function readmeBlocks(
     const rows = inCat(c).flatMap((b) =>
       b.ranges.map((r, i) => {
         const loinc = b.loinc ? `<br><sub>[${b.loinc}](https://loinc.org/${b.loinc}/)</sub>` : "";
-        const name = i === 0 ? `**${md(b.abbreviation)}**<br><sub>${md(b.name.en)}</sub>${loinc}` : "";
+        const name =
+          i === 0
+            ? `[**${md(b.abbreviation)}**](https://github.com/${REPO}/blob/main/data/biomarkers/${b.category}/${b.id}.yaml)<br><sub>${md(b.name.en)}</sub>${loinc}`
+            : "";
         const unit = `${md(b.unit)}${b.si ? `<br><sub>SI: ${md(b.si.unit)}</sub>` : ""}`;
         return `| ${name} | **${formatOptimal(r.optimal)}** | ${unit} | ${formatAppliesTo(r, popMap)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
       }),
@@ -717,7 +720,9 @@ export function readmeBlocks(
           c.ranges.map((r, i) => {
             const loinc = c.loinc ? `<br><sub>[${c.loinc}](https://loinc.org/${c.loinc}/)</sub>` : "";
             const name =
-              i === 0 ? `**${md(c.abbreviation)}**<br><sub>${md(c.name.en)}</sub>${loinc}` : "";
+              i === 0
+                ? `[**${md(c.abbreviation)}**](https://github.com/${REPO}/blob/main/data/calculations/${c.category}/${c.id}.yaml)<br><sub>${md(c.name.en)}</sub>${loinc}`
+                : "";
             const inputs = c.inputs.map((x) => `${x.as} ← \`${x.ref}\` (${x.unit})`).join(", ");
             const formula =
               i === 0
