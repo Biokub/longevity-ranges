@@ -22,3 +22,12 @@ ranges:
       quote: "Healthy (18.5 – 24.9) 18.5 – 24.9"
       accessed: "2026-12-17"
     note: "Population screening category; does not distinguish fat mass from muscle mass or reflect fat distribution."
+    abnormal:
+      high: { gte: 30 }
+      source:
+        citation: "WHO, Obesity and overweight fact sheet"
+        urls:
+          - https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight
+        quote: "overweight is a BMI greater than or equal to 25; and obesity is a BMI greater than or equal to 30."
+        accessed: "2026-12-18"
+      note: "Obesity; 25 to 29.9 is overweight."

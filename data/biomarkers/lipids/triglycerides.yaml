@@ -39,3 +39,12 @@ ranges:
         - https://lamkinclinic.com/triglycerides/
       quote: "FM Optimal Below 80 mg/dL"
       accessed: "2026-12-17"
+    abnormal:
+      high: { gte: 200 }
+      source:
+        citation: "NCEP Adult Treatment Panel III (NHLBI), At-a-Glance Quick Desk Reference, 2001"
+        urls:
+          - https://www.nhlbi.nih.gov/files/docs/guidelines/atglance.pdf
+        quote: "150-199 Borderline high 200-499 High"
+        accessed: "2026-12-18"
+      note: "ATP III: 200 mg/dL and above is high."

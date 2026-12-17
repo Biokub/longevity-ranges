@@ -305,3 +305,9 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 18px 28px; color: var(--m
 .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
 .facts strong, .aliases strong { color: inherit; font-weight: 600; }
 .aliases { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.tier-badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; border: 1px solid currentColor; }
+.tier-badge.borderline { color: #a16207; }
+.tier-badge.abnormal { color: #b91c1c; }
+.abnormal { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; }
+.abnormal p { margin: 0 0 4px; }
+.stat.abnormal strong { color: #b91c1c; }

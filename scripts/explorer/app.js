@@ -351,8 +351,28 @@
       if (max !== null) parts.push(`${formatDelta(max - value)} ${entry.unit} below the upper bound`);
       distanceText = parts.length ? `Inside range — ${parts.join(", ")}` : "Inside range";
     }
-    return { kind: "evaluated", status, range, distanceText };
+    return { kind: "evaluated", status, tier: tierOf(range, value), range, distanceText };
   }
+
+  // Mirrors tierOf in scripts/lib.ts: borderline = outside optimal but not past a sourced abnormal threshold.
+  function tierOf(range, value) {
+    const { min, max } = range.optimal;
+    if ((min === null || value >= min) && (max === null || value <= max)) return "optimal";
+    const a = range.abnormal;
+    if (!a) return null;
+    if (a.low && ("lt" in a.low ? value < a.low.lt : value <= a.low.lte)) return "abnormal";
+    if (a.high && ("gt" in a.high ? value > a.high.gt : value >= a.high.gte)) return "abnormal";
+    return "borderline";
+  }
+
+  function abnormalText(a, unit) {
+    const parts = [];
+    if (a.low) parts.push("lt" in a.low ? `< ${a.low.lt}` : `≤ ${a.low.lte}`);
+    if (a.high) parts.push("gt" in a.high ? `> ${a.high.gt}` : `≥ ${a.high.gte}`);
+    return `${parts.join(" or ")} ${unit}`;
+  }
+
+  const TIER_LABEL = { borderline: "Borderline", abnormal: "Abnormal" };
 
   function manualValue(id) {
     const record = state.entries[id];
@@ -456,7 +476,10 @@
 
   function evaluationHtml(entry, evaluation) {
     if (evaluation.kind === "evaluated") {
-      return `<span class="status-badge ${evaluation.status}">${STATUS_LABEL[evaluation.status]}</span>
+      const tier = TIER_LABEL[evaluation.tier]
+        ? ` <span class="tier-badge ${evaluation.tier}">${TIER_LABEL[evaluation.tier]}</span>`
+        : "";
+      return `<span class="status-badge ${evaluation.status}">${STATUS_LABEL[evaluation.status]}</span>${tier}
 <p class="distance">${esc(evaluation.distanceText)}</p>
 ${targetBox(entry, evaluation.range)}`;
     }
@@ -508,6 +531,10 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
         ? `<span class="optimal-si">SI: ${formatOpt(range.optimal_si)} ${esc(entry.si.unit)}</span>`
         : "";
     const note = range.note ? `<p class="range-note">${esc(range.note)}</p>` : "";
+    const abnormal = range.abnormal
+      ? `<div class="abnormal"><p><span class="tier-badge abnormal">Abnormal</span> ${esc(abnormalText(range.abnormal, entry.unit))}${range.abnormal.note ? ` · ${esc(range.abnormal.note)}` : ""}</p>
+  ${sourceBlock(range.abnormal.source, "Threshold source")}</div>`
+      : "";
     return `<div class="range${matched ? " match" : ""}">
   <div class="range-main">
     <span class="optimal">${formatOpt(range.optimal)} ${esc(entry.unit)}</span>
@@ -517,6 +544,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
   </div>
   ${note}
   ${sourceBlock(range.source, "Source")}
+  ${abnormal}
 </div>`;
   }
 
@@ -647,12 +675,14 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
     let within = 0;
     let unresolved = 0;
     let noValue = 0;
+    let abnormal = 0;
     for (const id of ids) {
       const evaluation = evalForId(id);
       if (evaluation.kind === "evaluated") {
         if (evaluation.status === "below") below++;
         else if (evaluation.status === "above") above++;
         else within++;
+        if (evaluation.tier === "abnormal") abnormal++;
       } else if (evaluation.kind === "unresolved") unresolved++;
       else noValue++;
     }
@@ -663,6 +693,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
       stat("below", "Below optimal", below),
       stat("within", "Within optimal", within),
       stat("above", "Above optimal", above),
+      stat("abnormal", "Abnormal", abnormal),
       stat("unresolved", "Not evaluated", unresolved),
       stat("unresolved", "No value", noValue),
     ].join("");
@@ -676,7 +707,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
   }
 
   function statusRank(evaluation) {
-    if (evaluation.kind === "evaluated") return evaluation.status === "within" ? 3 : 0;
+    if (evaluation.kind === "evaluated") return evaluation.status === "within" ? 3 : evaluation.tier === "abnormal" ? -1 : 0;
     return evaluation.kind === "unresolved" ? 1 : 2;
   }
 

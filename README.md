@@ -46,6 +46,8 @@ Each lab biomarker links to its **LOINC** code when one exists, the internationa
 
 For matching and sampling, each entry also carries `aliases` (other names found on English and French lab reports, such as *SGOT* or *TGO* for AST), `direction` (lower is better, higher is better, or aim for the range), and, for lab biomarkers, the `specimen` (serum, plasma, whole blood, red blood cells, urine, saliva). `fasting` is given only where a cited source states it; when it is absent, no fasting instruction was recorded.
 
+Where a clinical guideline sets a diagnostic cut-off, a range also carries `abnormal` thresholds, with their own source. A value is then **optimal** inside the optimal range, **abnormal** past the guideline threshold (for example fasting glucose ≥ 126 mg/dL, eGFR < 60), and **borderline** in between. Ranges without `abnormal` only tell optimal from outside optimal.
+
 The bold abbreviation of each entry links to its detailed YAML source file (under `data/biomarkers/` or `data/calculations/`).
 
 Ranges are expressed in **conventional US units** (mg/dL, ng/mL, …), one primary unit per entry. Where a validated conversion exists, the SI unit (mmol/L, µmol/L, …) is shown under the unit in the tables and the converted bounds are included in JSON and CSV. Cycle-dependent female hormones use the phase named in the source (follicular or luteal). Fatty acids are percentages of total red blood cell fatty acids.

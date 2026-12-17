@@ -22,3 +22,12 @@ ranges:
       quote: "G1 ≥90"
       accessed: "2026-12-17"
     note: "No upper bound: 120 is a reporting cap used by some labs, not a risk threshold. CKD-EPI 2021 is race-free; no ancestry-specific adjustment is applied."
+    abnormal:
+      low: { lt: 60 }
+      source:
+        citation: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD"
+        urls:
+          - https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf
+        quote: "the threshold GFR <60 ml/min per 1.73 m2 (GFR categories G3a–G5) for >3 months to indicate a diagnosis of CKD"
+        accessed: "2026-12-18"
+      note: "CKD when persistent for more than 3 months."

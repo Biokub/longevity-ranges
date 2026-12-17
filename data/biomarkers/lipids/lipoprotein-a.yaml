@@ -23,3 +23,13 @@ ranges:
       quote: "Lp(a) cut-offs to ‘rule out’ (<30 mg/dL or <75 nmol/L) or ‘rule-in’ (>50 mg/dL or >125 nmol/L) risk"
       accessed: "2026-12-17"
     note: "The quoted 30 mg/dL is the ESC 'rule out' threshold for low risk, not a proven optimal target; risk rises continuously and lower is better. Results depend on the assay. 30 mg/dL corresponds to about 75 nmol/L. Lp(a) concentration varies by ancestry (higher in people of African and South Asian ancestry); the EAS applies the same cut-offs to all ancestries, so no ancestry-specific range is given."
+    abnormal:
+      high: { gt: 50 }
+      source:
+        citation: "Kronenberg et al. 2022, European Atherosclerosis Society consensus statement on lipoprotein(a), Eur Heart J"
+        urls:
+          - https://pubmed.ncbi.nlm.nih.gov/36036785/
+          - https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/
+        quote: "Lp(a) cut-offs to ‘rule out’ (<30 mg/dL or <75 nmol/L) or ‘rule-in’ (>50 mg/dL or >125 nmol/L) risk"
+        accessed: "2026-12-18"
+      note: "EAS rule-in threshold for raised cardiovascular risk."

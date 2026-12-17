@@ -39,3 +39,12 @@ ranges:
         - https://lamkinclinic.com/fasting-glucose/
       quote: "FM Optimal 72 to 85 mg/dL"
       accessed: "2026-12-17"
+    abnormal:
+      high: { gte: 126 }
+      source:
+        citation: "American Diabetes Association, Diabetes Diagnosis (fasting plasma glucose)"
+        urls:
+          - https://diabetes.org/about-diabetes/diagnosis
+        quote: "Diabetes is diagnosed at fasting blood glucose of greater than or equal to 126 mg/dl"
+        accessed: "2026-12-18"
+      note: "Diabetes threshold (ADA); 100 to 125 mg/dL is prediabetes."

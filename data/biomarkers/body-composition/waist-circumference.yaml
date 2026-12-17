@@ -23,6 +23,16 @@ ranges:
       quote: "The recommended sex-specific cut-off points are 94 cm (men) and 80 cm (women) for increased risk, and 102 cm (men) and 88 cm (women) for substantially increased risk."
       accessed: "2026-12-17"
     note: "WHO increased-risk cut-off is >94 cm in men; target is below the cut-off. Measured midway between the lowest rib and the iliac crest; site and tape protocol affect values (LOINC 8280-0 refers to umbilical tape measurement). WHO default cut-offs are for Europid populations; IDF recommends lower thresholds for South Asian, Chinese and Japanese populations (see ancestry rows)."
+    abnormal:
+      high: { gt: 102 }
+      source:
+        citation: "WHO 2008, Waist circumference and waist-hip ratio: report of a WHO expert consultation"
+        urls:
+          - https://www.who.int/publications/i/item/9789241501491
+          - https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+        quote: "The recommended sex-specific cut-off points are 94 cm (men) and 80 cm (women) for increased risk, and 102 cm (men) and 88 cm (women) for substantially increased risk."
+        accessed: "2026-12-18"
+      note: "Substantially increased risk."
   - sex: female
     age: { min: 18, max: null }
     optimal: { min: null, max: 80 }
@@ -35,6 +45,16 @@ ranges:
       quote: "The recommended sex-specific cut-off points are 94 cm (men) and 80 cm (women) for increased risk, and 102 cm (men) and 88 cm (women) for substantially increased risk."
       accessed: "2026-12-17"
     note: "WHO increased-risk cut-off is >80 cm in women; target is below the cut-off. Measured midway between the lowest rib and the iliac crest; site and tape protocol affect values (LOINC 8280-0 refers to umbilical tape measurement). WHO default cut-offs are for Europid populations; IDF recommends lower thresholds for South Asian, Chinese and Japanese populations (see ancestry rows)."
+    abnormal:
+      high: { gt: 88 }
+      source:
+        citation: "WHO 2008, Waist circumference and waist-hip ratio: report of a WHO expert consultation"
+        urls:
+          - https://www.who.int/publications/i/item/9789241501491
+          - https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+        quote: "The recommended sex-specific cut-off points are 94 cm (men) and 80 cm (women) for increased risk, and 102 cm (men) and 88 cm (women) for substantially increased risk."
+        accessed: "2026-12-18"
+      note: "Substantially increased risk."
   - ancestry: south-asian
     sex: male
     age: { min: 18, max: null }

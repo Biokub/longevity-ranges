@@ -22,3 +22,13 @@ ranges:
         - https://pubmed.ncbi.nlm.nih.gov/12551878/
       quote: "The cutpoints of low risk (<1.0 mg/L), average risk (1.0 to 3.0 mg/L), and high risk (>3.0 mg/L)"
       accessed: "2026-12-17"
+    abnormal:
+      high: { gt: 3 }
+      source:
+        citation: "AHA/CDC consensus (Pearson 2003)"
+        urls:
+          - https://www.ahajournals.org/doi/10.1161/01.CIR.0000052939.59093.45
+          - https://pubmed.ncbi.nlm.nih.gov/12551878/
+        quote: "The cutpoints of low risk (<1.0 mg/L), average risk (1.0 to 3.0 mg/L), and high risk (>3.0 mg/L)"
+        accessed: "2026-12-18"
+      note: "High cardiovascular risk. Values above 10 mg/L suggest acute inflammation; repeat the test."

@@ -40,6 +40,14 @@ ranges:
       quote: "The concentration of HDL cholesterol associated with the lowest all-cause mortality was 1.9 mmol/L (95% CI: 1.4-2.0) (73 mg/dL (54-77)) in men and 2.4 mmol/L (1.8-2.5) (93 mg/dL (69-97)) in women."
       accessed: "2026-12-17"
     note: "Bounds are the 95% CI around the concentration associated with lowest all-cause mortality; HDL-C shows a U-shaped mortality association and extreme high values are not protective."
+    abnormal:
+      low: { lt: 40 }
+      source:
+        citation: "NCEP Adult Treatment Panel III (NHLBI), At-a-Glance Quick Desk Reference, 2001"
+        urls:
+          - https://www.nhlbi.nih.gov/files/docs/guidelines/atglance.pdf
+        quote: "HDL Cholesterol <40 Low"
+        accessed: "2026-12-18"
   - sex: female
     age: { min: null, max: null }
     optimal: { min: 69, max: 97 }
@@ -51,3 +59,12 @@ ranges:
       quote: "The concentration of HDL cholesterol associated with the lowest all-cause mortality was 1.9 mmol/L (95% CI: 1.4-2.0) (73 mg/dL (54-77)) in men and 2.4 mmol/L (1.8-2.5) (93 mg/dL (69-97)) in women."
       accessed: "2026-12-17"
     note: "Bounds are the 95% CI around the concentration associated with lowest all-cause mortality; HDL-C shows a U-shaped mortality association and extreme high values are not protective."
+    abnormal:
+      low: { lt: 40 }
+      source:
+        citation: "NCEP Adult Treatment Panel III (NHLBI), At-a-Glance Quick Desk Reference, 2001"
+        urls:
+          - https://www.nhlbi.nih.gov/files/docs/guidelines/atglance.pdf
+        quote: "HDL Cholesterol <40 Low"
+        accessed: "2026-12-18"
+      note: "ATP III gives one low-HDL threshold for both sexes."
