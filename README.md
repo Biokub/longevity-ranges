@@ -43,6 +43,8 @@ Each biomarker links to its **LOINC** code, the international identifier of the 
 
 Ranges are expressed in **conventional US units** (mg/dL, ng/mL, …), one primary unit per biomarker. Where a validated conversion exists, the SI unit (mmol/L, µmol/L, …) is shown under the unit in the tables and the converted bounds are included in JSON and CSV. Cycle-dependent female hormones use the phase named in the source (follicular or luteal). Fatty acids are percentages of total red blood cell fatty acids.
 
+Where a source gives a distinct threshold for a defined population, a range carries an `ancestry` field (see [`data/populations.yaml`](data/populations.yaml)). An ancestry-specific row overrides the default `all` row; no ancestry-specific numeric range is added without a source that states it, and `note` fields carry context where distribution differs but the threshold does not (see Lp(a) and eGFR).
+
 **Reading the tables.** `≤ 1` means 1 or below, `≥ 90` means 90 or above, `20 – 60` is inclusive. Where a sex-specific row exists, it overrides the "All adults" row for that sex. "y" means years of age.
 
 ## The ranges
@@ -293,7 +295,7 @@ The data is published as JSON and CSV, regenerated from the YAML sources on ever
 | CSV (biomarkers) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges.csv` |
 | CSV (calculations) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges-calculations.csv` |
 
-The JSON carries `biomarkers` and derived `calculations`.
+The JSON carries `biomarkers`, derived `calculations`, and the declared `populations`.
 
 Pin a release tag instead of `main` (for example `@v1.0.0`) if you need stable values.
 
@@ -327,6 +329,7 @@ Each biomarker looks like this:
   "ranges": [
     {
       "sex": "all",
+      "ancestry": "all",
       "age": { "min": null, "max": null },
       "optimal": { "min": 20, "max": 60 },
       "basis": "longevity",
@@ -336,7 +339,7 @@ Each biomarker looks like this:
 }
 ```
 
-`null` bounds are open-ended. When a biomarker has a sourced `si` conversion, its ranges also carry `optimal_si`. `loinc` is the [LOINC](https://loinc.org) code of the test, the international standard used by labs and health records, so you can match the data to lab results. The full contracts are in [`schema/biomarker.schema.json`](schema/biomarker.schema.json), [`schema/calculation.schema.json`](schema/calculation.schema.json) and [`schema/defs.schema.json`](schema/defs.schema.json).
+`null` bounds are open-ended. `ancestry` defaults to `all`; a specific row overrides it. When a biomarker has a sourced `si` conversion, its ranges also carry `optimal_si`. `loinc` is the [LOINC](https://loinc.org) code of the test, the international standard used by labs and health records, so you can match the data to lab results. The full contracts are in [`schema/biomarker.schema.json`](schema/biomarker.schema.json), [`schema/calculation.schema.json`](schema/calculation.schema.json) and [`schema/defs.schema.json`](schema/defs.schema.json).
 
 ## Methodology and known gaps
 
@@ -348,6 +351,7 @@ Each range was checked against the page it cites. Where the source did not state
 - **LOINC:** 94 of 94 biomarkers carry a LOINC code.
 - **Units:** 36 of 94 biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.
 - **Calculations:** 1 derived calculation with a sourced formula.
+- **Ancestry:** 0 ancestry-specific ranges among 4 declared populations (see data/populations.yaml).
 <!-- generated:gaps:end -->
 
 Help closing these gaps is the most valuable contribution you can make.

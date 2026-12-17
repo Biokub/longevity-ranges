@@ -1,0 +1,14 @@
+# Population ids accepted by the `ancestry` field of a range.
+# An ancestry-specific range overrides the default `all` row.
+- id: all
+  name: { en: "All ancestries", fr: "Toutes ascendances" }
+  definition: "Default row, applied when no ancestry-specific row matches."
+- id: african-ancestry
+  name: { en: "African ancestry", fr: "Ascendance africaine" }
+  definition: "People of African ancestry, self-reported or genetic."
+- id: south-asian
+  name: { en: "South Asian ancestry", fr: "Ascendance sud-asiatique" }
+  definition: "People of South Asian ancestry, self-reported or genetic."
+- id: east-asian
+  name: { en: "East Asian ancestry", fr: "Ascendance est-asiatique" }
+  definition: "People of East Asian ancestry, self-reported or genetic."
