@@ -1,0 +1,52 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -p .
+      - run: npm run check
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp dist/explorer.html _site/index.html
+          cp dist/longevity-ranges.json _site/longevity-ranges.json
+          cp dist/longevity-ranges.csv _site/longevity-ranges.csv
+          cp dist/longevity-ranges-calculations.csv _site/longevity-ranges-calculations.csv
+          cp dist/longevity-ranges.fhir.json _site/longevity-ranges.fhir.json
+          cp dist/calculations.js _site/calculations.js
+          cp LICENSE LICENSE-DATA _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
