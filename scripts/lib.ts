@@ -8,12 +8,18 @@ export type Sex = "all" | "male" | "female";
 export type Basis = "longevity" | "functional" | "lab-reference";
 type Bound = number | null;
 
+export interface Source {
+  citation: string;
+  urls: string[];
+  quote: string;
+  accessed: string;
+}
 export interface Range {
   sex: Sex;
   age: { min: Bound; max: Bound };
   optimal: { min: Bound; max: Bound };
   basis: Basis;
-  source: { citation: string; urls: string[]; quote: string; accessed: string };
+  source: Source;
   note?: string;
 }
 export interface Biomarker {
@@ -27,6 +33,28 @@ export interface Biomarker {
   description?: string;
   ranges: Range[];
 }
+export interface CalculationInput {
+  ref: string;
+  as: string;
+  unit: string;
+}
+export interface Calculation {
+  id: string;
+  code: string;
+  name: { en: string; fr: string };
+  abbreviation: string;
+  category: string;
+  unit: string;
+  loinc?: string | null;
+  description?: string;
+  inputs: CalculationInput[];
+  demographics?: ("age" | "sex")[];
+  formula: string;
+  formula_source: Source;
+  interpretation?: { en: string; fr: string };
+  note?: string;
+  ranges: Range[];
+}
 export interface Category {
   id: string;
   name: { en: string; fr: string };
@@ -35,30 +63,175 @@ export interface Category {
 export const REPO = "Biokub/longevity-ranges";
 export const JSON_PATH = "dist/longevity-ranges.json";
 export const CSV_PATH = "dist/longevity-ranges.csv";
+export const CALC_CSV_PATH = "dist/longevity-ranges-calculations.csv";
 export const README_PATH = "README.md";
+
+const DISCLAIMER = "Educational reference for adults. Not medical advice.";
+
+// ─── Formula validation ───────────────────────────────────────────────────
+
+function validateFormula(expr: string, allowed: Set<string>): string | null {
+  const env: Record<string, number> = {};
+  for (const v of allowed) env[v] = v === "age" ? 30 : 1;
+  let i = 0;
+  const skip = () => {
+    while (i < expr.length && /\s/.test(expr[i])) i++;
+  };
+  const FUNCTIONS: Record<string, { arity: number; fn: (a: number[]) => number }> = {
+    min: { arity: 2, fn: (a) => Math.min(a[0], a[1]) },
+    max: { arity: 2, fn: (a) => Math.max(a[0], a[1]) },
+    pow: { arity: 2, fn: (a) => Math.pow(a[0], a[1]) },
+    abs: { arity: 1, fn: (a) => Math.abs(a[0]) },
+    log10: { arity: 1, fn: (a) => Math.log10(a[0]) },
+  };
+  const parseExpr = (): number => {
+    let v = parseTerm();
+    for (;;) {
+      skip();
+      if (expr[i] === "+" || expr[i] === "-") {
+        const op = expr[i++];
+        v = op === "+" ? v + parseTerm() : v - parseTerm();
+      } else return v;
+    }
+  };
+  const parseTerm = (): number => {
+    let v = parsePower();
+    for (;;) {
+      skip();
+      if (expr[i] === "/") {
+        i++;
+        v = v / parsePower();
+      } else if (expr[i] === "*" && expr[i + 1] !== "*") {
+        i++;
+        v = v * parsePower();
+      } else return v;
+    }
+  };
+  const parsePower = (): number => {
+    const base = parseUnary();
+    skip();
+    if (expr[i] === "*" && expr[i + 1] === "*") {
+      i += 2;
+      return Math.pow(base, parsePower());
+    }
+    return base;
+  };
+  const parseUnary = (): number => {
+    skip();
+    if (expr[i] === "-" || expr[i] === "+") {
+      const op = expr[i++];
+      const v = parseUnary();
+      return op === "-" ? -v : v;
+    }
+    return parsePrimary();
+  };
+  const parsePrimary = (): number => {
+    skip();
+    if (expr[i] === "(") {
+      i++;
+      const v = parseExpr();
+      skip();
+      if (expr[i] !== ")") throw new Error("expected ')'");
+      i++;
+      return v;
+    }
+    const num = /^[0-9]+(?:\.[0-9]+)?/.exec(expr.slice(i));
+    if (num) {
+      i += num[0].length;
+      return Number(num[0]);
+    }
+    const id = /^[a-zA-Z][a-zA-Z0-9_]*/.exec(expr.slice(i));
+    if (id) {
+      i += id[0].length;
+      const name = id[0];
+      skip();
+      if (expr[i] === "(") {
+        i++;
+        const args: number[] = [];
+        skip();
+        if (expr[i] !== ")") {
+          args.push(parseExpr());
+          for (;;) {
+            skip();
+            if (expr[i] === ",") {
+              i++;
+              args.push(parseExpr());
+            } else break;
+          }
+        }
+        skip();
+        if (expr[i] !== ")") throw new Error("expected ')' after arguments");
+        i++;
+        const fn = FUNCTIONS[name];
+        if (!fn) throw new Error(`unknown function "${name}"`);
+        if (args.length !== fn.arity) throw new Error(`"${name}" expects ${fn.arity} argument(s)`);
+        return fn.fn(args);
+      }
+      if (!allowed.has(name)) throw new Error(`unknown variable "${name}"`);
+      return env[name];
+    }
+    throw new Error("unexpected token");
+  };
+  try {
+    parseExpr();
+    skip();
+    if (i < expr.length) return `unexpected trailing input at position ${i}`;
+    return null;
+  } catch (e) {
+    return `${(e as Error).message} at position ${i}`;
+  }
+}
 
 // ─── Load & validate ──────────────────────────────────────────────────────
 
-export function load(): { categories: Category[]; biomarkers: Biomarker[] } {
+export function load(): {
+  categories: Category[];
+  biomarkers: Biomarker[];
+  calculations: Calculation[];
+} {
   const errors: string[] = [];
   const categories = parse(readFileSync("data/categories.yaml", "utf8")) as Category[];
   const catIds = new Set(categories.map((c) => c.id));
 
   const ajv = new Ajv2020({ allErrors: true, strict: true });
   addFormats.default(ajv);
-  const validate = ajv.compile(JSON.parse(readFileSync("schema/biomarker.schema.json", "utf8")));
+  ajv.addSchema(JSON.parse(readFileSync("schema/defs.schema.json", "utf8")));
+  const validateBiomarker = ajv.compile(JSON.parse(readFileSync("schema/biomarker.schema.json", "utf8")));
+  const validateCalculation = ajv.compile(JSON.parse(readFileSync("schema/calculation.schema.json", "utf8")));
 
   const biomarkers: Biomarker[] = [];
+  const calculations: Calculation[] = [];
   const seenId = new Map<string, string>();
   const seenCode = new Map<string, string>();
   const seenLoinc = new Map<string, string>();
+  const biomarkerById = new Map<string, Biomarker>();
+
+  const checkRanges = (ranges: Range[], err: (msg: string) => void) => {
+    ranges.forEach((r, i) => {
+      const at = `ranges[${i}]`;
+      const { min, max } = r.optimal;
+      if (min === null && max === null) err(`${at}: optimal needs at least one bound`);
+      if (min !== null && max !== null && min > max) err(`${at}: optimal.min > optimal.max`);
+      if (r.age.min !== null && r.age.max !== null && r.age.min > r.age.max) err(`${at}: age.min > age.max`);
+    });
+    // Age bands must not overlap for the same sex.
+    for (const sex of ["all", "male", "female"] as const) {
+      const bands = ranges
+        .filter((r) => r.sex === sex)
+        .map((r) => [r.age.min ?? 0, r.age.max ?? Infinity]);
+      bands.sort((x, y) => x[0] - y[0]);
+      for (let i = 1; i < bands.length; i++) {
+        if (bands[i][0] <= bands[i - 1][1]) err(`overlapping age bands for sex "${sex}"`);
+      }
+    }
+  };
 
   for (const file of globSync("data/biomarkers/*/*.yaml").sort()) {
     const b = parse(readFileSync(file, "utf8")) as Biomarker;
     const err = (msg: string) => errors.push(`${file}: ${msg}`);
 
-    if (!validate(b)) {
-      for (const e of validate.errors ?? []) err(`${e.instancePath || "/"} ${e.message}`);
+    if (!validateBiomarker(b)) {
+      for (const e of validateBiomarker.errors ?? []) err(`${e.instancePath || "/"} ${e.message}`);
       continue;
     }
     if (basename(file, ".yaml") !== b.id) err(`id "${b.id}" must match the file name`);
@@ -72,24 +245,47 @@ export function load(): { categories: Category[]; biomarkers: Biomarker[] } {
       if (seenLoinc.has(b.loinc)) err(`duplicate LOINC ${b.loinc}, also in ${seenLoinc.get(b.loinc)}`);
       seenLoinc.set(b.loinc, file);
     }
-
-    b.ranges.forEach((r, i) => {
-      const at = `ranges[${i}]`;
-      const { min, max } = r.optimal;
-      if (min === null && max === null) err(`${at}: optimal needs at least one bound`);
-      if (min !== null && max !== null && min > max) err(`${at}: optimal.min > optimal.max`);
-      if (r.age.min !== null && r.age.max !== null && r.age.min > r.age.max) err(`${at}: age.min > age.max`);
-    });
-
-    // Age bands must not overlap for the same sex.
-    for (const sex of ["all", "male", "female"] as const) {
-      const bands = b.ranges.filter((r) => r.sex === sex).map((r) => [r.age.min ?? 0, r.age.max ?? Infinity]);
-      bands.sort((x, y) => x[0] - y[0]);
-      for (let i = 1; i < bands.length; i++) {
-        if (bands[i][0] <= bands[i - 1][1]) err(`overlapping age bands for sex "${sex}"`);
-      }
-    }
+    checkRanges(b.ranges, err);
     biomarkers.push(b);
+    biomarkerById.set(b.id, b);
+  }
+
+  for (const file of globSync("data/calculations/*/*.yaml").sort()) {
+    const c = parse(readFileSync(file, "utf8")) as Calculation;
+    const err = (msg: string) => errors.push(`${file}: ${msg}`);
+
+    if (!validateCalculation(c)) {
+      for (const e of validateCalculation.errors ?? []) err(`${e.instancePath || "/"} ${e.message}`);
+      continue;
+    }
+    if (basename(file, ".yaml") !== c.id) err(`id "${c.id}" must match the file name`);
+    if (basename(dirname(file)) !== c.category) err(`category "${c.category}" must match the folder`);
+    if (!catIds.has(c.category)) err(`unknown category "${c.category}" (see data/categories.yaml)`);
+    if (seenId.has(c.id)) err(`duplicate id, also in ${seenId.get(c.id)}`);
+    if (seenCode.has(c.code)) err(`duplicate code, also in ${seenCode.get(c.code)}`);
+    seenId.set(c.id, file);
+    seenCode.set(c.code, file);
+    if (c.loinc) {
+      if (seenLoinc.has(c.loinc)) err(`duplicate LOINC ${c.loinc}, also in ${seenLoinc.get(c.loinc)}`);
+      seenLoinc.set(c.loinc, file);
+    }
+
+    const vars = new Set<string>(c.demographics ?? []);
+    const seenAs = new Set<string>();
+    for (const input of c.inputs) {
+      const source = biomarkerById.get(input.ref);
+      if (!source) err(`inputs: unknown biomarker "${input.ref}"`);
+      else if (source.unit !== input.unit) {
+        err(`inputs: "${input.ref}" has unit "${source.unit}", not "${input.unit}"`);
+      }
+      if (seenAs.has(input.as)) err(`inputs: duplicate variable name "${input.as}"`);
+      seenAs.add(input.as);
+      vars.add(input.as);
+    }
+    const formulaError = validateFormula(c.formula, vars);
+    if (formulaError) err(`formula: ${formulaError}`);
+    checkRanges(c.ranges, err);
+    calculations.push(c);
   }
 
   if (errors.length) {
@@ -98,23 +294,33 @@ export function load(): { categories: Category[]; biomarkers: Biomarker[] } {
   }
 
   const order = new Map(categories.map((c, i) => [c.id, i]));
-  biomarkers.sort((a, b) => order.get(a.category)! - order.get(b.category)! || a.abbreviation.localeCompare(b.abbreviation, "en", { sensitivity: "base" }));
-  return { categories, biomarkers };
+  biomarkers.sort(
+    (a, b) =>
+      order.get(a.category)! - order.get(b.category)! ||
+      a.abbreviation.localeCompare(b.abbreviation, "en", { sensitivity: "base" }),
+  );
+  calculations.sort(
+    (a, b) =>
+      order.get(a.category)! - order.get(b.category)! ||
+      a.abbreviation.localeCompare(b.abbreviation, "en", { sensitivity: "base" }),
+  );
+  return { categories, biomarkers, calculations };
 }
 
 // ─── Outputs ──────────────────────────────────────────────────────────────
 
 const pkgVersion = () => JSON.parse(readFileSync("package.json", "utf8")).version as string;
 
-export function toJson(categories: Category[], biomarkers: Biomarker[]): string {
+export function toJson(categories: Category[], biomarkers: Biomarker[], calculations: Calculation[]): string {
   const doc = {
     name: "longevity-ranges",
     version: pkgVersion(),
     homepage: `https://github.com/${REPO}`,
     license: "CC-BY-4.0",
-    disclaimer: "Educational reference for adults. Not medical advice.",
+    disclaimer: DISCLAIMER,
     categories,
     biomarkers: biomarkers.map((b) => ({ ...b, loinc: b.loinc ?? null })),
+    calculations: calculations.map((c) => ({ ...c, loinc: c.loinc ?? null })),
   };
   return JSON.stringify(doc, null, 2) + "\n";
 }
@@ -137,6 +343,30 @@ export function toCsv(biomarkers: Biomarker[]): string {
           b.id, b.code, b.name.en, b.name.fr, b.abbreviation, b.category, b.unit,
           r.sex, r.age.min, r.age.max, r.optimal.min, r.optimal.max, r.basis,
           r.source.citation, r.source.urls.join(" "), r.source.quote ?? null, r.source.accessed ?? null,
+        ].map(csvCell).join(","),
+      );
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+
+export function toCalculationsCsv(calculations: Calculation[]): string {
+  const header = [
+    "id", "code", "name_en", "name_fr", "abbreviation", "category", "unit", "inputs", "formula",
+    "sex", "age_min", "age_max", "optimal_min", "optimal_max",
+    "basis", "citation", "urls", "quote", "accessed",
+    "formula_citation", "formula_urls", "formula_quote", "formula_accessed",
+  ];
+  const lines = [header.join(",")];
+  for (const c of calculations) {
+    for (const r of c.ranges) {
+      lines.push(
+        [
+          c.id, c.code, c.name.en, c.name.fr, c.abbreviation, c.category, c.unit,
+          c.inputs.map((i) => `${i.as}=${i.ref} (${i.unit})`).join("; "), c.formula,
+          r.sex, r.age.min, r.age.max, r.optimal.min, r.optimal.max,
+          r.basis, r.source.citation, r.source.urls.join(" "), r.source.quote ?? null, r.source.accessed ?? null,
+          c.formula_source.citation, c.formula_source.urls.join(" "), c.formula_source.quote, c.formula_source.accessed,
         ].map(csvCell).join(","),
       );
     }
@@ -181,26 +411,37 @@ const slug = (s: string) =>
 
 interface Ref { n: number; citation: string; urls: string[] }
 
-function collectRefs(biomarkers: Biomarker[]): { refs: Ref[]; refOf: (r: Range) => number } {
+function collectRefs(biomarkers: Biomarker[], calculations: Calculation[]): { refs: Ref[]; refOf: (s: Source) => number } {
   const byKey = new Map<string, Ref>();
-  const key = (r: Range) => `${r.source.citation}|${r.source.urls.join(" ")}`;
-  for (const b of biomarkers) {
-    for (const r of b.ranges) {
-      if (!byKey.has(key(r))) byKey.set(key(r), { n: byKey.size + 1, citation: r.source.citation, urls: r.source.urls });
-    }
+  const key = (s: Source) => `${s.citation}|${s.urls.join(" ")}`;
+  const add = (s: Source) => {
+    if (!byKey.has(key(s))) byKey.set(key(s), { n: byKey.size + 1, citation: s.citation, urls: s.urls });
+  };
+  for (const b of biomarkers) for (const r of b.ranges) add(r.source);
+  for (const c of calculations) {
+    add(c.formula_source);
+    for (const r of c.ranges) add(r.source);
   }
-  return { refs: [...byKey.values()], refOf: (r) => byKey.get(key(r))!.n };
+  return { refs: [...byKey.values()], refOf: (s) => byKey.get(key(s))!.n };
 }
 
-export function readmeBlocks(categories: Category[], biomarkers: Biomarker[]): Record<string, string> {
-  const rangeCount = biomarkers.reduce((n, b) => n + b.ranges.length, 0);
-  const { refs, refOf } = collectRefs(biomarkers);
+export function readmeBlocks(
+  categories: Category[],
+  biomarkers: Biomarker[],
+  calculations: Calculation[],
+): Record<string, string> {
+  const allRanges = [...biomarkers.flatMap((b) => b.ranges), ...calculations.flatMap((c) => c.ranges)];
+  const rangeCount = allRanges.length;
+  const { refs, refOf } = collectRefs(biomarkers, calculations);
   const inCat = (c: Category) => biomarkers.filter((b) => b.category === c.id);
-  const count = (basis: Basis) => biomarkers.flatMap((b) => b.ranges).filter((r) => r.basis === basis).length;
+  const count = (basis: Basis) => allRanges.filter((r) => r.basis === basis).length;
 
   const badges = [
     `[![Biomarkers](https://img.shields.io/badge/biomarkers-${biomarkers.length}-2f855a)](#the-ranges)`,
     `[![Ranges](https://img.shields.io/badge/ranges-${rangeCount}-2b6cb0)](#the-ranges)`,
+    ...(calculations.length
+      ? [`[![Calculations](https://img.shields.io/badge/calculations-${calculations.length}-805ad5)](#derived-calculations)`]
+      : []),
     `[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)`,
     `[![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE)`,
     `[![CI](https://github.com/${REPO}/actions/workflows/ci.yml/badge.svg)](https://github.com/${REPO}/actions/workflows/ci.yml)`,
@@ -215,7 +456,10 @@ export function readmeBlocks(categories: Category[], biomarkers: Biomarker[]): R
         const bs = inCat(c);
         return `| [${md(c.name.en)}](#${slug(c.name.en)}) | ${bs.length} | ${bs.reduce((n, b) => n + b.ranges.length, 0)} |`;
       }),
-    `| **Total** | **${biomarkers.length}** | **${rangeCount}** |`,
+    ...(calculations.length
+      ? [`| [Derived calculations](#derived-calculations) | — | ${calculations.reduce((n, c) => n + c.ranges.length, 0)} |`]
+      : []),
+    `| **Total** | **${biomarkers.length}** | **${allRanges.length}** |`,
   ].join("\n");
 
   const tables = categories
@@ -225,7 +469,7 @@ export function readmeBlocks(categories: Category[], biomarkers: Biomarker[]): R
         b.ranges.map((r, i) => {
           const loinc = b.loinc ? `<br><sub>[${b.loinc}](https://loinc.org/${b.loinc}/)</sub>` : "";
           const name = i === 0 ? `**${md(b.abbreviation)}**<br><sub>${md(b.name.en)}</sub>${loinc}` : "";
-          return `| ${name} | **${formatOptimal(r.optimal)}** | ${md(b.unit)} | ${formatAppliesTo(r)} | ${BASIS_LABEL[r.basis]} | [${refOf(r)}](#ref-${refOf(r)}) |`;
+          return `| ${name} | **${formatOptimal(r.optimal)}** | ${md(b.unit)} | ${formatAppliesTo(r)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
         }),
       );
       return [
@@ -238,6 +482,28 @@ export function readmeBlocks(categories: Category[], biomarkers: Biomarker[]): R
     })
     .join("\n\n");
 
+  const calculationsBlock = calculations.length
+    ? [
+        "### Derived calculations",
+        "",
+        "| Calculation | Formula | Optimal | Unit | Applies to | Basis | Source |",
+        "| :-- | :-- | :-: | :-- | :-- | :-- | :-: |",
+        ...calculations.flatMap((c) =>
+          c.ranges.map((r, i) => {
+            const loinc = c.loinc ? `<br><sub>[${c.loinc}](https://loinc.org/${c.loinc}/)</sub>` : "";
+            const name =
+              i === 0 ? `**${md(c.abbreviation)}**<br><sub>${md(c.name.en)}</sub>${loinc}` : "";
+            const inputs = c.inputs.map((x) => `${x.as} ← \`${x.ref}\` (${x.unit})`).join(", ");
+            const formula =
+              i === 0
+                ? `\`${md(c.formula)}\`<br><sub>${md(inputs)} · [${refOf(c.formula_source)}](#ref-${refOf(c.formula_source)})</sub>`
+                : "";
+            return `| ${name} | ${formula} | **${formatOptimal(r.optimal)}** | ${md(c.unit)} | ${formatAppliesTo(r)} | ${BASIS_LABEL[r.basis]} | [${refOf(r.source)}](#ref-${refOf(r.source)}) |`;
+          }),
+        ),
+      ].join("\n")
+    : "";
+
   const references = refs
     .map((r) => {
       const links = r.urls.map((u) => `[${urlLabel(u)}](${u})`).join(" · ");
@@ -245,20 +511,20 @@ export function readmeBlocks(categories: Category[], biomarkers: Biomarker[]): R
     })
     .join("\n");
 
-  const noLink = biomarkers.filter((b) => b.ranges.some((r) => r.source.urls.length === 0));
-  const noLinkRanges = biomarkers.flatMap((b) => b.ranges).filter((r) => r.source.urls.length === 0).length;
+  const noLinkRanges = allRanges.filter((r) => r.source.urls.length === 0).length;
   const noLoinc = biomarkers.filter((b) => !b.loinc);
-  const list = (bs: Biomarker[]) => bs.map((b) => `\`${b.id}\``).join(", ");
+  const list = (bs: { id: string }[]) => bs.map((b) => `\`${b.id}\``).join(", ");
   const gaps = [
     `- **Basis mix:** ${count("longevity")} ranges 🟢 longevity, ${count("functional")} 🔵 functional, ${count("lab-reference")} ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.`,
     noLinkRanges
-      ? `- **Source links:** ${noLinkRanges} of ${rangeCount} ranges cite a source without a direct link yet: ${list(noLink)}.`
+      ? `- **Source links:** ${noLinkRanges} of ${rangeCount} ranges cite a source without a direct link yet.`
       : `- **Source links:** all ${rangeCount} ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.`,
     `- **LOINC:** ${biomarkers.length - noLoinc.length} of ${biomarkers.length} biomarkers carry a LOINC code.${noLoinc.length ? ` Missing: ${list(noLoinc)}.` : ""}${noLoinc.some((b) => b.id === "ala" || b.id === "gla") ? " Alpha-linolenic and gamma-linolenic acid as % of total blood fatty acids have no matching LOINC term (LOINC only has entitic-substance RBC and serum/plasma molar terms)." : ""}`,
     `- **Units:** conventional US units only. SI conversions (mmol/L, nmol/L) are not included yet.`,
+    `- **Calculations:** ${calculations.length} derived calculation${calculations.length === 1 ? "" : "s"} with a sourced formula.`,
   ].join("\n");
 
-  return { badges, index, tables, references, gaps };
+  return { badges, index, tables, calculations: calculationsBlock, references, gaps };
 }
 
 export function applyBlocks(readme: string, blocks: Record<string, string>): string {
@@ -272,13 +538,18 @@ export function applyBlocks(readme: string, blocks: Record<string, string>): str
 }
 
 export function render() {
-  const { categories, biomarkers } = load();
+  const { categories, biomarkers, calculations } = load();
   return {
     biomarkers,
+    calculations,
     files: {
-      [JSON_PATH]: toJson(categories, biomarkers),
+      [JSON_PATH]: toJson(categories, biomarkers, calculations),
       [CSV_PATH]: toCsv(biomarkers),
-      [README_PATH]: applyBlocks(readFileSync(README_PATH, "utf8"), readmeBlocks(categories, biomarkers)),
+      [CALC_CSV_PATH]: toCalculationsCsv(calculations),
+      [README_PATH]: applyBlocks(
+        readFileSync(README_PATH, "utf8"),
+        readmeBlocks(categories, biomarkers, calculations),
+      ),
     } as Record<string, string>,
   };
 }
