@@ -1,0 +1,31 @@
+id: calcitonin
+code: CALCITONIN
+name: { en: "Calcitonin", fr: "Calcitonine" }
+abbreviation: "CT"
+category: thyroid
+unit: "pg/mL"
+loinc: "1992-7"
+description: "Hormone secreted by thyroid C cells; the main marker for medullary thyroid carcinoma."
+ranges:
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: null, max: 25 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Calcitonin blood test"
+      urls:
+        - https://medlineplus.gov/ency/article/003699.htm
+      quote: "A normal value is less than 25 pg/mL (25 picograms per milliliter) for males and less than 20 pg/mL for females."
+      accessed: "2026-12-17"
+    note: "Standard laboratory reference interval, not a longevity target."
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: null, max: 20 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Calcitonin blood test"
+      urls:
+        - https://medlineplus.gov/ency/article/003699.htm
+      quote: "A normal value is less than 25 pg/mL (25 picograms per milliliter) for males and less than 20 pg/mL for females."
+      accessed: "2026-12-17"
+    note: "Standard laboratory reference interval, not a longevity target."

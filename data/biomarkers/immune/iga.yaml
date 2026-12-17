@@ -1,0 +1,20 @@
+id: iga
+code: IGA
+name: { en: "Immunoglobulin A", fr: "Immunoglobuline A" }
+abbreviation: "IgA"
+category: immune
+unit: "mg/dL"
+loinc: "2458-8"
+description: "Main antibody of mucosal immunity; IgA deficiency is the most common primary immunodeficiency and invalidates IgA-based celiac tests."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 103, max: 501 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Quantitative nephelometry test"
+      urls:
+        - https://medlineplus.gov/ency/article/003545.htm
+      quote: "IgA: 103 to 501 mg/dL, or 1.0 to 5.0 g/L"
+      accessed: "2026-12-17"
+    note: "Standard laboratory reference interval, not a longevity target."

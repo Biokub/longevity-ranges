@@ -1,0 +1,20 @@
+id: igg
+code: IGG
+name: { en: "Immunoglobulin G", fr: "Immunoglobuline G" }
+abbreviation: "IgG"
+category: immune
+unit: "mg/dL"
+loinc: "2465-3"
+description: "Most abundant circulating antibody class; low levels point to immunodeficiency, high levels to chronic infection, inflammation or a monoclonal gammopathy."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 700, max: 1600 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Quantitative nephelometry test"
+      urls:
+        - https://medlineplus.gov/ency/article/003545.htm
+      quote: "IgG: 700 to 1600 milligrams per deciliter (mg/dL), or 7.0 to 16.0 grams per liter (g/L)"
+      accessed: "2026-12-17"
+    note: "Standard laboratory reference interval, not a longevity target."

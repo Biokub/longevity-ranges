@@ -8,6 +8,9 @@
 - id: inflammation
   kind: biomarker
   name: { en: "Inflammation", fr: "Inflammation" }
+- id: immune
+  kind: biomarker
+  name: { en: "Immunity & autoimmunity", fr: "Immunité et auto-immunité" }
 - id: longevity
   kind: biomarker
   name: { en: "Longevity & aging", fr: "Longévité et vieillissement" }
@@ -62,6 +65,9 @@
 - id: prostate
   kind: biomarker
   name: { en: "Prostate", fr: "Prostate" }
+- id: tumor-markers
+  kind: biomarker
+  name: { en: "Tumor markers", fr: "Marqueurs tumoraux" }
 - id: toxic-metals
   kind: biomarker
   name: { en: "Toxic metals", fr: "Métaux toxiques" }

@@ -1,0 +1,20 @@
+id: igm
+code: IGM
+name: { en: "Immunoglobulin M", fr: "Immunoglobuline M" }
+abbreviation: "IgM"
+category: immune
+unit: "mg/dL"
+loinc: "2472-9"
+description: "First antibody produced in response to an infection; abnormal levels can signal immunodeficiency, acute infection or a monoclonal gammopathy."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 40, max: 230 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Quantitative nephelometry test"
+      urls:
+        - https://medlineplus.gov/ency/article/003545.htm
+      quote: "IgM: 40 to 230 mg/dL, or 0.40 to 2.3 g/L"
+      accessed: "2026-12-17"
+    note: "Standard laboratory reference interval, not a longevity target."

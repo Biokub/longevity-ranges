@@ -1,0 +1,20 @@
+id: vitamin-a
+code: VITAMIN_A
+name: { en: "Vitamin A (retinol)", fr: "Vitamine A (rétinol)" }
+abbreviation: "Vit A"
+category: vitamins
+unit: "µg/dL"
+loinc: "2923-1"
+description: "Circulating retinol; low levels impair vision and immunity, high levels are toxic to liver and bone."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 30, max: 120 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Vitamin A blood test"
+      urls:
+        - https://medlineplus.gov/ency/article/003570.htm
+      quote: "Normal values range from 30 to 120 micrograms per deciliter (mcg/dL) or 1.1 to 4.2 micromoles per liter (micromol/L)."
+      accessed: "2026-12-17"
+    note: "Standard laboratory reference interval, not a longevity target."

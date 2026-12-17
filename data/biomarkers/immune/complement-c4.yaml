@@ -1,0 +1,20 @@
+id: complement-c4
+code: COMPLEMENT_C4
+name: { en: "Complement component 4", fr: "Complément C4" }
+abbreviation: "C4"
+category: immune
+unit: "mg/dL"
+loinc: "4498-2"
+description: "Complement protein of the classical pathway; low levels are seen in lupus, hereditary angioedema and immune-complex disease."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 15, max: 45 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Complement"
+      urls:
+        - https://medlineplus.gov/ency/article/003456.htm
+      quote: "C4 levels: 15 to 45 mg/dL"
+      accessed: "2026-12-17"
+    note: "Standard laboratory reference interval, not a longevity target."
