@@ -7,6 +7,7 @@
   "categories": [
     {
       "id": "lipids",
+      "kind": "biomarker",
       "name": {
         "en": "Lipids & cardiovascular",
         "fr": "Lipides et cardiovasculaire"
@@ -14,6 +15,7 @@
     },
     {
       "id": "metabolic",
+      "kind": "biomarker",
       "name": {
         "en": "Glucose & metabolic health",
         "fr": "Glycémie et métabolisme"
@@ -21,6 +23,7 @@
     },
     {
       "id": "inflammation",
+      "kind": "biomarker",
       "name": {
         "en": "Inflammation",
         "fr": "Inflammation"
@@ -28,6 +31,7 @@
     },
     {
       "id": "longevity",
+      "kind": "biomarker",
       "name": {
         "en": "Longevity & aging",
         "fr": "Longévité et vieillissement"
@@ -35,6 +39,7 @@
     },
     {
       "id": "body-composition",
+      "kind": "metric",
       "name": {
         "en": "Body composition",
         "fr": "Composition corporelle"
@@ -42,6 +47,7 @@
     },
     {
       "id": "bone",
+      "kind": "metric",
       "name": {
         "en": "Bone health",
         "fr": "Santé osseuse"
@@ -49,6 +55,7 @@
     },
     {
       "id": "vital-signs",
+      "kind": "metric",
       "name": {
         "en": "Vital signs",
         "fr": "Signes vitaux"
@@ -56,6 +63,7 @@
     },
     {
       "id": "vascular",
+      "kind": "metric",
       "name": {
         "en": "Vascular & cardiac imaging",
         "fr": "Vascularité et imagerie cardiaque"
@@ -63,6 +71,7 @@
     },
     {
       "id": "fitness",
+      "kind": "metric",
       "name": {
         "en": "Physical function",
         "fr": "Fonction physique"
@@ -70,6 +79,7 @@
     },
     {
       "id": "sleep",
+      "kind": "metric",
       "name": {
         "en": "Sleep",
         "fr": "Sommeil"
@@ -77,6 +87,7 @@
     },
     {
       "id": "liver",
+      "kind": "biomarker",
       "name": {
         "en": "Liver, pancreas & enzymes",
         "fr": "Foie, pancréas et enzymes"
@@ -84,6 +95,7 @@
     },
     {
       "id": "kidney",
+      "kind": "biomarker",
       "name": {
         "en": "Kidney",
         "fr": "Reins"
@@ -91,6 +103,7 @@
     },
     {
       "id": "thyroid",
+      "kind": "biomarker",
       "name": {
         "en": "Thyroid",
         "fr": "Thyroïde"
@@ -98,6 +111,7 @@
     },
     {
       "id": "sex-hormones",
+      "kind": "biomarker",
       "name": {
         "en": "Sex hormones",
         "fr": "Hormones sexuelles"
@@ -105,6 +119,7 @@
     },
     {
       "id": "adrenal-growth",
+      "kind": "biomarker",
       "name": {
         "en": "Adrenal & growth",
         "fr": "Surrénales et croissance"
@@ -112,6 +127,7 @@
     },
     {
       "id": "vitamins",
+      "kind": "biomarker",
       "name": {
         "en": "Vitamins, methylation & antioxidants",
         "fr": "Vitamines, méthylation et antioxydants"
@@ -119,6 +135,7 @@
     },
     {
       "id": "minerals",
+      "kind": "biomarker",
       "name": {
         "en": "Minerals & electrolytes",
         "fr": "Minéraux et électrolytes"
@@ -126,6 +143,7 @@
     },
     {
       "id": "iron",
+      "kind": "biomarker",
       "name": {
         "en": "Iron status",
         "fr": "Statut en fer"
@@ -133,6 +151,7 @@
     },
     {
       "id": "fatty-acids",
+      "kind": "biomarker",
       "name": {
         "en": "Omega fatty acids",
         "fr": "Acides gras oméga"
@@ -140,6 +159,7 @@
     },
     {
       "id": "blood-count",
+      "kind": "biomarker",
       "name": {
         "en": "Complete blood count",
         "fr": "Numération formule sanguine"
@@ -147,6 +167,7 @@
     },
     {
       "id": "prostate",
+      "kind": "biomarker",
       "name": {
         "en": "Prostate",
         "fr": "Prostate"
@@ -154,6 +175,7 @@
     },
     {
       "id": "toxic-metals",
+      "kind": "biomarker",
       "name": {
         "en": "Toxic metals",
         "fr": "Métaux toxiques"
