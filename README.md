@@ -107,150 +107,150 @@ Where a source gives a distinct threshold for a defined population, a range carr
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**ApoA1**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/apoa1.yaml)<br><sub>Apolipoprotein A1</sub><br><sub>[1869-7](https://loinc.org/1869-7/)</sub> | **140&nbsp;–&#8288;&nbsp;190** | mg/dL | All adults | 🟢&nbsp;Longevity | [1](#ref-1) |
-| [**ApoB**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/apob.yaml)<br><sub>Apolipoprotein B</sub><br><sub>[1884-6](https://loinc.org/1884-6/)</sub> | **≤&nbsp;60** | mg/dL | All adults | 🟢&nbsp;Longevity | [2](#ref-2) |
-| [**Galectin-3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/galectin-3.yaml)<br><sub>Galectin-3</sub><br><sub>[62419-7](https://loinc.org/62419-7/)</sub> | **≤&nbsp;17.8** | ng/mL | All adults | ⚪&nbsp;Lab&nbsp;reference | [3](#ref-3) |
-| [**HDL-C**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/hdl-cholesterol.yaml)<br><sub>HDL cholesterol</sub><br><sub>[2085-9](https://loinc.org/2085-9/)</sub> | **54&nbsp;–&#8288;&nbsp;77** | mg/dL<br><sub>SI: mmol/L</sub> | Men | 🟢&nbsp;Longevity | [4](#ref-4) |
+| [**ApoA1**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/apoa1.yaml)<br><sub>Apolipoprotein A1</sub> | **140&nbsp;–&#8288;&nbsp;190** | mg/dL | All adults | 🟢&nbsp;Longevity | [1](#ref-1) |
+| [**ApoB**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/apob.yaml)<br><sub>Apolipoprotein B</sub> | **≤&nbsp;60** | mg/dL | All adults | 🟢&nbsp;Longevity | [2](#ref-2) |
+| [**Galectin-3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/galectin-3.yaml)<br><sub>Galectin-3</sub> | **≤&nbsp;17.8** | ng/mL | All adults | ⚪&nbsp;Lab&nbsp;reference | [3](#ref-3) |
+| [**HDL-C**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/hdl-cholesterol.yaml)<br><sub>HDL cholesterol</sub> | **54&nbsp;–&#8288;&nbsp;77** | mg/dL<br><sub>SI: mmol/L</sub> | Men | 🟢&nbsp;Longevity | [4](#ref-4) |
 |  | **69&nbsp;–&#8288;&nbsp;97** | mg/dL<br><sub>SI: mmol/L</sub> | Women | 🟢&nbsp;Longevity | [4](#ref-4) |
-| [**hs-cTnT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/hs-cardiac-troponin-t.yaml)<br><sub>High-sensitivity cardiac troponin T</sub><br><sub>[67151-1](https://loinc.org/67151-1/)</sub> | **≤&nbsp;6** | ng/L | All adults | 🟢&nbsp;Longevity | [5](#ref-5) |
-| [**LDL-C**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/ldl-cholesterol.yaml)<br><sub>LDL cholesterol</sub><br><sub>[2089-1](https://loinc.org/2089-1/)</sub> | **≤&nbsp;70** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [6](#ref-6) |
-| [**LDL-P**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/ldl-particle-number.yaml)<br><sub>LDL particle number</sub><br><sub>[54434-6](https://loinc.org/54434-6/)</sub> | **≤&nbsp;1000** | nmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [7](#ref-7) |
-| [**Lp-PLA2**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/lp-pla2.yaml)<br><sub>Lipoprotein-associated phospholipase A2</sub><br><sub>[39804-0](https://loinc.org/39804-0/)</sub> | **≤&nbsp;100** | ng/mL | All adults | 🔵&nbsp;Functional | [8](#ref-8) |
-| [**Lp(a)**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/lipoprotein-a.yaml)<br><sub>Lipoprotein(a)</sub><br><sub>[10835-7](https://loinc.org/10835-7/)</sub> | **≤&nbsp;30** | mg/dL | All adults | 🟢&nbsp;Longevity | [9](#ref-9) |
-| [**NT-proBNP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/nt-probnp.yaml)<br><sub>N-terminal pro-B-type natriuretic peptide</sub><br><sub>[33762-6](https://loinc.org/33762-6/)</sub> | **≤&nbsp;125** | pg/mL | All adults | 🟢&nbsp;Longevity | [5](#ref-5) |
-| [**oxLDL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/oxidized-ldl.yaml)<br><sub>Oxidized LDL</sub><br><sub>[54238-1](https://loinc.org/54238-1/)</sub> | **≤&nbsp;40** | U/L | All adults | 🔵&nbsp;Functional | [10](#ref-10) |
-| [**sdLDL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/small-dense-ldl.yaml)<br><sub>Small dense LDL cholesterol</sub><br><sub>[90364-1](https://loinc.org/90364-1/)</sub> | **≤&nbsp;20** | mg/dL | All adults | 🔵&nbsp;Functional | [11](#ref-11) |
-| [**TC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/total-cholesterol.yaml)<br><sub>Total cholesterol</sub><br><sub>[2093-3](https://loinc.org/2093-3/)</sub> | **≤&nbsp;200** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [12](#ref-12) |
-| [**TG**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/triglycerides.yaml)<br><sub>Triglycerides</sub><br><sub>[2571-8](https://loinc.org/2571-8/)</sub> | **≤&nbsp;80** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [13](#ref-13) |
-| [**TMAO**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/tmao.yaml)<br><sub>Trimethylamine N-oxide</sub><br><sub>[90360-9](https://loinc.org/90360-9/)</sub> | **≤&nbsp;6.2** | µmol/L | All adults | 🔵&nbsp;Functional | [14](#ref-14) |
-| [**VLDL-C**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/vldl-cholesterol.yaml)<br><sub>VLDL cholesterol</sub><br><sub>[13458-5](https://loinc.org/13458-5/)</sub> | **≤&nbsp;30** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [15](#ref-15) |
+| [**hs-cTnT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/hs-cardiac-troponin-t.yaml)<br><sub>High-sensitivity cardiac troponin T</sub> | **≤&nbsp;6** | ng/L | All adults | 🟢&nbsp;Longevity | [5](#ref-5) |
+| [**LDL-C**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/ldl-cholesterol.yaml)<br><sub>LDL cholesterol</sub> | **≤&nbsp;70** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [6](#ref-6) |
+| [**LDL-P**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/ldl-particle-number.yaml)<br><sub>LDL particle number</sub> | **≤&nbsp;1000** | nmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [7](#ref-7) |
+| [**Lp-PLA2**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/lp-pla2.yaml)<br><sub>Lipoprotein-associated phospholipase A2</sub> | **≤&nbsp;100** | ng/mL | All adults | 🔵&nbsp;Functional | [8](#ref-8) |
+| [**Lp(a)**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/lipoprotein-a.yaml)<br><sub>Lipoprotein(a)</sub> | **≤&nbsp;30** | mg/dL | All adults | 🟢&nbsp;Longevity | [9](#ref-9) |
+| [**NT-proBNP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/nt-probnp.yaml)<br><sub>N-terminal pro-B-type natriuretic peptide</sub> | **≤&nbsp;125** | pg/mL | All adults | 🟢&nbsp;Longevity | [5](#ref-5) |
+| [**oxLDL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/oxidized-ldl.yaml)<br><sub>Oxidized LDL</sub> | **≤&nbsp;40** | U/L | All adults | 🔵&nbsp;Functional | [10](#ref-10) |
+| [**sdLDL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/small-dense-ldl.yaml)<br><sub>Small dense LDL cholesterol</sub> | **≤&nbsp;20** | mg/dL | All adults | 🔵&nbsp;Functional | [11](#ref-11) |
+| [**TC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/total-cholesterol.yaml)<br><sub>Total cholesterol</sub> | **≤&nbsp;200** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [12](#ref-12) |
+| [**TG**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/triglycerides.yaml)<br><sub>Triglycerides</sub> | **≤&nbsp;80** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [13](#ref-13) |
+| [**TMAO**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/tmao.yaml)<br><sub>Trimethylamine N-oxide</sub> | **≤&nbsp;6.2** | µmol/L | All adults | 🔵&nbsp;Functional | [14](#ref-14) |
+| [**VLDL-C**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/vldl-cholesterol.yaml)<br><sub>VLDL cholesterol</sub> | **≤&nbsp;30** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [15](#ref-15) |
 
 #### Glucose & metabolic health
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**Adiponectin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/adiponectin.yaml)<br><sub>Adiponectin</sub><br><sub>[47828-9](https://loinc.org/47828-9/)</sub> | **≥&nbsp;10** | µg/mL | Men | 🔵&nbsp;Functional | [16](#ref-16) |
+| [**Adiponectin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/adiponectin.yaml)<br><sub>Adiponectin</sub> | **≥&nbsp;10** | µg/mL | Men | 🔵&nbsp;Functional | [16](#ref-16) |
 |  | **≥&nbsp;12** | µg/mL | Women | 🔵&nbsp;Functional | [16](#ref-16) |
-| [**C-peptide**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/c-peptide.yaml)<br><sub>C-peptide</sub><br><sub>[1986-9](https://loinc.org/1986-9/)</sub> | **1&nbsp;–&#8288;&nbsp;2.5** | ng/mL | All adults | 🔵&nbsp;Functional | [17](#ref-17) |
-| [**CGM**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/cgm-glucose.yaml)<br><sub>Glucose (continuous monitoring)</sub><br><sub>[99504-3](https://loinc.org/99504-3/)</sub> | **70&nbsp;–&#8288;&nbsp;140** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [18](#ref-18) |
-| [**FPG**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/fasting-glucose.yaml)<br><sub>Fasting glucose</sub><br><sub>[1558-6](https://loinc.org/1558-6/)</sub> | **72&nbsp;–&#8288;&nbsp;85** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [19](#ref-19) |
-| [**Fructosamine**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/fructosamine.yaml)<br><sub>Fructosamine</sub><br><sub>[33805-3](https://loinc.org/33805-3/)</sub> | **200&nbsp;–&#8288;&nbsp;285** | µmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [20](#ref-20) |
-| [**HbA1c**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/hba1c.yaml)<br><sub>Glycated hemoglobin</sub><br><sub>[4548-4](https://loinc.org/4548-4/)</sub> | **5&nbsp;–&#8288;&nbsp;5.4** | %<br><sub>SI: mmol/mol</sub> | All adults | 🟢&nbsp;Longevity | [21](#ref-21) |
-| [**Insulin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/fasting-insulin.yaml)<br><sub>Fasting insulin</sub><br><sub>[20448-7](https://loinc.org/20448-7/)</sub> | **2&nbsp;–&#8288;&nbsp;6** | µIU/mL<br><sub>SI: mIU/L</sub> | All adults | 🔵&nbsp;Functional | [22](#ref-22) |
-| [**Leptin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/leptin.yaml)<br><sub>Leptin</sub><br><sub>[21365-2](https://loinc.org/21365-2/)</sub> | **0.5&nbsp;–&#8288;&nbsp;12.5** | ng/mL | Men | ⚪&nbsp;Lab&nbsp;reference | [23](#ref-23) |
+| [**C-peptide**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/c-peptide.yaml)<br><sub>C-peptide</sub> | **1&nbsp;–&#8288;&nbsp;2.5** | ng/mL | All adults | 🔵&nbsp;Functional | [17](#ref-17) |
+| [**CGM**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/cgm-glucose.yaml)<br><sub>Glucose (continuous monitoring)</sub> | **70&nbsp;–&#8288;&nbsp;140** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [18](#ref-18) |
+| [**FPG**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/fasting-glucose.yaml)<br><sub>Fasting glucose</sub> | **72&nbsp;–&#8288;&nbsp;85** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [19](#ref-19) |
+| [**Fructosamine**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/fructosamine.yaml)<br><sub>Fructosamine</sub> | **200&nbsp;–&#8288;&nbsp;285** | µmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [20](#ref-20) |
+| [**HbA1c**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/hba1c.yaml)<br><sub>Glycated hemoglobin</sub> | **5&nbsp;–&#8288;&nbsp;5.4** | %<br><sub>SI: mmol/mol</sub> | All adults | 🟢&nbsp;Longevity | [21](#ref-21) |
+| [**Insulin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/fasting-insulin.yaml)<br><sub>Fasting insulin</sub> | **2&nbsp;–&#8288;&nbsp;6** | µIU/mL<br><sub>SI: mIU/L</sub> | All adults | 🔵&nbsp;Functional | [22](#ref-22) |
+| [**Leptin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/leptin.yaml)<br><sub>Leptin</sub> | **0.5&nbsp;–&#8288;&nbsp;12.5** | ng/mL | Men | ⚪&nbsp;Lab&nbsp;reference | [23](#ref-23) |
 |  | **0.5&nbsp;–&#8288;&nbsp;15.2** | ng/mL | Women | ⚪&nbsp;Lab&nbsp;reference | [23](#ref-23) |
-| [**UA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/uric-acid.yaml)<br><sub>Uric acid</sub><br><sub>[3084-1](https://loinc.org/3084-1/)</sub> | **≤&nbsp;5.5** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [24](#ref-24) |
+| [**UA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/uric-acid.yaml)<br><sub>Uric acid</sub> | **≤&nbsp;5.5** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [24](#ref-24) |
 
 #### Inflammation
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**ADMA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/adma.yaml)<br><sub>Asymmetric dimethylarginine</sub><br><sub>[80981-4](https://loinc.org/80981-4/)</sub> | **0.3&nbsp;–&#8288;&nbsp;1.03** | µmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [25](#ref-25) |
-| [**CRP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/crp.yaml)<br><sub>C-reactive protein</sub><br><sub>[1988-5](https://loinc.org/1988-5/)</sub> | **≤&nbsp;1** | mg/L | All adults | 🟢&nbsp;Longevity | [26](#ref-26) |
-| [**D-dimer**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/d-dimer.yaml)<br><sub>D-dimer</sub><br><sub>[48067-3](https://loinc.org/48067-3/)</sub> | **≤&nbsp;0.5** | µg/mL FEU | All adults | ⚪&nbsp;Lab&nbsp;reference | [27](#ref-27) |
-| [**ESR**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/esr.yaml)<br><sub>Erythrocyte sedimentation rate</sub><br><sub>[4537-7](https://loinc.org/4537-7/)</sub> | **≤&nbsp;5** | mm/h | Men | 🔵&nbsp;Functional | [28](#ref-28) |
+| [**ADMA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/adma.yaml)<br><sub>Asymmetric dimethylarginine</sub> | **0.3&nbsp;–&#8288;&nbsp;1.03** | µmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [25](#ref-25) |
+| [**CRP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/crp.yaml)<br><sub>C-reactive protein</sub> | **≤&nbsp;1** | mg/L | All adults | 🟢&nbsp;Longevity | [26](#ref-26) |
+| [**D-dimer**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/d-dimer.yaml)<br><sub>D-dimer</sub> | **≤&nbsp;0.5** | µg/mL FEU | All adults | ⚪&nbsp;Lab&nbsp;reference | [27](#ref-27) |
+| [**ESR**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/esr.yaml)<br><sub>Erythrocyte sedimentation rate</sub> | **≤&nbsp;5** | mm/h | Men | 🔵&nbsp;Functional | [28](#ref-28) |
 |  | **≤&nbsp;10** | mm/h | Women | 🔵&nbsp;Functional | [28](#ref-28) |
-| [**Fibrinogen**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/fibrinogen.yaml)<br><sub>Fibrinogen</sub><br><sub>[3255-7](https://loinc.org/3255-7/)</sub> | **200&nbsp;–&#8288;&nbsp;300** | mg/dL | All adults | 🔵&nbsp;Functional | [29](#ref-29) |
-| [**GlycA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/glyca.yaml)<br><sub>GlycA</sub><br><sub>[82730-3](https://loinc.org/82730-3/)</sub> | **≤&nbsp;400** | µmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [30](#ref-30) |
-| [**hs-CRP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/hs-crp.yaml)<br><sub>High-sensitivity C-reactive protein</sub><br><sub>[30522-7](https://loinc.org/30522-7/)</sub> | **≤&nbsp;1** | mg/L | All adults | 🟢&nbsp;Longevity | [31](#ref-31) |
-| [**IL-6**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/interleukin-6.yaml)<br><sub>Interleukin-6</sub><br><sub>[26881-3](https://loinc.org/26881-3/)</sub> | **≤&nbsp;3.5** | pg/mL | All adults | 🔵&nbsp;Functional | [32](#ref-32) |
-| [**MMP-9**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/mmp-9.yaml)<br><sub>Matrix metalloproteinase-9</sub><br><sub>[60243-3](https://loinc.org/60243-3/)</sub> | **≤&nbsp;250** | ng/mL | All adults | 🔵&nbsp;Functional | [33](#ref-33) |
-| [**MPO**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/myeloperoxidase.yaml)<br><sub>Myeloperoxidase</sub><br><sub>[99407-9](https://loinc.org/99407-9/)</sub> | **≤&nbsp;300** | pmol/L | All adults | 🔵&nbsp;Functional | [34](#ref-34) |
-| [**suPAR**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/supar.yaml)<br><sub>Soluble urokinase plasminogen activator receptor</sub><br><sub>[101443-0](https://loinc.org/101443-0/)</sub> | **1.59&nbsp;–&#8288;&nbsp;4.65** | ng/mL | Women | ⚪&nbsp;Lab&nbsp;reference | [35](#ref-35) |
+| [**Fibrinogen**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/fibrinogen.yaml)<br><sub>Fibrinogen</sub> | **200&nbsp;–&#8288;&nbsp;300** | mg/dL | All adults | 🔵&nbsp;Functional | [29](#ref-29) |
+| [**GlycA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/glyca.yaml)<br><sub>GlycA</sub> | **≤&nbsp;400** | µmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [30](#ref-30) |
+| [**hs-CRP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/hs-crp.yaml)<br><sub>High-sensitivity C-reactive protein</sub> | **≤&nbsp;1** | mg/L | All adults | 🟢&nbsp;Longevity | [31](#ref-31) |
+| [**IL-6**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/interleukin-6.yaml)<br><sub>Interleukin-6</sub> | **≤&nbsp;3.5** | pg/mL | All adults | 🔵&nbsp;Functional | [32](#ref-32) |
+| [**MMP-9**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/mmp-9.yaml)<br><sub>Matrix metalloproteinase-9</sub> | **≤&nbsp;250** | ng/mL | All adults | 🔵&nbsp;Functional | [33](#ref-33) |
+| [**MPO**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/myeloperoxidase.yaml)<br><sub>Myeloperoxidase</sub> | **≤&nbsp;300** | pmol/L | All adults | 🔵&nbsp;Functional | [34](#ref-34) |
+| [**suPAR**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/supar.yaml)<br><sub>Soluble urokinase plasminogen activator receptor</sub> | **1.59&nbsp;–&#8288;&nbsp;4.65** | ng/mL | Women | ⚪&nbsp;Lab&nbsp;reference | [35](#ref-35) |
 |  | **1.56&nbsp;–&#8288;&nbsp;3.59** | ng/mL | Men | ⚪&nbsp;Lab&nbsp;reference | [35](#ref-35) |
-| [**TNF-α**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/tnf-alpha.yaml)<br><sub>Tumor necrosis factor alpha</sub><br><sub>[3074-2](https://loinc.org/3074-2/)</sub> | **≤&nbsp;7.2** | pg/mL | All adults | ⚪&nbsp;Lab&nbsp;reference | [36](#ref-36) |
+| [**TNF-α**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/inflammation/tnf-alpha.yaml)<br><sub>Tumor necrosis factor alpha</sub> | **≤&nbsp;7.2** | pg/mL | All adults | ⚪&nbsp;Lab&nbsp;reference | [36](#ref-36) |
 
 #### Immunity & autoimmunity
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**C3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/complement-c3.yaml)<br><sub>Complement component 3</sub><br><sub>[4485-9](https://loinc.org/4485-9/)</sub> | **88&nbsp;–&#8288;&nbsp;201** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [37](#ref-37) |
-| [**C4**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/complement-c4.yaml)<br><sub>Complement component 4</sub><br><sub>[4498-2](https://loinc.org/4498-2/)</sub> | **15&nbsp;–&#8288;&nbsp;45** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [37](#ref-37) |
-| [**IgA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/iga.yaml)<br><sub>Immunoglobulin A</sub><br><sub>[2458-8](https://loinc.org/2458-8/)</sub> | **103&nbsp;–&#8288;&nbsp;501** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [38](#ref-38) |
-| [**IgG**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/igg.yaml)<br><sub>Immunoglobulin G</sub><br><sub>[2465-3](https://loinc.org/2465-3/)</sub> | **700&nbsp;–&#8288;&nbsp;1600** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [38](#ref-38) |
-| [**IgM**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/igm.yaml)<br><sub>Immunoglobulin M</sub><br><sub>[2472-9](https://loinc.org/2472-9/)</sub> | **40&nbsp;–&#8288;&nbsp;230** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [38](#ref-38) |
-| [**RF**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/rheumatoid-factor.yaml)<br><sub>Rheumatoid factor</sub><br><sub>[11572-5](https://loinc.org/11572-5/)</sub> | **≤&nbsp;15** | IU/mL | All adults | ⚪&nbsp;Lab&nbsp;reference | [39](#ref-39) |
+| [**C3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/complement-c3.yaml)<br><sub>Complement component 3</sub> | **88&nbsp;–&#8288;&nbsp;201** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [37](#ref-37) |
+| [**C4**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/complement-c4.yaml)<br><sub>Complement component 4</sub> | **15&nbsp;–&#8288;&nbsp;45** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [37](#ref-37) |
+| [**IgA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/iga.yaml)<br><sub>Immunoglobulin A</sub> | **103&nbsp;–&#8288;&nbsp;501** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [38](#ref-38) |
+| [**IgG**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/igg.yaml)<br><sub>Immunoglobulin G</sub> | **700&nbsp;–&#8288;&nbsp;1600** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [38](#ref-38) |
+| [**IgM**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/igm.yaml)<br><sub>Immunoglobulin M</sub> | **40&nbsp;–&#8288;&nbsp;230** | mg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [38](#ref-38) |
+| [**RF**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/immune/rheumatoid-factor.yaml)<br><sub>Rheumatoid factor</sub> | **≤&nbsp;15** | IU/mL | All adults | ⚪&nbsp;Lab&nbsp;reference | [39](#ref-39) |
 
 #### Longevity & aging
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**GDF-15**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/longevity/gdf-15.yaml)<br><sub>Growth differentiation factor 15</sub><br><sub>[92665-9](https://loinc.org/92665-9/)</sub> | **≤&nbsp;600** | pg/mL | All adults | 🔵&nbsp;Functional | [40](#ref-40) |
+| [**GDF-15**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/longevity/gdf-15.yaml)<br><sub>Growth differentiation factor 15</sub> | **≤&nbsp;600** | pg/mL | All adults | 🔵&nbsp;Functional | [40](#ref-40) |
 | [**Klotho**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/longevity/klotho.yaml)<br><sub>Soluble alpha-klotho</sub> | **≥&nbsp;700** | pg/mL | All adults | 🔵&nbsp;Functional | [41](#ref-41) |
 
 #### Liver, pancreas & enzymes
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**ALB**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/albumin.yaml)<br><sub>Albumin</sub><br><sub>[1751-7](https://loinc.org/1751-7/)</sub> | **4.5&nbsp;–&#8288;&nbsp;5** | g/dL<br><sub>SI: g/L</sub> | All adults | 🔵&nbsp;Functional | [59](#ref-59) |
-| [**ALP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/alp.yaml)<br><sub>Alkaline phosphatase</sub><br><sub>[6768-6](https://loinc.org/6768-6/)</sub> | **≤&nbsp;80** | U/L | All adults | 🔵&nbsp;Functional | [60](#ref-60) |
-| [**ALT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/alt.yaml)<br><sub>Alanine aminotransferase</sub><br><sub>[1742-6](https://loinc.org/1742-6/)</sub> | **≤&nbsp;30** | U/L | Men | 🟢&nbsp;Longevity | [61](#ref-61) |
+| [**ALB**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/albumin.yaml)<br><sub>Albumin</sub> | **4.5&nbsp;–&#8288;&nbsp;5** | g/dL<br><sub>SI: g/L</sub> | All adults | 🔵&nbsp;Functional | [59](#ref-59) |
+| [**ALP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/alp.yaml)<br><sub>Alkaline phosphatase</sub> | **≤&nbsp;80** | U/L | All adults | 🔵&nbsp;Functional | [60](#ref-60) |
+| [**ALT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/alt.yaml)<br><sub>Alanine aminotransferase</sub> | **≤&nbsp;30** | U/L | Men | 🟢&nbsp;Longevity | [61](#ref-61) |
 |  | **≤&nbsp;20** | U/L | Women | 🟢&nbsp;Longevity | [61](#ref-61) |
-| [**AST**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ast.yaml)<br><sub>Aspartate aminotransferase</sub><br><sub>[1920-8](https://loinc.org/1920-8/)</sub> | **≤&nbsp;25** | U/L | All adults | 🔵&nbsp;Functional | [62](#ref-62) |
-| [**CK**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/creatine-kinase.yaml)<br><sub>Creatine kinase</sub><br><sub>[2157-6](https://loinc.org/2157-6/)</sub> | **39&nbsp;–&#8288;&nbsp;308** | U/L | Men | ⚪&nbsp;Lab&nbsp;reference | [63](#ref-63) |
+| [**AST**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ast.yaml)<br><sub>Aspartate aminotransferase</sub> | **≤&nbsp;25** | U/L | All adults | 🔵&nbsp;Functional | [62](#ref-62) |
+| [**CK**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/creatine-kinase.yaml)<br><sub>Creatine kinase</sub> | **39&nbsp;–&#8288;&nbsp;308** | U/L | Men | ⚪&nbsp;Lab&nbsp;reference | [63](#ref-63) |
 |  | **26&nbsp;–&#8288;&nbsp;192** | U/L | Women | ⚪&nbsp;Lab&nbsp;reference | [63](#ref-63) |
-| [**DBIL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/direct-bilirubin.yaml)<br><sub>Direct bilirubin</sub><br><sub>[1968-7](https://loinc.org/1968-7/)</sub> | **≤&nbsp;0.3** | mg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [64](#ref-64) |
-| [**GGT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ggt.yaml)<br><sub>Gamma-glutamyl transferase</sub><br><sub>[2324-2](https://loinc.org/2324-2/)</sub> | **≤&nbsp;25** | U/L | All adults | 🟢&nbsp;Longevity | [65](#ref-65) |
-| [**Globulin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/globulin.yaml)<br><sub>Globulin</sub><br><sub>[2336-6](https://loinc.org/2336-6/)</sub> | **2.4&nbsp;–&#8288;&nbsp;2.8** | g/dL | All adults | 🔵&nbsp;Functional | [66](#ref-66) |
-| [**LDH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ldh.yaml)<br><sub>Lactate dehydrogenase</sub><br><sub>[2532-0](https://loinc.org/2532-0/)</sub> | **140&nbsp;–&#8288;&nbsp;200** | U/L | All adults | 🔵&nbsp;Functional | [67](#ref-67) |
-| [**LPS**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/lipase.yaml)<br><sub>Lipase</sub><br><sub>[3040-3](https://loinc.org/3040-3/)</sub> | **13&nbsp;–&#8288;&nbsp;60** | U/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [68](#ref-68) |
-| [**TBIL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/total-bilirubin.yaml)<br><sub>Total bilirubin</sub><br><sub>[1975-2](https://loinc.org/1975-2/)</sub> | **0.5&nbsp;–&#8288;&nbsp;1** | mg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [69](#ref-69) |
-| [**TP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/total-protein.yaml)<br><sub>Total protein</sub><br><sub>[2885-2](https://loinc.org/2885-2/)</sub> | **6.3&nbsp;–&#8288;&nbsp;7.9** | g/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [70](#ref-70) |
+| [**DBIL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/direct-bilirubin.yaml)<br><sub>Direct bilirubin</sub> | **≤&nbsp;0.3** | mg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [64](#ref-64) |
+| [**GGT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ggt.yaml)<br><sub>Gamma-glutamyl transferase</sub> | **≤&nbsp;25** | U/L | All adults | 🟢&nbsp;Longevity | [65](#ref-65) |
+| [**Globulin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/globulin.yaml)<br><sub>Globulin</sub> | **2.4&nbsp;–&#8288;&nbsp;2.8** | g/dL | All adults | 🔵&nbsp;Functional | [66](#ref-66) |
+| [**LDH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ldh.yaml)<br><sub>Lactate dehydrogenase</sub> | **140&nbsp;–&#8288;&nbsp;200** | U/L | All adults | 🔵&nbsp;Functional | [67](#ref-67) |
+| [**LPS**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/lipase.yaml)<br><sub>Lipase</sub> | **13&nbsp;–&#8288;&nbsp;60** | U/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [68](#ref-68) |
+| [**TBIL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/total-bilirubin.yaml)<br><sub>Total bilirubin</sub> | **0.5&nbsp;–&#8288;&nbsp;1** | mg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [69](#ref-69) |
+| [**TP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/total-protein.yaml)<br><sub>Total protein</sub> | **6.3&nbsp;–&#8288;&nbsp;7.9** | g/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [70](#ref-70) |
 
 #### Kidney
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**BUN**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/kidney/blood-urea-nitrogen.yaml)<br><sub>Blood urea nitrogen</sub><br><sub>[3094-0](https://loinc.org/3094-0/)</sub> | **10&nbsp;–&#8288;&nbsp;16** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [71](#ref-71) |
-| [**CREA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/kidney/creatinine.yaml)<br><sub>Creatinine</sub><br><sub>[2160-0](https://loinc.org/2160-0/)</sub> | **0.8&nbsp;–&#8288;&nbsp;1.1** | mg/dL<br><sub>SI: µmol/L</sub> | Men | 🔵&nbsp;Functional | [72](#ref-72) |
+| [**BUN**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/kidney/blood-urea-nitrogen.yaml)<br><sub>Blood urea nitrogen</sub> | **10&nbsp;–&#8288;&nbsp;16** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [71](#ref-71) |
+| [**CREA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/kidney/creatinine.yaml)<br><sub>Creatinine</sub> | **0.8&nbsp;–&#8288;&nbsp;1.1** | mg/dL<br><sub>SI: µmol/L</sub> | Men | 🔵&nbsp;Functional | [72](#ref-72) |
 |  | **0.59&nbsp;–&#8288;&nbsp;1.04** | mg/dL<br><sub>SI: µmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [73](#ref-73) |
-| [**Cystatin C**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/kidney/cystatin-c.yaml)<br><sub>Cystatin C</sub><br><sub>[33863-2](https://loinc.org/33863-2/)</sub> | **≤&nbsp;0.9** | mg/L | All adults | 🔵&nbsp;Functional | [74](#ref-74) |
-| [**eGFR**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/kidney/egfr.yaml)<br><sub>Estimated glomerular filtration rate</sub><br><sub>[98979-8](https://loinc.org/98979-8/)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [75](#ref-75) |
-| [**uACR**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/kidney/uacr.yaml)<br><sub>Urine albumin-to-creatinine ratio</sub><br><sub>[9318-7](https://loinc.org/9318-7/)</sub> | **≤&nbsp;10** | mg/g | All adults | 🟢&nbsp;Longevity | [76](#ref-76) |
+| [**Cystatin C**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/kidney/cystatin-c.yaml)<br><sub>Cystatin C</sub> | **≤&nbsp;0.9** | mg/L | All adults | 🔵&nbsp;Functional | [74](#ref-74) |
+| [**eGFR**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/kidney/egfr.yaml)<br><sub>Estimated glomerular filtration rate</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [75](#ref-75) |
+| [**uACR**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/kidney/uacr.yaml)<br><sub>Urine albumin-to-creatinine ratio</sub> | **≤&nbsp;10** | mg/g | All adults | 🟢&nbsp;Longevity | [76](#ref-76) |
 
 #### Thyroid
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**CT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/calcitonin.yaml)<br><sub>Calcitonin</sub><br><sub>[1992-7](https://loinc.org/1992-7/)</sub> | **≤&nbsp;25** | pg/mL | Men | ⚪&nbsp;Lab&nbsp;reference | [77](#ref-77) |
+| [**CT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/calcitonin.yaml)<br><sub>Calcitonin</sub> | **≤&nbsp;25** | pg/mL | Men | ⚪&nbsp;Lab&nbsp;reference | [77](#ref-77) |
 |  | **≤&nbsp;20** | pg/mL | Women | ⚪&nbsp;Lab&nbsp;reference | [77](#ref-77) |
-| [**FT3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/free-t3.yaml)<br><sub>Free triiodothyronine</sub><br><sub>[3051-0](https://loinc.org/3051-0/)</sub> | **3.2&nbsp;–&#8288;&nbsp;4.2** | pg/mL | All adults | 🔵&nbsp;Functional | [78](#ref-78) |
-| [**FT4**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/free-t4.yaml)<br><sub>Free thyroxine</sub><br><sub>[3024-7](https://loinc.org/3024-7/)</sub> | **1.05&nbsp;–&#8288;&nbsp;1.15** | ng/dL<br><sub>SI: pmol/L</sub> | All adults | 🟢&nbsp;Longevity | [79](#ref-79) |
-| [**rT3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/reverse-t3.yaml)<br><sub>Reverse triiodothyronine</sub><br><sub>[3052-8](https://loinc.org/3052-8/)</sub> | **≤&nbsp;15** | ng/dL | All adults | 🔵&nbsp;Functional | [80](#ref-80) |
-| [**TgAb**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/thyroglobulin-antibodies.yaml)<br><sub>Thyroglobulin antibodies</sub><br><sub>[8098-6](https://loinc.org/8098-6/)</sub> | **≤&nbsp;2** | IU/mL | All adults | 🔵&nbsp;Functional | [81](#ref-81) |
-| [**TPO-Ab**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/tpo-antibodies.yaml)<br><sub>Thyroid peroxidase antibodies</sub><br><sub>[8099-4](https://loinc.org/8099-4/)</sub> | **≤&nbsp;9** | IU/mL | All adults | 🔵&nbsp;Functional | [82](#ref-82) |
-| [**TRAb**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/trab.yaml)<br><sub>TSH receptor antibodies</sub><br><sub>[5385-0](https://loinc.org/5385-0/)</sub> | **≤&nbsp;1.75** | IU/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [83](#ref-83) |
-| [**TSH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/tsh.yaml)<br><sub>Thyroid-stimulating hormone</sub><br><sub>[3016-3](https://loinc.org/3016-3/)</sub> | **1.9&nbsp;–&#8288;&nbsp;2.9** | mIU/L | All adults | 🟢&nbsp;Longevity | [79](#ref-79) |
+| [**FT3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/free-t3.yaml)<br><sub>Free triiodothyronine</sub> | **3.2&nbsp;–&#8288;&nbsp;4.2** | pg/mL | All adults | 🔵&nbsp;Functional | [78](#ref-78) |
+| [**FT4**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/free-t4.yaml)<br><sub>Free thyroxine</sub> | **1.05&nbsp;–&#8288;&nbsp;1.15** | ng/dL<br><sub>SI: pmol/L</sub> | All adults | 🟢&nbsp;Longevity | [79](#ref-79) |
+| [**rT3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/reverse-t3.yaml)<br><sub>Reverse triiodothyronine</sub> | **≤&nbsp;15** | ng/dL | All adults | 🔵&nbsp;Functional | [80](#ref-80) |
+| [**TgAb**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/thyroglobulin-antibodies.yaml)<br><sub>Thyroglobulin antibodies</sub> | **≤&nbsp;2** | IU/mL | All adults | 🔵&nbsp;Functional | [81](#ref-81) |
+| [**TPO-Ab**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/tpo-antibodies.yaml)<br><sub>Thyroid peroxidase antibodies</sub> | **≤&nbsp;9** | IU/mL | All adults | 🔵&nbsp;Functional | [82](#ref-82) |
+| [**TRAb**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/trab.yaml)<br><sub>TSH receptor antibodies</sub> | **≤&nbsp;1.75** | IU/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [83](#ref-83) |
+| [**TSH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/thyroid/tsh.yaml)<br><sub>Thyroid-stimulating hormone</sub> | **1.9&nbsp;–&#8288;&nbsp;2.9** | mIU/L | All adults | 🟢&nbsp;Longevity | [79](#ref-79) |
 
 #### Sex hormones
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**BAT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/bioavailable-testosterone.yaml)<br><sub>Bioavailable testosterone</sub><br><sub>[2990-0](https://loinc.org/2990-0/)</sub> | **83&nbsp;–&#8288;&nbsp;257** | ng/dL | Men, 20–29&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
+| [**BAT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/bioavailable-testosterone.yaml)<br><sub>Bioavailable testosterone</sub> | **83&nbsp;–&#8288;&nbsp;257** | ng/dL | Men, 20–29&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
 |  | **72&nbsp;–&#8288;&nbsp;235** | ng/dL | Men, 30–39&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
 |  | **61&nbsp;–&#8288;&nbsp;213** | ng/dL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
 |  | **50&nbsp;–&#8288;&nbsp;190** | ng/dL | Men, 50–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
 |  | **40&nbsp;–&#8288;&nbsp;168** | ng/dL | Men, 60–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
 |  | **0.8&nbsp;–&#8288;&nbsp;10** | ng/dL | Women, 20–50&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [84](#ref-84) |
-| [**DHT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/dht.yaml)<br><sub>Dihydrotestosterone</sub><br><sub>[1848-1](https://loinc.org/1848-1/)</sub> | **30&nbsp;–&#8288;&nbsp;50** | ng/dL | Men | 🔵&nbsp;Functional | [85](#ref-85) |
+| [**DHT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/dht.yaml)<br><sub>Dihydrotestosterone</sub> | **30&nbsp;–&#8288;&nbsp;50** | ng/dL | Men | 🔵&nbsp;Functional | [85](#ref-85) |
 |  | **≤&nbsp;19** | ng/dL | Women | ⚪&nbsp;Lab&nbsp;reference | [86](#ref-86) |
-| [**E1**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/estrone.yaml)<br><sub>Estrone</sub><br><sub>[2258-2](https://loinc.org/2258-2/)</sub> | **10&nbsp;–&#8288;&nbsp;60** | pg/mL<br><sub>SI: pmol/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [87](#ref-87) |
+| [**E1**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/estrone.yaml)<br><sub>Estrone</sub> | **10&nbsp;–&#8288;&nbsp;60** | pg/mL<br><sub>SI: pmol/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [87](#ref-87) |
 |  | **17&nbsp;–&#8288;&nbsp;200** | pg/mL<br><sub>SI: pmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [87](#ref-87) |
-| [**E2**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/estradiol.yaml)<br><sub>Estradiol</sub><br><sub>[2243-4](https://loinc.org/2243-4/)</sub> | **20&nbsp;–&#8288;&nbsp;40** | pg/mL<br><sub>SI: pmol/L</sub> | Men | 🔵&nbsp;Functional | [88](#ref-88) |
+| [**E2**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/estradiol.yaml)<br><sub>Estradiol</sub> | **20&nbsp;–&#8288;&nbsp;40** | pg/mL<br><sub>SI: pmol/L</sub> | Men | 🔵&nbsp;Functional | [88](#ref-88) |
 |  | **27&nbsp;–&#8288;&nbsp;161** | pg/mL<br><sub>SI: pmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [89](#ref-89) |
-| [**FSH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/fsh.yaml)<br><sub>Follicle-stimulating hormone</sub><br><sub>[15067-2](https://loinc.org/15067-2/)</sub> | **1.2&nbsp;–&#8288;&nbsp;15.8** | mIU/mL<br><sub>SI: IU/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [90](#ref-90) |
+| [**FSH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/fsh.yaml)<br><sub>Follicle-stimulating hormone</sub> | **1.2&nbsp;–&#8288;&nbsp;15.8** | mIU/mL<br><sub>SI: IU/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [90](#ref-90) |
 |  | **2.9&nbsp;–&#8288;&nbsp;14.6** | mIU/mL<br><sub>SI: IU/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [90](#ref-90) |
-| [**FT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/free-testosterone.yaml)<br><sub>Free testosterone</sub><br><sub>[2991-8](https://loinc.org/2991-8/)</sub> | **46&nbsp;–&#8288;&nbsp;224** | pg/mL | Men, 18–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [91](#ref-91) |
+| [**FT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/free-testosterone.yaml)<br><sub>Free testosterone</sub> | **46&nbsp;–&#8288;&nbsp;224** | pg/mL | Men, 18–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [91](#ref-91) |
 |  | **0.2&nbsp;–&#8288;&nbsp;5** | pg/mL | Women, 18–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [91](#ref-91) |
-| [**LH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/lh.yaml)<br><sub>Luteinizing hormone</sub><br><sub>[10501-5](https://loinc.org/10501-5/)</sub> | **1.3&nbsp;–&#8288;&nbsp;9.6** | mIU/mL<br><sub>SI: IU/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [92](#ref-92) |
+| [**LH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/lh.yaml)<br><sub>Luteinizing hormone</sub> | **1.3&nbsp;–&#8288;&nbsp;9.6** | mIU/mL<br><sub>SI: IU/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [92](#ref-92) |
 |  | **1.9&nbsp;–&#8288;&nbsp;14.6** | mIU/mL<br><sub>SI: IU/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [92](#ref-92) |
-| [**P4**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/progesterone.yaml)<br><sub>Progesterone</sub><br><sub>[2839-9](https://loinc.org/2839-9/)</sub> | **≤&nbsp;0.2** | ng/mL<br><sub>SI: nmol/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [93](#ref-93) |
+| [**P4**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/progesterone.yaml)<br><sub>Progesterone</sub> | **≤&nbsp;0.2** | ng/mL<br><sub>SI: nmol/L</sub> | Men | ⚪&nbsp;Lab&nbsp;reference | [93](#ref-93) |
 |  | **1.8&nbsp;–&#8288;&nbsp;24** | ng/mL<br><sub>SI: nmol/L</sub> | Women | ⚪&nbsp;Lab&nbsp;reference | [93](#ref-93) |
-| [**PRL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/prolactin.yaml)<br><sub>Prolactin</sub><br><sub>[2842-3](https://loinc.org/2842-3/)</sub> | **≤&nbsp;15** | ng/mL | Women | 🔵&nbsp;Functional | [94](#ref-94) |
+| [**PRL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/prolactin.yaml)<br><sub>Prolactin</sub> | **≤&nbsp;15** | ng/mL | Women | 🔵&nbsp;Functional | [94](#ref-94) |
 |  | **≤&nbsp;10** | ng/mL | Men | 🔵&nbsp;Functional | [94](#ref-94) |
-| [**SHBG**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/shbg.yaml)<br><sub>Sex hormone-binding globulin</sub><br><sub>[13967-5](https://loinc.org/13967-5/)</sub> | **20&nbsp;–&#8288;&nbsp;40** | nmol/L | Men | 🔵&nbsp;Functional | [95](#ref-95) |
+| [**SHBG**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/shbg.yaml)<br><sub>Sex hormone-binding globulin</sub> | **20&nbsp;–&#8288;&nbsp;40** | nmol/L | Men | 🔵&nbsp;Functional | [95](#ref-95) |
 |  | **40&nbsp;–&#8288;&nbsp;80** | nmol/L | Women | 🔵&nbsp;Functional | [95](#ref-95) |
-| [**TT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/total-testosterone.yaml)<br><sub>Total testosterone</sub><br><sub>[2986-8](https://loinc.org/2986-8/)</sub> | **409&nbsp;–&#8288;&nbsp;900** | ng/dL<br><sub>SI: nmol/L</sub> | Men, 20–24&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [96](#ref-96) |
+| [**TT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sex-hormones/total-testosterone.yaml)<br><sub>Total testosterone</sub> | **409&nbsp;–&#8288;&nbsp;900** | ng/dL<br><sub>SI: nmol/L</sub> | Men, 20–24&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [96](#ref-96) |
 |  | **413&nbsp;–&#8288;&nbsp;900** | ng/dL<br><sub>SI: nmol/L</sub> | Men, 25–29&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [96](#ref-96) |
 |  | **359&nbsp;–&#8288;&nbsp;900** | ng/dL<br><sub>SI: nmol/L</sub> | Men, 30–34&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [96](#ref-96) |
 |  | **352&nbsp;–&#8288;&nbsp;900** | ng/dL<br><sub>SI: nmol/L</sub> | Men, 35–39&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [96](#ref-96) |
@@ -265,121 +265,121 @@ Where a source gives a distinct threshold for a defined population, a range carr
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**Aldosterone**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/aldosterone.yaml)<br><sub>Aldosterone</sub><br><sub>[1763-2](https://loinc.org/1763-2/)</sub> | **7&nbsp;–&#8288;&nbsp;15.3** | ng/dL | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
-| [**Cortisol**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/cortisol.yaml)<br><sub>Cortisol</sub><br><sub>[2143-6](https://loinc.org/2143-6/)</sub> | **12&nbsp;–&#8288;&nbsp;20** | µg/dL<br><sub>SI: nmol/L</sub> | All adults | 🔵&nbsp;Functional | [100](#ref-100) |
-| [**DHEA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/dhea.yaml)<br><sub>Dehydroepiandrosterone</sub><br><sub>[2193-1](https://loinc.org/2193-1/)</sub> | **≤&nbsp;13** | ng/mL | All, 19–30&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [101](#ref-101) |
+| [**Aldosterone**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/aldosterone.yaml)<br><sub>Aldosterone</sub> | **7&nbsp;–&#8288;&nbsp;15.3** | ng/dL | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
+| [**Cortisol**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/cortisol.yaml)<br><sub>Cortisol</sub> | **12&nbsp;–&#8288;&nbsp;20** | µg/dL<br><sub>SI: nmol/L</sub> | All adults | 🔵&nbsp;Functional | [100](#ref-100) |
+| [**DHEA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/dhea.yaml)<br><sub>Dehydroepiandrosterone</sub> | **≤&nbsp;13** | ng/mL | All, 19–30&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [101](#ref-101) |
 |  | **≤&nbsp;10** | ng/mL | All, 31–40&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [101](#ref-101) |
 |  | **≤&nbsp;8** | ng/mL | All, 41–50&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [101](#ref-101) |
 |  | **≤&nbsp;6** | ng/mL | All, 51–60&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [101](#ref-101) |
 |  | **≤&nbsp;5** | ng/mL | All, 61+&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [101](#ref-101) |
-| [**DHEA-S**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/dhea-s.yaml)<br><sub>DHEA sulfate</sub><br><sub>[2191-5](https://loinc.org/2191-5/)</sub> | **300&nbsp;–&#8288;&nbsp;450** | µg/dL<br><sub>SI: µmol/L</sub> | Men | 🔵&nbsp;Functional | [102](#ref-102) |
+| [**DHEA-S**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/dhea-s.yaml)<br><sub>DHEA sulfate</sub> | **300&nbsp;–&#8288;&nbsp;450** | µg/dL<br><sub>SI: µmol/L</sub> | Men | 🔵&nbsp;Functional | [102](#ref-102) |
 |  | **150&nbsp;–&#8288;&nbsp;300** | µg/dL<br><sub>SI: µmol/L</sub> | Women | 🔵&nbsp;Functional | [102](#ref-102) |
-| [**IGF-1**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/igf-1.yaml)<br><sub>Insulin-like growth factor 1</sub><br><sub>[2484-4](https://loinc.org/2484-4/)</sub> | **120&nbsp;–&#8288;&nbsp;200** | ng/mL | All adults | 🔵&nbsp;Functional | [103](#ref-103) |
-| [**IGFBP-3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/igfbp-3.yaml)<br><sub>Insulin-like growth factor-binding protein 3</sub><br><sub>[2483-6](https://loinc.org/2483-6/)</sub> | **5&nbsp;–&#8288;&nbsp;7.8** | mg/L | All, 18–25&nbsp;y | 🔵&nbsp;Functional | [104](#ref-104) |
+| [**IGF-1**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/igf-1.yaml)<br><sub>Insulin-like growth factor 1</sub> | **120&nbsp;–&#8288;&nbsp;200** | ng/mL | All adults | 🔵&nbsp;Functional | [103](#ref-103) |
+| [**IGFBP-3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/igfbp-3.yaml)<br><sub>Insulin-like growth factor-binding protein 3</sub> | **5&nbsp;–&#8288;&nbsp;7.8** | mg/L | All, 18–25&nbsp;y | 🔵&nbsp;Functional | [104](#ref-104) |
 |  | **4.5&nbsp;–&#8288;&nbsp;7.5** | mg/L | All, 26–35&nbsp;y | 🔵&nbsp;Functional | [104](#ref-104) |
 |  | **4&nbsp;–&#8288;&nbsp;7** | mg/L | All, 36–50&nbsp;y | 🔵&nbsp;Functional | [104](#ref-104) |
 |  | **3.5&nbsp;–&#8288;&nbsp;5.9** | mg/L | All, 51–65&nbsp;y | 🔵&nbsp;Functional | [104](#ref-104) |
-| [**LNSC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/salivary-cortisol-late-night.yaml)<br><sub>Salivary cortisol (late night)</sub><br><sub>[58642-0](https://loinc.org/58642-0/)</sub> | **≤&nbsp;0.1** | µg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [105](#ref-105) |
-| [**Saliva cortisol AM**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/salivary-cortisol-morning.yaml)<br><sub>Salivary cortisol (morning)</sub><br><sub>[58674-3](https://loinc.org/58674-3/)</sub> | **0.1&nbsp;–&#8288;&nbsp;0.75** | µg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [105](#ref-105) |
+| [**LNSC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/salivary-cortisol-late-night.yaml)<br><sub>Salivary cortisol (late night)</sub> | **≤&nbsp;0.1** | µg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [105](#ref-105) |
+| [**Saliva cortisol AM**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/salivary-cortisol-morning.yaml)<br><sub>Salivary cortisol (morning)</sub> | **0.1&nbsp;–&#8288;&nbsp;0.75** | µg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [105](#ref-105) |
 
 #### Vitamins, methylation & antioxidants
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**25(OH)D**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-d.yaml)<br><sub>25-hydroxyvitamin D</sub><br><sub>[62292-8](https://loinc.org/62292-8/)</sub> | **30&nbsp;–&#8288;&nbsp;50** | ng/mL | All adults | 🟢&nbsp;Longevity | [106](#ref-106) |
-| [**B1**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-b1.yaml)<br><sub>Vitamin B1</sub><br><sub>[2998-3](https://loinc.org/2998-3/)</sub> | **4&nbsp;–&#8288;&nbsp;7** | µg/dL | All adults | 🔵&nbsp;Functional | [107](#ref-107) |
-| [**B12**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-b12.yaml)<br><sub>Vitamin B12</sub><br><sub>[2132-9](https://loinc.org/2132-9/)</sub> | **407&nbsp;–&#8288;&nbsp;949** | pg/mL<br><sub>SI: pmol/L</sub> | All adults | 🟢&nbsp;Longevity | [108](#ref-108) |
-| [**B6**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-b6.yaml)<br><sub>Vitamin B6</sub><br><sub>[30552-4](https://loinc.org/30552-4/)</sub> | **5&nbsp;–&#8288;&nbsp;50** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [109](#ref-109) |
-| [**CoQ10**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/coq10.yaml)<br><sub>Coenzyme Q10</sub><br><sub>[27923-2](https://loinc.org/27923-2/)</sub> | **≥&nbsp;1.5** | µg/mL | All adults | 🔵&nbsp;Functional | [110](#ref-110) |
-| [**Folate**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/folate.yaml)<br><sub>Serum folate</sub><br><sub>[2284-8](https://loinc.org/2284-8/)</sub> | **≥&nbsp;10** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | 🔵&nbsp;Functional | [111](#ref-111) |
-| [**Hcy**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/homocysteine.yaml)<br><sub>Homocysteine</sub><br><sub>[13965-9](https://loinc.org/13965-9/)</sub> | **≤&nbsp;10** | µmol/L | All adults | 🟢&nbsp;Longevity | [112](#ref-112) |
-| [**HoloTC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/holotranscobalamin.yaml)<br><sub>Holotranscobalamin (active vitamin B12)</sub><br><sub>[72160-5](https://loinc.org/72160-5/)</sub> | **≥&nbsp;70** | pmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [113](#ref-113) |
+| [**25(OH)D**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-d.yaml)<br><sub>25-hydroxyvitamin D</sub> | **30&nbsp;–&#8288;&nbsp;50** | ng/mL | All adults | 🟢&nbsp;Longevity | [106](#ref-106) |
+| [**B1**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-b1.yaml)<br><sub>Vitamin B1</sub> | **4&nbsp;–&#8288;&nbsp;7** | µg/dL | All adults | 🔵&nbsp;Functional | [107](#ref-107) |
+| [**B12**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-b12.yaml)<br><sub>Vitamin B12</sub> | **407&nbsp;–&#8288;&nbsp;949** | pg/mL<br><sub>SI: pmol/L</sub> | All adults | 🟢&nbsp;Longevity | [108](#ref-108) |
+| [**B6**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-b6.yaml)<br><sub>Vitamin B6</sub> | **5&nbsp;–&#8288;&nbsp;50** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [109](#ref-109) |
+| [**CoQ10**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/coq10.yaml)<br><sub>Coenzyme Q10</sub> | **≥&nbsp;1.5** | µg/mL | All adults | 🔵&nbsp;Functional | [110](#ref-110) |
+| [**Folate**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/folate.yaml)<br><sub>Serum folate</sub> | **≥&nbsp;10** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | 🔵&nbsp;Functional | [111](#ref-111) |
+| [**Hcy**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/homocysteine.yaml)<br><sub>Homocysteine</sub> | **≤&nbsp;10** | µmol/L | All adults | 🟢&nbsp;Longevity | [112](#ref-112) |
+| [**HoloTC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/holotranscobalamin.yaml)<br><sub>Holotranscobalamin (active vitamin B12)</sub> | **≥&nbsp;70** | pmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [113](#ref-113) |
 | [**K2**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-k2.yaml)<br><sub>Vitamin K2 (MK-7)</sub> | **≥&nbsp;1** | ng/mL | All adults | 🔵&nbsp;Functional | [114](#ref-114) |
-| [**MMA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/methylmalonic-acid.yaml)<br><sub>Methylmalonic acid</sub><br><sub>[13964-2](https://loinc.org/13964-2/)</sub> | **≤&nbsp;0.2** | µmol/L | All adults | 🔵&nbsp;Functional | [115](#ref-115) |
-| [**RBC folate**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/rbc-folate.yaml)<br><sub>Red blood cell folate</sub><br><sub>[2283-0](https://loinc.org/2283-0/)</sub> | **≥&nbsp;400** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | 🟢&nbsp;Longevity | [116](#ref-116) |
-| [**Vit A**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-a.yaml)<br><sub>Vitamin A (retinol)</sub><br><sub>[2923-1](https://loinc.org/2923-1/)</sub> | **30&nbsp;–&#8288;&nbsp;120** | µg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [117](#ref-117) |
+| [**MMA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/methylmalonic-acid.yaml)<br><sub>Methylmalonic acid</sub> | **≤&nbsp;0.2** | µmol/L | All adults | 🔵&nbsp;Functional | [115](#ref-115) |
+| [**RBC folate**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/rbc-folate.yaml)<br><sub>Red blood cell folate</sub> | **≥&nbsp;400** | ng/mL<br><sub>SI: nmol/L</sub> | All adults | 🟢&nbsp;Longevity | [116](#ref-116) |
+| [**Vit A**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vitamins/vitamin-a.yaml)<br><sub>Vitamin A (retinol)</sub> | **30&nbsp;–&#8288;&nbsp;120** | µg/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [117](#ref-117) |
 
 #### Minerals & electrolytes
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**Ca**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/calcium.yaml)<br><sub>Calcium</sub><br><sub>[17861-6](https://loinc.org/17861-6/)</sub> | **9.2&nbsp;–&#8288;&nbsp;9.9** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [118](#ref-118) |
-| [**Ceruloplasmin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/ceruloplasmin.yaml)<br><sub>Ceruloplasmin</sub><br><sub>[2064-4](https://loinc.org/2064-4/)</sub> | **20&nbsp;–&#8288;&nbsp;30** | mg/dL | All adults | 🔵&nbsp;Functional | [119](#ref-119) |
-| [**Cl**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/chloride.yaml)<br><sub>Chloride</sub><br><sub>[2075-0](https://loinc.org/2075-0/)</sub> | **98&nbsp;–&#8288;&nbsp;107** | mmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [70](#ref-70) |
-| [**CO2**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/carbon-dioxide.yaml)<br><sub>Carbon dioxide (bicarbonate)</sub><br><sub>[2028-9](https://loinc.org/2028-9/)</sub> | **23&nbsp;–&#8288;&nbsp;30** | mmol/L | All adults | 🔵&nbsp;Functional | [120](#ref-120) |
-| [**Cu**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/copper.yaml)<br><sub>Copper</sub><br><sub>[5631-7](https://loinc.org/5631-7/)</sub> | **80&nbsp;–&#8288;&nbsp;110** | µg/dL | All adults | 🔵&nbsp;Functional | [121](#ref-121) |
-| [**I**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/iodine.yaml)<br><sub>Iodine</sub><br><sub>[2495-0](https://loinc.org/2495-0/)</sub> | **100&nbsp;–&#8288;&nbsp;199** | µg/L | All adults | 🔵&nbsp;Functional | [122](#ref-122) |
-| [**K**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/potassium.yaml)<br><sub>Potassium</sub><br><sub>[2823-3](https://loinc.org/2823-3/)</sub> | **4&nbsp;–&#8288;&nbsp;4.5** | mmol/L | All adults | 🟢&nbsp;Longevity | [123](#ref-123) |
-| [**Mg**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/magnesium.yaml)<br><sub>Magnesium</sub><br><sub>[19123-9](https://loinc.org/19123-9/)</sub> | **2.07&nbsp;–&#8288;&nbsp;2.3** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [124](#ref-124) |
-| [**Na**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/sodium.yaml)<br><sub>Sodium</sub><br><sub>[2951-2](https://loinc.org/2951-2/)</sub> | **138&nbsp;–&#8288;&nbsp;142** | mmol/L | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
-| [**P**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/phosphorus.yaml)<br><sub>Phosphorus</sub><br><sub>[2777-1](https://loinc.org/2777-1/)</sub> | **3.13&nbsp;–&#8288;&nbsp;3.87** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [125](#ref-125) |
-| [**PTH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/parathyroid-hormone.yaml)<br><sub>Parathyroid hormone</sub><br><sub>[2731-8](https://loinc.org/2731-8/)</sub> | **27.9&nbsp;–&#8288;&nbsp;47** | pg/mL | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
-| [**RBC Mg**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/rbc-magnesium.yaml)<br><sub>Red blood cell magnesium</sub><br><sub>[26746-8](https://loinc.org/26746-8/)</sub> | **5.5&nbsp;–&#8288;&nbsp;6.4** | mg/dL | All adults | 🔵&nbsp;Functional | [126](#ref-126) |
-| [**Se**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/selenium.yaml)<br><sub>Selenium</sub><br><sub>[5724-0](https://loinc.org/5724-0/)</sub> | **11.8&nbsp;–&#8288;&nbsp;15** | µg/dL | All adults | 🔵&nbsp;Functional | [127](#ref-127) |
-| [**Zn**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/zinc.yaml)<br><sub>Zinc</sub><br><sub>[5763-8](https://loinc.org/5763-8/)</sub> | **80&nbsp;–&#8288;&nbsp;110** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [128](#ref-128) |
+| [**Ca**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/calcium.yaml)<br><sub>Calcium</sub> | **9.2&nbsp;–&#8288;&nbsp;9.9** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [118](#ref-118) |
+| [**Ceruloplasmin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/ceruloplasmin.yaml)<br><sub>Ceruloplasmin</sub> | **20&nbsp;–&#8288;&nbsp;30** | mg/dL | All adults | 🔵&nbsp;Functional | [119](#ref-119) |
+| [**Cl**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/chloride.yaml)<br><sub>Chloride</sub> | **98&nbsp;–&#8288;&nbsp;107** | mmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [70](#ref-70) |
+| [**CO2**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/carbon-dioxide.yaml)<br><sub>Carbon dioxide (bicarbonate)</sub> | **23&nbsp;–&#8288;&nbsp;30** | mmol/L | All adults | 🔵&nbsp;Functional | [120](#ref-120) |
+| [**Cu**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/copper.yaml)<br><sub>Copper</sub> | **80&nbsp;–&#8288;&nbsp;110** | µg/dL | All adults | 🔵&nbsp;Functional | [121](#ref-121) |
+| [**I**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/iodine.yaml)<br><sub>Iodine</sub> | **100&nbsp;–&#8288;&nbsp;199** | µg/L | All adults | 🔵&nbsp;Functional | [122](#ref-122) |
+| [**K**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/potassium.yaml)<br><sub>Potassium</sub> | **4&nbsp;–&#8288;&nbsp;4.5** | mmol/L | All adults | 🟢&nbsp;Longevity | [123](#ref-123) |
+| [**Mg**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/magnesium.yaml)<br><sub>Magnesium</sub> | **2.07&nbsp;–&#8288;&nbsp;2.3** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [124](#ref-124) |
+| [**Na**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/sodium.yaml)<br><sub>Sodium</sub> | **138&nbsp;–&#8288;&nbsp;142** | mmol/L | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
+| [**P**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/phosphorus.yaml)<br><sub>Phosphorus</sub> | **3.13&nbsp;–&#8288;&nbsp;3.87** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [125](#ref-125) |
+| [**PTH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/parathyroid-hormone.yaml)<br><sub>Parathyroid hormone</sub> | **27.9&nbsp;–&#8288;&nbsp;47** | pg/mL | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
+| [**RBC Mg**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/rbc-magnesium.yaml)<br><sub>Red blood cell magnesium</sub> | **5.5&nbsp;–&#8288;&nbsp;6.4** | mg/dL | All adults | 🔵&nbsp;Functional | [126](#ref-126) |
+| [**Se**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/selenium.yaml)<br><sub>Selenium</sub> | **11.8&nbsp;–&#8288;&nbsp;15** | µg/dL | All adults | 🔵&nbsp;Functional | [127](#ref-127) |
+| [**Zn**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/minerals/zinc.yaml)<br><sub>Zinc</sub> | **80&nbsp;–&#8288;&nbsp;110** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [128](#ref-128) |
 
 #### Iron status
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**Fe**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/serum-iron.yaml)<br><sub>Serum iron</sub><br><sub>[2498-4](https://loinc.org/2498-4/)</sub> | **70&nbsp;–&#8288;&nbsp;130** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [129](#ref-129) |
-| [**Ferritin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/ferritin.yaml)<br><sub>Ferritin</sub><br><sub>[2276-4](https://loinc.org/2276-4/)</sub> | **70&nbsp;–&#8288;&nbsp;150** | ng/mL<br><sub>SI: µg/L</sub> | Men | 🔵&nbsp;Functional | [130](#ref-130) |
+| [**Fe**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/serum-iron.yaml)<br><sub>Serum iron</sub> | **70&nbsp;–&#8288;&nbsp;130** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [129](#ref-129) |
+| [**Ferritin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/ferritin.yaml)<br><sub>Ferritin</sub> | **70&nbsp;–&#8288;&nbsp;150** | ng/mL<br><sub>SI: µg/L</sub> | Men | 🔵&nbsp;Functional | [130](#ref-130) |
 |  | **50&nbsp;–&#8288;&nbsp;100** | ng/mL<br><sub>SI: µg/L</sub> | Women | 🔵&nbsp;Functional | [130](#ref-130) |
-| [**Tf**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/transferrin.yaml)<br><sub>Transferrin</sub><br><sub>[3034-6](https://loinc.org/3034-6/)</sub> | **200&nbsp;–&#8288;&nbsp;360** | mg/dL<br><sub>SI: g/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [131](#ref-131) |
-| [**TIBC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/tibc.yaml)<br><sub>Total iron-binding capacity</sub><br><sub>[2500-7](https://loinc.org/2500-7/)</sub> | **250&nbsp;–&#8288;&nbsp;370** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [132](#ref-132) |
+| [**Tf**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/transferrin.yaml)<br><sub>Transferrin</sub> | **200&nbsp;–&#8288;&nbsp;360** | mg/dL<br><sub>SI: g/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [131](#ref-131) |
+| [**TIBC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/tibc.yaml)<br><sub>Total iron-binding capacity</sub> | **250&nbsp;–&#8288;&nbsp;370** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [132](#ref-132) |
 
 #### Omega fatty acids
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**AA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/arachidonic-acid.yaml)<br><sub>Arachidonic acid (RBC)</sub><br><sub>[90916-8](https://loinc.org/90916-8/)</sub> | **5&nbsp;–&#8288;&nbsp;14.8** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
-| [**ALA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/ala.yaml)<br><sub>Alpha-linolenic acid (RBC)</sub><br><sub>[75113-1](https://loinc.org/75113-1/)</sub> | **0.1&nbsp;–&#8288;&nbsp;1.9** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
-| [**DGLA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/dgla.yaml)<br><sub>Dihomo-gamma-linolenic acid (RBC)</sub><br><sub>[79704-3](https://loinc.org/79704-3/)</sub> | **0.5&nbsp;–&#8288;&nbsp;2.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
-| [**DHA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/dha.yaml)<br><sub>Docosahexaenoic acid (RBC)</sub><br><sub>[90914-3](https://loinc.org/90914-3/)</sub> | **1&nbsp;–&#8288;&nbsp;6.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
-| [**DPA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/dpa.yaml)<br><sub>Docosapentaenoic acid (RBC)</sub><br><sub>[78347-2](https://loinc.org/78347-2/)</sub> | **0.53&nbsp;–&#8288;&nbsp;2.81** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
-| [**EPA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/epa.yaml)<br><sub>Eicosapentaenoic acid (RBC)</sub><br><sub>[90912-7](https://loinc.org/90912-7/)</sub> | **0.14&nbsp;–&#8288;&nbsp;6.92** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
-| [**GLA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/gla.yaml)<br><sub>Gamma-linolenic acid (RBC)</sub><br><sub>[75119-8](https://loinc.org/75119-8/)</sub> | **0.05&nbsp;–&#8288;&nbsp;0.72** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
-| [**LA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/linoleic-acid.yaml)<br><sub>Linoleic acid (RBC)</sub><br><sub>[90917-6](https://loinc.org/90917-6/)</sub> | **14&nbsp;–&#8288;&nbsp;31.3** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
-| [**n-6:n-3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/omega-6-3-ratio.yaml)<br><sub>Omega-6 to omega-3 ratio</sub><br><sub>[90910-1](https://loinc.org/90910-1/)</sub> | **≤&nbsp;4** | ratio | All adults | 🟢&nbsp;Longevity | [134](#ref-134) |
-| [**O3I**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/omega-3-index.yaml)<br><sub>Omega-3 Index</sub><br><sub>[90911-9](https://loinc.org/90911-9/)</sub> | **8&nbsp;–&#8288;&nbsp;12** | % | All adults | 🟢&nbsp;Longevity | [135](#ref-135) |
-| [**Oleic**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/oleic-acid.yaml)<br><sub>Oleic acid (RBC)</sub><br><sub>[75102-4](https://loinc.org/75102-4/)</sub> | **14.2&nbsp;–&#8288;&nbsp;29.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
-| [**Palmitic**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/palmitic-acid.yaml)<br><sub>Palmitic acid (RBC)</sub><br><sub>[75115-6](https://loinc.org/75115-6/)</sub> | **17.5&nbsp;–&#8288;&nbsp;27.1** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
+| [**AA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/arachidonic-acid.yaml)<br><sub>Arachidonic acid (RBC)</sub> | **5&nbsp;–&#8288;&nbsp;14.8** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
+| [**ALA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/ala.yaml)<br><sub>Alpha-linolenic acid (RBC)</sub> | **0.1&nbsp;–&#8288;&nbsp;1.9** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
+| [**DGLA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/dgla.yaml)<br><sub>Dihomo-gamma-linolenic acid (RBC)</sub> | **0.5&nbsp;–&#8288;&nbsp;2.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
+| [**DHA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/dha.yaml)<br><sub>Docosahexaenoic acid (RBC)</sub> | **1&nbsp;–&#8288;&nbsp;6.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
+| [**DPA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/dpa.yaml)<br><sub>Docosapentaenoic acid (RBC)</sub> | **0.53&nbsp;–&#8288;&nbsp;2.81** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
+| [**EPA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/epa.yaml)<br><sub>Eicosapentaenoic acid (RBC)</sub> | **0.14&nbsp;–&#8288;&nbsp;6.92** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
+| [**GLA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/gla.yaml)<br><sub>Gamma-linolenic acid (RBC)</sub> | **0.05&nbsp;–&#8288;&nbsp;0.72** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
+| [**LA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/linoleic-acid.yaml)<br><sub>Linoleic acid (RBC)</sub> | **14&nbsp;–&#8288;&nbsp;31.3** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
+| [**n-6:n-3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/omega-6-3-ratio.yaml)<br><sub>Omega-6 to omega-3 ratio</sub> | **≤&nbsp;4** | ratio | All adults | 🟢&nbsp;Longevity | [134](#ref-134) |
+| [**O3I**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/omega-3-index.yaml)<br><sub>Omega-3 Index</sub> | **8&nbsp;–&#8288;&nbsp;12** | % | All adults | 🟢&nbsp;Longevity | [135](#ref-135) |
+| [**Oleic**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/oleic-acid.yaml)<br><sub>Oleic acid (RBC)</sub> | **14.2&nbsp;–&#8288;&nbsp;29.5** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
+| [**Palmitic**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fatty-acids/palmitic-acid.yaml)<br><sub>Palmitic acid (RBC)</sub> | **17.5&nbsp;–&#8288;&nbsp;27.1** | % | All adults | ⚪&nbsp;Lab&nbsp;reference | [133](#ref-133) |
 
 #### Complete blood count
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**BASO**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/basophils.yaml)<br><sub>Basophils</sub><br><sub>[704-7](https://loinc.org/704-7/)</sub> | **0.01&nbsp;–&#8288;&nbsp;0.08** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-| [**EOS**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/eosinophils.yaml)<br><sub>Eosinophils</sub><br><sub>[711-2](https://loinc.org/711-2/)</sub> | **0.03&nbsp;–&#8288;&nbsp;0.48** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-| [**Hb**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/hemoglobin.yaml)<br><sub>Hemoglobin</sub><br><sub>[718-7](https://loinc.org/718-7/)</sub> | **13.2&nbsp;–&#8288;&nbsp;16.6** | g/dL | Men, 18–64&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+| [**BASO**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/basophils.yaml)<br><sub>Basophils</sub> | **0.01&nbsp;–&#8288;&nbsp;0.08** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+| [**EOS**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/eosinophils.yaml)<br><sub>Eosinophils</sub> | **0.03&nbsp;–&#8288;&nbsp;0.48** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+| [**Hb**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/hemoglobin.yaml)<br><sub>Hemoglobin</sub> | **13.2&nbsp;–&#8288;&nbsp;16.6** | g/dL | Men, 18–64&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
 |  | **≥&nbsp;14** | g/dL | Men, 65+&nbsp;y | 🟢&nbsp;Longevity | [137](#ref-137) |
 |  | **11.6&nbsp;–&#8288;&nbsp;15** | g/dL | Women, 18–64&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
 |  | **12&nbsp;–&#8288;&nbsp;14.9** | g/dL | Women, 65+&nbsp;y | 🟢&nbsp;Longevity | [137](#ref-137) |
-| [**Hct**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/hematocrit.yaml)<br><sub>Hematocrit</sub><br><sub>[4544-3](https://loinc.org/4544-3/)</sub> | **38.3&nbsp;–&#8288;&nbsp;48.6** | % | Men | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+| [**Hct**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/hematocrit.yaml)<br><sub>Hematocrit</sub> | **38.3&nbsp;–&#8288;&nbsp;48.6** | % | Men | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
 |  | **35.5&nbsp;–&#8288;&nbsp;44.9** | % | Women | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-| [**LYMPH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/lymphocytes.yaml)<br><sub>Lymphocytes</sub><br><sub>[731-0](https://loinc.org/731-0/)</sub> | **0.95&nbsp;–&#8288;&nbsp;3.07** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-| [**MCH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/mch.yaml)<br><sub>Mean corpuscular hemoglobin</sub><br><sub>[785-6](https://loinc.org/785-6/)</sub> | **27&nbsp;–&#8288;&nbsp;32** | pg | All adults | ⚪&nbsp;Lab&nbsp;reference | [138](#ref-138) |
-| [**MCHC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/mchc.yaml)<br><sub>Mean corpuscular hemoglobin concentration</sub><br><sub>[786-4](https://loinc.org/786-4/)</sub> | **32&nbsp;–&#8288;&nbsp;36** | g/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [138](#ref-138) |
-| [**MCV**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/mcv.yaml)<br><sub>Mean corpuscular volume</sub><br><sub>[787-2](https://loinc.org/787-2/)</sub> | **78.2&nbsp;–&#8288;&nbsp;97.9** | fL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-| [**MONO**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/monocytes.yaml)<br><sub>Monocytes</sub><br><sub>[742-7](https://loinc.org/742-7/)</sub> | **0.26&nbsp;–&#8288;&nbsp;0.81** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-| [**MPV**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/mpv.yaml)<br><sub>Mean platelet volume</sub><br><sub>[32623-1](https://loinc.org/32623-1/)</sub> | **7.67&nbsp;–&#8288;&nbsp;8.1** | fL | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
-| [**NEUT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/neutrophils.yaml)<br><sub>Neutrophils</sub><br><sub>[751-8](https://loinc.org/751-8/)</sub> | **1.56&nbsp;–&#8288;&nbsp;6.45** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-| [**PLT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/platelets.yaml)<br><sub>Platelets</sub><br><sub>[777-3](https://loinc.org/777-3/)</sub> | **200&nbsp;–&#8288;&nbsp;300** | 10^3/µL | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
-| [**RBC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/red-blood-cells.yaml)<br><sub>Red blood cells</sub><br><sub>[789-8](https://loinc.org/789-8/)</sub> | **4.35&nbsp;–&#8288;&nbsp;5.65** | 10^6/µL | Men | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+| [**LYMPH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/lymphocytes.yaml)<br><sub>Lymphocytes</sub> | **0.95&nbsp;–&#8288;&nbsp;3.07** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+| [**MCH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/mch.yaml)<br><sub>Mean corpuscular hemoglobin</sub> | **27&nbsp;–&#8288;&nbsp;32** | pg | All adults | ⚪&nbsp;Lab&nbsp;reference | [138](#ref-138) |
+| [**MCHC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/mchc.yaml)<br><sub>Mean corpuscular hemoglobin concentration</sub> | **32&nbsp;–&#8288;&nbsp;36** | g/dL | All adults | ⚪&nbsp;Lab&nbsp;reference | [138](#ref-138) |
+| [**MCV**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/mcv.yaml)<br><sub>Mean corpuscular volume</sub> | **78.2&nbsp;–&#8288;&nbsp;97.9** | fL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+| [**MONO**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/monocytes.yaml)<br><sub>Monocytes</sub> | **0.26&nbsp;–&#8288;&nbsp;0.81** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+| [**MPV**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/mpv.yaml)<br><sub>Mean platelet volume</sub> | **7.67&nbsp;–&#8288;&nbsp;8.1** | fL | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
+| [**NEUT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/neutrophils.yaml)<br><sub>Neutrophils</sub> | **1.56&nbsp;–&#8288;&nbsp;6.45** | 10^3/µL | All adults | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
+| [**PLT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/platelets.yaml)<br><sub>Platelets</sub> | **200&nbsp;–&#8288;&nbsp;300** | 10^3/µL | All adults | 🔵&nbsp;Functional | [99](#ref-99) |
+| [**RBC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/red-blood-cells.yaml)<br><sub>Red blood cells</sub> | **4.35&nbsp;–&#8288;&nbsp;5.65** | 10^6/µL | Men | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
 |  | **3.92&nbsp;–&#8288;&nbsp;5.13** | 10^6/µL | Women | ⚪&nbsp;Lab&nbsp;reference | [136](#ref-136) |
-| [**RDW**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/rdw.yaml)<br><sub>Red cell distribution width</sub><br><sub>[788-0](https://loinc.org/788-0/)</sub> | **≤&nbsp;13.6** | % | All adults | 🟢&nbsp;Longevity | [139](#ref-139) |
-| [**WBC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/white-blood-cells.yaml)<br><sub>White blood cells</sub><br><sub>[6690-2](https://loinc.org/6690-2/)</sub> | **3.5&nbsp;–&#8288;&nbsp;6** | 10^3/µL | All adults | 🟢&nbsp;Longevity | [140](#ref-140) |
+| [**RDW**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/rdw.yaml)<br><sub>Red cell distribution width</sub> | **≤&nbsp;13.6** | % | All adults | 🟢&nbsp;Longevity | [139](#ref-139) |
+| [**WBC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/blood-count/white-blood-cells.yaml)<br><sub>White blood cells</sub> | **3.5&nbsp;–&#8288;&nbsp;6** | 10^3/µL | All adults | 🟢&nbsp;Longevity | [140](#ref-140) |
 
 #### Prostate
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**%fPSA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/prostate/psa-free-ratio.yaml)<br><sub>Free-to-total PSA ratio</sub><br><sub>[12841-3](https://loinc.org/12841-3/)</sub> | **≥&nbsp;25** | % | Men | 🟢&nbsp;Longevity | [141](#ref-141) |
-| [**fPSA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/prostate/psa-free.yaml)<br><sub>Free PSA</sub><br><sub>[10886-0](https://loinc.org/10886-0/)</sub> | **≤&nbsp;0.5** | ng/mL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [142](#ref-142) |
+| [**%fPSA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/prostate/psa-free-ratio.yaml)<br><sub>Free-to-total PSA ratio</sub> | **≥&nbsp;25** | % | Men | 🟢&nbsp;Longevity | [141](#ref-141) |
+| [**fPSA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/prostate/psa-free.yaml)<br><sub>Free PSA</sub> | **≤&nbsp;0.5** | ng/mL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [142](#ref-142) |
 |  | **≤&nbsp;0.7** | ng/mL | Men, 50–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [142](#ref-142) |
 |  | **≤&nbsp;1** | ng/mL | Men, 60–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [142](#ref-142) |
 |  | **≤&nbsp;1.2** | ng/mL | Men, 70–79&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [142](#ref-142) |
-| [**PSA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/prostate/psa-total.yaml)<br><sub>Total prostate-specific antigen</sub><br><sub>[2857-1](https://loinc.org/2857-1/)</sub> | **≤&nbsp;2.5** | ng/mL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [143](#ref-143) |
+| [**PSA**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/prostate/psa-total.yaml)<br><sub>Total prostate-specific antigen</sub> | **≤&nbsp;2.5** | ng/mL | Men, 40–49&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [143](#ref-143) |
 |  | **≤&nbsp;3.5** | ng/mL | Men, 50–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [143](#ref-143) |
 |  | **≤&nbsp;4.5** | ng/mL | Men, 60–69&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [143](#ref-143) |
 |  | **≤&nbsp;6.5** | ng/mL | Men, 70–79&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [143](#ref-143) |
@@ -388,17 +388,17 @@ Where a source gives a distinct threshold for a defined population, a range carr
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**CA-125**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/tumor-markers/ca-125.yaml)<br><sub>Cancer antigen 125</sub><br><sub>[10334-1](https://loinc.org/10334-1/)</sub> | **≤&nbsp;35** | U/mL | Women | ⚪&nbsp;Lab&nbsp;reference | [144](#ref-144) |
+| [**CA-125**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/tumor-markers/ca-125.yaml)<br><sub>Cancer antigen 125</sub> | **≤&nbsp;35** | U/mL | Women | ⚪&nbsp;Lab&nbsp;reference | [144](#ref-144) |
 
 #### Toxic metals
 
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**Al**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/toxic-metals/aluminum.yaml)<br><sub>Aluminum (serum)</sub><br><sub>[5574-9](https://loinc.org/5574-9/)</sub> | **≤&nbsp;15** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [145](#ref-145) |
-| [**As**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/toxic-metals/arsenic.yaml)<br><sub>Arsenic (whole blood)</sub><br><sub>[5583-0](https://loinc.org/5583-0/)</sub> | **≤&nbsp;13** | µg/L<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [146](#ref-146) |
-| [**Hg**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/toxic-metals/mercury.yaml)<br><sub>Mercury (whole blood)</sub><br><sub>[5685-3](https://loinc.org/5685-3/)</sub> | **≤&nbsp;10** | µg/L<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [146](#ref-146) |
-| [**Ni**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/toxic-metals/nickel.yaml)<br><sub>Nickel (blood)</sub><br><sub>[5702-6](https://loinc.org/5702-6/)</sub> | **≤&nbsp;2** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [147](#ref-147) |
-| [**Pb**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/toxic-metals/lead.yaml)<br><sub>Lead (whole blood)</sub><br><sub>[77307-7](https://loinc.org/77307-7/)</sub> | **≤&nbsp;35** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [148](#ref-148) |
+| [**Al**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/toxic-metals/aluminum.yaml)<br><sub>Aluminum (serum)</sub> | **≤&nbsp;15** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [145](#ref-145) |
+| [**As**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/toxic-metals/arsenic.yaml)<br><sub>Arsenic (whole blood)</sub> | **≤&nbsp;13** | µg/L<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [146](#ref-146) |
+| [**Hg**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/toxic-metals/mercury.yaml)<br><sub>Mercury (whole blood)</sub> | **≤&nbsp;10** | µg/L<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [146](#ref-146) |
+| [**Ni**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/toxic-metals/nickel.yaml)<br><sub>Nickel (blood)</sub> | **≤&nbsp;2** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [147](#ref-147) |
+| [**Pb**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/toxic-metals/lead.yaml)<br><sub>Lead (whole blood)</sub> | **≤&nbsp;35** | µg/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [148](#ref-148) |
 
 ### Longevity metrics
 
@@ -408,13 +408,13 @@ Non-blood measures, not diagnostic laboratory tests.
 
 | Metric | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**BF%**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/body-composition/body-fat-percentage.yaml)<br><sub>Body fat percentage (DXA)</sub><br><sub>[41982-0](https://loinc.org/41982-0/)</sub> | **8&nbsp;–&#8288;&nbsp;19.9** | % | Men, 20–39&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [42](#ref-42) |
+| [**BF%**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/body-composition/body-fat-percentage.yaml)<br><sub>Body fat percentage (DXA)</sub> | **8&nbsp;–&#8288;&nbsp;19.9** | % | Men, 20–39&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [42](#ref-42) |
 |  | **21&nbsp;–&#8288;&nbsp;32.9** | % | Women, 20–39&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [42](#ref-42) |
 |  | **11&nbsp;–&#8288;&nbsp;22** | % | Men, 40–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [43](#ref-43) |
 |  | **23&nbsp;–&#8288;&nbsp;34** | % | Women, 40–59&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [43](#ref-43) |
-| [**BMI**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/body-composition/bmi.yaml)<br><sub>Body mass index</sub><br><sub>[39156-5](https://loinc.org/39156-5/)</sub> | **18.5&nbsp;–&#8288;&nbsp;24.9** | kg/m² | All, 18+&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [44](#ref-44) |
-| [**VAT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/body-composition/visceral-adipose-tissue.yaml)<br><sub>Visceral adipose tissue area</sub><br><sub>[73707-2](https://loinc.org/73707-2/)</sub> | **≤&nbsp;100** | cm² | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [45](#ref-45) |
-| [**WC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/body-composition/waist-circumference.yaml)<br><sub>Waist circumference</sub><br><sub>[8280-0](https://loinc.org/8280-0/)</sub> | **≤&nbsp;94** | cm | Men, 18+&nbsp;y | 🟢&nbsp;Longevity | [46](#ref-46) |
+| [**BMI**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/body-composition/bmi.yaml)<br><sub>Body mass index</sub> | **18.5&nbsp;–&#8288;&nbsp;24.9** | kg/m² | All, 18+&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [44](#ref-44) |
+| [**VAT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/body-composition/visceral-adipose-tissue.yaml)<br><sub>Visceral adipose tissue area</sub> | **≤&nbsp;100** | cm² | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [45](#ref-45) |
+| [**WC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/body-composition/waist-circumference.yaml)<br><sub>Waist circumference</sub> | **≤&nbsp;94** | cm | Men, 18+&nbsp;y | 🟢&nbsp;Longevity | [46](#ref-46) |
 |  | **≤&nbsp;80** | cm | Women, 18+&nbsp;y | 🟢&nbsp;Longevity | [46](#ref-46) |
 |  | **≤&nbsp;90** | cm | South Asian ancestry · Men, 18+&nbsp;y | 🟢&nbsp;Longevity | [47](#ref-47) |
 |  | **≤&nbsp;80** | cm | South Asian ancestry · Women, 18+&nbsp;y | 🟢&nbsp;Longevity | [47](#ref-47) |
@@ -434,22 +434,22 @@ Non-blood measures, not diagnostic laboratory tests.
 
 | Metric | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**DBP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vital-signs/diastolic-blood-pressure.yaml)<br><sub>Diastolic blood pressure</sub><br><sub>[8462-4](https://loinc.org/8462-4/)</sub> | **≤&nbsp;80** | mmHg | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [50](#ref-50) |
-| [**RHR**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vital-signs/resting-heart-rate.yaml)<br><sub>Resting heart rate</sub><br><sub>[40443-4](https://loinc.org/40443-4/)</sub> | **≤&nbsp;60** | bpm | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [51](#ref-51) |
-| [**SBP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vital-signs/systolic-blood-pressure.yaml)<br><sub>Systolic blood pressure</sub><br><sub>[8480-6](https://loinc.org/8480-6/)</sub> | **≤&nbsp;120** | mmHg | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [50](#ref-50) |
+| [**DBP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vital-signs/diastolic-blood-pressure.yaml)<br><sub>Diastolic blood pressure</sub> | **≤&nbsp;80** | mmHg | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [50](#ref-50) |
+| [**RHR**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vital-signs/resting-heart-rate.yaml)<br><sub>Resting heart rate</sub> | **≤&nbsp;60** | bpm | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [51](#ref-51) |
+| [**SBP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vital-signs/systolic-blood-pressure.yaml)<br><sub>Systolic blood pressure</sub> | **≤&nbsp;120** | mmHg | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [50](#ref-50) |
 
 #### Vascular & cardiac imaging
 
 | Metric | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | [**CAC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vascular/coronary-artery-calcium.yaml)<br><sub>Coronary artery calcium score</sub> | **≤&nbsp;0** | Agatston units | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [52](#ref-52) |
-| [**cfPWV**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vascular/pulse-wave-velocity.yaml)<br><sub>Pulse wave velocity (carotid-femoral)</sub><br><sub>[77196-4](https://loinc.org/77196-4/)</sub> | **≤&nbsp;10** | m/s | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [53](#ref-53) |
+| [**cfPWV**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/vascular/pulse-wave-velocity.yaml)<br><sub>Pulse wave velocity (carotid-femoral)</sub> | **≤&nbsp;10** | m/s | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [53](#ref-53) |
 
 #### Physical function
 
 | Metric | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
-| [**Grip**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fitness/grip-strength.yaml)<br><sub>Handgrip strength</sub><br><sub>[52508-9](https://loinc.org/52508-9/)</sub> | **≥&nbsp;60.1** | kg | Men, 20–24&nbsp;y | 🟢&nbsp;Longevity | [54](#ref-54) |
+| [**Grip**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fitness/grip-strength.yaml)<br><sub>Handgrip strength</sub> | **≥&nbsp;60.1** | kg | Men, 20–24&nbsp;y | 🟢&nbsp;Longevity | [54](#ref-54) |
 |  | **≥&nbsp;60.7** | kg | Men, 25–29&nbsp;y | 🟢&nbsp;Longevity | [54](#ref-54) |
 |  | **≥&nbsp;61.5** | kg | Men, 30–34&nbsp;y | 🟢&nbsp;Longevity | [54](#ref-54) |
 |  | **≥&nbsp;61.8** | kg | Men, 35–39&nbsp;y | 🟢&nbsp;Longevity | [54](#ref-54) |
@@ -483,7 +483,7 @@ Non-blood measures, not diagnostic laboratory tests.
 |  | **≥&nbsp;23.6** | kg | Women, 90–94&nbsp;y | 🟢&nbsp;Longevity | [54](#ref-54) |
 |  | **≥&nbsp;21.2** | kg | Women, 95–99&nbsp;y | 🟢&nbsp;Longevity | [54](#ref-54) |
 |  | **≥&nbsp;18.7** | kg | Women, 100+&nbsp;y | 🟢&nbsp;Longevity | [54](#ref-54) |
-| [**VO2max**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fitness/vo2max.yaml)<br><sub>VO2max</sub><br><sub>[94122-9](https://loinc.org/94122-9/)</sub> | **≥&nbsp;52.5** | mL/kg/min | Women, 18–19&nbsp;y | 🟢&nbsp;Longevity | [55](#ref-55) |
+| [**VO2max**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/fitness/vo2max.yaml)<br><sub>VO2max</sub> | **≥&nbsp;52.5** | mL/kg/min | Women, 18–19&nbsp;y | 🟢&nbsp;Longevity | [55](#ref-55) |
 |  | **≥&nbsp;50.05** | mL/kg/min | Women, 20–29&nbsp;y | 🟢&nbsp;Longevity | [55](#ref-55) |
 |  | **≥&nbsp;47.95** | mL/kg/min | Women, 30–39&nbsp;y | 🟢&nbsp;Longevity | [55](#ref-55) |
 |  | **≥&nbsp;46.55** | mL/kg/min | Women, 40–49&nbsp;y | 🟢&nbsp;Longevity | [55](#ref-55) |
@@ -506,7 +506,7 @@ Non-blood measures, not diagnostic laboratory tests.
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | [**SE**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sleep/sleep-efficiency.yaml)<br><sub>Sleep efficiency</sub> | **≥&nbsp;85** | % | All, 18+&nbsp;y | 🔵&nbsp;Functional | [56](#ref-56) |
 | [**SRI**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sleep/sleep-regularity-index.yaml)<br><sub>Sleep regularity index</sub> | **≥&nbsp;87.32** | score (0-100) | All, 40–69&nbsp;y | 🟢&nbsp;Longevity | [57](#ref-57) |
-| [**TST**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sleep/sleep-duration.yaml)<br><sub>Total sleep time</sub><br><sub>[93832-4](https://loinc.org/93832-4/)</sub> | **≥&nbsp;7** | h | All, 18–60&nbsp;y | 🟢&nbsp;Longevity | [58](#ref-58) |
+| [**TST**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/sleep/sleep-duration.yaml)<br><sub>Total sleep time</sub> | **≥&nbsp;7** | h | All, 18–60&nbsp;y | 🟢&nbsp;Longevity | [58](#ref-58) |
 <!-- generated:tables:end -->
 
 <!-- generated:calculations:start -->
@@ -515,21 +515,21 @@ Non-blood measures, not diagnostic laboratory tests.
 | Calculation | Formula | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-- | :-: | :-- | :-- | :-- | :-: |
 | [**ApoB/ApoA1**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/lipids/apob-apoa1-ratio.yaml)<br><sub>ApoB/ApoA1 ratio</sub> | `apob / apoa1`<br><sub>apob ← `apob` (mg/dL), apoa1 ← `apoa1` (mg/dL) · [149](#ref-149)</sub> | **≤&nbsp;0.7** | ratio | All adults | 🔵&nbsp;Functional | [150](#ref-150) |
-| [**non-HDL-C**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/lipids/non-hdl-cholesterol.yaml)<br><sub>Non-HDL cholesterol</sub><br><sub>[43396-1](https://loinc.org/43396-1/)</sub> | `tc - hdl`<br><sub>tc ← `total-cholesterol` (mg/dL), hdl ← `hdl-cholesterol` (mg/dL) · [151](#ref-151)</sub> | **70&nbsp;–&#8288;&nbsp;99** | mg/dL | All adults | 🔵&nbsp;Functional | [152](#ref-152) |
+| [**non-HDL-C**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/lipids/non-hdl-cholesterol.yaml)<br><sub>Non-HDL cholesterol</sub> | `tc - hdl`<br><sub>tc ← `total-cholesterol` (mg/dL), hdl ← `hdl-cholesterol` (mg/dL) · [151](#ref-151)</sub> | **70&nbsp;–&#8288;&nbsp;99** | mg/dL | All adults | 🔵&nbsp;Functional | [152](#ref-152) |
 | [**Remnant-C**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/lipids/remnant-cholesterol.yaml)<br><sub>Remnant cholesterol</sub> | `tc - ldl - hdl`<br><sub>tc ← `total-cholesterol` (mg/dL), ldl ← `ldl-cholesterol` (mg/dL), hdl ← `hdl-cholesterol` (mg/dL) · [153](#ref-153)</sub> | **≤&nbsp;30** | mg/dL | All adults | 🟢&nbsp;Longevity | [154](#ref-154) |
-| [**HOMA-IR**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/metabolic/homa-ir.yaml)<br><sub>Insulin resistance index</sub><br><sub>[47214-2](https://loinc.org/47214-2/)</sub> | `(glucose * insulin) / 405`<br><sub>glucose ← `fasting-glucose` (mg/dL), insulin ← `fasting-insulin` (µIU/mL) · [155](#ref-155)</sub> | **≤&nbsp;1** | ratio | All adults | 🔵&nbsp;Functional | [156](#ref-156) |
+| [**HOMA-IR**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/metabolic/homa-ir.yaml)<br><sub>Insulin resistance index</sub> | `(glucose * insulin) / 405`<br><sub>glucose ← `fasting-glucose` (mg/dL), insulin ← `fasting-insulin` (µIU/mL) · [155](#ref-155)</sub> | **≤&nbsp;1** | ratio | All adults | 🔵&nbsp;Functional | [156](#ref-156) |
 | [**QUICKI**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/metabolic/quicki.yaml)<br><sub>Quantitative insulin sensitivity check index</sub> | `1 / (log10(glucose) + log10(insulin))`<br><sub>glucose ← `fasting-glucose` (mg/dL), insulin ← `fasting-insulin` (µIU/mL) · [157](#ref-157)</sub> | **0.35&nbsp;–&#8288;&nbsp;0.45** | ratio | All adults | 🔵&nbsp;Functional | [158](#ref-158) |
 | [**TG/HDL**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/metabolic/triglyceride-hdl-ratio.yaml)<br><sub>Triglyceride/HDL cholesterol ratio</sub> | `tg / hdl`<br><sub>tg ← `triglycerides` (mg/dL), hdl ← `hdl-cholesterol` (mg/dL) · [159](#ref-159)</sub> | **≤&nbsp;2** | ratio | All adults | 🔵&nbsp;Functional | [160](#ref-160) |
 | [**TyG**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/metabolic/tyg.yaml)<br><sub>Triglyceride-glucose index</sub> | `log10(tg * glucose / 2) * 2.302585093`<br><sub>tg ← `triglycerides` (mg/dL), glucose ← `fasting-glucose` (mg/dL) · [161](#ref-161)</sub> | **≤&nbsp;8.85** | index | All adults | 🟢&nbsp;Longevity | [162](#ref-162) |
 | [**TyG-BMI**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/metabolic/tyg-bmi.yaml)<br><sub>Triglyceride-glucose-body mass index</sub> | `log10(tg * glucose / 2) * 2.302585093 * bmi`<br><sub>tg ← `triglycerides` (mg/dL), glucose ← `fasting-glucose` (mg/dL), bmi ← `bmi` (kg/m²) · [163](#ref-163)</sub> | **≤&nbsp;240.5033** | index | All adults | 🟢&nbsp;Longevity | [164](#ref-164) |
 | [**PhenoAge Δ**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/longevity/phenoage-advance.yaml)<br><sub>PhenoAge advance (phenotypic minus chronological age)</sub> | `ln(-0.0055305 * ln(1 - (1 - exp(-1.51714 * exp(-19.90667 - 0.03359355 * alb * 10 + 0.009506491 * creat * 88.4 + 0.1953192 * glu * 0.0555 + 0.09536762 * ln(crp / 10) - 0.01199984 * lymph / wbc * 100 + 0.02676401 * mcv + 0.3306156 * rdw + 0.001868778 * alp + 0.05542406 * wbc + 0.08035356 * age) / 0.007692696)))) / 0.090165 + 141.50225 - age`<br><sub>alb ← `albumin` (g/dL), creat ← `creatinine` (mg/dL), glu ← `fasting-glucose` (mg/dL), crp ← `hs-crp` (mg/L), lymph ← `lymphocytes` (10^3/µL), mcv ← `mcv` (fL), rdw ← `rdw` (%), alp ← `alp` (U/L), wbc ← `white-blood-cells` (10^3/µL) · [165](#ref-165)</sub> | **≤&nbsp;0** | years | All, 20+&nbsp;y | 🟢&nbsp;Longevity | [166](#ref-166) |
-| [**FIB-4**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/liver/fib-4.yaml)<br><sub>Fibrosis-4 index</sub><br><sub>[98488-0](https://loinc.org/98488-0/)</sub> | `(age * ast) / (platelets * pow(alt, 0.5))`<br><sub>ast ← `ast` (U/L), alt ← `alt` (U/L), platelets ← `platelets` (10^3/µL) · [167](#ref-167)</sub> | **≤&nbsp;1.3** | index | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [168](#ref-168) |
+| [**FIB-4**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/liver/fib-4.yaml)<br><sub>Fibrosis-4 index</sub> | `(age * ast) / (platelets * pow(alt, 0.5))`<br><sub>ast ← `ast` (U/L), alt ← `alt` (U/L), platelets ← `platelets` (10^3/µL) · [167](#ref-167)</sub> | **≤&nbsp;1.3** | index | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [168](#ref-168) |
 | [**FLI**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/liver/fatty-liver-index.yaml)<br><sub>Fatty liver index</sub> | `exp(0.953 * ln(tg) + 0.139 * bmi + 0.718 * ln(ggt) + 0.053 * waist - 15.745) / (1 + exp(0.953 * ln(tg) + 0.139 * bmi + 0.718 * ln(ggt) + 0.053 * waist - 15.745)) * 100`<br><sub>tg ← `triglycerides` (mg/dL), bmi ← `bmi` (kg/m²), ggt ← `ggt` (U/L), waist ← `waist-circumference` (cm) · [169](#ref-169)</sub> | **≤&nbsp;30** | score (0–100) | All, 18+&nbsp;y | 🟢&nbsp;Longevity | [169](#ref-169) |
 | [**eGFRcr-cys**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/kidney/egfr-creatinine-cystatin-c.yaml)<br><sub>Estimated GFR (creatinine-cystatin C)</sub> | `135 * pow(min(cr / (0.7 + sex * 0.2), 1), -0.219 + sex * 0.075) * pow(max(cr / (0.7 + sex * 0.2), 1), -0.544) * pow(min(cys / 0.8, 1), -0.323) * pow(max(cys / 0.8, 1), -0.778) * pow(0.9961, age) * (0.963 + sex * 0.037)`<br><sub>cr ← `creatinine` (mg/dL), cys ← `cystatin-c` (mg/L) · [170](#ref-170)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [75](#ref-75) |
 | [**eGFRcys**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/kidney/egfr-cystatin-c.yaml)<br><sub>Estimated GFR (cystatin C)</sub> | `133 * pow(min(cys / 0.8, 1), -0.499) * pow(max(cys / 0.8, 1), -1.328) * pow(0.996, age) * (0.932 + sex * 0.068)`<br><sub>cys ← `cystatin-c` (mg/L) · [171](#ref-171)</sub> | **≥&nbsp;90** | mL/min/1.73m² | All adults | 🟢&nbsp;Longevity | [75](#ref-75) |
 | [**FT3/FT4**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/thyroid/free-t3-free-t4-ratio.yaml)<br><sub>Free T3 to free T4 ratio</sub> | `ft3 / ft4`<br><sub>ft3 ← `free-t3` (pg/mL), ft4 ← `free-t4` (ng/dL) · [172](#ref-172)</sub> | **≥&nbsp;2** | ratio | All adults | 🔵&nbsp;Functional | [173](#ref-173) |
 | [**FT3/rT3**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/thyroid/free-t3-reverse-t3-ratio.yaml)<br><sub>Free T3 to reverse T3 ratio</sub> | `(ft3 * 100) / rt3`<br><sub>ft3 ← `free-t3` (pg/mL), rt3 ← `reverse-t3` (ng/dL) · [174](#ref-174)</sub> | **≥&nbsp;20** | ratio | All adults | 🔵&nbsp;Functional | [175](#ref-175) |
-| [**TSAT**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/iron/transferrin-saturation.yaml)<br><sub>Transferrin saturation</sub><br><sub>[2502-3](https://loinc.org/2502-3/)</sub> | `(iron / tibc) * 100`<br><sub>iron ← `serum-iron` (µg/dL), tibc ← `tibc` (µg/dL) · [176](#ref-176)</sub> | **25&nbsp;–&#8288;&nbsp;40** | % | All adults | 🔵&nbsp;Functional | [177](#ref-177) |
+| [**TSAT**](https://github.com/Biokub/longevity-ranges/blob/main/data/calculations/iron/transferrin-saturation.yaml)<br><sub>Transferrin saturation</sub> | `(iron / tibc) * 100`<br><sub>iron ← `serum-iron` (µg/dL), tibc ← `tibc` (µg/dL) · [176](#ref-176)</sub> | **25&nbsp;–&#8288;&nbsp;40** | % | All adults | 🔵&nbsp;Functional | [177](#ref-177) |
 <!-- generated:calculations:end -->
 
 ## Use the data
