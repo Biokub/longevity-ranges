@@ -512,7 +512,7 @@ The data is published as JSON, CSV and an experimental FHIR R4 export, regenerat
 
 The JSON carries `biomarkers`, derived `calculations`, and the declared `populations`. The FHIR export is a lossy convenience mapping (`ObservationDefinition.qualifiedInterval`): `optimal` is not a laboratory reference interval, open bounds and the sex/ancestry override rules are not native FHIR concepts, and sources sit in custom extensions.
 
-Pin a release tag instead of `main` (for example `@v1.0.0`) if you need stable values.
+Pin a release tag instead of `main` (for example `@v1.1.0`) if you need stable values.
 
 The same files are published on npm as [`longevity-ranges`](https://www.npmjs.com/package/longevity-ranges):
 
