@@ -1,0 +1,19 @@
+id: dgla
+code: DGLA
+name: { en: "Dihomo-gamma-linolenic acid (RBC)", fr: "Acide dihomo-gamma-linolénique (érythrocytaire)" }
+abbreviation: "DGLA"
+category: fatty-acids
+unit: "%"
+loinc: "79704-3"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 0.5, max: 2.5 }
+    basis: lab-reference
+    source:
+      citation: "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)"
+      urls:
+        - https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf
+      quote: "Dihomo-γ-linolenic (20:3n6) 1.36% 0.50 – 2.50%"
+      accessed: "2026-12-17"
+    note: "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 79704-3 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."

@@ -180,6 +180,80 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "galectin-3",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Galectin-3",
+        "description": "Galectin-3 is a beta-galactoside-binding lectin associated with cardiac fibrosis and heart failure risk.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "62419-7",
+              "display": "Galectin-3"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "GALECTIN3",
+              "display": "Galectin-3"
+            }
+          ],
+          "text": "Galectin-3"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 17.8,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "ARUP Laboratories Test Directory, Galectin-3, Serum (test 2007138)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://ltd.aruplab.com/Tests/Pub/2007138"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Low risk: less than or equal to 17.8 ng/mL Intermediate risk: 17.9-25.9 ng/mL; Higher risk: Greater than 25.9 ng/mL."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "ARUP reports a reference interval of ≤22.1 ng/mL and stratifies heart-failure risk: low risk ≤17.8 ng/mL, intermediate 17.9-25.9 ng/mL, higher risk >25.9 ng/mL. Not a longevity target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "hdl-cholesterol",
         "status": "active",
         "experimental": true,
@@ -321,6 +395,124 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "hs-cardiac-troponin-t",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "High-sensitivity cardiac troponin T",
+        "description": "Cardiac troponin T measured with a high-sensitivity assay; elevation indicates myocardial injury.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "67151-1",
+              "display": "High-sensitivity cardiac troponin T"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "HS_CTNT",
+              "display": "High-sensitivity cardiac troponin T"
+            }
+          ],
+          "text": "High-sensitivity cardiac troponin T"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "high": {
+                "value": 14,
+                "unit": "ng/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Vanderbilt University Medical Center, High Sensitivity Troponin Fact Sheet and Suspected ACS Evaluation Pathway (2024)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.testmenu.com/vanderbiltmedicallabs/TestDirectory/SiteFile?fileName=sidebar%5CHighSensTroponinFactSheetSuspectedACSEvalPath.pdf"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Sex-specific upper limits of normal (99th percentile) ° 14 ng/L for adults assigned female at birth ° 22 ng/L for adults assigned male at birth"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "99th-percentile upper reference limit for the Roche hs-cTnT assay; values above indicate myocardial injury. This is not a longevity target."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "range": {
+              "high": {
+                "value": 22,
+                "unit": "ng/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Vanderbilt University Medical Center, High Sensitivity Troponin Fact Sheet and Suspected ACS Evaluation Pathway (2024)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.testmenu.com/vanderbiltmedicallabs/TestDirectory/SiteFile?fileName=sidebar%5CHighSensTroponinFactSheetSuspectedACSEvalPath.pdf"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Sex-specific upper limits of normal (99th percentile) ° 14 ng/L for adults assigned female at birth ° 22 ng/L for adults assigned male at birth"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "99th-percentile upper reference limit for the Roche hs-cTnT assay; values above indicate myocardial injury. This is not a longevity target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "ldl-cholesterol",
         "status": "active",
         "experimental": true,
@@ -389,6 +581,80 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "No lower bound: the sources consider very low LDL-C safe."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "ldl-particle-number",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "LDL particle number",
+        "description": "Number of LDL particles measured by NMR, a direct measure of atherogenic particle burden.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "54434-6",
+              "display": "LDL particle number"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "LDL_P",
+              "display": "LDL particle number"
+            }
+          ],
+          "text": "LDL particle number"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 1000,
+                "unit": "nmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "nmol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Labcorp, LDL-P Information (test 123828, NMR risk categories)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.labcorp.com/tests/123828/ldl-p"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Reference Range See table. Level Range (nmol/L) Low <1000 Moderate 1000−1299 Borderline high 1300−1599 High 1600−2000 Very high >2000"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Labcorp's lowest-risk NMR category is strictly below 1000 nmol/L; this is a risk stratum, not a healthy-population reference interval. LDL-P is method-specific (NMR)."
               }
             ]
           }
@@ -540,6 +806,80 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Results depend on the assay. 30 mg/dL corresponds to about 75 nmol/L. Lp(a) concentration varies by ancestry (higher in people of African and South Asian ancestry); the EAS applies the same cut-offs to all ancestries, so no ancestry-specific range is given."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "nt-probnp",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "N-terminal pro-B-type natriuretic peptide",
+        "description": "Natriuretic peptide released by ventricular stretch, used in heart failure diagnosis and cardiovascular risk assessment.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "33762-6",
+              "display": "N-terminal pro-B-type natriuretic peptide"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "NT_PROBNP",
+              "display": "N-terminal pro-B-type natriuretic peptide"
+            }
+          ],
+          "text": "N-terminal pro-B-type natriuretic peptide"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 125,
+                "unit": "pg/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "pg/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Echouffo-Tcheugui et al., Am J Med 2022 (ARIC study; citing ESC heart failure guidelines)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10208080/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "The European Society of Cardiology guidelines recommend an upper limit of normal of 125 pg/mL for NT-proBNP in the non-acute setting to exclude heart failure"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "ESC upper limit of normal in the non-acute setting to exclude heart failure; NT-proBNP rises with age and renal impairment, and cardiovascular risk increases across the range below 125 pg/mL."
               }
             ]
           }
@@ -895,6 +1235,80 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Risk-stratification threshold from a functional medicine guide; fasting sample and assay vary. Dietary intake affects results."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "vldl-cholesterol",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "VLDL cholesterol",
+        "description": "Cholesterol carried by very-low-density lipoproteins, which are rich in triglycerides.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "13458-5",
+              "display": "VLDL cholesterol"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "VLDL",
+              "display": "VLDL cholesterol"
+            }
+          ],
+          "text": "VLDL cholesterol"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 30,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Ascension HealthHub, VLDL Cholesterol (reviewed 2025)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://cmhl.ascension.org/hematology/diagnosis/vldl-cholesterol"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Normal levels of VLDL are less than or equal to 30 mg/dL."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "VLDL cholesterol is usually estimated as triglycerides/5 on a fasting lipid panel; values above 30 mg/dL are associated with cardiovascular risk."
               }
             ]
           }
@@ -1685,6 +2099,86 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "adma",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Asymmetric dimethylarginine",
+        "description": "Endogenous inhibitor of nitric oxide synthase and marker of endothelial dysfunction and oxidative stress.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "80981-4",
+              "display": "Asymmetric dimethylarginine"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "ADMA",
+              "display": "Asymmetric dimethylarginine"
+            }
+          ],
+          "text": "Asymmetric dimethylarginine"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 0.3,
+                "unit": "µmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "umol/L"
+              },
+              "high": {
+                "value": 1.03,
+                "unit": "µmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "umol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Németh et al., PLoS One 2017; systematic review and meta-analysis of plasma ADMA reference ranges"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5426758/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Overall, with both methods combined, ADMA had a reference range of 0.30 (0.27–0.34)– 1.03 (0.87–1.20) (mean: 0.66 [0.56–0.75])."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Method-dependent reference interval (HPLC vs ELISA) from healthy adults; plasma ADMA is an endothelial dysfunction marker, and higher levels are associated with cardiovascular risk."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "crp",
         "status": "active",
         "experimental": true,
@@ -1753,6 +2247,78 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Standard CRP assays are not precise at this level: measure hs-CRP to apply this range."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "d-dimer",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "D-dimer",
+        "description": "Fibrin degradation product released during clot formation and breakdown, used to exclude venous thromboembolism.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "48067-3",
+              "display": "D-dimer"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "D_DIMER",
+              "display": "D-dimer"
+            }
+          ],
+          "text": "D-dimer"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 0.5,
+                "unit": "µg/mL FEU"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "University of Washington Department of Laboratory Medicine, D-Dimer Quantitative Test Guide"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://dlmp.uw.edu/test-guide/view/DDI"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Quantitative D-Dimer levels less than 0.5 mcg/mL FEU can be used to exclude a diagnosis of pulmonary embolism or proximal DVT in the setting of low and moderate pretest probability."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "VTE exclusion threshold in low or moderate pretest probability; not a longevity target. Units are fibrinogen equivalent units (FEU); age-adjusted cutoffs are often used in older adults."
               }
             ]
           }
@@ -1964,6 +2530,80 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "glyca",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "GlycA",
+        "description": "Composite NMR signal from acute-phase glycoproteins, a marker of systemic inflammation.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "82730-3",
+              "display": "GlycA"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "GLYCA",
+              "display": "GlycA"
+            }
+          ],
+          "text": "GlycA"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 400,
+                "unit": "µmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "umol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Labcorp, GlycA Information (test 123850, NMR assay)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.labcorp.com/tests/123850/glyca"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Reference Range GlycA Medical decision limit: • Low <400 μmol/L • High ≥400 μmol/L"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Labcorp medical decision limit for the NMR GlycA assay; assay-specific and not a longevity-specific target."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "hs-crp",
         "status": "active",
         "experimental": true,
@@ -2111,6 +2751,80 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "mmp-9",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Matrix metalloproteinase-9",
+        "description": "Matrix metalloproteinase-9 (gelatinase B), an extracellular matrix-remodeling enzyme involved in inflammation and tissue breakdown.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60243-3",
+              "display": "Matrix metalloproteinase-9"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "MMP9",
+              "display": "Matrix metalloproteinase-9"
+            }
+          ],
+          "text": "Matrix metalloproteinase-9"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "functional",
+                  "display": "functional"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 250,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lamkin Clinic Lab Reference Library, MMP-9 (Matrix Metalloproteinase 9)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://lamkinclinic.com/mmp-9/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Below 250 ng/mL Optimal: MMP/TIMP balance maintained; blood-brain barrier integrity supported"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Functional-medicine optimal from a CIRS/biotoxin-illness clinic page; interpret in clinical context. MMP-9 rises with infection, autoimmune disease, cancer and vigorous exercise."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "myeloperoxidase",
         "status": "active",
         "experimental": true,
@@ -2176,6 +2890,140 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Assay-dependent; elevated values can reflect acute inflammation as well as chronic vascular risk."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "supar",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Soluble urokinase plasminogen activator receptor",
+        "description": "Soluble form of the urokinase plasminogen activator receptor, a marker of immune activation and inflammation.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "101443-0",
+              "display": "Soluble urokinase plasminogen activator receptor"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "SUPAR",
+              "display": "Soluble urokinase plasminogen activator receptor"
+            }
+          ],
+          "text": "Soluble urokinase plasminogen activator receptor"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "low": {
+                "value": 1.59,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              },
+              "high": {
+                "value": 4.65,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Bruun et al., Pract Lab Med 2024; establishing suPAR reference intervals in Northern European adults"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10884968/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "The reference interval for females was 1.59–4.65 ng/mL (95% CIs 1.48–1.70 and 4.09–5.48, respectively) and for males, 1.56–3.59 ng/mL (95% CIs 1.47–1.65 and 3.31–3.93, respectively)."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Reference interval from healthy Danish blood donors using the suPARnostic PETIA (lithium-heparin plasma); the study recommends sex-partitioned intervals."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "gender": "male",
+            "range": {
+              "low": {
+                "value": 1.56,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              },
+              "high": {
+                "value": 3.59,
+                "unit": "ng/mL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ng/mL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Bruun et al., Pract Lab Med 2024; establishing suPAR reference intervals in Northern European adults"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10884968/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "The reference interval for females was 1.59–4.65 ng/mL (95% CIs 1.48–1.70 and 4.09–5.48, respectively) and for males, 1.56–3.59 ng/mL (95% CIs 1.47–1.65 and 3.31–3.93, respectively)."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Reference interval from healthy Danish blood donors using the suPARnostic PETIA (lithium-heparin plasma); the study recommends sex-partitioned intervals."
               }
             ]
           }
@@ -7495,6 +8343,80 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "trab",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "TSH receptor antibodies",
+        "description": "Autoantibodies that stimulate the TSH receptor, the main pathogenic marker of Graves' disease.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "5385-0",
+              "display": "TSH receptor antibodies"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "TRAB",
+              "display": "TSH receptor antibodies"
+            }
+          ],
+          "text": "TSH receptor antibodies"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 1.75,
+                "unit": "IU/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "IU/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Cleveland Clinic, Thyroid Antibodies: What They Are, Types, Levels & Tests (2025)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://my.clevelandclinic.org/health/diagnostics/thyroid-antibodies"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Thyroid-stimulating hormone receptor antibodies (TRAb) : < 1.75 IU/L or <3.3 IU/L depending on the type of test"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Assay-dependent; some methods use <3.3 IU/L as the upper limit. Interpret with TSH, free T4 and clinical context."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "tsh",
         "status": "active",
         "experimental": true,
@@ -10802,6 +11724,80 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "holotranscobalamin",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Holotranscobalamin (active vitamin B12)",
+        "description": "Vitamin B12 bound to transcobalamin, the fraction available for cellular uptake.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72160-5",
+              "display": "Holotranscobalamin (active vitamin B12)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "HOLOTRANSCOBALAMIN",
+              "display": "Holotranscobalamin (active vitamin B12)"
+            }
+          ],
+          "text": "Holotranscobalamin (active vitamin B12)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 70,
+                "unit": "pmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "pmol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "North West London Pathology, Vitamin B12 (active) test information (interpretation per NICE NG239)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://www.nwlpathology.nhs.uk/test/vitamin-b12/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": ">70 pmol/L        vitamin B12 deficiency is unlikely"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "NHS interpretive thresholds: <25 pmol/L confirms deficiency, 25–70 pmol/L is indeterminate, >70 pmol/L indicates deficiency is unlikely. Assay-dependent."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "vitamin-k2",
         "status": "active",
         "experimental": true,
@@ -12620,6 +13616,85 @@
     {
       "resource": {
         "resourceType": "ObservationDefinition",
+        "id": "dgla",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Dihomo-gamma-linolenic acid (RBC)",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "79704-3",
+              "display": "Dihomo-gamma-linolenic acid (RBC)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "DGLA",
+              "display": "Dihomo-gamma-linolenic acid (RBC)"
+            }
+          ],
+          "text": "Dihomo-gamma-linolenic acid (RBC)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 0.5,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              },
+              "high": {
+                "value": 2.5,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Dihomo-γ-linolenic (20:3n6) 1.36% 0.50 – 2.50%"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 79704-3 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
         "id": "dha",
         "status": "active",
         "experimental": true,
@@ -12690,6 +13765,85 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "dpa",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Docosapentaenoic acid (RBC)",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "78347-2",
+              "display": "Docosapentaenoic acid (RBC)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "DPA",
+              "display": "Docosapentaenoic acid (RBC)"
+            }
+          ],
+          "text": "Docosapentaenoic acid (RBC)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 0.53,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              },
+              "high": {
+                "value": 2.81,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Docosapentaenoic-n3 (22:5n3) 0.99% 0.53 – 2.81%"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 78347-2 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."
               }
             ]
           }
@@ -13079,6 +14233,164 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "oleic-acid",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Oleic acid (RBC)",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "75102-4",
+              "display": "Oleic acid (RBC)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "OLEIC_ACID",
+              "display": "Oleic acid (RBC)"
+            }
+          ],
+          "text": "Oleic acid (RBC)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 14.2,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              },
+              "high": {
+                "value": 29.5,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Oleic (18:1n9) 20.85% 14.2 – 29.5%"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75102-4 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "palmitic-acid",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Palmitic acid (RBC)",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "75115-6",
+              "display": "Palmitic acid (RBC)"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "PALMITIC_ACID",
+              "display": "Palmitic acid (RBC)"
+            }
+          ],
+          "text": "Palmitic acid (RBC)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "lab-reference",
+                  "display": "lab-reference"
+                }
+              ]
+            },
+            "range": {
+              "low": {
+                "value": 17.5,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              },
+              "high": {
+                "value": 27.1,
+                "unit": "%",
+                "system": "http://unitsofmeasure.org",
+                "code": "%"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Palmitic (16:0) 22.88% 17.5 – 27.1%"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Dried blood spot method: values run higher than red-cell-membrane methods for some fatty acids, especially linoleic acid. LOINC 75115-6 is the closest term (same analyte and RBC specimen) but reports entitic substance (µmol/10⁶ RBC), not % of total fatty acids."
               }
             ]
           }

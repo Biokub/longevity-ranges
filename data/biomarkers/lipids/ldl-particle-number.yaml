@@ -1,0 +1,20 @@
+id: ldl-particle-number
+code: LDL_P
+name: { en: "LDL particle number", fr: "Nombre de particules LDL" }
+abbreviation: "LDL-P"
+category: lipids
+unit: "nmol/L"
+loinc: "54434-6"
+description: "Number of LDL particles measured by NMR, a direct measure of atherogenic particle burden."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 1000 }
+    basis: lab-reference
+    source:
+      citation: "Labcorp, LDL-P Information (test 123828, NMR risk categories)"
+      urls:
+        - https://www.labcorp.com/tests/123828/ldl-p
+      quote: "Reference Range See table. Level Range (nmol/L) Low <1000 Moderate 1000−1299 Borderline high 1300−1599 High 1600−2000 Very high >2000"
+      accessed: "2026-12-17"
+    note: "Labcorp's lowest-risk NMR category is strictly below 1000 nmol/L; this is a risk stratum, not a healthy-population reference interval. LDL-P is method-specific (NMR)."

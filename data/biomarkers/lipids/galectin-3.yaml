@@ -1,0 +1,20 @@
+id: galectin-3
+code: GALECTIN3
+name: { en: "Galectin-3", fr: "Galectine-3" }
+abbreviation: "Galectin-3"
+category: lipids
+unit: "ng/mL"
+loinc: "62419-7"
+description: "Galectin-3 is a beta-galactoside-binding lectin associated with cardiac fibrosis and heart failure risk."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 17.8 }
+    basis: lab-reference
+    source:
+      citation: "ARUP Laboratories Test Directory, Galectin-3, Serum (test 2007138)"
+      urls:
+        - https://ltd.aruplab.com/Tests/Pub/2007138
+      quote: "Low risk: less than or equal to 17.8 ng/mL Intermediate risk: 17.9-25.9 ng/mL; Higher risk: Greater than 25.9 ng/mL."
+      accessed: "2026-12-17"
+    note: "ARUP reports a reference interval of ≤22.1 ng/mL and stratifies heart-failure risk: low risk ≤17.8 ng/mL, intermediate 17.9-25.9 ng/mL, higher risk >25.9 ng/mL. Not a longevity target."

@@ -1,0 +1,31 @@
+id: supar
+code: SUPAR
+name: { en: "Soluble urokinase plasminogen activator receptor", fr: "Récepteur soluble de l'activateur du plasminogène de type urokinase (suPAR)" }
+abbreviation: "suPAR"
+category: inflammation
+unit: "ng/mL"
+loinc: "101443-0"
+description: "Soluble form of the urokinase plasminogen activator receptor, a marker of immune activation and inflammation."
+ranges:
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 1.59, max: 4.65 }
+    basis: lab-reference
+    source:
+      citation: "Bruun et al., Pract Lab Med 2024; establishing suPAR reference intervals in Northern European adults"
+      urls:
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC10884968/
+      quote: "The reference interval for females was 1.59–4.65 ng/mL (95% CIs 1.48–1.70 and 4.09–5.48, respectively) and for males, 1.56–3.59 ng/mL (95% CIs 1.47–1.65 and 3.31–3.93, respectively)."
+      accessed: "2026-12-17"
+    note: "Reference interval from healthy Danish blood donors using the suPARnostic PETIA (lithium-heparin plasma); the study recommends sex-partitioned intervals."
+  - sex: male
+    age: { min: null, max: null }
+    optimal: { min: 1.56, max: 3.59 }
+    basis: lab-reference
+    source:
+      citation: "Bruun et al., Pract Lab Med 2024; establishing suPAR reference intervals in Northern European adults"
+      urls:
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC10884968/
+      quote: "The reference interval for females was 1.59–4.65 ng/mL (95% CIs 1.48–1.70 and 4.09–5.48, respectively) and for males, 1.56–3.59 ng/mL (95% CIs 1.47–1.65 and 3.31–3.93, respectively)."
+      accessed: "2026-12-17"
+    note: "Reference interval from healthy Danish blood donors using the suPARnostic PETIA (lithium-heparin plasma); the study recommends sex-partitioned intervals."

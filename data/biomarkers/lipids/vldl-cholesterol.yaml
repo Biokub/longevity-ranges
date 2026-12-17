@@ -1,0 +1,20 @@
+id: vldl-cholesterol
+code: VLDL
+name: { en: "VLDL cholesterol", fr: "Cholestérol VLDL" }
+abbreviation: "VLDL-C"
+category: lipids
+unit: "mg/dL"
+loinc: "13458-5"
+description: "Cholesterol carried by very-low-density lipoproteins, which are rich in triglycerides."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 30 }
+    basis: lab-reference
+    source:
+      citation: "Ascension HealthHub, VLDL Cholesterol (reviewed 2025)"
+      urls:
+        - https://cmhl.ascension.org/hematology/diagnosis/vldl-cholesterol
+      quote: "Normal levels of VLDL are less than or equal to 30 mg/dL."
+      accessed: "2026-12-17"
+    note: "VLDL cholesterol is usually estimated as triglycerides/5 on a fasting lipid panel; values above 30 mg/dL are associated with cardiovascular risk."

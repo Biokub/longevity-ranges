@@ -1,0 +1,20 @@
+id: holotranscobalamin
+code: HOLOTRANSCOBALAMIN
+name: { en: "Holotranscobalamin (active vitamin B12)", fr: "Holotranscobalamine (vitamine B12 active)" }
+abbreviation: "HoloTC"
+category: vitamins
+unit: "pmol/L"
+loinc: "72160-5"
+description: "Vitamin B12 bound to transcobalamin, the fraction available for cellular uptake."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 70, max: null }
+    basis: lab-reference
+    source:
+      citation: "North West London Pathology, Vitamin B12 (active) test information (interpretation per NICE NG239)"
+      urls:
+        - https://www.nwlpathology.nhs.uk/test/vitamin-b12/
+      quote: ">70 pmol/L        vitamin B12 deficiency is unlikely"
+      accessed: "2026-12-17"
+    note: "NHS interpretive thresholds: <25 pmol/L confirms deficiency, 25–70 pmol/L is indeterminate, >70 pmol/L indicates deficiency is unlikely. Assay-dependent."

@@ -1,0 +1,20 @@
+id: trab
+code: TRAB
+name: { en: "TSH receptor antibodies", fr: "Anticorps anti-récepteur de la TSH (anti-TRAb)" }
+abbreviation: "TRAb"
+category: thyroid
+unit: "IU/L"
+loinc: "5385-0"
+description: "Autoantibodies that stimulate the TSH receptor, the main pathogenic marker of Graves' disease."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 1.75 }
+    basis: lab-reference
+    source:
+      citation: "Cleveland Clinic, Thyroid Antibodies: What They Are, Types, Levels & Tests (2025)"
+      urls:
+        - https://my.clevelandclinic.org/health/diagnostics/thyroid-antibodies
+      quote: "Thyroid-stimulating hormone receptor antibodies (TRAb) : < 1.75 IU/L or <3.3 IU/L depending on the type of test"
+      accessed: "2026-12-17"
+    note: "Assay-dependent; some methods use <3.3 IU/L as the upper limit. Interpret with TSH, free T4 and clinical context."

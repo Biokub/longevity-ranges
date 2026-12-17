@@ -1,0 +1,20 @@
+id: glyca
+code: GLYCA
+name: { en: "GlycA", fr: "GlycA" }
+abbreviation: "GlycA"
+category: inflammation
+unit: "µmol/L"
+loinc: "82730-3"
+description: "Composite NMR signal from acute-phase glycoproteins, a marker of systemic inflammation."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 400 }
+    basis: lab-reference
+    source:
+      citation: "Labcorp, GlycA Information (test 123850, NMR assay)"
+      urls:
+        - https://www.labcorp.com/tests/123850/glyca
+      quote: "Reference Range GlycA Medical decision limit: • Low <400 μmol/L • High ≥400 μmol/L"
+      accessed: "2026-12-17"
+    note: "Labcorp medical decision limit for the NMR GlycA assay; assay-specific and not a longevity-specific target."
