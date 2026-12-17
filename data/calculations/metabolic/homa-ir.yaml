@@ -1,0 +1,38 @@
+id: homa-ir
+code: HOMA_INDEX
+name: { en: "Insulin resistance index", fr: "Indice d'insulinorésistance" }
+abbreviation: "HOMA-IR"
+category: metabolic
+unit: "ratio"
+loinc: "47214-2"
+description: "Homeostasis model assessment of insulin resistance, computed from fasting glucose and fasting insulin."
+inputs:
+  - ref: fasting-glucose
+    as: glucose
+    unit: "mg/dL"
+  - ref: fasting-insulin
+    as: insulin
+    unit: "µIU/mL"
+formula: "(glucose * insulin) / 405"
+formula_source:
+  citation: "Matthews et al. 1985, Diabetologia (HOMA model); Sama et al. 2021, PMC8693111 (mg/dL formula)"
+  urls:
+    - https://pubmed.ncbi.nlm.nih.gov/3899825/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC8693111/
+  quote: "The HOMA-IR value was calculated using the formulae: [HOMA-IR = glucose (mg/dL) × insulin (mU/L)/405]."
+  accessed: "2026-12-17"
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: null, max: 1 }
+    basis: functional
+    source:
+      citation: "Lamkin Clinic, Lab Reference Library: HOMA-IR (functional medicine optimal range)"
+      urls:
+        - https://lamkinclinic.com/homa-ir/
+      quote: "FM Optimal < 1.0"
+      accessed: "2026-12-17"
+interpretation:
+  en: "Higher values indicate greater insulin resistance. Not a diagnostic cutoff."
+  fr: "Plus la valeur est élevée, plus l'insulinorésistance est marquée. Ce n'est pas un seuil diagnostique."
+note: "Fasting sample required. The formula takes glucose in mg/dL and insulin in µIU/mL (1 mU/L = 1 µIU/mL); 405 = 22.5 × 18 for the mg/dL form."
