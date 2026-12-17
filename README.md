@@ -342,6 +342,18 @@ Each biomarker looks like this:
 
 `null` bounds are open-ended. `ancestry` defaults to `all`; a specific row overrides it. When a biomarker has a sourced `si` conversion, its ranges also carry `optimal_si`. `loinc` is the [LOINC](https://loinc.org) code of the test, the international standard used by labs and health records, so you can match the data to lab results. The full contracts are in [`schema/biomarker.schema.json`](schema/biomarker.schema.json), [`schema/calculation.schema.json`](schema/calculation.schema.json) and [`schema/defs.schema.json`](schema/defs.schema.json).
 
+## Related projects
+
+Other open resources that overlap with, or complement, this repository:
+
+| Project | What it offers | How it differs |
+| :-- | :-- | :-- |
+| [markwk/awesome-biomarkers](https://github.com/markwk/awesome-biomarkers) | Curated list of biomarkers and blood tests, a JSON database (392 tests) and a Google Sheets tracker. | Broad scope, including urine, microbiology, pregnancy, STIs and blood typing; descriptive rather than longevity-target focused. |
+| [jackmis610/longevity-biomarker-heatmap](https://github.com/jackmis610/longevity-biomarker-heatmap) | 135 longevity markers mapped to mortality, CVD, cancer, dementia and frailty through 519 citation-backed, per-SD-standardised hazard ratios, with risk-optimal ranges. | An evidence and hazard-ratio map rather than a sourced optimal-range reference; includes non-blood measures (VO₂max, DEXA, blood pressure, sleep, cognition, epigenetic clocks). |
+| [SeanZoR/bio-optimals](https://github.com/SeanZoR/bio-optimals) | JSON dataset of 57 biomarkers, 27 derived calculations and 7 multi-marker interpreters, with optimal, borderline and abnormal thresholds. | Closest dataset in scope, but thresholds are aggregated from longevity-tools.com without a verbatim source quote per bound. |
+| [purpledaisy-studio/clinical-biomarkers](https://github.com/purpledaisy-studio/clinical-biomarkers) | Machine-readable encyclopedia of 500 blood analytes: standard and optimal ranges, mechanisms, differential diagnoses, citations, plus PhenoAge and CKD-EPI calculators. | Broader clinical scope with less per-bound sourcing; CC BY 4.0 data and MIT code, the same split-licence model. |
+| [maccman/awesome-health-stack](https://github.com/maccman/awesome-health-stack) | Directory of US services for blood testing, body scans, wearables and at-home draws, with prices. | Points to testing services rather than reference ranges. |
+
 ## Methodology and known gaps
 
 Each range was checked against the page it cites. Where the source did not state the number, the range was aligned to the source or given a source that does. The rule is strict: **every bound appears, word for word, in a cited source**, and each range carries that quote and the date it was checked. If a source gives only an upper limit, the lower bound is left open rather than invented. Where several sources disagree, the range follows the one it cites, not an average. Derived calculations follow the same rule for their formula and constants: the formula cites a source with a verbatim quote, and its optimal range cites its own source. SI conversion factors are cited per biomarker.
