@@ -239,6 +239,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 20px 18px 48px; }
 .target-box strong { color: var(--ink); }
 .pe-computed .source { margin-top: 7px; }
 .unresolved-note { margin: 5px 0 0; font-size: 13px; color: #7c2d12; }
+.calc-status { margin: 0 0 7px; font-size: 13px; color: var(--muted); }
+.calc-status.ok { color: inherit; }
+.calc-status .btn { margin-left: 6px; }
 .pe-empty { padding: 24px; text-align: center; background: #fff; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
 
 .honesty-note { margin: 18px 0 0; padding: 10px 12px; background: var(--neutral-bg); border-radius: 8px; color: var(--muted); font-size: 12.5px; }
