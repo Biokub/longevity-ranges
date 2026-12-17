@@ -1,0 +1,20 @@
+id: complement-c3
+code: COMPLEMENT_C3
+name: { en: "Complement component 3", fr: "Complément C3" }
+abbreviation: "C3"
+category: immune
+unit: "mg/dL"
+loinc: "4485-9"
+description: "Central protein of the complement cascade; consumed in active autoimmune disease and some kidney diseases, raised as an acute-phase reactant."
+ranges:
+  - sex: all
+    age: { min: null, max: null }
+    optimal: { min: 88, max: 201 }
+    basis: lab-reference
+    source:
+      citation: "MedlinePlus (US National Library of Medicine), Complement"
+      urls:
+        - https://medlineplus.gov/ency/article/003456.htm
+      quote: "C3 levels: 88 to 201 mg/dL"
+      accessed: "2026-12-17"
+    note: "Standard laboratory reference interval, not a longevity target."
