@@ -9,7 +9,7 @@ aliases:
   en: ["Urate", "Serum urate", "Serum uric acid", "URIC"]
   fr: ["Uricémie", "Urate", "Acide urique sérique"]
 specimen: ["serum", "plasma"]
-direction: lower_better
+direction: in_range
 si:
   unit: "mmol/L"
   factor: 0.059
@@ -20,24 +20,39 @@ si:
     quote: "Uric acid serum mg/dL 0.059 mmol/L 16.9"
     accessed: "2026-12-17"
 ranges:
-  - sex: all
+  - sex: male
     age: { min: null, max: null }
-    optimal: { min: null, max: 5.5 }
-    basis: functional
+    optimal: { min: 3, max: 6.9 }
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: Uric Acid (functional medicine optimal range)"
+      citation: "Konta et al. 2020, Sci Rep: serum uric acid and mortality in 500,511 Japanese adults aged 40-74 (nationwide health checkup cohort)"
       urls:
-        - https://lamkinclinic.com/uric-acid/
-      quote: "FM Optimal Below 5.5 mg/dL"
-      accessed: "2026-12-17"
+        - https://pubmed.ncbi.nlm.nih.gov/32269262/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC7142123/
+      quote: "A significant increase in the hazard ratio for all-cause mortality was noted with serum uric acid levels ≥ 7 mg/dL in men and ≥ 5 mg/dL in women."
+      accessed: "2026-12-18"
+    note: "J-shaped relation. In men, adjusted all-cause mortality was higher from 7 mg/dL (HR 1.18 at 7.0-7.9) and below 2.9 mg/dL (HR 1.49, Table 3); 3.0-6.9 mg/dL did not differ significantly from the lowest-risk group."
     elite:
-      min: null
+      min: 4
       max: 4.9
-      basis: functional
+      basis: longevity
       source:
-        citation: "Peter Attia, Metabolic dysfunction case study and a framework for metabolic health (The Drive show notes)"
+        citation: "Konta et al. 2020, Sci Rep: serum uric acid and mortality in 500,511 Japanese adults aged 40-74 (nationwide health checkup cohort)"
         urls:
-          - https://peterattiamd.com/metabolic-dysfunction-case-study-and-a-framework-for-metabolic-health/
-        quote: "Peter wants his patients below 5 on the uric acid scale, 'non-negotiable'"
+          - https://pubmed.ncbi.nlm.nih.gov/32269262/
+          - https://pmc.ncbi.nlm.nih.gov/articles/PMC7142123/
+        quote: "the uric acid group with the lowest HR for mortality (4.0–4.9 mg/dL in both males and females"
         accessed: "2026-12-18"
-      note: "Clinician target from a podcast, not outcome data; upper bound 4.9 on a one-decimal report."
+      note: "Lowest-mortality group. Consistent with Peter Attia's clinical target of below 5 mg/dL."
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: 3, max: 4.9 }
+    basis: longevity
+    source:
+      citation: "Konta et al. 2020, Sci Rep: serum uric acid and mortality in 500,511 Japanese adults aged 40-74 (nationwide health checkup cohort)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/32269262/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC7142123/
+      quote: "A significant increase in the hazard ratio for all-cause mortality was noted with serum uric acid levels ≥ 7 mg/dL in men and ≥ 5 mg/dL in women."
+      accessed: "2026-12-18"
+    note: "J-shaped relation. In women, adjusted all-cause mortality was higher from 5 mg/dL (HR 1.20 at 5.0-5.9) and below 2.9 mg/dL (HR 1.52, Table 3); the lowest-risk group was 4.0-4.9 mg/dL."

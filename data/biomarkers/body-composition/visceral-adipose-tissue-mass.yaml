@@ -1,0 +1,37 @@
+id: visceral-adipose-tissue-mass
+code: VISCERAL_ADIPOSE_TISSUE_MASS
+name: { en: "Visceral adipose tissue mass (DXA)", fr: "Masse de tissu adipeux viscéral (DXA)" }
+abbreviation: "VAT mass"
+category: body-composition
+unit: "g"
+loinc: null
+description: "Mass of intra-abdominal visceral fat estimated by whole-body DXA, as reported by DXA software (for example GE Lunar CoreScan). Non-blood longevity metric, not a lab biomarker. For an area measured by CT or MRI, see visceral-adipose-tissue."
+aliases:
+  en: ["Visceral fat mass", "VAT mass (DXA)", "DXA visceral fat", "DEXA visceral fat"]
+  fr: ["Masse de graisse viscérale", "Graisse viscérale DXA", "Graisse viscérale DEXA"]
+direction: lower_better
+ranges:
+  - sex: male
+    age: { min: 40, max: null }
+    optimal: { min: null, max: 1858 }
+    basis: longevity
+    source:
+      citation: "Lundblad et al. 2021, J Obes: Reference values for DXA-derived visceral adipose tissue in adults 40 years and older from a European population (Tromsø Study 2015-2016, 3,675 adults)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/34055405/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC8147540/
+      quote: "In men, suggested thresholds and odds for MetS were ≥1859 (OR: 4.03)"
+      accessed: "2026-12-18"
+    note: "Threshold that best predicted metabolic syndrome (Youden's index), not mortality data; target is below it. Norwegian adults aged 40-84 scanned on a GE Lunar Prodigy; the authors advise applying it only with the same DXA device and protocol."
+  - sex: female
+    age: { min: 40, max: null }
+    optimal: { min: null, max: 1133 }
+    basis: longevity
+    source:
+      citation: "Lundblad et al. 2021, J Obes: Reference values for DXA-derived visceral adipose tissue in adults 40 years and older from a European population (Tromsø Study 2015-2016, 3,675 adults)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/34055405/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC8147540/
+      quote: "suggested thresholds of VATg, VATindex, and VAT% in women are ≥1134, ≥0.44, and ≥ 40.3, respectively"
+      accessed: "2026-12-18"
+    note: "Threshold that best predicted metabolic syndrome (Youden's index), not mortality data; target is below it. Norwegian adults aged 40-84 scanned on a GE Lunar Prodigy; the authors advise applying it only with the same DXA device and protocol."

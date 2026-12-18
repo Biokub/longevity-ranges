@@ -1229,14 +1229,14 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
             "range": {
               "high": {
-                "value": 80,
+                "value": 88,
                 "unit": "mg/dL",
                 "system": "http://unitsofmeasure.org",
                 "code": "mg/dL"
@@ -1248,21 +1248,29 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Triglycerides (functional medicine optimal range)"
+                    "valueString": "Thomsen et al. 2014, Clin Chem: Low nonfasting triglycerides and reduced all-cause mortality, a mendelian randomization study (Copenhagen City Heart Study, 13,957 adults)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/triglycerides/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/24436475/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1373/clinchem.2013.219881"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal Below 80 mg/dL"
+                    "valueString": "0.59 (0.51-0.68) for individuals with nonfasting triglycerides <89 mg/dL (<1.00 mmol/L)"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Lowest all-cause mortality below 89 mg/dL (HR 0.59 versus 266-442 mg/dL), and genetically lower triglycerides also lowered mortality. Measured nonfasting; fasting values run lower, so the bound is conservative on a fasting sample. Upper bound 88 on a whole-number report."
               }
             ]
           }
@@ -2174,14 +2182,21 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
+            "gender": "male",
             "range": {
+              "low": {
+                "value": 3,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
               "high": {
-                "value": 5.5,
+                "value": 6.9,
                 "unit": "mg/dL",
                 "system": "http://unitsofmeasure.org",
                 "code": "mg/dL"
@@ -2193,21 +2208,29 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Uric Acid (functional medicine optimal range)"
+                    "valueString": "Konta et al. 2020, Sci Rep: serum uric acid and mortality in 500,511 Japanese adults aged 40-74 (nationwide health checkup cohort)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/uric-acid/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/32269262/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7142123/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal Below 5.5 mg/dL"
+                    "valueString": "A significant increase in the hazard ratio for all-cause mortality was noted with serum uric acid levels ≥ 7 mg/dL in men and ≥ 5 mg/dL in women."
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "J-shaped relation. In men, adjusted all-cause mortality was higher from 7 mg/dL (HR 1.18 at 7.0-7.9) and below 2.9 mg/dL (HR 1.49, Table 3); 3.0-6.9 mg/dL did not differ significantly from the lowest-risk group."
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/elite",
@@ -2215,6 +2238,12 @@
                   {
                     "url": "range",
                     "valueRange": {
+                      "low": {
+                        "value": 4,
+                        "unit": "mg/dL",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg/dL"
+                      },
                       "high": {
                         "value": 4.9,
                         "unit": "mg/dL",
@@ -2228,15 +2257,19 @@
                     "extension": [
                       {
                         "url": "citation",
-                        "valueString": "Peter Attia, Metabolic dysfunction case study and a framework for metabolic health (The Drive show notes)"
+                        "valueString": "Konta et al. 2020, Sci Rep: serum uric acid and mortality in 500,511 Japanese adults aged 40-74 (nationwide health checkup cohort)"
                       },
                       {
                         "url": "url",
-                        "valueUrl": "https://peterattiamd.com/metabolic-dysfunction-case-study-and-a-framework-for-metabolic-health/"
+                        "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/32269262/"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7142123/"
                       },
                       {
                         "url": "quote",
-                        "valueString": "Peter wants his patients below 5 on the uric acid scale, 'non-negotiable'"
+                        "valueString": "the uric acid group with the lowest HR for mortality (4.0–4.9 mg/dL in both males and females"
                       },
                       {
                         "url": "accessed",
@@ -2245,6 +2278,63 @@
                     ]
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "low": {
+                "value": 3,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
+              "high": {
+                "value": 4.9,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Konta et al. 2020, Sci Rep: serum uric acid and mortality in 500,511 Japanese adults aged 40-74 (nationwide health checkup cohort)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/32269262/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7142123/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "A significant increase in the hazard ratio for all-cause mortality was noted with serum uric acid levels ≥ 7 mg/dL in men and ≥ 5 mg/dL in women."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "J-shaped relation. In women, adjusted all-cause mortality was higher from 5 mg/dL (HR 1.20 at 5.0-5.9) and below 2.9 mg/dL (HR 1.52, Table 3); the lowest-risk group was 4.0-4.9 mg/dL."
               }
             ]
           }
@@ -4319,7 +4409,7 @@
         "experimental": true,
         "publisher": "Biokub",
         "title": "Visceral adipose tissue area",
-        "description": "Cross-sectional area of intra-abdominal visceral fat, usually measured by CT or MRI. Non-blood longevity metric, not a lab biomarker.",
+        "description": "Cross-sectional area of intra-abdominal visceral fat, usually measured by CT or MRI. Non-blood longevity metric, not a lab biomarker. For a DXA mass in grams, see visceral-adipose-tissue-mass.",
         "code": {
           "coding": [
             {
@@ -4389,6 +4479,143 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Japanese Society for the Study of Obesity diagnostic threshold is ≥100 cm2; target is below it. Measured by CT at the umbilical level (or MRI); area depends strongly on imaging modality, slice level and analysis software. Not validated as a universal target across ancestries."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "visceral-adipose-tissue-mass",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Visceral adipose tissue mass (DXA)",
+        "description": "Mass of intra-abdominal visceral fat estimated by whole-body DXA, as reported by DXA software (for example GE Lunar CoreScan). Non-blood longevity metric, not a lab biomarker. For an area measured by CT or MRI, see visceral-adipose-tissue.",
+        "code": {
+          "coding": [
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "VISCERAL_ADIPOSE_TISSUE_MASS",
+              "display": "Visceral adipose tissue mass (DXA)"
+            }
+          ],
+          "text": "Visceral adipose tissue mass (DXA)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 40,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 1858,
+                "unit": "g"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lundblad et al. 2021, J Obes: Reference values for DXA-derived visceral adipose tissue in adults 40 years and older from a European population (Tromsø Study 2015-2016, 3,675 adults)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/34055405/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8147540/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "In men, suggested thresholds and odds for MetS were ≥1859 (OR: 4.03)"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Threshold that best predicted metabolic syndrome (Youden's index), not mortality data; target is below it. Norwegian adults aged 40-84 scanned on a GE Lunar Prodigy; the authors advise applying it only with the same DXA device and protocol."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 40,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 1133,
+                "unit": "g"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lundblad et al. 2021, J Obes: Reference values for DXA-derived visceral adipose tissue in adults 40 years and older from a European population (Tromsø Study 2015-2016, 3,675 adults)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/34055405/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8147540/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "suggested thresholds of VATg, VATindex, and VAT% in women are ≥1134, ≥0.44, and ≥ 40.3, respectively"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Threshold that best predicted metabolic syndrome (Youden's index), not mortality data; target is below it. Norwegian adults aged 40-84 scanned on a GE Lunar Prodigy; the authors advise applying it only with the same DXA device and protocol."
               }
             ]
           }
@@ -10192,14 +10419,14 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
             "range": {
               "high": {
-                "value": 0.9,
+                "value": 0.93,
                 "unit": "mg/L",
                 "system": "http://unitsofmeasure.org",
                 "code": "mg/L"
@@ -10211,25 +10438,29 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Cystatin C (functional medicine optimal range)"
+                    "valueString": "Foley et al. 2011, Nephrol Dial Transplant: Cystatin C, mortality risk and clinical triage in US adults (NHANES 1988-94, followed through 2006)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/cystatin-c/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/20961890/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3145398/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal Below 0.90 mg/L"
+                    "valueString": "A threshold cystatin C value of 0.94 mg/L exhibited the best maximum combined value of sensitivity and specificity for predicting death"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Assay and standardization vary. Useful with creatinine for CKD-EPI 2021 eGFRcr-cys."
+                "valueString": "Mortality-discrimination threshold in US adults, not a proven optimal target; upper bound 0.93 on a two-decimal report. Measured before the 2010 IFCC standardization of cystatin C assays, so results can shift by assay. Useful with creatinine for CKD-EPI 2021 eGFRcr-cys."
               }
             ]
           }
