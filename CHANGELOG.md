@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Explorer: the Explore tab is now a dark context graph. Entries are points grouped in their category bubble, laid out so that categories joined by a derived calculation sit side by side, and links join each calculation to its inputs. Hover shows the optimal range for the profile; click opens the full card with sources and connected entries. Search, kind, category, basis and the sex, age and ancestry profile filter the graph; a Graph/List toggle keeps the card list, which is also used for printing.
+- Explorer: compact one-line header with the Biokub logo, icon links to GitHub and npm, and the dataset version next to the medical notice.
+- README: animated preview of the explorer (`docs/explorer-graph.gif`).
+
 ## [1.3.0] - 2026-12-18
 
 ### Added

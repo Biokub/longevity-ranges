@@ -634,8 +634,11 @@ Each biomarker looks like this:
 
 ### Explorer and personal lab panel
 
+[![Longevity Ranges explorer: biomarkers grouped by category in a context graph; selecting PhenoAge, hs-CRP and HOMA-IR shows their ranges, sources and connected inputs](docs/explorer-graph.gif)](https://explorer.biokub.com/)
+
 [`dist/explorer.html`](dist/explorer.html) is a single self-contained page generated from the dataset. Open it on [explorer.biokub.com](https://explorer.biokub.com/), locally, or from the CDN link above; it needs no backend and makes no network requests. It provides:
 
+- a context graph: every entry is a point grouped in its category bubble, and links join each derived calculation to the biomarkers it is computed from. Hover a point for its optimal range for the profile, click it for the full card with sources and connected entries. A Graph/List toggle switches to the card list;
 - full-text search and filters over biomarker, metric and calculation entries (name in English and French, abbreviation, id, code, LOINC, category, kind and basis);
 - sex, age and ancestry profile controls that highlight the matching sex/age/ancestry range and show every optimal range with its basis, applies-to, source citation, verbatim quote, links and accessed date;
 - an EN/FR switch for the interface and the bilingual labels (entry, category and ancestry names, calculation interpretations). It defaults to the browser language, can be forced with `?lang=en` or `?lang=fr`, and is remembered in `localStorage`. Descriptions, range notes, citations and quotes are published in English only and stay in English;

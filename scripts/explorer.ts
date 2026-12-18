@@ -14,16 +14,17 @@ const HTML = `<!doctype html>
 <header class="app-header no-print">
   <div class="header-inner">
     <div class="brand-row">
-      <span class="brand-product" data-i18n="title">Explorer</span>
-      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <h1>Longevity Ranges</h1>
+      <p class="sub"><span id="dataset-meta"></span><span class="disclaimer" id="disclaimer"></span></p>
+      <div class="brand-right">
+        <p class="header-links"><a class="gh-link icon-only" id="github-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">__GITHUB__</a><a class="gh-link icon-only" href="https://www.npmjs.com/package/longevity-ranges" target="_blank" rel="noopener noreferrer" aria-label="npm" title="npm">__NPM__</a></p>
+        <a class="bk-home" href="https://biokub.com" target="_blank" rel="noopener noreferrer" title="biokub.com">__BIOKUB__</a>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
       </div>
     </div>
-    <h1>Longevity Ranges</h1>
-    <p class="sub" id="dataset-meta"></p>
-    <p class="header-links"><a class="gh-link" id="github-link" href="#" target="_blank" rel="noopener noreferrer">__GITHUB__<span>GitHub</span></a> · <a class="gh-link" href="https://www.npmjs.com/package/longevity-ranges" target="_blank" rel="noopener noreferrer">__NPM__<span>npm</span></a></p>
-    <p class="disclaimer" id="disclaimer"></p>
     <nav class="tabs" aria-label="Views">
       <button class="tab active" type="button" data-tab="explore"><span data-i18n="tabExplore">Explore</span></button>
       <button class="tab" type="button" data-tab="api"><span data-i18n="tabApi">MCP &amp; API</span></button>
@@ -55,34 +56,76 @@ const HTML = `<!doctype html>
 
 <main>
   <section id="view-explore" class="view active">
-    <div class="filters no-print" aria-label="Filters">
-      <label class="search-field"><span data-i18n="search">Search</span>
-        <input id="filter-search" type="search" placeholder="Name, abbreviation, id, LOINC, category…" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
-      </label>
-      <label><span data-i18n="kind">Kind</span>
-        <select id="filter-kind">
-          <option value="" data-i18n="allKinds">All kinds</option>
-          <option value="biomarker" data-i18n="kindsBiomarker">Biomarkers</option>
-          <option value="metric" data-i18n="kindsMetric">Longevity metrics</option>
-          <option value="calculation" data-i18n="kindsCalculation">Calculations</option>
-        </select>
-      </label>
-      <label><span data-i18n="category">Category</span>
-        <select id="filter-category"></select>
-      </label>
-      <label><span data-i18n="basis">Basis</span>
-        <select id="filter-basis">
-          <option value="" data-i18n="allBases">All bases</option>
-          <option value="longevity" data-i18n="basisLongevity">Longevity</option>
-          <option value="functional" data-i18n="basisFunctional">Functional</option>
-          <option value="lab-reference" data-i18n="basisLab">Lab reference</option>
-        </select>
-      </label>
-      <label class="check"><input id="filter-profile" type="checkbox"> <span data-i18n="applicable">Applicable to my profile</span></label>
-      <button id="clear-filters" class="btn ghost no-print" type="button" data-i18n="clear">Clear</button>
+    <div class="gx" id="gx" data-mode="graph">
+      <div class="gx-hud no-print" aria-label="Filters">
+        <div class="gx-row">
+          <label class="gx-search"><span data-i18n="search">Search</span>
+            <input id="filter-search" type="search" placeholder="Name, abbreviation, id, LOINC, category…" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+          </label>
+          <label><span data-i18n="kind">Kind</span>
+            <select id="filter-kind">
+              <option value="" data-i18n="allKinds">All kinds</option>
+              <option value="biomarker" data-i18n="kindsBiomarker">Biomarkers</option>
+              <option value="metric" data-i18n="kindsMetric">Longevity metrics</option>
+              <option value="calculation" data-i18n="kindsCalculation">Calculations</option>
+            </select>
+          </label>
+          <label><span data-i18n="category">Category</span>
+            <select id="filter-category"></select>
+          </label>
+          <label><span data-i18n="basis">Basis</span>
+            <select id="filter-basis">
+              <option value="" data-i18n="allBases">All bases</option>
+              <option value="longevity" data-i18n="basisLongevity">Longevity</option>
+              <option value="functional" data-i18n="basisFunctional">Functional</option>
+              <option value="lab-reference" data-i18n="basisLab">Lab reference</option>
+            </select>
+          </label>
+        </div>
+        <div class="gx-row gx-row-profile">
+          <span class="gx-tag" data-i18n="profile">Your profile</span>
+          <label class="gx-inline"><span data-i18n="sex">Sex</span>
+            <select id="gx-sex">
+              <option value="" data-i18n="notSet">Not set</option>
+              <option value="male" data-i18n="male">Male</option>
+              <option value="female" data-i18n="female">Female</option>
+            </select>
+          </label>
+          <label class="gx-inline"><span data-i18n="age">Age</span>
+            <input id="gx-age" type="number" min="0" max="120" step="1" inputmode="numeric" placeholder="years" data-i18n-placeholder="years">
+          </label>
+          <label class="gx-inline"><span data-i18n="ancestry">Ancestry</span>
+            <select id="gx-ancestry"></select>
+          </label>
+          <label class="gx-check"><input id="filter-profile" type="checkbox"> <span data-i18n="applicable">Applicable to my profile</span></label>
+          <span class="gx-spacer"></span>
+          <div class="gx-toggle" role="group">
+            <button type="button" data-gx-mode="graph" aria-pressed="true" data-i18n="viewGraph">Graph</button>
+            <button type="button" data-gx-mode="list" aria-pressed="false" data-i18n="viewList">List</button>
+          </div>
+          <button id="clear-filters" class="gx-btn" type="button" data-i18n="clear">Clear</button>
+        </div>
+      </div>
+      <div class="gx-stage" id="gx-stage">
+        <svg id="gx-svg" class="gx-svg" role="img" aria-label="Biomarker context graph"></svg>
+        <div class="gx-status no-print"><span id="gx-count"></span></div>
+        <div class="gx-legend no-print" id="gx-legend"></div>
+        <div class="gx-zoom no-print">
+          <button type="button" data-gx-zoom="in" aria-label="Zoom in">+</button>
+          <button type="button" data-gx-zoom="out" aria-label="Zoom out">−</button>
+          <button type="button" data-gx-zoom="fit" aria-label="Fit">⤢</button>
+        </div>
+        <div class="gx-tip" id="gx-tip" hidden></div>
+        <aside class="gx-drawer" id="gx-drawer" hidden>
+          <button type="button" class="gx-close" id="gx-close" aria-label="Close">×</button>
+          <div id="gx-drawer-body"></div>
+        </aside>
+      </div>
+      <div class="gx-list">
+        <p class="results-meta"><span id="result-count"></span> <span id="profile-note" class="profile-note"></span></p>
+        <div id="results" class="cards"></div>
+      </div>
     </div>
-    <p class="results-meta"><span id="result-count"></span> <span id="profile-note" class="profile-note"></span></p>
-    <div id="results" class="cards"></div>
   </section>
 
   <section id="view-panel" class="view">
@@ -211,6 +254,8 @@ export function toExplorer(doc: unknown, calcJs: string, functionNames: Record<s
   const github = readFileSync(new URL("./explorer/github.svg", import.meta.url), "utf8").trim();
   // npm logo from Simple Icons (CC0, simpleicons.org).
   const npm = readFileSync(new URL("./explorer/npm.svg", import.meta.url), "utf8").trim();
+  // Biokub logo (biokub-website/public/biokub-logo.svg), fills switched to currentColor.
+  const biokub = readFileSync(new URL("./explorer/biokub.svg", import.meta.url), "utf8").trim();
   const json = JSON.stringify(doc)
     .replace(/</g, "\\u003c")
     .replace(/\u2028/g, "\\u2028")
@@ -218,6 +263,7 @@ export function toExplorer(doc: unknown, calcJs: string, functionNames: Record<s
   return HTML.replace("__CSS__", () => css.replace("__FONT__", () => font))
     .replaceAll("__GITHUB__", () => github)
     .replaceAll("__NPM__", () => npm)
+    .replace("__BIOKUB__", () => biokub)
     .replaceAll("__API_DOCS__", () => "https://github.com/Biokub/longevity-ranges/blob/main/docs/API.md")
     .replace("__DATA__", () => json)
     .replace("__CALC__", () => toCalcScript(calcJs, functionNames).replace(/<\/script/gi, "<\\/script"))

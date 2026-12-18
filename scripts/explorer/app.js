@@ -77,7 +77,7 @@
       copy: "Copy",
       toastCopied: "Copied",
       disclaimer: "Educational reference for adults. Not medical advice.",
-      datasetMeta: "{entries} entries · {ranges} sourced ranges · dataset v{version}",
+      datasetMeta: "dataset v{version}",
       kindBiomarker: "Biomarker",
       kindMetric: "Longevity metric",
       kindCalculation: "Calculation",
@@ -137,6 +137,22 @@
       forProfile: "For your profile:",
       noProfileMatch: "No range matches your profile: {reason}",
       resultCount: "{shown} of {total} entries shown",
+      viewGraph: "Graph",
+      viewList: "List",
+      graphCount: "{shown} of {total} nodes",
+      legendBiomarker: "Biomarker",
+      legendMetric: "Longevity metric",
+      legendCalc: "Calculation",
+      legendLink: "Calculation input",
+      legendResolved: "Range resolved for your profile",
+      legendUnresolved: "Not resolved for your profile",
+      legendValue: "Your value: in range / out of range",
+      inputsOf: "Inputs",
+      usedIn: "Used in",
+      connections: "Connections",
+      rangesCount: "{count} ranges",
+      oneRange: "1 range",
+      clickForDetails: "Click for sources",
       profileNote: "Profile: {profile}",
       applicableOnly: "applicable only",
       matchHighlighted: "matching range highlighted",
@@ -270,7 +286,7 @@
       copy: "Copier",
       toastCopied: "Copié",
       disclaimer: "Référence éducative pour adultes. Ne constitue pas un avis médical.",
-      datasetMeta: "{entries} entrées · {ranges} plages sourcées · données v{version}",
+      datasetMeta: "données v{version}",
       kindBiomarker: "Biomarqueur",
       kindMetric: "Indicateur de longévité",
       kindCalculation: "Calcul",
@@ -330,6 +346,22 @@
       forProfile: "Pour votre profil :",
       noProfileMatch: "Aucune plage ne correspond à votre profil : {reason}",
       resultCount: "{shown} entrées affichées sur {total}",
+      viewGraph: "Graphe",
+      viewList: "Liste",
+      graphCount: "{shown} nœuds sur {total}",
+      legendBiomarker: "Biomarqueur",
+      legendMetric: "Métrique de longévité",
+      legendCalc: "Calcul",
+      legendLink: "Entrée de calcul",
+      legendResolved: "Plage résolue pour votre profil",
+      legendUnresolved: "Non résolue pour votre profil",
+      legendValue: "Votre valeur : dans la plage / hors plage",
+      inputsOf: "Entrées",
+      usedIn: "Utilisé dans",
+      connections: "Connexions",
+      rangesCount: "{count} plages",
+      oneRange: "1 plage",
+      clickForDetails: "Cliquer pour les sources",
       profileNote: "Profil : {profile}",
       applicableOnly: "applicables uniquement",
       matchHighlighted: "plage correspondante mise en évidence",
@@ -1117,6 +1149,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
           )
           .join("\n")
       : `<div class="empty-state">${esc(t("noResults"))}</div>`;
+    updateGraph();
   }
 
   function renderSummaryHtml() {
@@ -1289,6 +1322,10 @@ ${group.ids
       view.classList.toggle("active", view.id === `view-${name}`);
     });
     document.body.dataset.tab = name;
+    if (name === "explore") {
+      updateGraph();
+      if (GX.mode === "graph") requestAnimationFrame(() => fitGraph(false));
+    }
   }
 
   function updatePanelCount() {
@@ -1506,6 +1543,7 @@ ${phenoResultHtml(status)}
     state.profile.sex = document.getElementById("profile-sex").value;
     state.profile.age = document.getElementById("profile-age").value;
     state.profile.ancestry = document.getElementById("profile-ancestry").value;
+    syncProfileInputs();
     saveState();
     renderExplore();
     renderPanel();
@@ -1561,6 +1599,9 @@ ${phenoResultHtml(status)}
         .map((population) => `<option value="${esc(population.id)}">${esc(loc(population.name))}</option>`),
     ].join("");
     ancestrySelect.value = state.profile.ancestry;
+    const gxAncestry = document.getElementById("gx-ancestry");
+    gxAncestry.innerHTML = ancestrySelect.innerHTML;
+    gxAncestry.value = state.profile.ancestry;
 
     const categorySelect = document.getElementById("filter-category");
     const selectedCategory = categorySelect.value;
@@ -1591,14 +1632,10 @@ ${phenoResultHtml(status)}
     document.querySelectorAll(".lang-switch button[data-lang]").forEach((button) => {
       button.setAttribute("aria-pressed", button.dataset.lang === lang ? "true" : "false");
     });
-    const rangeCount = ENTRIES.reduce((total, entry) => total + entry.ranges.length, 0);
-    document.getElementById("dataset-meta").textContent = t("datasetMeta", {
-      entries: ENTRIES.length,
-      ranges: rangeCount,
-      version: DATA.version,
-    });
+    document.getElementById("dataset-meta").textContent = t("datasetMeta", { version: DATA.version });
     document.getElementById("disclaimer").textContent = lang === "en" ? DATA.disclaimer : t("disclaimer");
     renderSelectOptions();
+    applyGraphLanguage();
   }
 
   function setLanguage(next) {
@@ -1613,6 +1650,601 @@ ${phenoResultHtml(status)}
     renderExplore();
     renderPanel();
     renderAddCombo();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Context graph: category hubs on a ring, entries clustered around their hub,
+  // packed into a point cloud; calculation inputs drawn as links between points.
+  // ---------------------------------------------------------------------------
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const GX = {
+    built: false,
+    nodes: new Map(),
+    hubs: new Map(),
+    links: [],
+    view: { x: 0, y: 0, k: 1 },
+    bounds: null,
+    selected: null,
+    hover: null,
+    visible: new Set(),
+    mode: "graph",
+  };
+
+  function svgEl(tag, attrs, parent) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [key, value] of Object.entries(attrs || {})) el.setAttribute(key, String(value));
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  function hexPath(r) {
+    const pts = [];
+    for (let i = 0; i < 6; i += 1) {
+      const a = Math.PI / 6 + (i * Math.PI) / 3;
+      pts.push(`${(r * Math.cos(a)).toFixed(2)},${(r * Math.sin(a)).toFixed(2)}`);
+    }
+    return `M${pts.join("L")}Z`;
+  }
+
+  function buildGraph() {
+    const svg = document.getElementById("gx-svg");
+    if (!svg) return;
+    svg.innerHTML = "";
+    GX.nodes.clear();
+    GX.hubs.clear();
+    GX.links = [];
+
+    const cats = [...categoryById.values()]
+      .filter((cat) => ENTRIES.some((entry) => entry.category === cat.id))
+      .sort((a, b) => a.order - b.order);
+    const SPACING = 21;
+    const PAD = 22;
+    const clusters = cats.map((cat, index) => {
+      const members = ENTRIES.filter((entry) => entry.category === cat.id).sort(
+        (a, b) => KIND_ORDER[b.kind] - KIND_ORDER[a.kind] || a.abbreviation.localeCompare(b.abbreviation),
+      );
+      const r = SPACING * Math.sqrt(members.length + 0.6) + 12;
+      // Golden-angle seed: deterministic, roughly even start positions.
+      const seed = 60 * Math.sqrt(index + 1);
+      const a = index * 2.39996323;
+      // Collision radius also leaves room for the category title above the bubble.
+      const title = Math.max(cat.name.en.length, cat.name.fr.length) + 1;
+      const cr = Math.max(r, title * 3.1);
+      return { cat, members, r, cr, x: seed * Math.cos(a) * 1.6, y: seed * Math.sin(a), hue: Math.round((index * 360) / cats.length + 185) % 360 };
+    });
+    const clusterOf = new Map();
+    clusters.forEach((c) => c.members.forEach((entry) => clusterOf.set(entry.id, c)));
+
+    // Category pairs joined by calculation inputs pull together, so links stay short.
+    const pairs = new Map();
+    for (const entry of ENTRIES) {
+      if (entry.kind !== "calculation") continue;
+      for (const input of entry.inputs || []) {
+        const a = clusterOf.get(input.ref);
+        const b = clusterOf.get(entry.id);
+        if (!a || !b || a === b) continue;
+        const key = a.cat.order < b.cat.order ? `${a.cat.id}|${b.cat.id}` : `${b.cat.id}|${a.cat.id}`;
+        const pair = pairs.get(key) || { a, b, w: 0 };
+        pair.w += 1;
+        pairs.set(key, pair);
+      }
+    }
+
+    // Pack the clusters: gravity (wider than tall), link springs, hard collisions.
+    const ASPECT = 1.9;
+    for (let step = 0; step < 900; step += 1) {
+      const cool = 1 - step / 900;
+      for (const c of clusters) {
+        c.x -= c.x * 0.012 * cool;
+        c.y -= c.y * 0.012 * ASPECT * cool;
+      }
+      for (const { a, b, w } of pairs.values()) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const target = a.cr + b.cr + PAD;
+        const f = ((d - target) / d) * Math.min(0.05, 0.012 * w) * cool;
+        a.x += dx * f; a.y += dy * f;
+        b.x -= dx * f; b.y -= dy * f;
+      }
+      for (let i = 0; i < clusters.length; i += 1) {
+        for (let j = i + 1; j < clusters.length; j += 1) {
+          const a = clusters[i];
+          const b = clusters[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const d = Math.hypot(dx, dy) || 0.01;
+          const min = a.cr + b.cr + PAD;
+          if (d < min) {
+            const push = (min - d) / d / 2;
+            a.x -= dx * push; a.y -= dy * push;
+            b.x += dx * push; b.y += dy * push;
+          }
+        }
+      }
+    }
+
+    const defs = svgEl("defs", {}, svg);
+    const glow = svgEl("filter", { id: "gx-glow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
+    svgEl("feGaussianBlur", { stdDeviation: "2.4", result: "b" }, glow);
+    const merge = svgEl("feMerge", {}, glow);
+    svgEl("feMergeNode", { in: "b" }, merge);
+    svgEl("feMergeNode", { in: "SourceGraphic" }, merge);
+
+    const root = svgEl("g", { class: "gx-root" }, svg);
+    const fieldLayer = svgEl("g", { class: "gx-fields" }, root);
+    const linkLayer = svgEl("g", { class: "gx-links" }, root);
+    const nodeLayer = svgEl("g", { class: "gx-nodes" }, root);
+    const hubLayer = svgEl("g", { class: "gx-hubs" }, root);
+    GX.root = root;
+
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const c of clusters) {
+      const color = `hsl(${c.hue} 95% 64%)`;
+      const hub = { id: c.cat.id, cat: c.cat, x: c.x, y: c.y, radius: c.r, color, members: [], count: c.members.length };
+      GX.hubs.set(c.cat.id, hub);
+      const field = svgEl("circle", { cx: c.x, cy: c.y, r: c.r, class: "gx-hub-field", "data-hub": c.cat.id, style: `--c:${color}` }, fieldLayer);
+      const hubG = svgEl("g", { class: "gx-hub", "data-hub": c.cat.id, transform: `translate(${c.x.toFixed(1)},${(c.y - c.r - 5).toFixed(1)})`, style: `--c:${color}` }, hubLayer);
+      hub.label = svgEl("text", { "text-anchor": "middle", class: "gx-hub-label" }, hubG);
+      hub.el = hubG;
+      hub.field = field;
+      minX = Math.min(minX, c.x - c.r - 40);
+      maxX = Math.max(maxX, c.x + c.r + 40);
+      minY = Math.min(minY, c.y - c.r - 30);
+      maxY = Math.max(maxY, c.y + c.r + 16);
+
+      c.members.forEach((entry, i) => {
+        const r = c.members.length === 1 ? 0 : SPACING * Math.sqrt(i + 0.5);
+        const a = i * 2.39996323;
+        const node = { entry, hub, x: c.x + r * Math.cos(a), y: c.y + r * Math.sin(a), links: [] };
+        const g = svgEl("g", { class: `gx-node kind-${entry.kind}`, "data-id": entry.id, transform: `translate(${node.x.toFixed(1)},${node.y.toFixed(1)})`, style: `--c:${color}` }, nodeLayer);
+        svgEl("circle", { r: 9, class: "gx-halo" }, g);
+        svgEl("circle", { r: 7.5, class: "gx-value-ring" }, g);
+        if (entry.kind === "calculation") svgEl("path", { d: hexPath(5.6), class: "gx-shape" }, g);
+        else if (entry.kind === "metric") svgEl("rect", { x: -3.9, y: -3.9, width: 7.8, height: 7.8, transform: "rotate(45)", class: "gx-shape" }, g);
+        else svgEl("circle", { r: 4.4, class: "gx-shape" }, g);
+        const label = svgEl("text", { y: 6, dy: "0.95em", "text-anchor": "middle", class: "gx-label" }, g);
+        label.textContent = entry.abbreviation;
+        node.el = g;
+        hub.members.push(node);
+        GX.nodes.set(entry.id, node);
+      });
+    }
+
+    for (const node of GX.nodes.values()) {
+      if (node.entry.kind !== "calculation") continue;
+      const seen = new Set();
+      for (const input of node.entry.inputs || []) {
+        const from = GX.nodes.get(input.ref);
+        if (!from || seen.has(input.ref)) continue;
+        seen.add(input.ref);
+        const dx = node.x - from.x;
+        const dy = node.y - from.y;
+        const bend = 0.18;
+        const cx = (from.x + node.x) / 2 - dy * bend;
+        const cy = (from.y + node.y) / 2 + dx * bend;
+        const path = svgEl("path", {
+          d: `M${from.x.toFixed(1)},${from.y.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${node.x.toFixed(1)},${node.y.toFixed(1)}`,
+          class: "gx-link",
+          style: `--c:${from.hub.color};--c2:${node.hub.color}`,
+        }, linkLayer);
+        const link = { from, to: node, el: path };
+        GX.links.push(link);
+        from.links.push(link);
+        node.links.push(link);
+      }
+    }
+
+    GX.bounds = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+    GX.built = true;
+    applyGraphLanguage();
+    fitGraph(false);
+  }
+
+  function applyGraphLanguage() {
+    if (!GX.built) return;
+    for (const hub of GX.hubs.values()) hub.label.textContent = loc(hub.cat.name);
+    const legend = document.getElementById("gx-legend");
+    legend.innerHTML = `<span><svg viewBox="-8 -8 16 16"><circle r="5" class="lg-shape"/></svg>${esc(t("legendBiomarker"))}</span>
+<span><svg viewBox="-8 -8 16 16"><rect x="-4.5" y="-4.5" width="9" height="9" transform="rotate(45)" class="lg-shape"/></svg>${esc(t("legendMetric"))}</span>
+<span><svg viewBox="-8 -8 16 16"><path d="${hexPath(6.5)}" class="lg-shape"/></svg>${esc(t("legendCalc"))}</span>
+<span><svg viewBox="0 -8 22 16"><path d="M1,4 Q11,-8 21,4" class="lg-link"/></svg>${esc(t("legendLink"))}</span>
+<span><svg viewBox="-8 -8 16 16"><circle r="5" class="lg-resolved"/></svg>${esc(t("legendResolved"))}</span>
+<span><svg viewBox="-8 -8 16 16"><circle r="5" class="lg-unresolved"/></svg>${esc(t("legendUnresolved"))}</span>
+<span><svg viewBox="-9 -9 18 18"><circle r="7" class="lg-within"/></svg><svg viewBox="-9 -9 18 18"><circle r="7" class="lg-out"/></svg>${esc(t("legendValue"))}</span>`;
+  }
+
+  function graphFilters() {
+    return {
+      query: normalizeText(document.getElementById("filter-search").value.trim()),
+      kind: document.getElementById("filter-kind").value,
+      category: document.getElementById("filter-category").value,
+      basis: document.getElementById("filter-basis").value,
+      onlyProfile: document.getElementById("filter-profile").checked,
+    };
+  }
+
+  function updateGraph() {
+    if (!GX.built) return;
+    const f = graphFilters();
+    const profile = profileForResolve();
+    const hasProfile = profileHasAny();
+    GX.visible.clear();
+    for (const node of GX.nodes.values()) {
+      const entry = node.entry;
+      let visible = true;
+      if (f.kind && entry.kind !== f.kind) visible = false;
+      if (f.category && entry.category !== f.category) visible = false;
+      if (f.basis && !entry.ranges.some((range) => range.basis === f.basis)) visible = false;
+      node.resolution = hasProfile ? resolveEntry(entry, profile) : null;
+      if (f.onlyProfile && !(node.resolution && node.resolution.ok)) visible = false;
+      const match = Boolean(f.query) && entry.searchText.includes(f.query);
+      const cls = node.el.classList;
+      cls.toggle("hidden", !visible);
+      cls.toggle("match", match);
+      cls.toggle("faded", Boolean(f.query) && !match);
+      cls.toggle("resolved", Boolean(node.resolution && node.resolution.ok));
+      cls.toggle("unresolved", Boolean(node.resolution && !node.resolution.ok));
+      const evaluation = state.entries[entry.id] ? evalForId(entry.id) : null;
+      const status = evaluation && evaluation.kind === "evaluated" ? (evaluation.status === "within" ? "v-within" : "v-out") : "";
+      cls.remove("v-within", "v-out");
+      if (status) cls.add(status);
+      if (visible) GX.visible.add(entry.id);
+    }
+    for (const link of GX.links) {
+      const visible = GX.visible.has(link.from.entry.id) && GX.visible.has(link.to.entry.id);
+      link.el.classList.toggle("hidden", !visible);
+      link.el.classList.toggle("faded", Boolean(f.query) && !link.from.el.classList.contains("match") && !link.to.el.classList.contains("match"));
+    }
+    for (const hub of GX.hubs.values()) {
+      const any = hub.members.some((node) => GX.visible.has(node.entry.id));
+      hub.el.classList.toggle("faded", !any);
+      hub.field.classList.toggle("faded", !any);
+    }
+    document.getElementById("gx-svg").classList.toggle("has-query", Boolean(f.query));
+    document.getElementById("gx-count").textContent = t("graphCount", { shown: GX.visible.size, total: GX.nodes.size });
+    if (GX.selected && GX.visible.has(GX.selected)) renderDrawer(GX.selected);
+    else if (GX.selected) closeDrawer();
+  }
+
+  // Pan and zoom -------------------------------------------------------------
+  function applyView() {
+    const { x, y, k } = GX.view;
+    GX.root.setAttribute("transform", `translate(${x.toFixed(2)},${y.toFixed(2)}) scale(${k.toFixed(4)})`);
+    const svg = document.getElementById("gx-svg");
+    svg.classList.toggle("zoom-near", k > 1.6);
+    // Labels keep a readable on-screen size when zoomed out.
+    svg.style.setProperty("--lk", String(Math.max(1, 1.05 / k)));
+    svg.classList.toggle("zoom-mid", k > 0.6);
+  }
+
+  function stageSize() {
+    const svg = document.getElementById("gx-svg");
+    return { w: svg.clientWidth || 800, h: svg.clientHeight || 600 };
+  }
+
+  function animateView(target, smooth) {
+    if (!smooth || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      GX.view = target;
+      applyView();
+      return;
+    }
+    const start = { ...GX.view };
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / 520);
+      const e = 1 - Math.pow(1 - p, 3);
+      GX.view = { x: start.x + (target.x - start.x) * e, y: start.y + (target.y - start.y) * e, k: start.k + (target.k - start.k) * e };
+      applyView();
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function fitGraph(smooth) {
+    if (!GX.bounds) return;
+    const { w, h } = stageSize();
+    const b = GX.bounds;
+    const k = Math.min(w / b.w, h / b.h) * 0.98;
+    animateView({ k, x: w / 2 - (b.x + b.w / 2) * k, y: h / 2 - (b.y + b.h / 2) * k }, smooth);
+  }
+
+  function focusPoint(px, py, k, smooth) {
+    const { w, h } = stageSize();
+    // Keep the focused point clear of the drawer: on the left of a side drawer, above a bottom sheet.
+    const side = w > 860;
+    const cx = GX.selected && side ? (w - 470) / 2 : w / 2;
+    const cy = GX.selected && !side ? h * 0.22 : h / 2;
+    animateView({ k, x: cx - px * k, y: cy - py * k }, smooth);
+  }
+
+  function zoomAt(factor, cx, cy) {
+    const k = Math.max(0.2, Math.min(6, GX.view.k * factor));
+    const ratio = k / GX.view.k;
+    GX.view = { k, x: cx - (cx - GX.view.x) * ratio, y: cy - (cy - GX.view.y) * ratio };
+    applyView();
+  }
+
+  function initPanZoom() {
+    const svg = document.getElementById("gx-svg");
+    const pointers = new Map();
+    let drag = null;
+    let pinch = null;
+    svg.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      zoomAt(Math.exp(-event.deltaY * (event.ctrlKey ? 0.01 : 0.0018)), event.clientX - rect.left, event.clientY - rect.top);
+    }, { passive: false });
+    svg.addEventListener("pointerdown", (event) => {
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 1) drag = { x: event.clientX, y: event.clientY, vx: GX.view.x, vy: GX.view.y, moved: false, target: event.target };
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: GX.view.k };
+        drag = null;
+      }
+    });
+    svg.addEventListener("pointermove", (event) => {
+      if (pointers.has(event.pointerId)) pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pinch && pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        const rect = svg.getBoundingClientRect();
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        zoomAt((pinch.k * (d / pinch.d)) / GX.view.k, (a.x + b.x) / 2 - rect.left, (a.y + b.y) / 2 - rect.top);
+        return;
+      }
+      if (drag) {
+        const dx = event.clientX - drag.x;
+        const dy = event.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) > 4) {
+          drag.moved = true;
+          svg.setPointerCapture(event.pointerId);
+          svg.classList.add("panning");
+          hideTip();
+        }
+        if (drag.moved) {
+          GX.view = { ...GX.view, x: drag.vx + dx, y: drag.vy + dy };
+          applyView();
+        }
+        return;
+      }
+      onGraphHover(event);
+    });
+    const end = (event) => {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinch = null;
+      if (drag && !drag.moved && event.type === "pointerup") onGraphClick(drag.target);
+      if (pointers.size === 0) {
+        drag = null;
+        svg.classList.remove("panning");
+      }
+    };
+    svg.addEventListener("pointerup", end);
+    svg.addEventListener("pointercancel", end);
+    svg.addEventListener("pointerleave", () => {
+      if (!drag) {
+        hideTip();
+        setHover(null);
+      }
+    });
+    document.querySelectorAll("[data-gx-zoom]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const { w, h } = stageSize();
+        const action = button.dataset.gxZoom;
+        if (action === "fit") fitGraph(true);
+        else zoomAt(action === "in" ? 1.35 : 1 / 1.35, w / 2, h / 2);
+      });
+    });
+    window.addEventListener("resize", () => {
+      if (GX.mode === "graph" && document.body.dataset.tab === "explore") fitGraph(false);
+    });
+  }
+
+  // Hover, tooltip, selection -------------------------------------------------
+  function neighborIds(id) {
+    const node = GX.nodes.get(id);
+    const ids = new Set([id]);
+    if (!node) return ids;
+    for (const link of node.links) {
+      ids.add(link.from.entry.id);
+      ids.add(link.to.entry.id);
+    }
+    return ids;
+  }
+
+  function setHover(id) {
+    const focus = id || GX.selected;
+    const svg = document.getElementById("gx-svg");
+    svg.classList.toggle("has-focus", Boolean(focus));
+    const ids = focus ? neighborIds(focus) : new Set();
+    for (const node of GX.nodes.values()) {
+      node.el.classList.toggle("lit", ids.has(node.entry.id));
+      node.el.classList.toggle("selected", node.entry.id === GX.selected);
+    }
+    for (const link of GX.links) {
+      link.el.classList.toggle("lit", Boolean(focus) && (link.from.entry.id === focus || link.to.entry.id === focus));
+    }
+    const hubId = focus ? GX.nodes.get(focus)?.hub.id : null;
+    for (const hub of GX.hubs.values()) {
+      hub.el.classList.toggle("lit", hub.id === hubId);
+      hub.field.classList.toggle("lit", hub.id === hubId);
+    }
+  }
+
+  function rangeSummary(node) {
+    const entry = node.entry;
+    if (node.resolution) {
+      if (node.resolution.ok) {
+        const range = node.resolution.range;
+        const elite = range.elite ? `<span class="tip-elite">${esc(t("statusElite"))} ${formatOpt(range.elite)}</span>` : "";
+        return `<div class="tip-range"><span class="tip-k">${esc(t("forProfile"))}</span> <strong>${formatOpt(range.optimal)} ${esc(entry.unit)}</strong></div>
+<div class="tip-sub">${esc(appliesTo(range))} · ${esc(basisLabel(range.basis))}</div>${elite}`;
+      }
+      return `<div class="tip-sub warn">${esc(node.resolution.reason)}</div>`;
+    }
+    const first = entry.ranges[0];
+    const count = entry.ranges.length === 1 ? t("oneRange") : t("rangesCount", { count: entry.ranges.length });
+    return `<div class="tip-range"><strong>${formatOpt(first.optimal)} ${esc(entry.unit)}</strong> <span class="tip-k">${esc(appliesTo(first))}</span></div><div class="tip-sub">${esc(count)}</div>`;
+  }
+
+  function showTip(node, event) {
+    const tip = document.getElementById("gx-tip");
+    const entry = node.entry;
+    tip.style.setProperty("--c", node.hub.color);
+    tip.innerHTML = `<div class="tip-meta">${esc(kindLabel(entry.kind))} · ${esc(loc(node.hub.cat.name))}</div>
+<div class="tip-title">${esc(entry.abbreviation)}</div>
+<div class="tip-name">${esc(loc(entry.name))}</div>
+${rangeSummary(node)}
+<div class="tip-foot">${esc(t("clickForDetails"))}</div>`;
+    tip.hidden = false;
+    const stage = document.getElementById("gx-stage").getBoundingClientRect();
+    let x = event.clientX - stage.left + 16;
+    let y = event.clientY - stage.top + 16;
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    if (x + tw > stage.width - 8) x = event.clientX - stage.left - tw - 16;
+    if (y + th > stage.height - 8) y = event.clientY - stage.top - th - 16;
+    tip.style.transform = `translate(${Math.max(8, x)}px, ${Math.max(8, y)}px)`;
+  }
+
+  function hideTip() {
+    document.getElementById("gx-tip").hidden = true;
+  }
+
+  function onGraphHover(event) {
+    const g = event.target.closest(".gx-node");
+    const id = g && !g.classList.contains("hidden") ? g.dataset.id : null;
+    if (id !== GX.hover) {
+      GX.hover = id;
+      setHover(id);
+    }
+    if (id) showTip(GX.nodes.get(id), event);
+    else hideTip();
+  }
+
+  function onGraphClick(target) {
+    const g = target.closest && target.closest(".gx-node");
+    if (g && !g.classList.contains("hidden")) {
+      selectNode(g.dataset.id, true);
+      return;
+    }
+    const hubG = target.closest && (target.closest(".gx-hub") || target.closest(".gx-hub-field"));
+    if (hubG) {
+      const hub = GX.hubs.get(hubG.dataset.hub);
+      closeDrawer();
+      focusPoint(hub.x, hub.y, Math.max(1.6, Math.min(3.2, 260 / hub.radius)), true);
+      return;
+    }
+    closeDrawer();
+  }
+
+  function selectNode(id, pan) {
+    const node = GX.nodes.get(id);
+    if (!node) return;
+    GX.selected = id;
+    renderDrawer(id);
+    setHover(GX.hover);
+    hideTip();
+    if (pan) focusPoint(node.x, node.y, Math.max(GX.view.k, 2.4), true);
+  }
+
+  function chip(node) {
+    return `<button type="button" class="gx-chip" data-gx-go="${esc(node.entry.id)}" style="--c:${node.hub.color}">${esc(node.entry.abbreviation)}</button>`;
+  }
+
+  function renderDrawer(id) {
+    const node = GX.nodes.get(id);
+    if (!node) return;
+    const entry = node.entry;
+    const basis = document.getElementById("filter-basis").value;
+    const ranges = basis ? entry.ranges.filter((range) => range.basis === basis) : entry.ranges;
+    const hasProfile = profileHasAny();
+    const resolution = hasProfile ? resolveEntry(entry, profileForResolve()) : null;
+    const inputs = node.links.filter((link) => link.to === node).map((link) => chip(link.from));
+    const usedIn = node.links.filter((link) => link.from === node).map((link) => chip(link.to));
+    const conn = inputs.length || usedIn.length
+      ? `<div class="gx-conn"><p class="calc-label">${esc(t("connections"))}</p>
+${inputs.length ? `<p><span class="gx-conn-k">${esc(t("inputsOf"))}</span> ${inputs.join("")}</p>` : ""}
+${usedIn.length ? `<p><span class="gx-conn-k">${esc(t("usedIn"))}</span> ${usedIn.join("")}</p>` : ""}</div>`
+      : "";
+    const body = document.getElementById("gx-drawer-body");
+    body.innerHTML = conn + renderEntryCard(entry, ranges.length ? ranges : entry.ranges, resolution, hasProfile);
+    const drawer = document.getElementById("gx-drawer");
+    drawer.style.setProperty("--c", node.hub.color);
+    drawer.hidden = false;
+  }
+
+  function closeDrawer() {
+    GX.selected = null;
+    document.getElementById("gx-drawer").hidden = true;
+    setHover(GX.hover);
+  }
+
+  function setGraphMode(mode) {
+    GX.mode = mode === "list" ? "list" : "graph";
+    document.getElementById("gx").dataset.mode = GX.mode;
+    document.querySelectorAll("[data-gx-mode]").forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.gxMode === GX.mode ? "true" : "false");
+    });
+    if (GX.mode === "graph") requestAnimationFrame(() => fitGraph(false));
+  }
+
+  function syncProfileInputs() {
+    document.getElementById("gx-sex").value = state.profile.sex;
+    document.getElementById("gx-age").value = state.profile.age;
+    document.getElementById("gx-ancestry").value = state.profile.ancestry;
+    document.getElementById("profile-sex").value = state.profile.sex;
+    document.getElementById("profile-age").value = state.profile.age;
+    document.getElementById("profile-ancestry").value = state.profile.ancestry;
+  }
+
+  function initGraph() {
+    buildGraph();
+    initPanZoom();
+    for (const [gxId, key] of [["gx-sex", "sex"], ["gx-age", "age"], ["gx-ancestry", "ancestry"]]) {
+      const el = document.getElementById(gxId);
+      el.addEventListener(key === "age" ? "input" : "change", () => {
+        state.profile[key] = el.value;
+        document.getElementById(`profile-${key}`).value = el.value;
+        saveState();
+        renderExplore();
+        renderPanel();
+      });
+    }
+    document.querySelectorAll("[data-gx-mode]").forEach((button) => {
+      button.addEventListener("click", () => setGraphMode(button.dataset.gxMode));
+    });
+    document.getElementById("gx-close").addEventListener("click", closeDrawer);
+    document.getElementById("gx-drawer").addEventListener("click", (event) => {
+      const go = event.target.closest("button[data-gx-go]");
+      if (go) {
+        selectNode(go.dataset.gxGo, true);
+        return;
+      }
+      const withInputs = event.target.closest("button[data-add-with-inputs]");
+      if (withInputs) {
+        addWithInputs(withInputs.dataset.addWithInputs);
+        return;
+      }
+      const add = event.target.closest("button[data-add-id]");
+      if (add) addEntry(add.dataset.addId);
+    });
+    document.getElementById("filter-category").addEventListener("change", (event) => {
+      const hub = GX.hubs.get(event.target.value);
+      if (hub && GX.mode === "graph") focusPoint(hub.x, hub.y, Math.max(1.4, Math.min(3, 240 / hub.radius)), true);
+      else if (!event.target.value) fitGraph(true);
+    });
+    document.getElementById("filter-search").addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || GX.mode !== "graph") return;
+      const first = [...GX.nodes.values()].find((node) => node.el.classList.contains("match") && !node.el.classList.contains("hidden"));
+      if (first) selectNode(first.entry.id, true);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && GX.selected) closeDrawer();
+    });
   }
 
   function init() {
@@ -1637,6 +2269,8 @@ ${phenoResultHtml(status)}
         }
       });
     });
+    document.body.dataset.tab = "explore";
+    initGraph();
     applyLanguage();
     document.querySelectorAll(".lang-switch button[data-lang]").forEach((button) => {
       button.addEventListener("click", () => setLanguage(button.dataset.lang));
@@ -1646,6 +2280,7 @@ ${phenoResultHtml(status)}
     document.getElementById("profile-age").value = state.profile.age;
     document.getElementById("profile-ancestry").value = state.profile.ancestry;
     document.getElementById("group-mode").value = state.groupMode;
+    syncProfileInputs();
 
     document.getElementById("profile-sex").addEventListener("change", onProfileChange);
     document.getElementById("profile-age").addEventListener("input", onProfileChange);
@@ -1691,6 +2326,12 @@ ${phenoResultHtml(status)}
     document.addEventListener("click", (event) => {
       if (event.target.closest("button[data-pheno-details]")) {
         switchTab("explore");
+        if (GX.mode === "graph") {
+          selectNode(PHENOAGE_ID, true);
+          const details = document.querySelector("#gx-drawer .calc-details");
+          if (details) details.open = true;
+          return;
+        }
         document.getElementById("filter-search").value = "PhenoAge";
         renderExplore();
         const card = document.querySelector(`.card[data-entry-id="${PHENOAGE_ID}"]`);
