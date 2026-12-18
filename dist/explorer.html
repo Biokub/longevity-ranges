@@ -63,20 +63,39 @@ strong, b { font-weight: 600; }
 
 /* Header band */
 .app-header { background: var(--band); color: var(--band-ink); }
-.header-inner { max-width: var(--page); margin: 0 auto; padding: 22px 20px 0; }
-.brand-row { display: flex; align-items: center; gap: 14px; }
+.header-inner { max-width: 1500px; margin: 0 auto; padding: 12px 20px 0; }
+.brand-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px 14px; min-height: 36px; }
+.brand-row h1 { flex: 0 0 auto; }
+.bk-home { display: inline-flex; color: var(--band-ink); padding: 0 2px; opacity: .9; transition: color .15s, opacity .15s; }
+.bk-home:hover { opacity: 1; }
+.bk-logo { width: 70px; height: auto; display: block; }
+.bk-home:hover { color: #e8eef2; }
+.brand-sep { width: 1px; height: 18px; background: var(--band-line); }
+h1 { margin: 0; font-size: 19px; line-height: 1; font-weight: 700; letter-spacing: -.005em; }
 .brand-product {
   color: var(--band-muted);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: .08em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  line-height: 22px;
+  padding: 4px 8px 3px;
+  border: 1px solid var(--band-line);
+  border-radius: 99px;
 }
+.sub { margin: 0; color: var(--band-muted); font-size: 12.5px; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-links { margin: 0; display: inline-flex; gap: 12px; color: var(--band-muted); font-size: 13px; }
+.header-links a, .sub a { color: var(--band-ink); text-decoration: none; }
+.header-links a:hover, .sub a:hover { color: var(--band-ink); text-decoration: underline; }
+.gh-link { white-space: nowrap; }
+.gh-icon { vertical-align: -2px; margin-right: 5px; }
+.brand-right { margin-left: auto; flex: 0 0 auto; display: flex; align-items: center; gap: 14px; }
+.gh-link.icon-only { display: inline-flex; opacity: .75; }
+.gh-link.icon-only:hover { opacity: 1; }
+.gh-link.icon-only .gh-icon { margin: 0; vertical-align: 0; }
+.brand-right .bk-home { padding: 0 14px; border-left: 1px solid var(--band-line); border-right: 1px solid var(--band-line); }
 .lang-switch {
-  margin-left: auto;
   display: inline-flex;
-  padding: 3px;
+  padding: 2px;
   border: 1px solid var(--band-line);
   border-radius: 99px;
 }
@@ -84,38 +103,24 @@ strong, b { font-weight: 600; }
   border: 0;
   background: transparent;
   color: var(--band-muted);
-  font: 600 12.5px/1 var(--font);
+  font: 600 11.5px/1 var(--font);
   letter-spacing: .06em;
-  padding: 7px 12px 6px;
+  padding: 6px 10px 5px;
   border-radius: 99px;
   cursor: pointer;
 }
 .lang-switch button:hover { color: var(--band-ink); }
 .lang-switch button[aria-pressed="true"] { background: var(--band-ink); color: var(--band); }
-h1 {
-  margin: 34px 0 0;
-  font-size: clamp(30px, 4.4vw, 46px);
-  line-height: 1.02;
-  font-weight: 700;
-  letter-spacing: -.015em;
-}
-.sub { margin: 10px 0 0; color: var(--band-muted); font-size: 14px; }
-.header-links { margin: 4px 0 0; color: var(--band-muted); font-size: 14px; }
-.header-links a, .sub a { color: var(--band-ink); text-decoration-color: var(--band-line); }
-.header-links a:hover, .sub a:hover { color: var(--band-ink); text-decoration-color: currentColor; }
-.gh-link { white-space: nowrap; }
-.gh-icon { vertical-align: -2px; margin-right: 5px; }
-.disclaimer { margin: 6px 0 0; color: var(--band-muted); font-size: 13px; }
-.disclaimer:empty { display: none; }
+.disclaimer:not(:empty)::before { content: "·"; margin: 0 8px; }
 
-.tabs { display: flex; gap: 28px; margin-top: 28px; }
+.tabs { display: flex; gap: 24px; margin-top: 10px; }
 .tab {
   position: relative;
   border: 0;
   background: none;
   color: var(--band-muted);
-  font: 600 15px/1 var(--font);
-  padding: 0 0 15px;
+  font: 600 14px/1 var(--font);
+  padding: 0 0 11px;
   cursor: pointer;
 }
 .tab:hover { color: var(--band-ink); }
@@ -463,9 +468,11 @@ footer a:hover { color: var(--band-ink); text-decoration-color: currentColor; }
   .pe-body { grid-template-columns: 1fr; }
   .card-head { flex-direction: column; }
 }
+@media (max-width: 760px) {
+  .brand-row { flex-wrap: wrap; }
+  .sub { flex-basis: 100%; order: 3; white-space: normal; }
+}
 @media (max-width: 560px) {
-  .header-inner { padding-top: 18px; }
-  h1 { margin-top: 26px; }
   .filters { grid-template-columns: 1fr; }
   .filters label.check { grid-column: auto; }
   .filters #clear-filters { justify-self: start; }
@@ -474,9 +481,232 @@ footer a:hover { color: var(--band-ink); text-decoration-color: currentColor; }
   .card { padding: 16px; }
 }
 
+
+/* ===== Context graph (Explore tab) ===== */
+body[data-tab="explore"] { background: #03060b; }
+body[data-tab="explore"] .profile-bar { display: none; }
+body[data-tab="explore"] main { max-width: none; padding: 0; }
+body[data-tab="explore"] footer { background: #03060b; border-top: 1px solid rgba(225, 232, 238, .12); }
+
+.gx {
+  --neon: #e8eef2;
+    --card: rgba(10, 18, 30, .92);
+  --ink: #e8f6ff;
+  --ink-soft: #b9cbd8;
+  --muted: #7d93a5;
+  --line: rgba(120, 200, 255, .14);
+  --line-strong: rgba(120, 200, 255, .28);
+  --surface: rgba(225, 232, 238, .06);
+  --accent: #e8eef2;
+  --accent-soft: rgba(225, 232, 238, .09);
+  --within: #3dffa8;
+  --within-bg: rgba(61, 255, 168, .12);
+  --above: #ff5c7a;
+  --above-bg: rgba(255, 92, 122, .12);
+  --below: #ffc53d;
+  --below-bg: rgba(255, 197, 61, .12);
+  color: var(--ink);
+  position: relative;
+  background:
+    radial-gradient(1200px 700px at 50% 40%, rgba(70, 40, 160, .22), transparent 70%),
+    radial-gradient(900px 600px at 85% 90%, rgba(255, 255, 255, .03), transparent 70%),
+    #03060b;
+}
+.gx a { color: var(--neon); text-decoration-color: rgba(225, 232, 238, .35); }
+.gx code { background: rgba(225, 232, 238, .08); color: #dfe6eb; }
+.gx input[type="search"], .gx input[type="number"], .gx select {
+  background-color: rgba(6, 14, 24, .85);
+  border: 1px solid rgba(225, 232, 238, .22);
+  color: var(--ink);
+  height: 36px;
+}
+.gx select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c3ccd3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.gx input:focus, .gx select:focus { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(225, 232, 238, .15), 0 0 18px rgba(225, 232, 238, .25); }
+.gx input[type="checkbox"] { accent-color: var(--neon); }
+.gx select option { background: #08111c; color: var(--ink); }
+
+.gx-hud {
+  position: relative;
+  z-index: 5;
+  padding: 10px 20px;
+  border-bottom: 1px solid rgba(225, 232, 238, .14);
+  background: linear-gradient(180deg, rgba(8, 14, 24, .95), rgba(4, 8, 14, .85));
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.gx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; flex: 1 1 100%; }
+.gx-row > label { display: flex; flex-direction: row; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.gx-row > label > select { min-width: 0; max-width: 190px; }
+.gx-search > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.gx-search { flex: 1 1 160px; }
+.gx-search input { min-width: 150px; }
+.gx-search input { width: 100%; }
+.gx-row-profile { align-items: center; }
+.gx-tag { font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--neon); }
+.gx-row > label.gx-inline { flex-direction: row; align-items: center; gap: 8px; }
+.gx-row > label.gx-inline > select { min-width: 0; }
+#gx-age { width: 84px; }
+.gx-row > label.gx-check { flex-direction: row; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 400; color: var(--ink-soft); cursor: pointer; }
+.gx-spacer { flex: 1 1 auto; }
+.gx-toggle { display: inline-flex; padding: 3px; border: 1px solid rgba(225, 232, 238, .25); border-radius: 99px; }
+.gx-toggle button, .gx-btn {
+  border: 0; background: transparent; color: var(--muted);
+  font: 600 12px/1 var(--font); letter-spacing: .1em; text-transform: uppercase;
+  padding: 8px 14px 7px; border-radius: 99px; cursor: pointer;
+}
+.gx-toggle button[aria-pressed="true"] { background: var(--neon); color: #021014; box-shadow: 0 0 16px rgba(225, 232, 238, .12); }
+.gx-btn:hover, .gx-toggle button:hover { color: var(--ink); }
+
+.gx-stage { position: relative; height: calc(100vh - 120px); min-height: 560px; overflow: hidden; }
+.gx-stage::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(225, 232, 238, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(225, 232, 238, .025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 80%);
+}
+.gx-list { display: none; max-width: var(--page); margin: 0 auto; padding: 18px 20px 56px; }
+.gx[data-mode="list"] .gx-stage { display: none; }
+.gx[data-mode="list"] .gx-list { display: block; }
+
+.gx-svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; font-family: var(--font); }
+.gx-svg.panning { cursor: grabbing; }
+.gx-hub-field { fill: color-mix(in srgb, var(--c) 6%, transparent); stroke: color-mix(in srgb, var(--c) 16%, transparent); stroke-width: .8; cursor: pointer; transition: opacity .25s, fill .2s; }
+.gx-hub-field:hover, .gx-hub-field.lit { fill: color-mix(in srgb, var(--c) 11%, transparent); stroke: color-mix(in srgb, var(--c) 45%, transparent); }
+.gx-hub-field.faded { opacity: .2; }
+.gx-hub { cursor: pointer; transition: opacity .25s; }
+.gx-hub-label { fill: var(--c); font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; paint-order: stroke; stroke: #03060b; stroke-width: 3px; }
+.gx-hub.faded { opacity: .2; }
+
+.gx-link { fill: none; stroke: var(--c); stroke-width: .8; opacity: .3; transition: opacity .2s, stroke-width .2s; }
+.gx-link.lit { opacity: .95; stroke-width: 1.4; stroke: var(--c2); stroke-dasharray: 3 3; animation: gx-flow 1s linear infinite; }
+@keyframes gx-flow { to { stroke-dashoffset: -12; } }
+.gx-link.hidden, .gx-node.hidden { display: none; }
+.gx-svg.has-focus .gx-link:not(.lit) { opacity: .05; }
+.gx-link.faded { opacity: .05; }
+
+.gx-node { cursor: pointer; transition: opacity .2s; }
+.gx-halo { fill: var(--c); opacity: 0; transition: opacity .2s; }
+.gx-shape { fill: var(--c); stroke: #03060b; stroke-width: 1; opacity: .9; transition: opacity .2s; }
+.gx-node.kind-calculation .gx-shape { fill: #03060b; stroke: var(--c); stroke-width: 1.6; opacity: 1; }
+.gx-value-ring { fill: none; stroke: transparent; stroke-width: 1.4; }
+.gx-label { fill: #cfe3f2; font-size: calc(8.5px * var(--lk, 1)); font-weight: 500; paint-order: stroke; stroke: #03060b; stroke-width: calc(2.6px * var(--lk, 1)); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.gx-svg.zoom-mid .gx-label { opacity: .85; }
+.gx-svg.zoom-near .gx-label { opacity: 1; }
+.gx-node:hover .gx-halo, .gx-node.lit .gx-halo { opacity: .3; }
+.gx-node.lit .gx-label, .gx-node:hover .gx-label, .gx-node.match .gx-label { opacity: 1; fill: #fff; font-weight: 700; }
+.gx-node.unresolved { opacity: .25; }
+.gx-node.v-within .gx-value-ring { stroke: #3dffa8; }
+.gx-node.v-out .gx-value-ring { stroke: #ff5c7a; }
+.gx-node.match .gx-halo { opacity: .55; animation: gx-pulse 1.4s ease-in-out infinite; }
+@keyframes gx-pulse { 50% { opacity: .15; } }
+.gx-node.faded { opacity: .1; }
+.gx-svg.has-focus .gx-node:not(.lit) { opacity: .14; }
+.gx-node.selected .gx-shape { stroke: #fff; stroke-width: 1.6; }
+.gx-node.selected .gx-halo { opacity: .6; }
+
+.gx-status { position: absolute; left: 18px; top: 14px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; }
+#gx-count { font: 700 12px/1.2 var(--mono); color: var(--neon); letter-spacing: .06em; }
+.gx-legend {
+  position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 5px;
+  padding: 10px 12px; border: 1px solid rgba(225, 232, 238, .16); border-radius: 12px;
+  background: rgba(4, 9, 16, .78); backdrop-filter: blur(6px); font-size: 11.5px; color: var(--ink-soft);
+}
+.gx-legend span { display: flex; align-items: center; gap: 7px; }
+.gx-legend svg { width: 16px; height: 16px; overflow: visible; }
+.lg-shape { fill: var(--neon); stroke: none; }
+.gx-legend span:nth-child(3) .lg-shape { fill: #03060b; stroke: var(--neon); stroke-width: 1.5; }
+.lg-link { fill: none; stroke: var(--neon); stroke-width: 1.2; opacity: .6; }
+.lg-resolved { fill: var(--neon); }
+.lg-unresolved { fill: var(--neon); opacity: .25; }
+.lg-within { fill: none; stroke: #3dffa8; stroke-width: 1.6; }
+.lg-out { fill: none; stroke: #ff5c7a; stroke-width: 1.6; }
+.gx-zoom { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+.gx-zoom button {
+  width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(225, 232, 238, .28);
+  background: rgba(4, 9, 16, .8); color: var(--neon); font: 600 18px/1 var(--font); cursor: pointer;
+}
+.gx-zoom button:hover { box-shadow: 0 0 14px rgba(225, 232, 238, .12); border-color: var(--neon); }
+
+.gx-tip {
+  position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none; width: 260px;
+  padding: 11px 13px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+  background: rgba(4, 9, 16, .94); box-shadow: 0 0 24px color-mix(in srgb, var(--c) 30%, transparent);
+  color: var(--ink); font-size: 12.5px;
+}
+.tip-meta { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.tip-title { margin-top: 3px; font-size: 19px; font-weight: 700; line-height: 1.1; }
+.tip-name { color: var(--ink-soft); font-size: 12.5px; }
+.tip-range { margin-top: 8px; font-variant-numeric: tabular-nums; }
+.tip-range strong { color: var(--c); font-size: 15px; text-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent); }
+.tip-k { color: var(--muted); font-size: 11.5px; }
+.tip-sub { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.tip-sub.warn { color: #ffc53d; margin-top: 8px; }
+.tip-elite { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 99px; border: 1px solid #3dffa8; color: #3dffa8; font-size: 11px; font-weight: 700; }
+.tip-foot { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(120, 200, 255, .12); color: var(--muted); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+
+.gx-drawer {
+  position: absolute; top: 12px; right: 12px; bottom: 12px; z-index: 9; width: min(460px, calc(100% - 24px));
+  overflow-y: auto; padding: 14px 14px 18px;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 16px;
+  background: rgba(5, 10, 18, .94); backdrop-filter: blur(10px);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--c) 22%, transparent), inset 0 0 60px rgba(225, 232, 238, .03);
+  animation: gx-in .28s ease-out;
+}
+@keyframes gx-in { from { opacity: 0; transform: translateX(16px); } }
+.gx-drawer[hidden] { display: none; }
+.gx-close { position: sticky; top: 0; float: right; z-index: 2; width: 30px; height: 30px; border-radius: 99px; border: 1px solid var(--line-strong); background: rgba(5, 10, 18, .9); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+.gx-close:hover { border-color: var(--c); color: var(--c); }
+.gx-conn { margin: 0 0 12px; padding: 0 4px; }
+.gx-conn p { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.gx-conn-k { font-size: 12px; color: var(--muted); margin-right: 4px; }
+.gx-chip {
+  border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent);
+  color: var(--c); border-radius: 99px; padding: 4px 10px 3px; font: 600 12px/1.2 var(--font); cursor: pointer;
+}
+.gx-chip:hover { box-shadow: 0 0 12px color-mix(in srgb, var(--c) 50%, transparent); }
+
+/* Cards rendered on the dark stage (drawer and list mode) */
+.gx .card { background: rgba(8, 15, 26, .9); border-color: var(--line); box-shadow: none; }
+.gx-drawer .card { border: 0; background: transparent; padding: 4px; }
+.gx-drawer .card-head { flex-direction: column; }
+.gx-drawer .card-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.gx .meta { color: var(--c, var(--neon)); }
+.gx .btn { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.gx .btn:hover { border-color: var(--neon); color: var(--neon); box-shadow: 0 0 12px rgba(225, 232, 238, .12); }
+.gx .basis-longevity { background: var(--neon); color: #021014; }
+.gx .basis-functional { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.gx .basis-lab-reference { background: rgba(255, 255, 255, .06); color: var(--muted); }
+.gx .profile-match strong { color: var(--neon); }
+.gx .range.match .optimal { color: var(--neon); }
+.gx .range.match::before { background: var(--neon); }
+.gx .calc-inputs li { background: rgba(255, 255, 255, .05); }
+.gx .formula { background: rgba(0, 0, 0, .35); color: #dfe6eb; }
+.gx .tier-badge.elite { color: #3dffa8; }
+.gx .tier-badge.borderline { color: #ffc53d; }
+.gx .tier-badge.abnormal { color: #ff5c7a; }
+.gx .empty-state { background: transparent; }
+.gx .results-meta { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-link.lit, .gx-node.match .gx-halo { animation: none; }
+}
+@media (max-width: 860px) {
+  .gx-stage { height: 72vh; min-height: 460px; }
+  .gx-legend { display: none; }
+  .gx-drawer { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 62%; }
+  .gx-row > label > select { min-width: 0; }
+}
+
 @media print {
   body { background: #fff; font-size: 11pt; }
   .no-print, .app-header, .profile-bar, footer, .toast { display: none !important; }
+  .gx-stage { display: none; }
+  .gx-list { display: block !important; }
   main { max-width: none; padding: 0; }
   a { color: #000; }
 }
@@ -493,16 +723,22 @@ div.elite p, .abnormal p { margin: 0 0 4px; }
 <header class="app-header no-print">
   <div class="header-inner">
     <div class="brand-row">
-      <span class="brand-product" data-i18n="title">Explorer</span>
-      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <h1>Longevity Ranges</h1>
+      <p class="sub"><span id="dataset-meta"></span><span class="disclaimer" id="disclaimer"></span></p>
+      <div class="brand-right">
+        <p class="header-links"><a class="gh-link icon-only" id="github-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="gh-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="gh-link icon-only" href="https://www.npmjs.com/package/longevity-ranges" target="_blank" rel="noopener noreferrer" aria-label="npm" title="npm"><svg class="gh-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg></a></p>
+        <a class="bk-home" href="https://biokub.com" target="_blank" rel="noopener noreferrer" title="biokub.com"><svg class="bk-logo" role="img" aria-label="Biokub" viewBox="0 0 930 233" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="140.373" width="82.2128" height="82.2128" transform="rotate(45 140.373 0)" fill="currentColor"/>
+<rect x="82.2128" width="232.533" height="82.2128" transform="rotate(90 82.2128 0)" fill="currentColor"/>
+<rect x="140.373" y="116.266" width="82.2128" height="82.2128" transform="rotate(45 140.373 116.266)" fill="currentColor"/>
+<path d="M353.273 69.7677H382.265C387.086 69.7677 391.545 70.429 395.641 71.7517C399.78 73.0743 403.108 75.2503 405.625 78.2797C408.185 81.2663 409.465 85.3197 409.465 90.4397C409.465 93.8103 408.825 96.8183 407.545 99.4637C406.308 102.109 404.644 104.285 402.553 105.992C400.505 107.656 398.265 108.765 395.833 109.32C397.966 109.576 400.036 110.194 402.041 111.176C404.089 112.114 405.924 113.437 407.545 115.144C409.209 116.808 410.51 118.898 411.449 121.416C412.43 123.89 412.921 126.834 412.921 130.248C412.921 134.984 411.854 139.165 409.721 142.792C407.63 146.376 404.558 149.192 400.505 151.24C396.494 153.245 391.566 154.248 385.721 154.248H353.273V69.7677ZM372.409 138.952H381.113C383.844 138.952 386.062 138.546 387.769 137.736C389.518 136.882 390.798 135.688 391.609 134.152C392.42 132.573 392.825 130.696 392.825 128.52C392.825 125.106 391.758 122.61 389.625 121.032C387.534 119.41 384.59 118.6 380.793 118.6H372.409V138.952ZM372.409 103.624H380.153C382.414 103.624 384.292 103.218 385.785 102.408C387.321 101.597 388.473 100.466 389.241 99.0157C390.052 97.5223 390.457 95.8157 390.457 93.8957C390.457 90.4397 389.476 88.1143 387.513 86.9197C385.55 85.6823 382.862 85.0637 379.449 85.0637H372.409V103.624ZM455.685 69.7677H474.821V154.248H455.685V69.7677ZM537.542 111.944C537.542 116.765 538.523 121.138 540.486 125.064C542.491 128.946 545.243 132.04 548.742 134.344C552.283 136.648 556.379 137.8 561.03 137.8C565.681 137.8 569.755 136.648 573.254 134.344C576.795 132.04 579.547 128.946 581.51 125.064C583.515 121.138 584.518 116.765 584.518 111.944C584.518 107.122 583.515 102.77 581.51 98.8877C579.547 95.005 576.795 91.9117 573.254 89.6077C569.755 87.261 565.681 86.0877 561.03 86.0877C556.379 86.0877 552.283 87.261 548.742 89.6077C545.243 91.9117 542.491 95.005 540.486 98.8877C538.523 102.77 537.542 107.122 537.542 111.944ZM517.638 111.944C517.638 105.8 518.726 100.082 520.902 94.7917C523.078 89.4583 526.129 84.8077 530.054 80.8397C533.979 76.8717 538.587 73.7783 543.878 71.5597C549.169 69.341 554.886 68.2317 561.03 68.2317C567.259 68.2317 572.998 69.341 578.246 71.5597C583.537 73.7783 588.123 76.8717 592.006 80.8397C595.931 84.8077 598.961 89.4583 601.094 94.7917C603.27 100.082 604.358 105.8 604.358 111.944C604.358 118.13 603.313 123.89 601.222 129.224C599.131 134.514 596.145 139.165 592.262 143.176C588.379 147.144 583.793 150.237 578.502 152.456C573.211 154.674 567.387 155.784 561.03 155.784C554.545 155.784 548.635 154.674 543.302 152.456C538.011 150.237 533.446 147.144 529.606 143.176C525.766 139.165 522.801 134.514 520.71 129.224C518.662 123.89 517.638 118.13 517.638 111.944ZM680.542 110.6L712.67 154.248H689.822L663.838 117.32V154.248H644.702V69.7677H663.838V104.328L687.774 69.7677H709.342L680.542 110.6ZM799.723 69.7677H818.859V121.672C818.859 128.626 817.494 134.664 814.763 139.784C812.032 144.861 808.128 148.808 803.051 151.624C797.974 154.397 791.915 155.784 784.875 155.784C777.792 155.784 771.691 154.397 766.571 151.624C761.451 148.808 757.526 144.861 754.795 139.784C752.107 134.664 750.763 128.626 750.763 121.672V69.7677H769.835V120.648C769.835 124.488 770.432 127.73 771.627 130.376C772.864 133.021 774.614 135.026 776.875 136.392C779.136 137.714 781.803 138.376 784.875 138.376C787.904 138.376 790.528 137.714 792.747 136.392C794.966 135.026 796.672 133.021 797.867 130.376C799.104 127.73 799.723 124.488 799.723 120.648V69.7677ZM863.623 69.7677H892.615C897.436 69.7677 901.895 70.429 905.991 71.7517C910.13 73.0743 913.458 75.2503 915.975 78.2797C918.535 81.2663 919.815 85.3197 919.815 90.4397C919.815 93.8103 919.175 96.8183 917.895 99.4637C916.658 102.109 914.994 104.285 912.903 105.992C910.855 107.656 908.615 108.765 906.183 109.32C908.316 109.576 910.386 110.194 912.391 111.176C914.439 112.114 916.274 113.437 917.895 115.144C919.559 116.808 920.86 118.898 921.799 121.416C922.78 123.89 923.271 126.834 923.271 130.248C923.271 134.984 922.204 139.165 920.071 142.792C917.98 146.376 914.908 149.192 910.855 151.24C906.844 153.245 901.916 154.248 896.071 154.248H863.623V69.7677ZM882.759 138.952H891.463C894.194 138.952 896.412 138.546 898.119 137.736C899.868 136.882 901.148 135.688 901.959 134.152C902.77 132.573 903.175 130.696 903.175 128.52C903.175 125.106 902.108 122.61 899.975 121.032C897.884 119.41 894.94 118.6 891.143 118.6H882.759V138.952ZM882.759 103.624H890.503C892.764 103.624 894.642 103.218 896.135 102.408C897.671 101.597 898.823 100.466 899.591 99.0157C900.402 97.5223 900.807 95.8157 900.807 93.8957C900.807 90.4397 899.826 88.1143 897.863 86.9197C895.9 85.6823 893.212 85.0637 889.799 85.0637H882.759V103.624Z" fill="currentColor"/>
+</svg></a>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
       </div>
     </div>
-    <h1>Longevity Ranges</h1>
-    <p class="sub" id="dataset-meta"></p>
-    <p class="header-links"><a class="gh-link" id="github-link" href="#" target="_blank" rel="noopener noreferrer"><svg class="gh-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a> · <a class="gh-link" href="https://www.npmjs.com/package/longevity-ranges" target="_blank" rel="noopener noreferrer"><svg class="gh-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg><span>npm</span></a></p>
-    <p class="disclaimer" id="disclaimer"></p>
     <nav class="tabs" aria-label="Views">
       <button class="tab active" type="button" data-tab="explore"><span data-i18n="tabExplore">Explore</span></button>
       <button class="tab" type="button" data-tab="api"><span data-i18n="tabApi">MCP &amp; API</span></button>
@@ -534,34 +770,76 @@ div.elite p, .abnormal p { margin: 0 0 4px; }
 
 <main>
   <section id="view-explore" class="view active">
-    <div class="filters no-print" aria-label="Filters">
-      <label class="search-field"><span data-i18n="search">Search</span>
-        <input id="filter-search" type="search" placeholder="Name, abbreviation, id, LOINC, category…" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
-      </label>
-      <label><span data-i18n="kind">Kind</span>
-        <select id="filter-kind">
-          <option value="" data-i18n="allKinds">All kinds</option>
-          <option value="biomarker" data-i18n="kindsBiomarker">Biomarkers</option>
-          <option value="metric" data-i18n="kindsMetric">Longevity metrics</option>
-          <option value="calculation" data-i18n="kindsCalculation">Calculations</option>
-        </select>
-      </label>
-      <label><span data-i18n="category">Category</span>
-        <select id="filter-category"></select>
-      </label>
-      <label><span data-i18n="basis">Basis</span>
-        <select id="filter-basis">
-          <option value="" data-i18n="allBases">All bases</option>
-          <option value="longevity" data-i18n="basisLongevity">Longevity</option>
-          <option value="functional" data-i18n="basisFunctional">Functional</option>
-          <option value="lab-reference" data-i18n="basisLab">Lab reference</option>
-        </select>
-      </label>
-      <label class="check"><input id="filter-profile" type="checkbox"> <span data-i18n="applicable">Applicable to my profile</span></label>
-      <button id="clear-filters" class="btn ghost no-print" type="button" data-i18n="clear">Clear</button>
+    <div class="gx" id="gx" data-mode="graph">
+      <div class="gx-hud no-print" aria-label="Filters">
+        <div class="gx-row">
+          <label class="gx-search"><span data-i18n="search">Search</span>
+            <input id="filter-search" type="search" placeholder="Name, abbreviation, id, LOINC, category…" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+          </label>
+          <label><span data-i18n="kind">Kind</span>
+            <select id="filter-kind">
+              <option value="" data-i18n="allKinds">All kinds</option>
+              <option value="biomarker" data-i18n="kindsBiomarker">Biomarkers</option>
+              <option value="metric" data-i18n="kindsMetric">Longevity metrics</option>
+              <option value="calculation" data-i18n="kindsCalculation">Calculations</option>
+            </select>
+          </label>
+          <label><span data-i18n="category">Category</span>
+            <select id="filter-category"></select>
+          </label>
+          <label><span data-i18n="basis">Basis</span>
+            <select id="filter-basis">
+              <option value="" data-i18n="allBases">All bases</option>
+              <option value="longevity" data-i18n="basisLongevity">Longevity</option>
+              <option value="functional" data-i18n="basisFunctional">Functional</option>
+              <option value="lab-reference" data-i18n="basisLab">Lab reference</option>
+            </select>
+          </label>
+        </div>
+        <div class="gx-row gx-row-profile">
+          <span class="gx-tag" data-i18n="profile">Your profile</span>
+          <label class="gx-inline"><span data-i18n="sex">Sex</span>
+            <select id="gx-sex">
+              <option value="" data-i18n="notSet">Not set</option>
+              <option value="male" data-i18n="male">Male</option>
+              <option value="female" data-i18n="female">Female</option>
+            </select>
+          </label>
+          <label class="gx-inline"><span data-i18n="age">Age</span>
+            <input id="gx-age" type="number" min="0" max="120" step="1" inputmode="numeric" placeholder="years" data-i18n-placeholder="years">
+          </label>
+          <label class="gx-inline"><span data-i18n="ancestry">Ancestry</span>
+            <select id="gx-ancestry"></select>
+          </label>
+          <label class="gx-check"><input id="filter-profile" type="checkbox"> <span data-i18n="applicable">Applicable to my profile</span></label>
+          <span class="gx-spacer"></span>
+          <div class="gx-toggle" role="group">
+            <button type="button" data-gx-mode="graph" aria-pressed="true" data-i18n="viewGraph">Graph</button>
+            <button type="button" data-gx-mode="list" aria-pressed="false" data-i18n="viewList">List</button>
+          </div>
+          <button id="clear-filters" class="gx-btn" type="button" data-i18n="clear">Clear</button>
+        </div>
+      </div>
+      <div class="gx-stage" id="gx-stage">
+        <svg id="gx-svg" class="gx-svg" role="img" aria-label="Biomarker context graph"></svg>
+        <div class="gx-status no-print"><span id="gx-count"></span></div>
+        <div class="gx-legend no-print" id="gx-legend"></div>
+        <div class="gx-zoom no-print">
+          <button type="button" data-gx-zoom="in" aria-label="Zoom in">+</button>
+          <button type="button" data-gx-zoom="out" aria-label="Zoom out">−</button>
+          <button type="button" data-gx-zoom="fit" aria-label="Fit">⤢</button>
+        </div>
+        <div class="gx-tip" id="gx-tip" hidden></div>
+        <aside class="gx-drawer" id="gx-drawer" hidden>
+          <button type="button" class="gx-close" id="gx-close" aria-label="Close">×</button>
+          <div id="gx-drawer-body"></div>
+        </aside>
+      </div>
+      <div class="gx-list">
+        <p class="results-meta"><span id="result-count"></span> <span id="profile-note" class="profile-note"></span></p>
+        <div id="results" class="cards"></div>
+      </div>
     </div>
-    <p class="results-meta"><span id="result-count"></span> <span id="profile-note" class="profile-note"></span></p>
-    <div id="results" class="cards"></div>
   </section>
 
   <section id="view-panel" class="view">
@@ -849,7 +1127,7 @@ function transferrinSaturation(inputs) {
       copy: "Copy",
       toastCopied: "Copied",
       disclaimer: "Educational reference for adults. Not medical advice.",
-      datasetMeta: "{entries} entries · {ranges} sourced ranges · dataset v{version}",
+      datasetMeta: "dataset v{version}",
       kindBiomarker: "Biomarker",
       kindMetric: "Longevity metric",
       kindCalculation: "Calculation",
@@ -909,6 +1187,22 @@ function transferrinSaturation(inputs) {
       forProfile: "For your profile:",
       noProfileMatch: "No range matches your profile: {reason}",
       resultCount: "{shown} of {total} entries shown",
+      viewGraph: "Graph",
+      viewList: "List",
+      graphCount: "{shown} of {total} nodes",
+      legendBiomarker: "Biomarker",
+      legendMetric: "Longevity metric",
+      legendCalc: "Calculation",
+      legendLink: "Calculation input",
+      legendResolved: "Range resolved for your profile",
+      legendUnresolved: "Not resolved for your profile",
+      legendValue: "Your value: in range / out of range",
+      inputsOf: "Inputs",
+      usedIn: "Used in",
+      connections: "Connections",
+      rangesCount: "{count} ranges",
+      oneRange: "1 range",
+      clickForDetails: "Click for sources",
       profileNote: "Profile: {profile}",
       applicableOnly: "applicable only",
       matchHighlighted: "matching range highlighted",
@@ -1042,7 +1336,7 @@ function transferrinSaturation(inputs) {
       copy: "Copier",
       toastCopied: "Copié",
       disclaimer: "Référence éducative pour adultes. Ne constitue pas un avis médical.",
-      datasetMeta: "{entries} entrées · {ranges} plages sourcées · données v{version}",
+      datasetMeta: "données v{version}",
       kindBiomarker: "Biomarqueur",
       kindMetric: "Indicateur de longévité",
       kindCalculation: "Calcul",
@@ -1102,6 +1396,22 @@ function transferrinSaturation(inputs) {
       forProfile: "Pour votre profil :",
       noProfileMatch: "Aucune plage ne correspond à votre profil : {reason}",
       resultCount: "{shown} entrées affichées sur {total}",
+      viewGraph: "Graphe",
+      viewList: "Liste",
+      graphCount: "{shown} nœuds sur {total}",
+      legendBiomarker: "Biomarqueur",
+      legendMetric: "Métrique de longévité",
+      legendCalc: "Calcul",
+      legendLink: "Entrée de calcul",
+      legendResolved: "Plage résolue pour votre profil",
+      legendUnresolved: "Non résolue pour votre profil",
+      legendValue: "Votre valeur : dans la plage / hors plage",
+      inputsOf: "Entrées",
+      usedIn: "Utilisé dans",
+      connections: "Connexions",
+      rangesCount: "{count} plages",
+      oneRange: "1 plage",
+      clickForDetails: "Cliquer pour les sources",
       profileNote: "Profil : {profile}",
       applicableOnly: "applicables uniquement",
       matchHighlighted: "plage correspondante mise en évidence",
@@ -1889,6 +2199,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
           )
           .join("\n")
       : `<div class="empty-state">${esc(t("noResults"))}</div>`;
+    updateGraph();
   }
 
   function renderSummaryHtml() {
@@ -2061,6 +2372,10 @@ ${group.ids
       view.classList.toggle("active", view.id === `view-${name}`);
     });
     document.body.dataset.tab = name;
+    if (name === "explore") {
+      updateGraph();
+      if (GX.mode === "graph") requestAnimationFrame(() => fitGraph(false));
+    }
   }
 
   function updatePanelCount() {
@@ -2278,6 +2593,7 @@ ${phenoResultHtml(status)}
     state.profile.sex = document.getElementById("profile-sex").value;
     state.profile.age = document.getElementById("profile-age").value;
     state.profile.ancestry = document.getElementById("profile-ancestry").value;
+    syncProfileInputs();
     saveState();
     renderExplore();
     renderPanel();
@@ -2333,6 +2649,9 @@ ${phenoResultHtml(status)}
         .map((population) => `<option value="${esc(population.id)}">${esc(loc(population.name))}</option>`),
     ].join("");
     ancestrySelect.value = state.profile.ancestry;
+    const gxAncestry = document.getElementById("gx-ancestry");
+    gxAncestry.innerHTML = ancestrySelect.innerHTML;
+    gxAncestry.value = state.profile.ancestry;
 
     const categorySelect = document.getElementById("filter-category");
     const selectedCategory = categorySelect.value;
@@ -2363,14 +2682,10 @@ ${phenoResultHtml(status)}
     document.querySelectorAll(".lang-switch button[data-lang]").forEach((button) => {
       button.setAttribute("aria-pressed", button.dataset.lang === lang ? "true" : "false");
     });
-    const rangeCount = ENTRIES.reduce((total, entry) => total + entry.ranges.length, 0);
-    document.getElementById("dataset-meta").textContent = t("datasetMeta", {
-      entries: ENTRIES.length,
-      ranges: rangeCount,
-      version: DATA.version,
-    });
+    document.getElementById("dataset-meta").textContent = t("datasetMeta", { version: DATA.version });
     document.getElementById("disclaimer").textContent = lang === "en" ? DATA.disclaimer : t("disclaimer");
     renderSelectOptions();
+    applyGraphLanguage();
   }
 
   function setLanguage(next) {
@@ -2385,6 +2700,601 @@ ${phenoResultHtml(status)}
     renderExplore();
     renderPanel();
     renderAddCombo();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Context graph: category hubs on a ring, entries clustered around their hub,
+  // packed into a point cloud; calculation inputs drawn as links between points.
+  // ---------------------------------------------------------------------------
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const GX = {
+    built: false,
+    nodes: new Map(),
+    hubs: new Map(),
+    links: [],
+    view: { x: 0, y: 0, k: 1 },
+    bounds: null,
+    selected: null,
+    hover: null,
+    visible: new Set(),
+    mode: "graph",
+  };
+
+  function svgEl(tag, attrs, parent) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [key, value] of Object.entries(attrs || {})) el.setAttribute(key, String(value));
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  function hexPath(r) {
+    const pts = [];
+    for (let i = 0; i < 6; i += 1) {
+      const a = Math.PI / 6 + (i * Math.PI) / 3;
+      pts.push(`${(r * Math.cos(a)).toFixed(2)},${(r * Math.sin(a)).toFixed(2)}`);
+    }
+    return `M${pts.join("L")}Z`;
+  }
+
+  function buildGraph() {
+    const svg = document.getElementById("gx-svg");
+    if (!svg) return;
+    svg.innerHTML = "";
+    GX.nodes.clear();
+    GX.hubs.clear();
+    GX.links = [];
+
+    const cats = [...categoryById.values()]
+      .filter((cat) => ENTRIES.some((entry) => entry.category === cat.id))
+      .sort((a, b) => a.order - b.order);
+    const SPACING = 21;
+    const PAD = 22;
+    const clusters = cats.map((cat, index) => {
+      const members = ENTRIES.filter((entry) => entry.category === cat.id).sort(
+        (a, b) => KIND_ORDER[b.kind] - KIND_ORDER[a.kind] || a.abbreviation.localeCompare(b.abbreviation),
+      );
+      const r = SPACING * Math.sqrt(members.length + 0.6) + 12;
+      // Golden-angle seed: deterministic, roughly even start positions.
+      const seed = 60 * Math.sqrt(index + 1);
+      const a = index * 2.39996323;
+      // Collision radius also leaves room for the category title above the bubble.
+      const title = Math.max(cat.name.en.length, cat.name.fr.length) + 1;
+      const cr = Math.max(r, title * 3.1);
+      return { cat, members, r, cr, x: seed * Math.cos(a) * 1.6, y: seed * Math.sin(a), hue: Math.round((index * 360) / cats.length + 185) % 360 };
+    });
+    const clusterOf = new Map();
+    clusters.forEach((c) => c.members.forEach((entry) => clusterOf.set(entry.id, c)));
+
+    // Category pairs joined by calculation inputs pull together, so links stay short.
+    const pairs = new Map();
+    for (const entry of ENTRIES) {
+      if (entry.kind !== "calculation") continue;
+      for (const input of entry.inputs || []) {
+        const a = clusterOf.get(input.ref);
+        const b = clusterOf.get(entry.id);
+        if (!a || !b || a === b) continue;
+        const key = a.cat.order < b.cat.order ? `${a.cat.id}|${b.cat.id}` : `${b.cat.id}|${a.cat.id}`;
+        const pair = pairs.get(key) || { a, b, w: 0 };
+        pair.w += 1;
+        pairs.set(key, pair);
+      }
+    }
+
+    // Pack the clusters: gravity (wider than tall), link springs, hard collisions.
+    const ASPECT = 1.9;
+    for (let step = 0; step < 900; step += 1) {
+      const cool = 1 - step / 900;
+      for (const c of clusters) {
+        c.x -= c.x * 0.012 * cool;
+        c.y -= c.y * 0.012 * ASPECT * cool;
+      }
+      for (const { a, b, w } of pairs.values()) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const target = a.cr + b.cr + PAD;
+        const f = ((d - target) / d) * Math.min(0.05, 0.012 * w) * cool;
+        a.x += dx * f; a.y += dy * f;
+        b.x -= dx * f; b.y -= dy * f;
+      }
+      for (let i = 0; i < clusters.length; i += 1) {
+        for (let j = i + 1; j < clusters.length; j += 1) {
+          const a = clusters[i];
+          const b = clusters[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const d = Math.hypot(dx, dy) || 0.01;
+          const min = a.cr + b.cr + PAD;
+          if (d < min) {
+            const push = (min - d) / d / 2;
+            a.x -= dx * push; a.y -= dy * push;
+            b.x += dx * push; b.y += dy * push;
+          }
+        }
+      }
+    }
+
+    const defs = svgEl("defs", {}, svg);
+    const glow = svgEl("filter", { id: "gx-glow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
+    svgEl("feGaussianBlur", { stdDeviation: "2.4", result: "b" }, glow);
+    const merge = svgEl("feMerge", {}, glow);
+    svgEl("feMergeNode", { in: "b" }, merge);
+    svgEl("feMergeNode", { in: "SourceGraphic" }, merge);
+
+    const root = svgEl("g", { class: "gx-root" }, svg);
+    const fieldLayer = svgEl("g", { class: "gx-fields" }, root);
+    const linkLayer = svgEl("g", { class: "gx-links" }, root);
+    const nodeLayer = svgEl("g", { class: "gx-nodes" }, root);
+    const hubLayer = svgEl("g", { class: "gx-hubs" }, root);
+    GX.root = root;
+
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const c of clusters) {
+      const color = `hsl(${c.hue} 95% 64%)`;
+      const hub = { id: c.cat.id, cat: c.cat, x: c.x, y: c.y, radius: c.r, color, members: [], count: c.members.length };
+      GX.hubs.set(c.cat.id, hub);
+      const field = svgEl("circle", { cx: c.x, cy: c.y, r: c.r, class: "gx-hub-field", "data-hub": c.cat.id, style: `--c:${color}` }, fieldLayer);
+      const hubG = svgEl("g", { class: "gx-hub", "data-hub": c.cat.id, transform: `translate(${c.x.toFixed(1)},${(c.y - c.r - 5).toFixed(1)})`, style: `--c:${color}` }, hubLayer);
+      hub.label = svgEl("text", { "text-anchor": "middle", class: "gx-hub-label" }, hubG);
+      hub.el = hubG;
+      hub.field = field;
+      minX = Math.min(minX, c.x - c.r - 40);
+      maxX = Math.max(maxX, c.x + c.r + 40);
+      minY = Math.min(minY, c.y - c.r - 30);
+      maxY = Math.max(maxY, c.y + c.r + 16);
+
+      c.members.forEach((entry, i) => {
+        const r = c.members.length === 1 ? 0 : SPACING * Math.sqrt(i + 0.5);
+        const a = i * 2.39996323;
+        const node = { entry, hub, x: c.x + r * Math.cos(a), y: c.y + r * Math.sin(a), links: [] };
+        const g = svgEl("g", { class: `gx-node kind-${entry.kind}`, "data-id": entry.id, transform: `translate(${node.x.toFixed(1)},${node.y.toFixed(1)})`, style: `--c:${color}` }, nodeLayer);
+        svgEl("circle", { r: 9, class: "gx-halo" }, g);
+        svgEl("circle", { r: 7.5, class: "gx-value-ring" }, g);
+        if (entry.kind === "calculation") svgEl("path", { d: hexPath(5.6), class: "gx-shape" }, g);
+        else if (entry.kind === "metric") svgEl("rect", { x: -3.9, y: -3.9, width: 7.8, height: 7.8, transform: "rotate(45)", class: "gx-shape" }, g);
+        else svgEl("circle", { r: 4.4, class: "gx-shape" }, g);
+        const label = svgEl("text", { y: 6, dy: "0.95em", "text-anchor": "middle", class: "gx-label" }, g);
+        label.textContent = entry.abbreviation;
+        node.el = g;
+        hub.members.push(node);
+        GX.nodes.set(entry.id, node);
+      });
+    }
+
+    for (const node of GX.nodes.values()) {
+      if (node.entry.kind !== "calculation") continue;
+      const seen = new Set();
+      for (const input of node.entry.inputs || []) {
+        const from = GX.nodes.get(input.ref);
+        if (!from || seen.has(input.ref)) continue;
+        seen.add(input.ref);
+        const dx = node.x - from.x;
+        const dy = node.y - from.y;
+        const bend = 0.18;
+        const cx = (from.x + node.x) / 2 - dy * bend;
+        const cy = (from.y + node.y) / 2 + dx * bend;
+        const path = svgEl("path", {
+          d: `M${from.x.toFixed(1)},${from.y.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${node.x.toFixed(1)},${node.y.toFixed(1)}`,
+          class: "gx-link",
+          style: `--c:${from.hub.color};--c2:${node.hub.color}`,
+        }, linkLayer);
+        const link = { from, to: node, el: path };
+        GX.links.push(link);
+        from.links.push(link);
+        node.links.push(link);
+      }
+    }
+
+    GX.bounds = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+    GX.built = true;
+    applyGraphLanguage();
+    fitGraph(false);
+  }
+
+  function applyGraphLanguage() {
+    if (!GX.built) return;
+    for (const hub of GX.hubs.values()) hub.label.textContent = loc(hub.cat.name);
+    const legend = document.getElementById("gx-legend");
+    legend.innerHTML = `<span><svg viewBox="-8 -8 16 16"><circle r="5" class="lg-shape"/></svg>${esc(t("legendBiomarker"))}</span>
+<span><svg viewBox="-8 -8 16 16"><rect x="-4.5" y="-4.5" width="9" height="9" transform="rotate(45)" class="lg-shape"/></svg>${esc(t("legendMetric"))}</span>
+<span><svg viewBox="-8 -8 16 16"><path d="${hexPath(6.5)}" class="lg-shape"/></svg>${esc(t("legendCalc"))}</span>
+<span><svg viewBox="0 -8 22 16"><path d="M1,4 Q11,-8 21,4" class="lg-link"/></svg>${esc(t("legendLink"))}</span>
+<span><svg viewBox="-8 -8 16 16"><circle r="5" class="lg-resolved"/></svg>${esc(t("legendResolved"))}</span>
+<span><svg viewBox="-8 -8 16 16"><circle r="5" class="lg-unresolved"/></svg>${esc(t("legendUnresolved"))}</span>
+<span><svg viewBox="-9 -9 18 18"><circle r="7" class="lg-within"/></svg><svg viewBox="-9 -9 18 18"><circle r="7" class="lg-out"/></svg>${esc(t("legendValue"))}</span>`;
+  }
+
+  function graphFilters() {
+    return {
+      query: normalizeText(document.getElementById("filter-search").value.trim()),
+      kind: document.getElementById("filter-kind").value,
+      category: document.getElementById("filter-category").value,
+      basis: document.getElementById("filter-basis").value,
+      onlyProfile: document.getElementById("filter-profile").checked,
+    };
+  }
+
+  function updateGraph() {
+    if (!GX.built) return;
+    const f = graphFilters();
+    const profile = profileForResolve();
+    const hasProfile = profileHasAny();
+    GX.visible.clear();
+    for (const node of GX.nodes.values()) {
+      const entry = node.entry;
+      let visible = true;
+      if (f.kind && entry.kind !== f.kind) visible = false;
+      if (f.category && entry.category !== f.category) visible = false;
+      if (f.basis && !entry.ranges.some((range) => range.basis === f.basis)) visible = false;
+      node.resolution = hasProfile ? resolveEntry(entry, profile) : null;
+      if (f.onlyProfile && !(node.resolution && node.resolution.ok)) visible = false;
+      const match = Boolean(f.query) && entry.searchText.includes(f.query);
+      const cls = node.el.classList;
+      cls.toggle("hidden", !visible);
+      cls.toggle("match", match);
+      cls.toggle("faded", Boolean(f.query) && !match);
+      cls.toggle("resolved", Boolean(node.resolution && node.resolution.ok));
+      cls.toggle("unresolved", Boolean(node.resolution && !node.resolution.ok));
+      const evaluation = state.entries[entry.id] ? evalForId(entry.id) : null;
+      const status = evaluation && evaluation.kind === "evaluated" ? (evaluation.status === "within" ? "v-within" : "v-out") : "";
+      cls.remove("v-within", "v-out");
+      if (status) cls.add(status);
+      if (visible) GX.visible.add(entry.id);
+    }
+    for (const link of GX.links) {
+      const visible = GX.visible.has(link.from.entry.id) && GX.visible.has(link.to.entry.id);
+      link.el.classList.toggle("hidden", !visible);
+      link.el.classList.toggle("faded", Boolean(f.query) && !link.from.el.classList.contains("match") && !link.to.el.classList.contains("match"));
+    }
+    for (const hub of GX.hubs.values()) {
+      const any = hub.members.some((node) => GX.visible.has(node.entry.id));
+      hub.el.classList.toggle("faded", !any);
+      hub.field.classList.toggle("faded", !any);
+    }
+    document.getElementById("gx-svg").classList.toggle("has-query", Boolean(f.query));
+    document.getElementById("gx-count").textContent = t("graphCount", { shown: GX.visible.size, total: GX.nodes.size });
+    if (GX.selected && GX.visible.has(GX.selected)) renderDrawer(GX.selected);
+    else if (GX.selected) closeDrawer();
+  }
+
+  // Pan and zoom -------------------------------------------------------------
+  function applyView() {
+    const { x, y, k } = GX.view;
+    GX.root.setAttribute("transform", `translate(${x.toFixed(2)},${y.toFixed(2)}) scale(${k.toFixed(4)})`);
+    const svg = document.getElementById("gx-svg");
+    svg.classList.toggle("zoom-near", k > 1.6);
+    // Labels keep a readable on-screen size when zoomed out.
+    svg.style.setProperty("--lk", String(Math.max(1, 1.05 / k)));
+    svg.classList.toggle("zoom-mid", k > 0.6);
+  }
+
+  function stageSize() {
+    const svg = document.getElementById("gx-svg");
+    return { w: svg.clientWidth || 800, h: svg.clientHeight || 600 };
+  }
+
+  function animateView(target, smooth) {
+    if (!smooth || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      GX.view = target;
+      applyView();
+      return;
+    }
+    const start = { ...GX.view };
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / 520);
+      const e = 1 - Math.pow(1 - p, 3);
+      GX.view = { x: start.x + (target.x - start.x) * e, y: start.y + (target.y - start.y) * e, k: start.k + (target.k - start.k) * e };
+      applyView();
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function fitGraph(smooth) {
+    if (!GX.bounds) return;
+    const { w, h } = stageSize();
+    const b = GX.bounds;
+    const k = Math.min(w / b.w, h / b.h) * 0.98;
+    animateView({ k, x: w / 2 - (b.x + b.w / 2) * k, y: h / 2 - (b.y + b.h / 2) * k }, smooth);
+  }
+
+  function focusPoint(px, py, k, smooth) {
+    const { w, h } = stageSize();
+    // Keep the focused point clear of the drawer: on the left of a side drawer, above a bottom sheet.
+    const side = w > 860;
+    const cx = GX.selected && side ? (w - 470) / 2 : w / 2;
+    const cy = GX.selected && !side ? h * 0.22 : h / 2;
+    animateView({ k, x: cx - px * k, y: cy - py * k }, smooth);
+  }
+
+  function zoomAt(factor, cx, cy) {
+    const k = Math.max(0.2, Math.min(6, GX.view.k * factor));
+    const ratio = k / GX.view.k;
+    GX.view = { k, x: cx - (cx - GX.view.x) * ratio, y: cy - (cy - GX.view.y) * ratio };
+    applyView();
+  }
+
+  function initPanZoom() {
+    const svg = document.getElementById("gx-svg");
+    const pointers = new Map();
+    let drag = null;
+    let pinch = null;
+    svg.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      zoomAt(Math.exp(-event.deltaY * (event.ctrlKey ? 0.01 : 0.0018)), event.clientX - rect.left, event.clientY - rect.top);
+    }, { passive: false });
+    svg.addEventListener("pointerdown", (event) => {
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 1) drag = { x: event.clientX, y: event.clientY, vx: GX.view.x, vy: GX.view.y, moved: false, target: event.target };
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: GX.view.k };
+        drag = null;
+      }
+    });
+    svg.addEventListener("pointermove", (event) => {
+      if (pointers.has(event.pointerId)) pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pinch && pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        const rect = svg.getBoundingClientRect();
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        zoomAt((pinch.k * (d / pinch.d)) / GX.view.k, (a.x + b.x) / 2 - rect.left, (a.y + b.y) / 2 - rect.top);
+        return;
+      }
+      if (drag) {
+        const dx = event.clientX - drag.x;
+        const dy = event.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) > 4) {
+          drag.moved = true;
+          svg.setPointerCapture(event.pointerId);
+          svg.classList.add("panning");
+          hideTip();
+        }
+        if (drag.moved) {
+          GX.view = { ...GX.view, x: drag.vx + dx, y: drag.vy + dy };
+          applyView();
+        }
+        return;
+      }
+      onGraphHover(event);
+    });
+    const end = (event) => {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinch = null;
+      if (drag && !drag.moved && event.type === "pointerup") onGraphClick(drag.target);
+      if (pointers.size === 0) {
+        drag = null;
+        svg.classList.remove("panning");
+      }
+    };
+    svg.addEventListener("pointerup", end);
+    svg.addEventListener("pointercancel", end);
+    svg.addEventListener("pointerleave", () => {
+      if (!drag) {
+        hideTip();
+        setHover(null);
+      }
+    });
+    document.querySelectorAll("[data-gx-zoom]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const { w, h } = stageSize();
+        const action = button.dataset.gxZoom;
+        if (action === "fit") fitGraph(true);
+        else zoomAt(action === "in" ? 1.35 : 1 / 1.35, w / 2, h / 2);
+      });
+    });
+    window.addEventListener("resize", () => {
+      if (GX.mode === "graph" && document.body.dataset.tab === "explore") fitGraph(false);
+    });
+  }
+
+  // Hover, tooltip, selection -------------------------------------------------
+  function neighborIds(id) {
+    const node = GX.nodes.get(id);
+    const ids = new Set([id]);
+    if (!node) return ids;
+    for (const link of node.links) {
+      ids.add(link.from.entry.id);
+      ids.add(link.to.entry.id);
+    }
+    return ids;
+  }
+
+  function setHover(id) {
+    const focus = id || GX.selected;
+    const svg = document.getElementById("gx-svg");
+    svg.classList.toggle("has-focus", Boolean(focus));
+    const ids = focus ? neighborIds(focus) : new Set();
+    for (const node of GX.nodes.values()) {
+      node.el.classList.toggle("lit", ids.has(node.entry.id));
+      node.el.classList.toggle("selected", node.entry.id === GX.selected);
+    }
+    for (const link of GX.links) {
+      link.el.classList.toggle("lit", Boolean(focus) && (link.from.entry.id === focus || link.to.entry.id === focus));
+    }
+    const hubId = focus ? GX.nodes.get(focus)?.hub.id : null;
+    for (const hub of GX.hubs.values()) {
+      hub.el.classList.toggle("lit", hub.id === hubId);
+      hub.field.classList.toggle("lit", hub.id === hubId);
+    }
+  }
+
+  function rangeSummary(node) {
+    const entry = node.entry;
+    if (node.resolution) {
+      if (node.resolution.ok) {
+        const range = node.resolution.range;
+        const elite = range.elite ? `<span class="tip-elite">${esc(t("statusElite"))} ${formatOpt(range.elite)}</span>` : "";
+        return `<div class="tip-range"><span class="tip-k">${esc(t("forProfile"))}</span> <strong>${formatOpt(range.optimal)} ${esc(entry.unit)}</strong></div>
+<div class="tip-sub">${esc(appliesTo(range))} · ${esc(basisLabel(range.basis))}</div>${elite}`;
+      }
+      return `<div class="tip-sub warn">${esc(node.resolution.reason)}</div>`;
+    }
+    const first = entry.ranges[0];
+    const count = entry.ranges.length === 1 ? t("oneRange") : t("rangesCount", { count: entry.ranges.length });
+    return `<div class="tip-range"><strong>${formatOpt(first.optimal)} ${esc(entry.unit)}</strong> <span class="tip-k">${esc(appliesTo(first))}</span></div><div class="tip-sub">${esc(count)}</div>`;
+  }
+
+  function showTip(node, event) {
+    const tip = document.getElementById("gx-tip");
+    const entry = node.entry;
+    tip.style.setProperty("--c", node.hub.color);
+    tip.innerHTML = `<div class="tip-meta">${esc(kindLabel(entry.kind))} · ${esc(loc(node.hub.cat.name))}</div>
+<div class="tip-title">${esc(entry.abbreviation)}</div>
+<div class="tip-name">${esc(loc(entry.name))}</div>
+${rangeSummary(node)}
+<div class="tip-foot">${esc(t("clickForDetails"))}</div>`;
+    tip.hidden = false;
+    const stage = document.getElementById("gx-stage").getBoundingClientRect();
+    let x = event.clientX - stage.left + 16;
+    let y = event.clientY - stage.top + 16;
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    if (x + tw > stage.width - 8) x = event.clientX - stage.left - tw - 16;
+    if (y + th > stage.height - 8) y = event.clientY - stage.top - th - 16;
+    tip.style.transform = `translate(${Math.max(8, x)}px, ${Math.max(8, y)}px)`;
+  }
+
+  function hideTip() {
+    document.getElementById("gx-tip").hidden = true;
+  }
+
+  function onGraphHover(event) {
+    const g = event.target.closest(".gx-node");
+    const id = g && !g.classList.contains("hidden") ? g.dataset.id : null;
+    if (id !== GX.hover) {
+      GX.hover = id;
+      setHover(id);
+    }
+    if (id) showTip(GX.nodes.get(id), event);
+    else hideTip();
+  }
+
+  function onGraphClick(target) {
+    const g = target.closest && target.closest(".gx-node");
+    if (g && !g.classList.contains("hidden")) {
+      selectNode(g.dataset.id, true);
+      return;
+    }
+    const hubG = target.closest && (target.closest(".gx-hub") || target.closest(".gx-hub-field"));
+    if (hubG) {
+      const hub = GX.hubs.get(hubG.dataset.hub);
+      closeDrawer();
+      focusPoint(hub.x, hub.y, Math.max(1.6, Math.min(3.2, 260 / hub.radius)), true);
+      return;
+    }
+    closeDrawer();
+  }
+
+  function selectNode(id, pan) {
+    const node = GX.nodes.get(id);
+    if (!node) return;
+    GX.selected = id;
+    renderDrawer(id);
+    setHover(GX.hover);
+    hideTip();
+    if (pan) focusPoint(node.x, node.y, Math.max(GX.view.k, 2.4), true);
+  }
+
+  function chip(node) {
+    return `<button type="button" class="gx-chip" data-gx-go="${esc(node.entry.id)}" style="--c:${node.hub.color}">${esc(node.entry.abbreviation)}</button>`;
+  }
+
+  function renderDrawer(id) {
+    const node = GX.nodes.get(id);
+    if (!node) return;
+    const entry = node.entry;
+    const basis = document.getElementById("filter-basis").value;
+    const ranges = basis ? entry.ranges.filter((range) => range.basis === basis) : entry.ranges;
+    const hasProfile = profileHasAny();
+    const resolution = hasProfile ? resolveEntry(entry, profileForResolve()) : null;
+    const inputs = node.links.filter((link) => link.to === node).map((link) => chip(link.from));
+    const usedIn = node.links.filter((link) => link.from === node).map((link) => chip(link.to));
+    const conn = inputs.length || usedIn.length
+      ? `<div class="gx-conn"><p class="calc-label">${esc(t("connections"))}</p>
+${inputs.length ? `<p><span class="gx-conn-k">${esc(t("inputsOf"))}</span> ${inputs.join("")}</p>` : ""}
+${usedIn.length ? `<p><span class="gx-conn-k">${esc(t("usedIn"))}</span> ${usedIn.join("")}</p>` : ""}</div>`
+      : "";
+    const body = document.getElementById("gx-drawer-body");
+    body.innerHTML = conn + renderEntryCard(entry, ranges.length ? ranges : entry.ranges, resolution, hasProfile);
+    const drawer = document.getElementById("gx-drawer");
+    drawer.style.setProperty("--c", node.hub.color);
+    drawer.hidden = false;
+  }
+
+  function closeDrawer() {
+    GX.selected = null;
+    document.getElementById("gx-drawer").hidden = true;
+    setHover(GX.hover);
+  }
+
+  function setGraphMode(mode) {
+    GX.mode = mode === "list" ? "list" : "graph";
+    document.getElementById("gx").dataset.mode = GX.mode;
+    document.querySelectorAll("[data-gx-mode]").forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.gxMode === GX.mode ? "true" : "false");
+    });
+    if (GX.mode === "graph") requestAnimationFrame(() => fitGraph(false));
+  }
+
+  function syncProfileInputs() {
+    document.getElementById("gx-sex").value = state.profile.sex;
+    document.getElementById("gx-age").value = state.profile.age;
+    document.getElementById("gx-ancestry").value = state.profile.ancestry;
+    document.getElementById("profile-sex").value = state.profile.sex;
+    document.getElementById("profile-age").value = state.profile.age;
+    document.getElementById("profile-ancestry").value = state.profile.ancestry;
+  }
+
+  function initGraph() {
+    buildGraph();
+    initPanZoom();
+    for (const [gxId, key] of [["gx-sex", "sex"], ["gx-age", "age"], ["gx-ancestry", "ancestry"]]) {
+      const el = document.getElementById(gxId);
+      el.addEventListener(key === "age" ? "input" : "change", () => {
+        state.profile[key] = el.value;
+        document.getElementById(`profile-${key}`).value = el.value;
+        saveState();
+        renderExplore();
+        renderPanel();
+      });
+    }
+    document.querySelectorAll("[data-gx-mode]").forEach((button) => {
+      button.addEventListener("click", () => setGraphMode(button.dataset.gxMode));
+    });
+    document.getElementById("gx-close").addEventListener("click", closeDrawer);
+    document.getElementById("gx-drawer").addEventListener("click", (event) => {
+      const go = event.target.closest("button[data-gx-go]");
+      if (go) {
+        selectNode(go.dataset.gxGo, true);
+        return;
+      }
+      const withInputs = event.target.closest("button[data-add-with-inputs]");
+      if (withInputs) {
+        addWithInputs(withInputs.dataset.addWithInputs);
+        return;
+      }
+      const add = event.target.closest("button[data-add-id]");
+      if (add) addEntry(add.dataset.addId);
+    });
+    document.getElementById("filter-category").addEventListener("change", (event) => {
+      const hub = GX.hubs.get(event.target.value);
+      if (hub && GX.mode === "graph") focusPoint(hub.x, hub.y, Math.max(1.4, Math.min(3, 240 / hub.radius)), true);
+      else if (!event.target.value) fitGraph(true);
+    });
+    document.getElementById("filter-search").addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || GX.mode !== "graph") return;
+      const first = [...GX.nodes.values()].find((node) => node.el.classList.contains("match") && !node.el.classList.contains("hidden"));
+      if (first) selectNode(first.entry.id, true);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && GX.selected) closeDrawer();
+    });
   }
 
   function init() {
@@ -2409,6 +3319,8 @@ ${phenoResultHtml(status)}
         }
       });
     });
+    document.body.dataset.tab = "explore";
+    initGraph();
     applyLanguage();
     document.querySelectorAll(".lang-switch button[data-lang]").forEach((button) => {
       button.addEventListener("click", () => setLanguage(button.dataset.lang));
@@ -2418,6 +3330,7 @@ ${phenoResultHtml(status)}
     document.getElementById("profile-age").value = state.profile.age;
     document.getElementById("profile-ancestry").value = state.profile.ancestry;
     document.getElementById("group-mode").value = state.groupMode;
+    syncProfileInputs();
 
     document.getElementById("profile-sex").addEventListener("change", onProfileChange);
     document.getElementById("profile-age").addEventListener("input", onProfileChange);
@@ -2463,6 +3376,12 @@ ${phenoResultHtml(status)}
     document.addEventListener("click", (event) => {
       if (event.target.closest("button[data-pheno-details]")) {
         switchTab("explore");
+        if (GX.mode === "graph") {
+          selectNode(PHENOAGE_ID, true);
+          const details = document.querySelector("#gx-drawer .calc-details");
+          if (details) details.open = true;
+          return;
+        }
         document.getElementById("filter-search").value = "PhenoAge";
         renderExplore();
         const card = document.querySelector(`.card[data-entry-id="${PHENOAGE_ID}"]`);
