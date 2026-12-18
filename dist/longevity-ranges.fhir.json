@@ -2757,7 +2757,11 @@
                       },
                       {
                         "url": "url",
-                        "valueUrl": "https://eclass.uoa.gr/modules/document/file.php/DIAT101/%CE%9A%CE%A1%CE%9F%CE%A5%CE%A0%CE%97%CE%A3%20%CE%94%CE%99%CE%91%CE%9B%CE%95%CE%9E%CE%95%CE%99%CE%A3/CARDIAC%20Markers/CARDIAC%20Markers%20papers/CRP/CRP%20Ridker%20Circulation.pdf"
+                        "valueUrl": "https://doi.org/10.1161/01.CIR.0000053730.47739.3C"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/12551853/"
                       },
                       {
                         "url": "quote",
