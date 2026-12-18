@@ -15,7 +15,7 @@ An open, machine-readable reference for clinicians, coaches, researchers and dev
 [![CI](https://github.com/Biokub/longevity-ranges/actions/workflows/ci.yml/badge.svg)](https://github.com/Biokub/longevity-ranges/actions/workflows/ci.yml)
 <!-- generated:badges:end -->
 
-[How to read it](#how-to-read-a-range) · [The ranges](#the-ranges) · [Use the data](#use-the-data) · [API & MCP](#public-longevity-ranges-api-and-mcp) · [Contribute](#contributing)
+[How to read it](#how-to-read-a-range) · [The ranges](#the-ranges) · [Use the data](#use-the-data) · [MCP & API](#public-longevity-ranges-mcp-and-api) · [Contribute](#contributing)
 
 </div>
 
@@ -640,7 +640,7 @@ egfrCreatinineCystatinC({ cr: 1, cys: 1, age: 50, sex: "male" }); // 88.14...
 
 Inputs use the variable names and units listed in the dataset (`inputs[].as` and `inputs[].unit`). Demographic formulas accept `age` in years and `sex` as `"male"`/`"female"` or `1`/`0`. The generated module uses the same parser and semantics as the dataset validator (`+ - * / **`, parentheses, `min`, `max`, `pow`, `abs`, `log10`).
 
-### Public longevity-ranges API and MCP
+### Public longevity-ranges MCP and API
 
 The dataset is also served by two public, read-only surfaces, with no key or sign-up:
 
