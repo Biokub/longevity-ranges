@@ -32,13 +32,16 @@ ranges:
   - sex: all
     age: { min: null, max: null }
     optimal: { min: 72, max: 85 }
-    basis: functional
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: Fasting Glucose (functional medicine optimal range)"
+      citation: "Bjørnholt et al. 1999, Diabetes Care: fasting blood glucose and cardiovascular death over 22 years in 1,973 healthy nondiabetic men (upper bound); Lamkin Clinic functional range (lower bound)"
       urls:
+        - https://pubmed.ncbi.nlm.nih.gov/10333902/
+        - https://doi.org/10.2337/diacare.22.1.45
         - https://lamkinclinic.com/fasting-glucose/
-      quote: "FM Optimal 72 to 85 mg/dL"
-      accessed: "2026-12-17"
+      quote: "men in the highest glucose quartile (fasting blood glucose > 85 mg/dl) had a significantly higher mortality rate from cardiovascular diseases / FM Optimal 72 to 85 mg/dL"
+      accessed: "2026-12-18"
+    note: "Upper bound from outcome data: above 85 mg/dL, cardiovascular death rose (adjusted RR 1.4) in middle-aged men. Consistent with Tirosh et al. 2005 (NEJM, 13,163 young men), where type 2 diabetes risk rose progressively from 87 mg/dL. The 72 mg/dL floor is a functional-medicine bound, not outcome data."
     abnormal:
       high: { gte: 126 }
       source:

@@ -829,7 +829,85 @@
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "The quoted 30 mg/dL is the ESC 'rule out' threshold for low risk, not a proven optimal target; risk rises continuously and lower is better. Results depend on the assay. 30 mg/dL corresponds to about 75 nmol/L. Lp(a) concentration varies by ancestry (higher in people of African and South Asian ancestry); the EAS applies the same cut-offs to all ancestries, so no ancestry-specific range is given."
+                "valueString": "The quoted 30 mg/dL is the ESC 'rule out' threshold for low risk, not a proven optimal target; risk rises continuously and lower is better. Results depend on the assay. The source states the cut-off in each unit (30 mg/dL, 75 nmol/L); for a result in nmol/L use lipoprotein-a-molar rather than converting, since the conversion depends on the assay. Lp(a) concentration varies by ancestry (higher in people of African and South Asian ancestry); the EAS applies the same cut-offs to all ancestries, so no ancestry-specific range is given."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "lipoprotein-a-molar",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Lipoprotein(a), molar concentration",
+        "description": "Lp(a) reported in nmol/L, the particle concentration that the EAS recommends. Converting from mg/dL depends on the assay and apolipoprotein(a) isoform size, so a result in nmol/L is matched here rather than converted.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "43583-4",
+              "display": "Lipoprotein(a), molar concentration"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "LP_A_MOLAR",
+              "display": "Lipoprotein(a), molar concentration"
+            }
+          ],
+          "text": "Lipoprotein(a), molar concentration"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 75,
+                "unit": "nmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "nmol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Kronenberg et al. 2022, European Atherosclerosis Society consensus statement on lipoprotein(a), Eur Heart J"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36036785/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Lp(a) cut-offs to ‘rule out’ (<30 mg/dL or <75 nmol/L) or ‘rule-in’ (>50 mg/dL or >125 nmol/L) risk"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "75 nmol/L is the EAS 'rule out' threshold for low risk, not a proven optimal target; risk rises continuously and lower is better. Same cut-off as 30 mg/dL in the mass entry (lipoprotein-a), stated by the source in each unit rather than converted. Lp(a) concentration varies by ancestry; the EAS applies the same cut-offs to all ancestries."
               }
             ]
           }
@@ -1151,14 +1229,14 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
             "range": {
               "high": {
-                "value": 80,
+                "value": 88,
                 "unit": "mg/dL",
                 "system": "http://unitsofmeasure.org",
                 "code": "mg/dL"
@@ -1170,21 +1248,29 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Triglycerides (functional medicine optimal range)"
+                    "valueString": "Thomsen et al. 2014, Clin Chem: Low nonfasting triglycerides and reduced all-cause mortality, a mendelian randomization study (Copenhagen City Heart Study, 13,957 adults)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/triglycerides/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/24436475/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1373/clinchem.2013.219881"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal Below 80 mg/dL"
+                    "valueString": "0.59 (0.51-0.68) for individuals with nonfasting triglycerides <89 mg/dL (<1.00 mmol/L)"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Lowest all-cause mortality below 89 mg/dL (HR 0.59 versus 266-442 mg/dL), and genetically lower triglycerides also lowered mortality. Measured nonfasting; fasting values run lower, so the bound is conservative on a fasting sample. Upper bound 88 on a whole-number report."
               }
             ]
           }
@@ -1645,8 +1731,8 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
@@ -1670,7 +1756,15 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Fasting Glucose (functional medicine optimal range)"
+                    "valueString": "Bjørnholt et al. 1999, Diabetes Care: fasting blood glucose and cardiovascular death over 22 years in 1,973 healthy nondiabetic men (upper bound); Lamkin Clinic functional range (lower bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/10333902/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.2337/diacare.22.1.45"
                   },
                   {
                     "url": "url",
@@ -1678,13 +1772,17 @@
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal 72 to 85 mg/dL"
+                    "valueString": "men in the highest glucose quartile (fasting blood glucose > 85 mg/dl) had a significantly higher mortality rate from cardiovascular diseases / FM Optimal 72 to 85 mg/dL"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Upper bound from outcome data: above 85 mg/dL, cardiovascular death rose (adjusted RR 1.4) in middle-aged men. Consistent with Tirosh et al. 2005 (NEJM, 13,163 young men), where type 2 diabetes risk rose progressively from 87 mg/dL. The 72 mg/dL floor is a functional-medicine bound, not outcome data."
               }
             ]
           }
@@ -2084,14 +2182,21 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
+            "gender": "male",
             "range": {
+              "low": {
+                "value": 3,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
               "high": {
-                "value": 5.5,
+                "value": 6.9,
                 "unit": "mg/dL",
                 "system": "http://unitsofmeasure.org",
                 "code": "mg/dL"
@@ -2103,21 +2208,29 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Uric Acid (functional medicine optimal range)"
+                    "valueString": "Konta et al. 2020, Sci Rep: serum uric acid and mortality in 500,511 Japanese adults aged 40-74 (nationwide health checkup cohort)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/uric-acid/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/32269262/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7142123/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal Below 5.5 mg/dL"
+                    "valueString": "A significant increase in the hazard ratio for all-cause mortality was noted with serum uric acid levels ≥ 7 mg/dL in men and ≥ 5 mg/dL in women."
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "J-shaped relation. In men, adjusted all-cause mortality was higher from 7 mg/dL (HR 1.18 at 7.0-7.9) and below 2.9 mg/dL (HR 1.49, Table 3); 3.0-6.9 mg/dL did not differ significantly from the lowest-risk group."
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/elite",
@@ -2125,6 +2238,12 @@
                   {
                     "url": "range",
                     "valueRange": {
+                      "low": {
+                        "value": 4,
+                        "unit": "mg/dL",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg/dL"
+                      },
                       "high": {
                         "value": 4.9,
                         "unit": "mg/dL",
@@ -2138,15 +2257,19 @@
                     "extension": [
                       {
                         "url": "citation",
-                        "valueString": "Peter Attia, Metabolic dysfunction case study and a framework for metabolic health (The Drive show notes)"
+                        "valueString": "Konta et al. 2020, Sci Rep: serum uric acid and mortality in 500,511 Japanese adults aged 40-74 (nationwide health checkup cohort)"
                       },
                       {
                         "url": "url",
-                        "valueUrl": "https://peterattiamd.com/metabolic-dysfunction-case-study-and-a-framework-for-metabolic-health/"
+                        "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/32269262/"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7142123/"
                       },
                       {
                         "url": "quote",
-                        "valueString": "Peter wants his patients below 5 on the uric acid scale, 'non-negotiable'"
+                        "valueString": "the uric acid group with the lowest HR for mortality (4.0–4.9 mg/dL in both males and females"
                       },
                       {
                         "url": "accessed",
@@ -2155,6 +2278,63 @@
                     ]
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "low": {
+                "value": 3,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              },
+              "high": {
+                "value": 4.9,
+                "unit": "mg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "mg/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Konta et al. 2020, Sci Rep: serum uric acid and mortality in 500,511 Japanese adults aged 40-74 (nationwide health checkup cohort)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/32269262/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7142123/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "A significant increase in the hazard ratio for all-cause mortality was noted with serum uric acid levels ≥ 7 mg/dL in men and ≥ 5 mg/dL in women."
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "J-shaped relation. In women, adjusted all-cause mortality was higher from 5 mg/dL (HR 1.20 at 5.0-5.9) and below 2.9 mg/dL (HR 1.52, Table 3); the lowest-risk group was 4.0-4.9 mg/dL."
               }
             ]
           }
@@ -4229,7 +4409,7 @@
         "experimental": true,
         "publisher": "Biokub",
         "title": "Visceral adipose tissue area",
-        "description": "Cross-sectional area of intra-abdominal visceral fat, usually measured by CT or MRI. Non-blood longevity metric, not a lab biomarker.",
+        "description": "Cross-sectional area of intra-abdominal visceral fat, usually measured by CT or MRI. Non-blood longevity metric, not a lab biomarker. For a DXA mass in grams, see visceral-adipose-tissue-mass.",
         "code": {
           "coding": [
             {
@@ -4299,6 +4479,143 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Japanese Society for the Study of Obesity diagnostic threshold is ≥100 cm2; target is below it. Measured by CT at the umbilical level (or MRI); area depends strongly on imaging modality, slice level and analysis software. Not validated as a universal target across ancestries."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "visceral-adipose-tissue-mass",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Visceral adipose tissue mass (DXA)",
+        "description": "Mass of intra-abdominal visceral fat estimated by whole-body DXA, as reported by DXA software (for example GE Lunar CoreScan). Non-blood longevity metric, not a lab biomarker. For an area measured by CT or MRI, see visceral-adipose-tissue.",
+        "code": {
+          "coding": [
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "VISCERAL_ADIPOSE_TISSUE_MASS",
+              "display": "Visceral adipose tissue mass (DXA)"
+            }
+          ],
+          "text": "Visceral adipose tissue mass (DXA)"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 40,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 1858,
+                "unit": "g"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lundblad et al. 2021, J Obes: Reference values for DXA-derived visceral adipose tissue in adults 40 years and older from a European population (Tromsø Study 2015-2016, 3,675 adults)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/34055405/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8147540/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "In men, suggested thresholds and odds for MetS were ≥1859 (OR: 4.03)"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Threshold that best predicted metabolic syndrome (Youden's index), not mortality data; target is below it. Norwegian adults aged 40-84 scanned on a GE Lunar Prodigy; the authors advise applying it only with the same DXA device and protocol."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 40,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "high": {
+                "value": 1133,
+                "unit": "g"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Lundblad et al. 2021, J Obes: Reference values for DXA-derived visceral adipose tissue in adults 40 years and older from a European population (Tromsø Study 2015-2016, 3,675 adults)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/34055405/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8147540/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "suggested thresholds of VATg, VATindex, and VAT% in women are ≥1134, ≥0.44, and ≥ 40.3, respectively"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Threshold that best predicted metabolic syndrome (Youden's index), not mortality data; target is below it. Norwegian adults aged 40-84 scanned on a GE Lunar Prodigy; the authors advise applying it only with the same DXA device and protocol."
               }
             ]
           }
@@ -9388,9 +9705,10 @@
                 }
               ]
             },
+            "gender": "male",
             "range": {
               "high": {
-                "value": 25,
+                "value": 24,
                 "unit": "U/L",
                 "system": "http://unitsofmeasure.org",
                 "code": "U/L"
@@ -9402,25 +9720,80 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Emdin et al. 2009, Int J Cardiol (GGT and cardiac mortality in coronary artery disease)"
+                    "valueString": "Cho et al. 2023, Sci Rep: GGT and all-cause and disease-specific mortality in 9,687,066 Korean adults (nationwide cohort, sex-specific tertiles)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/18656271/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36720971/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9888340/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "At a 3-year follow-up, cardiac mortality was 9% in patients with serum GGT activity >25 U/L vs. 3.5% in those with serum GGT<25 U/L (p=0.028)."
+                    "valueString": "low tertile (< 25 IU/L), middle tertile (25–43 IU/L), and high tertile (≥ 44 IU/L) for men and low tertile (< 14 IU/L), middle tertile (14–20 IU/L), and high tertile (≥ 21 IU/L) for women"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Outcome cohort was patients with angiographic coronary artery disease; the 25 U/L threshold corresponds to the functional-medicine optimal range."
+                "valueString": "Low tertile (below 25 U/L), the lowest-risk group; all-cause mortality was higher in the middle (HR 1.05) and high (HR 1.33) tertiles. Upper bound 24 on a whole-number report. Korean general population without viral hepatitis or cirrhosis."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "high": {
+                "value": 13,
+                "unit": "U/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "U/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Cho et al. 2023, Sci Rep: GGT and all-cause and disease-specific mortality in 9,687,066 Korean adults (nationwide cohort, sex-specific tertiles)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36720971/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9888340/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "low tertile (< 25 IU/L), middle tertile (25–43 IU/L), and high tertile (≥ 44 IU/L) for men and low tertile (< 14 IU/L), middle tertile (14–20 IU/L), and high tertile (≥ 21 IU/L) for women"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Low tertile (below 14 U/L), the lowest-risk group; all-cause mortality was higher in the middle (HR 1.05) and high (HR 1.33) tertiles. Upper bound 13 on a whole-number report. Korean general population without viral hepatitis or cirrhosis."
               }
             ]
           }
@@ -10046,14 +10419,14 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
             "range": {
               "high": {
-                "value": 0.9,
+                "value": 0.93,
                 "unit": "mg/L",
                 "system": "http://unitsofmeasure.org",
                 "code": "mg/L"
@@ -10065,25 +10438,29 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Cystatin C (functional medicine optimal range)"
+                    "valueString": "Foley et al. 2011, Nephrol Dial Transplant: Cystatin C, mortality risk and clinical triage in US adults (NHANES 1988-94, followed through 2006)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/cystatin-c/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/20961890/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3145398/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal Below 0.90 mg/L"
+                    "valueString": "A threshold cystatin C value of 0.94 mg/L exhibited the best maximum combined value of sensitivity and specificity for predicting death"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Assay and standardization vary. Useful with creatinine for CKD-EPI 2021 eGFRcr-cys."
+                "valueString": "Mortality-discrimination threshold in US adults, not a proven optimal target; upper bound 0.93 on a two-decimal report. Measured before the 2010 IFCC standardization of cystatin C assays, so results can shift by assay. Useful with creatinine for CKD-EPI 2021 eGFRcr-cys."
               }
             ]
           }
@@ -13644,6 +14021,14 @@
               ]
             },
             "gender": "male",
+            "age": {
+              "high": {
+                "value": 39,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
             "range": {
               "low": {
                 "value": 300,
@@ -13679,6 +14064,365 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Functional range from a clinic page, kept only below the youngest outcome band (40). DHEA-S falls steeply with age; from 40 to 64 the age-specific bands apply. No age-specific outcome band exists from 65."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 40,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 44,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 262,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 330,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "40 to <45 | 257 | 287 (208, 404.8) | 0-<188 | 188-<262 | 262-<331"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for men of this age, the reference group with the lowest mortality; both the lowest and highest quintiles carried higher all-cause mortality (J-shaped). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 45,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 49,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 217,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 269,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "45 to <50 | 214 | 242.8 (172.8, 322.9) | 0-<159 | 159-<217 | 217-<270"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for men of this age, the reference group with the lowest mortality; both the lowest and highest quintiles carried higher all-cause mortality (J-shaped). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 50,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 54,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 170,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 214,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "50 to <55 | 442 | 190.2 (136, 268.5) | 0-<115 | 115-<170 | 170-<215"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for men of this age, the reference group with the lowest mortality; both the lowest and highest quintiles carried higher all-cause mortality (J-shaped). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 55,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 59,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 149,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 188,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "55 to <60 | 476 | 166.9 (114.1, 224.9) | 0-<100 | 100-<149 | 149-<189"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for men of this age, the reference group with the lowest mortality; both the lowest and highest quintiles carried higher all-cause mortality (J-shaped). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "male",
+            "age": {
+              "low": {
+                "value": 60,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 64,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 125,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 151,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "60 to <65 | 408 | 138.6 (91.5, 192.2) | 0-<81 | 81-<125 | 125-<152"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for men of this age, the reference group with the lowest mortality; both the lowest and highest quintiles carried higher all-cause mortality (J-shaped). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
               }
             ]
           },
@@ -13693,6 +14437,14 @@
               ]
             },
             "gender": "female",
+            "age": {
+              "high": {
+                "value": 34,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
             "range": {
               "low": {
                 "value": 150,
@@ -13728,6 +14480,436 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Functional range from a clinic page, kept only below the youngest outcome band (35). DHEA-S falls steeply with age; from 35 to 64 the age-specific bands apply. No age-specific outcome band exists from 65."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 35,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 39,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 173,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 216,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "35 to <40 | 232 | 196.1 (139.9, 260.9) | 0-<127 | 127-<173 | 173-<217"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 40,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 44,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 157,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 205,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "40 to <45 | 261 | 176.5 (126.6, 246) | 0-<119 | 119-<157 | 157-<206"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 45,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 49,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 143,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 174,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "45 to <50 | 245 | 160.5 (110.2, 217.9) | 0-<104 | 104-<143 | 143-<175"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 50,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 54,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 113,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 150,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "50 to <55 | 407 | 130.7 (79.9, 183.5) | 0-<72 | 72-<113 | 113-<151"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 55,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 59,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 88,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 117,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "55 to <60 | 351 | 102.7 (69.9, 150.3) | 0-<62 | 62-<88 | 88-<118"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "age": {
+              "low": {
+                "value": 60,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              },
+              "high": {
+                "value": 64,
+                "unit": "years",
+                "system": "http://unitsofmeasure.org",
+                "code": "a"
+              }
+            },
+            "range": {
+              "low": {
+                "value": 79,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              },
+              "high": {
+                "value": 107,
+                "unit": "µg/dL",
+                "system": "http://unitsofmeasure.org",
+                "code": "ug/dL"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36477484/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1210/clinem/dgac716"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "60 to <65 | 354 | 95.6 (59.8, 136.4) | 0-<52 | 52-<79 | 79-<108"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off."
               }
             ]
           }
@@ -13763,8 +14945,8 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
@@ -13776,7 +14958,7 @@
                 "code": "ng/mL"
               },
               "high": {
-                "value": 200,
+                "value": 160,
                 "unit": "ng/mL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/mL"
@@ -13788,25 +14970,29 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: IGF-1 (functional medicine optimal range)"
+                    "valueString": "Rahmani et al. 2022, Aging Cell: Association between IGF-1 levels ranges and all-cause mortality, a meta-analysis (30,876 subjects)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/igf-1/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/35048526/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8844108/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal 120 to 200 ng/mL"
+                    "valueString": "Both high and low levels of IGF‐1 increase mortality risk, with a specific 120–160 ng/ml range being associated with the lowest mortality."
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "One adult band in the source. IGF-1 falls with age, and both low and high levels are associated with higher mortality."
+                "valueString": "U-shaped relation with all-cause mortality, lowest in the 120-160 ng/mL range across pooled adult cohorts. Not age-specific: IGF-1 falls with age, and the authors note a low value from frailty or illness does not carry the same meaning as a low value from diet. Two authors hold equity in a company selling a medical food."
               }
             ]
           }
@@ -16363,21 +17549,21 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
             "gender": "male",
             "range": {
               "low": {
-                "value": 70,
+                "value": 45,
                 "unit": "ng/mL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/mL"
               },
               "high": {
-                "value": 150,
+                "value": 193,
                 "unit": "ng/mL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/mL"
@@ -16389,21 +17575,37 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range)"
+                    "valueString": "AGA 2020 guideline on the gastrointestinal evaluation of iron deficiency anemia (Ko et al., Gastroenterology), lower bound; Kadoglou et al. 2017, PLoS One: ferritin and mortality in 5,471 adults aged 52 and over (English Longitudinal Study of Ageing), upper bound"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/ferritin/"
+                    "valueUrl": "https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1053/j.gastro.2020.06.046"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/28591160/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5462410/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal (M) 70 to 150 ng/mL"
+                    "valueString": "AGA recommends using a cutoff of 45 ng/mL over 15 ng/mL when using ferritin to diagnose iron deficiency / second highest (reference category) (119-193ng/ml) and highest (194-598ng/ml) ferritin quartiles"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Below 45 ng/mL suggests iron deficiency (AGA, in patients with anemia). In men, all-cause mortality was higher in the top quartile (194 ng/mL and above, HR 1.49 in men without major chronic disease); the lowest quartile (2-69 ng/mL) carried no excess risk, so no higher floor is set. Ferritin rises with inflammation."
               }
             ]
           },
@@ -16412,21 +17614,21 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
             "gender": "female",
             "range": {
               "low": {
-                "value": 50,
+                "value": 45,
                 "unit": "ng/mL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/mL"
               },
               "high": {
-                "value": 100,
+                "value": 115,
                 "unit": "ng/mL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/mL"
@@ -16438,21 +17640,37 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range)"
+                    "valueString": "AGA 2020 guideline on the gastrointestinal evaluation of iron deficiency anemia (Ko et al., Gastroenterology), lower bound; Kadoglou et al. 2017, PLoS One: ferritin and mortality in 5,471 adults aged 52 and over (English Longitudinal Study of Ageing), upper bound"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/ferritin/"
+                    "valueUrl": "https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1053/j.gastro.2020.06.046"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/28591160/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5462410/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal (W) 50 to 100 ng/mL"
+                    "valueString": "AGA recommends using a cutoff of 45 ng/mL over 15 ng/mL when using ferritin to diagnose iron deficiency / lowest (2-44ng/ml), second lowest (45-73ng/ml), second highest (reference category) (74-115ng/ml) and highest (116-341ng/ml) ferritin quartiles"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Below 45 ng/mL suggests iron deficiency (AGA, in patients with anemia), and women in the lowest quartile (2-44 ng/mL) had higher all-cause mortality (HR 1.59). Upper bound is the top of the reference quartile in women aged 52 and over; premenopausal women usually run lower. Ferritin rises with inflammation."
               }
             ]
           }

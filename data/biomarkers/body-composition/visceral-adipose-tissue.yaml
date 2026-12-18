@@ -5,7 +5,7 @@ abbreviation: "VAT"
 category: body-composition
 unit: "cm²"
 loinc: "73707-2"
-description: "Cross-sectional area of intra-abdominal visceral fat, usually measured by CT or MRI. Non-blood longevity metric, not a lab biomarker."
+description: "Cross-sectional area of intra-abdominal visceral fat, usually measured by CT or MRI. Non-blood longevity metric, not a lab biomarker. For a DXA mass in grams, see visceral-adipose-tissue-mass."
 aliases:
   en: ["Visceral fat area", "VAT area", "Visceral fat"]
   fr: ["Graisse viscérale", "Tissu adipeux viscéral", "TAV"]

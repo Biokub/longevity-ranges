@@ -12,11 +12,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/API.md`: reference for the public, read-only MCP server and REST API that serve the dataset at `https://api.biokub.com/api/longevity-ranges` (endpoints, profile resolution, classification statuses, errors, rate limits).
 - Explorer: "MCP & API" tab (also opened with `#api`) with the MCP endpoint, client configuration and tools, the REST endpoints and an example request, each with a copy button.
 - Elite tier: optional `elite` on a range, a stricter band nested inside the optimal range with its own source and basis. Validated at build (inside optimal, same shape, stricter on at least one side), exported in JSON (`elite`, `elite_si`), CSV (`elite_*` columns, appended at the end), FHIR (`elite` extension) and shown in the explorer, where a value inside it gets an "Elite" badge.
-- Elite targets for ApoB (≤ 40 mg/dL, Attia), LDL-C (≤ 54 mg/dL, 2019 ESC/EAS very-high-risk goal), hs-CRP (≤ 0.49 mg/L, Ridker 2003 bottom quintile), RDW (≤ 12.5 %, Tonelli 2019 bottom quartile), uric acid (≤ 4.9 mg/dL, Attia) and ALT in men (≤ 19 U/L, Attia).
+- Elite targets for ApoB (≤ 40 mg/dL, Attia), LDL-C (≤ 54 mg/dL, 2019 ESC/EAS very-high-risk goal), hs-CRP (≤ 0.49 mg/L, Ridker 2003 bottom quintile), RDW (≤ 12.5 %, Tonelli 2019 bottom quartile), uric acid in men (4.0 to 4.9 mg/dL, Konta 2020 lowest-mortality group) and ALT in men (≤ 19 U/L, Attia).
+- Lipoprotein(a) in nmol/L (`lipoprotein-a-molar`, LOINC 43583-4): optimal < 75 nmol/L, abnormal > 125 nmol/L (EAS 2022), so a molar result is matched without an assay-dependent conversion from mg/dL.
+- Visceral adipose tissue mass by DXA (`visceral-adipose-tissue-mass`, grams): men < 1859 g, women < 1134 g from age 40, the metabolic-syndrome thresholds of the Tromsø Study (Lundblad 2021), next to the existing CT/MRI area entry.
 
 ### Changed
 
 - README: short "Public longevity-ranges MCP and API" section linking to `docs/API.md`; removed the closing sentence of the known-gaps section.
+- Fasting glucose: the 85 mg/dL upper bound is now sourced to outcome data (Bjørnholt 1999, cardiovascular death above 85 mg/dL; consistent with Tirosh 2005) instead of a clinic web page; range unchanged.
+- GGT: replaced the coronary-patient source (Emdin 2009) with a general-population cohort (Cho 2023, 9.7 million adults); now sex-specific, lowest-risk tertile: men ≤ 24 U/L, women ≤ 13 U/L.
+- Ferritin: men 45 to 193 ng/mL (was 70 to 150), women 45 to 115 ng/mL (was 50 to 100), from the AGA 2020 iron-deficiency cut-off and ELSA mortality quartiles (Kadoglou 2017) instead of a clinic web page.
+- Triglycerides: < 89 mg/dL (was < 80), the lowest-mortality group of the Copenhagen City Heart Study (Thomsen 2014) instead of a clinic web page.
+- Uric acid: now sex-specific with a lower bound (J-shaped mortality, Konta 2020, 500,511 adults): men 3.0 to 6.9 mg/dL, women 3.0 to 4.9 mg/dL (was < 5.5 for all, from a clinic web page).
+- Cystatin C: < 0.94 mg/L (was < 0.90), the NHANES mortality threshold (Foley 2011) instead of a clinic web page.
+- DHEA-S: sex- and 5-year age-specific bands from 35 (women) or 40 (men) to 64, the lowest-mortality middle quintile of EPIC-Heidelberg (Mukama 2023, J-shaped association), for example men 262 to 330 µg/dL at 40-44 and 125 to 151 µg/dL at 60-64. The clinic-page range now applies only below those ages; from 65, and without an age, DHEA-S is not evaluated.
+- IGF-1: 120 to 160 ng/mL (was 120 to 200), the lowest-mortality range of a 2022 meta-analysis (Rahmani, Aging Cell) instead of a clinic web page.
 
 ## [1.2.0] - 2026-12-18
 

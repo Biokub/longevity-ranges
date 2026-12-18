@@ -19,14 +19,27 @@ fasting:
     accessed: "2026-12-17"
 direction: lower_better
 ranges:
-  - sex: all
+  - sex: male
     age: { min: null, max: null }
-    optimal: { min: null, max: 25 }
+    optimal: { min: null, max: 24 }
     basis: longevity
     source:
-      citation: "Emdin et al. 2009, Int J Cardiol (GGT and cardiac mortality in coronary artery disease)"
+      citation: "Cho et al. 2023, Sci Rep: GGT and all-cause and disease-specific mortality in 9,687,066 Korean adults (nationwide cohort, sex-specific tertiles)"
       urls:
-        - https://pubmed.ncbi.nlm.nih.gov/18656271/
-      quote: "At a 3-year follow-up, cardiac mortality was 9% in patients with serum GGT activity >25 U/L vs. 3.5% in those with serum GGT<25 U/L (p=0.028)."
-      accessed: "2026-12-17"
-    note: "Outcome cohort was patients with angiographic coronary artery disease; the 25 U/L threshold corresponds to the functional-medicine optimal range."
+        - https://pubmed.ncbi.nlm.nih.gov/36720971/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC9888340/
+      quote: "low tertile (< 25 IU/L), middle tertile (25–43 IU/L), and high tertile (≥ 44 IU/L) for men and low tertile (< 14 IU/L), middle tertile (14–20 IU/L), and high tertile (≥ 21 IU/L) for women"
+      accessed: "2026-12-18"
+    note: "Low tertile (below 25 U/L), the lowest-risk group; all-cause mortality was higher in the middle (HR 1.05) and high (HR 1.33) tertiles. Upper bound 24 on a whole-number report. Korean general population without viral hepatitis or cirrhosis."
+  - sex: female
+    age: { min: null, max: null }
+    optimal: { min: null, max: 13 }
+    basis: longevity
+    source:
+      citation: "Cho et al. 2023, Sci Rep: GGT and all-cause and disease-specific mortality in 9,687,066 Korean adults (nationwide cohort, sex-specific tertiles)"
+      urls:
+        - https://pubmed.ncbi.nlm.nih.gov/36720971/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC9888340/
+      quote: "low tertile (< 25 IU/L), middle tertile (25–43 IU/L), and high tertile (≥ 44 IU/L) for men and low tertile (< 14 IU/L), middle tertile (14–20 IU/L), and high tertile (≥ 21 IU/L) for women"
+      accessed: "2026-12-18"
+    note: "Low tertile (below 14 U/L), the lowest-risk group; all-cause mortality was higher in the middle (HR 1.05) and high (HR 1.33) tertiles. Upper bound 13 on a whole-number report. Korean general population without viral hepatitis or cirrhosis."

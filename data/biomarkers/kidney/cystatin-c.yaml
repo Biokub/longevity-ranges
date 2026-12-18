@@ -14,12 +14,13 @@ direction: lower_better
 ranges:
   - sex: all
     age: { min: null, max: null }
-    optimal: { min: null, max: 0.9 }
-    basis: functional
+    optimal: { min: null, max: 0.93 }
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: Cystatin C (functional medicine optimal range)"
+      citation: "Foley et al. 2011, Nephrol Dial Transplant: Cystatin C, mortality risk and clinical triage in US adults (NHANES 1988-94, followed through 2006)"
       urls:
-        - https://lamkinclinic.com/cystatin-c/
-      quote: "FM Optimal Below 0.90 mg/L"
-      accessed: "2026-12-17"
-    note: "Assay and standardization vary. Useful with creatinine for CKD-EPI 2021 eGFRcr-cys."
+        - https://pubmed.ncbi.nlm.nih.gov/20961890/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC3145398/
+      quote: "A threshold cystatin C value of 0.94 mg/L exhibited the best maximum combined value of sensitivity and specificity for predicting death"
+      accessed: "2026-12-18"
+    note: "Mortality-discrimination threshold in US adults, not a proven optimal target; upper bound 0.93 on a two-decimal report. Measured before the 2010 IFCC standardization of cystatin C assays, so results can shift by assay. Useful with creatinine for CKD-EPI 2021 eGFRcr-cys."

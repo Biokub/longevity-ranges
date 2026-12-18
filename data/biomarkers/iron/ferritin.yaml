@@ -31,14 +31,18 @@ si:
 ranges:
   - sex: male
     age: { min: null, max: null }
-    optimal: { min: 70, max: 150 }
-    basis: functional
+    optimal: { min: 45, max: 193 }
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range)"
+      citation: "AGA 2020 guideline on the gastrointestinal evaluation of iron deficiency anemia (Ko et al., Gastroenterology), lower bound; Kadoglou et al. 2017, PLoS One: ferritin and mortality in 5,471 adults aged 52 and over (English Longitudinal Study of Ageing), upper bound"
       urls:
-        - https://lamkinclinic.com/ferritin/
-      quote: "FM Optimal (M) 70 to 150 ng/mL"
-      accessed: "2026-12-17"
+        - https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/
+        - https://doi.org/10.1053/j.gastro.2020.06.046
+        - https://pubmed.ncbi.nlm.nih.gov/28591160/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC5462410/
+      quote: "AGA recommends using a cutoff of 45 ng/mL over 15 ng/mL when using ferritin to diagnose iron deficiency / second highest (reference category) (119-193ng/ml) and highest (194-598ng/ml) ferritin quartiles"
+      accessed: "2026-12-18"
+    note: "Below 45 ng/mL suggests iron deficiency (AGA, in patients with anemia). In men, all-cause mortality was higher in the top quartile (194 ng/mL and above, HR 1.49 in men without major chronic disease); the lowest quartile (2-69 ng/mL) carried no excess risk, so no higher floor is set. Ferritin rises with inflammation."
     abnormal:
       low: { lt: 15 }
       high: { gt: 200 }
@@ -52,14 +56,18 @@ ranges:
       note: "Iron deficiency below 15 µg/L; risk of iron overload above 200 µg/L in apparently healthy men (1 ng/mL = 1 µg/L). Ferritin rises with inflammation."
   - sex: female
     age: { min: null, max: null }
-    optimal: { min: 50, max: 100 }
-    basis: functional
+    optimal: { min: 45, max: 115 }
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range)"
+      citation: "AGA 2020 guideline on the gastrointestinal evaluation of iron deficiency anemia (Ko et al., Gastroenterology), lower bound; Kadoglou et al. 2017, PLoS One: ferritin and mortality in 5,471 adults aged 52 and over (English Longitudinal Study of Ageing), upper bound"
       urls:
-        - https://lamkinclinic.com/ferritin/
-      quote: "FM Optimal (W) 50 to 100 ng/mL"
-      accessed: "2026-12-17"
+        - https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/
+        - https://doi.org/10.1053/j.gastro.2020.06.046
+        - https://pubmed.ncbi.nlm.nih.gov/28591160/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC5462410/
+      quote: "AGA recommends using a cutoff of 45 ng/mL over 15 ng/mL when using ferritin to diagnose iron deficiency / lowest (2-44ng/ml), second lowest (45-73ng/ml), second highest (reference category) (74-115ng/ml) and highest (116-341ng/ml) ferritin quartiles"
+      accessed: "2026-12-18"
+    note: "Below 45 ng/mL suggests iron deficiency (AGA, in patients with anemia), and women in the lowest quartile (2-44 ng/mL) had higher all-cause mortality (HR 1.59). Upper bound is the top of the reference quartile in women aged 52 and over; premenopausal women usually run lower. Ferritin rises with inflammation."
     abnormal:
       low: { lt: 15 }
       high: { gt: 150 }

@@ -31,14 +31,16 @@ si:
 ranges:
   - sex: all
     age: { min: null, max: null }
-    optimal: { min: null, max: 80 }
-    basis: functional
+    optimal: { min: null, max: 88 }
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: Triglycerides (functional medicine optimal range)"
+      citation: "Thomsen et al. 2014, Clin Chem: Low nonfasting triglycerides and reduced all-cause mortality, a mendelian randomization study (Copenhagen City Heart Study, 13,957 adults)"
       urls:
-        - https://lamkinclinic.com/triglycerides/
-      quote: "FM Optimal Below 80 mg/dL"
-      accessed: "2026-12-17"
+        - https://pubmed.ncbi.nlm.nih.gov/24436475/
+        - https://doi.org/10.1373/clinchem.2013.219881
+      quote: "0.59 (0.51-0.68) for individuals with nonfasting triglycerides <89 mg/dL (<1.00 mmol/L)"
+      accessed: "2026-12-18"
+    note: "Lowest all-cause mortality below 89 mg/dL (HR 0.59 versus 266-442 mg/dL), and genetically lower triglycerides also lowered mortality. Measured nonfasting; fasting values run lower, so the bound is conservative on a fasting sample. Upper bound 88 on a whole-number report."
     abnormal:
       high: { gte: 200 }
       source:
