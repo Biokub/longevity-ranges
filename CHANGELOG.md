@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- README: short "Public longevity-ranges API and MCP" section linking to `docs/API.md`; removed the closing sentence of the known-gaps section.
+- README: short "Public longevity-ranges MCP and API" section linking to `docs/API.md`; removed the closing sentence of the known-gaps section.
 
 ## [1.2.0] - 2026-12-18
 

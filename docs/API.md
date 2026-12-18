@@ -1,4 +1,4 @@
-# Longevity Ranges public API and MCP
+# Longevity Ranges public MCP and API
 
 Reference for the two public, read-only surfaces that serve the open
 [`longevity-ranges`](https://github.com/Biokub/longevity-ranges) dataset:

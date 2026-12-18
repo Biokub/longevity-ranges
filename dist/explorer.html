@@ -2435,7 +2435,7 @@ ${phenoResultHtml(status)}
     document.querySelectorAll(".tab").forEach((button) => {
       button.addEventListener("click", () => switchTab(button.dataset.tab));
     });
-    // explorer.biokub.com/#api opens the API & MCP tab directly.
+    // explorer.biokub.com/#api opens the MCP & API tab directly.
     if (location.hash === "#api") switchTab("api");
 
     document.getElementById("results").addEventListener("click", (event) => {
