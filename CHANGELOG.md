@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Triglycerides: < 89 mg/dL (was < 80), the lowest-mortality group of the Copenhagen City Heart Study (Thomsen 2014) instead of a clinic web page.
 - Uric acid: now sex-specific with a lower bound (J-shaped mortality, Konta 2020, 500,511 adults): men 3.0 to 6.9 mg/dL, women 3.0 to 4.9 mg/dL (was < 5.5 for all, from a clinic web page).
 - Cystatin C: < 0.94 mg/L (was < 0.90), the NHANES mortality threshold (Foley 2011) instead of a clinic web page.
+- DHEA-S: sex- and 5-year age-specific bands from 35 (women) or 40 (men) to 64, the lowest-mortality middle quintile of EPIC-Heidelberg (Mukama 2023, J-shaped association), for example men 262 to 330 µg/dL at 40-44 and 125 to 151 µg/dL at 60-64. The clinic-page range now applies only below those ages; from 65, and without an age, DHEA-S is not evaluated.
 - IGF-1: 120 to 160 ng/mL (was 120 to 200), the lowest-mortality range of a 2022 meta-analysis (Rahmani, Aging Cell) instead of a clinic web page.
 
 ## [1.2.0] - 2026-12-18

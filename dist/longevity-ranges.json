@@ -8673,7 +8673,7 @@
           "sex": "male",
           "age": {
             "min": null,
-            "max": null
+            "max": 39
           },
           "optimal": {
             "min": 300,
@@ -8688,6 +8688,7 @@
             "quote": "FM Optimal (M) 300 to 450 mcg/dL",
             "accessed": "2026-12-17"
           },
+          "note": "Functional range from a clinic page, kept only below the youngest outcome band (40). DHEA-S falls steeply with age; from 40 to 64 the age-specific bands apply. No age-specific outcome band exists from 65.",
           "ancestry": "all",
           "optimal_si": {
             "min": 7.8,
@@ -8695,10 +8696,145 @@
           }
         },
         {
+          "sex": "male",
+          "age": {
+            "min": 40,
+            "max": 44
+          },
+          "optimal": {
+            "min": 262,
+            "max": 330
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "40 to <45 | 257 | 287 (208, 404.8) | 0-<188 | 188-<262 | 262-<331",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for men of this age, the reference group with the lowest mortality; both the lowest and highest quintiles carried higher all-cause mortality (J-shaped). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 6.81,
+            "max": 8.58
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 45,
+            "max": 49
+          },
+          "optimal": {
+            "min": 217,
+            "max": 269
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "45 to <50 | 214 | 242.8 (172.8, 322.9) | 0-<159 | 159-<217 | 217-<270",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for men of this age, the reference group with the lowest mortality; both the lowest and highest quintiles carried higher all-cause mortality (J-shaped). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 5.64,
+            "max": 6.99
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 50,
+            "max": 54
+          },
+          "optimal": {
+            "min": 170,
+            "max": 214
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "50 to <55 | 442 | 190.2 (136, 268.5) | 0-<115 | 115-<170 | 170-<215",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for men of this age, the reference group with the lowest mortality; both the lowest and highest quintiles carried higher all-cause mortality (J-shaped). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 4.42,
+            "max": 5.56
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 55,
+            "max": 59
+          },
+          "optimal": {
+            "min": 149,
+            "max": 188
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "55 to <60 | 476 | 166.9 (114.1, 224.9) | 0-<100 | 100-<149 | 149-<189",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for men of this age, the reference group with the lowest mortality; both the lowest and highest quintiles carried higher all-cause mortality (J-shaped). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 3.87,
+            "max": 4.89
+          }
+        },
+        {
+          "sex": "male",
+          "age": {
+            "min": 60,
+            "max": 64
+          },
+          "optimal": {
+            "min": 125,
+            "max": 151
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "60 to <65 | 408 | 138.6 (91.5, 192.2) | 0-<81 | 81-<125 | 125-<152",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for men of this age, the reference group with the lowest mortality; both the lowest and highest quintiles carried higher all-cause mortality (J-shaped). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 3.25,
+            "max": 3.93
+          }
+        },
+        {
           "sex": "female",
           "age": {
             "min": null,
-            "max": null
+            "max": 34
           },
           "optimal": {
             "min": 150,
@@ -8713,10 +8849,173 @@
             "quote": "FM Optimal (W) 150 to 300 mcg/dL",
             "accessed": "2026-12-17"
           },
+          "note": "Functional range from a clinic page, kept only below the youngest outcome band (35). DHEA-S falls steeply with age; from 35 to 64 the age-specific bands apply. No age-specific outcome band exists from 65.",
           "ancestry": "all",
           "optimal_si": {
             "min": 3.9,
             "max": 7.8
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 35,
+            "max": 39
+          },
+          "optimal": {
+            "min": 173,
+            "max": 216
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "35 to <40 | 232 | 196.1 (139.9, 260.9) | 0-<127 | 127-<173 | 173-<217",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 4.5,
+            "max": 5.62
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 40,
+            "max": 44
+          },
+          "optimal": {
+            "min": 157,
+            "max": 205
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "40 to <45 | 261 | 176.5 (126.6, 246) | 0-<119 | 119-<157 | 157-<206",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 4.08,
+            "max": 5.33
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 45,
+            "max": 49
+          },
+          "optimal": {
+            "min": 143,
+            "max": 174
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "45 to <50 | 245 | 160.5 (110.2, 217.9) | 0-<104 | 104-<143 | 143-<175",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 3.72,
+            "max": 4.52
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 50,
+            "max": 54
+          },
+          "optimal": {
+            "min": 113,
+            "max": 150
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "50 to <55 | 407 | 130.7 (79.9, 183.5) | 0-<72 | 72-<113 | 113-<151",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 2.94,
+            "max": 3.9
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 55,
+            "max": 59
+          },
+          "optimal": {
+            "min": 88,
+            "max": 117
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "55 to <60 | 351 | 102.7 (69.9, 150.3) | 0-<62 | 62-<88 | 88-<118",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 2.29,
+            "max": 3.04
+          }
+        },
+        {
+          "sex": "female",
+          "age": {
+            "min": 60,
+            "max": 64
+          },
+          "optimal": {
+            "min": 79,
+            "max": 107
+          },
+          "basis": "longevity",
+          "source": {
+            "citation": "Mukama et al. 2023, J Clin Endocrinol Metab: DHEA sulfate and mortality in middle-aged and older men and women, a J-shaped relationship (EPIC-Heidelberg, 7,370 adults), Supplementary Table s1 (sex- and age-specific quintile cut-offs)",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/36477484/",
+              "https://doi.org/10.1210/clinem/dgac716"
+            ],
+            "quote": "60 to <65 | 354 | 95.6 (59.8, 136.4) | 0-<52 | 52-<79 | 79-<108",
+            "accessed": "2026-12-18"
+          },
+          "note": "Middle quintile (Q3) for women of this age, the reference group with the lowest mortality. The J-shaped association was weaker in women than in men and not significant in the biomarker-adjusted model (Supplementary Table s4). Values in µg/dL from EPIC-Heidelberg (Germany), baseline 1994-1998. Upper bound one below the next cut-off.",
+          "ancestry": "all",
+          "optimal_si": {
+            "min": 2.05,
+            "max": 2.78
           }
         }
       ]
