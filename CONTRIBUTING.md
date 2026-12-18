@@ -53,6 +53,12 @@ ranges:
       quote: "Exact words from the source that state the number"   # required
       accessed: "2026-12-17"  # required: date you checked the source
     note: "Optional context, e.g. fasting sample, follicular phase."
+    elite:                    # optional: stricter target nested inside optimal
+      min: null               # same shape as optimal (null where optimal is open)
+      max: 40                 # must sit inside optimal and be tighter on at least one side
+      basis: longevity        # longevity | functional | lab-reference
+      source: ...             # same shape as a range source
+      note: "Optional context, e.g. expert target, not outcome data."
     abnormal:                 # optional: guideline cut-off beyond which a value is abnormal
       high: { gte: 130 }      # high: gt | gte; low: lt | lte; at least one
       source: ...             # a clinical guideline, same shape as a range source
@@ -60,6 +66,8 @@ ranges:
 ```
 
 `abnormal` gives three tiers: inside `optimal` is optimal, past an `abnormal` threshold is abnormal, and anything between is borderline. Only add it when a clinical guideline or consensus states the threshold (diabetes, CKD, hypertension, dyslipidaemia). It must not overlap the optimal range, and `high` needs an optimal upper bound (`low` a lower bound).
+
+`elite` adds a fourth tier above optimal: a stricter band for people aiming beyond optimal. It keeps the shape of the optimal range, every bound sits inside the optimal bounds, and at least one bound is strictly tighter. Only add it when a source states the stricter number, and say in `note` when it is an expert target rather than outcome data.
 
 Every name, abbreviation and alias must point to one entry only: the build fails when a label is shared, so a lab report label always matches one biomarker. Abbreviations are compared case-sensitively with each other (`Se` selenium, `SE` sleep efficiency). `direction` must agree with the ranges: `lower_better` when every range has only an upper bound, `higher_better` when every range has only a lower bound, otherwise `in_range`. `u_shaped` needs a `direction_source` showing that risk rises on both sides.
 

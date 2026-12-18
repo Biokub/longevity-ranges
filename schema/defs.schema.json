@@ -133,6 +133,39 @@
         "note": {
           "type": "string"
         },
+        "elite": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "basis",
+            "source"
+          ],
+          "description": "Stricter target nested inside the optimal range, for clients aiming beyond optimal (e.g. hs-CRP < 0.5 mg/L). Every bound must sit inside the optimal bounds and at least one must be strictly tighter. A value inside elite is also optimal. Only set when a source states the stricter number.",
+          "properties": {
+            "min": {
+              "$ref": "#/$defs/bound"
+            },
+            "max": {
+              "$ref": "#/$defs/bound"
+            },
+            "basis": {
+              "enum": [
+                "longevity",
+                "functional",
+                "lab-reference"
+              ]
+            },
+            "source": {
+              "$ref": "#/$defs/source"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
         "abnormal": {
           "type": "object",
           "additionalProperties": false,

@@ -23,7 +23,15 @@ export interface Range {
   basis: Basis;
   source: Source;
   note?: string;
+  elite?: Elite;
   abnormal?: Abnormal;
+}
+export interface Elite {
+  min: Bound;
+  max: Bound;
+  basis: Basis;
+  source: Source;
+  note?: string;
 }
 export interface Abnormal {
   low?: { lt: number } | { lte: number };
@@ -31,12 +39,14 @@ export interface Abnormal {
   source: Source;
   note?: string;
 }
-export type Tier = "optimal" | "borderline" | "abnormal";
+export type Tier = "elite" | "optimal" | "borderline" | "abnormal";
 
-/** Tier of a value for one range: optimal, borderline (outside optimal, not abnormal) or abnormal. Null when the range has no abnormal thresholds and the value is outside optimal. */
-export function tierOf(range: Pick<Range, "optimal" | "abnormal">, value: number): Tier | null {
-  const { min, max } = range.optimal;
-  if ((min === null || value >= min) && (max === null || value <= max)) return "optimal";
+const within = (b: { min: Bound; max: Bound }, value: number) =>
+  (b.min === null || value >= b.min) && (b.max === null || value <= b.max);
+
+/** Tier of a value for one range: elite (inside the stricter elite bounds), optimal, borderline (outside optimal, not abnormal) or abnormal. Null when the range has no abnormal thresholds and the value is outside optimal. */
+export function tierOf(range: Pick<Range, "optimal" | "abnormal" | "elite">, value: number): Tier | null {
+  if (within(range.optimal, value)) return range.elite && within(range.elite, value) ? "elite" : "optimal";
   const a = range.abnormal;
   if (!a) return null;
   if (a.low && ("lt" in a.low ? value < a.low.lt : value <= a.low.lte)) return "abnormal";
@@ -456,6 +466,16 @@ export function load(): {
       if (min === null && max === null) err(`${at}: optimal needs at least one bound`);
       if (min !== null && max !== null && min > max) err(`${at}: optimal.min > optimal.max`);
       if (r.age.min !== null && r.age.max !== null && r.age.min > r.age.max) err(`${at}: age.min > age.max`);
+      if (r.elite) {
+        const e = r.elite;
+        if (e.min === null && e.max === null) err(`${at}: elite needs at least one bound`);
+        if (e.min !== null && e.max !== null && e.min > e.max) err(`${at}: elite.min > elite.max`);
+        if (min !== null && (e.min === null || e.min < min)) err(`${at}: elite.min must sit inside the optimal range`);
+        if (max !== null && (e.max === null || e.max > max)) err(`${at}: elite.max must sit inside the optimal range`);
+        if (min === null && e.min !== null) err(`${at}: elite.min needs an optimal lower bound (keep the optimal shape)`);
+        if (max === null && e.max !== null) err(`${at}: elite.max needs an optimal upper bound (keep the optimal shape)`);
+        if (e.min === min && e.max === max) err(`${at}: elite must be stricter than optimal on at least one side`);
+      }
       if (r.abnormal && !r.abnormal.low && !r.abnormal.high) err(`${at}: abnormal needs low or high`);
       if (r.abnormal?.low) {
         const low = r.abnormal.low;
@@ -626,6 +646,9 @@ export function toJsonDoc(
         ...(b.si
           ? { optimal_si: { min: toSiValue(b.si, r.optimal.min), max: toSiValue(b.si, r.optimal.max) } }
           : {}),
+        ...(b.si && r.elite
+          ? { elite_si: { min: toSiValue(b.si, r.elite.min), max: toSiValue(b.si, r.elite.max) } }
+          : {}),
       })),
     })),
     calculations: calculations.map((c) => ({ ...c, loinc: c.loinc ?? null })),
@@ -653,6 +676,13 @@ const abnormalCells = (r: Range) => {
   return [low, high, r.abnormal.source.citation, r.abnormal.source.urls.join(" "), r.abnormal.source.quote];
 };
 
+const ELITE_COLUMNS = ["elite_min", "elite_max", "elite_basis", "elite_citation", "elite_urls", "elite_quote"];
+const eliteCells = (r: Range) => {
+  if (!r.elite) return [null, null, null, null, null, null];
+  const e = r.elite;
+  return [e.min, e.max, e.basis, e.source.citation, e.source.urls.join(" "), e.source.quote];
+};
+
 export function toCsv(biomarkers: Biomarker[]): string {
   const header = [
     "id", "code", "name_en", "name_fr", "abbreviation", "category", "unit", "si_unit",
@@ -660,6 +690,7 @@ export function toCsv(biomarkers: Biomarker[]): string {
     "basis", "citation", "urls", "quote", "accessed",
     "aliases_en", "aliases_fr", "specimen", "fasting", "fasting_hours_min", "fasting_hours_max", "direction",
     ...ABNORMAL_COLUMNS,
+    ...ELITE_COLUMNS,
   ];
   const lines = [header.join(",")];
   for (const b of biomarkers) {
@@ -673,6 +704,7 @@ export function toCsv(biomarkers: Biomarker[]): string {
           b.aliases.en.join(" | "), b.aliases.fr.join(" | "), b.specimen?.join(" ") ?? null,
           b.fasting?.status ?? null, b.fasting?.hours?.min ?? null, b.fasting?.hours?.max ?? null, b.direction,
           ...abnormalCells(r),
+          ...eliteCells(r),
         ].map(csvCell).join(","),
       );
     }
@@ -688,6 +720,7 @@ export function toCalculationsCsv(calculations: Calculation[]): string {
     "formula_citation", "formula_urls", "formula_quote", "formula_accessed",
     "aliases_en", "aliases_fr", "direction",
     ...ABNORMAL_COLUMNS,
+    ...ELITE_COLUMNS,
   ];
   const lines = [header.join(",")];
   for (const c of calculations) {
@@ -701,6 +734,7 @@ export function toCalculationsCsv(calculations: Calculation[]): string {
           c.formula_source.citation, c.formula_source.urls.join(" "), c.formula_source.quote, c.formula_source.accessed,
           c.aliases.en.join(" | "), c.aliases.fr.join(" | "), c.direction,
           ...abnormalCells(r),
+          ...eliteCells(r),
         ].map(csvCell).join(","),
       );
     }
@@ -807,6 +841,15 @@ export function toFhir(biomarkers: Biomarker[], populations: Population[]): stri
             if (r.age.max !== null) age.high = ageQty(r.age.max);
             const extension = [sourceExtension(r.source)];
             if (r.note) extension.push({ url: `${FHIR_BASE}/note`, valueString: r.note });
+            if (r.elite) {
+              const valueRange: Record<string, unknown> = {};
+              if (r.elite.min !== null) valueRange.low = ucumQuantity(r.elite.min, b.unit);
+              if (r.elite.max !== null) valueRange.high = ucumQuantity(r.elite.max, b.unit);
+              extension.push({
+                url: `${FHIR_BASE}/elite`,
+                extension: [{ url: "range", valueRange }, sourceExtension(r.elite.source)],
+              });
+            }
             return {
               category: {
                 coding: [{ system: `https://github.com/${REPO}/CodeSystem/basis`, code: r.basis, display: r.basis }],

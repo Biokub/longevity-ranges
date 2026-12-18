@@ -190,7 +190,7 @@ export async function verifyCalculations(calculations: Calculation[], generatedJ
   );
 }
 
-/** Tier boundaries on real entries: inclusive optimal, then gt/gte and lt/lte thresholds. */
+/** Tier boundaries on real entries: inclusive elite and optimal, then gt/gte and lt/lte thresholds. */
 export function verifyTiers(biomarkers: Biomarker[]) {
   const range = (id: string, sex = "all") => {
     const b = biomarkers.find((x) => x.id === id);
@@ -212,6 +212,13 @@ export function verifyTiers(biomarkers: Biomarker[]) {
     ["hs-crp", "all", 3, "borderline"],
     ["hs-crp", "all", 3.1, "abnormal"],
     ["apob", "all", 200, null],
+    ["hs-crp", "all", 0.49, "elite"],
+    ["hs-crp", "all", 0.5, "optimal"],
+    ["apob", "all", 40, "elite"],
+    ["apob", "all", 41, "optimal"],
+    ["alt", "male", 19, "elite"],
+    ["alt", "male", 20, "optimal"],
+    ["alt", "female", 19, "optimal"],
   ];
   for (const [id, sex, value, expected] of cases) {
     assert.equal(tierOf(range(id, sex), value), expected, `${id} ${sex} ${value}`);

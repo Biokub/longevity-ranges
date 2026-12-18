@@ -84,6 +84,8 @@
       statusBelow: "Below optimal",
       statusWithin: "Within optimal",
       statusAbove: "Above optimal",
+      statusElite: "Elite",
+      eliteSource: "Elite target source",
       statusBorderline: "Borderline",
       statusAbnormal: "Abnormal",
       notEvaluated: "Not evaluated",
@@ -275,6 +277,8 @@
       statusBelow: "Sous l'optimal",
       statusWithin: "Dans l'optimal",
       statusAbove: "Au-dessus de l'optimal",
+      statusElite: "Élite",
+      eliteSource: "Source de la cible élite",
       statusBorderline: "Limite",
       statusAbnormal: "Anormal",
       notEvaluated: "Non évalué",
@@ -769,10 +773,10 @@
     return { kind: "evaluated", status, tier: tierOf(range, value), range, distanceText };
   }
 
-  // Mirrors tierOf in scripts/lib.ts: borderline = outside optimal but not past a sourced abnormal threshold.
+  // Mirrors tierOf in scripts/lib.ts: elite = inside the stricter elite bounds; borderline = outside optimal but not past a sourced abnormal threshold.
   function tierOf(range, value) {
-    const { min, max } = range.optimal;
-    if ((min === null || value >= min) && (max === null || value <= max)) return "optimal";
+    const inside = (b) => (b.min === null || value >= b.min) && (b.max === null || value <= b.max);
+    if (inside(range.optimal)) return range.elite && inside(range.elite) ? "elite" : "optimal";
     const a = range.abnormal;
     if (!a) return null;
     if (a.low && ("lt" in a.low ? value < a.low.lt : value <= a.low.lte)) return "abnormal";
@@ -787,7 +791,7 @@
     return `${parts.join(` ${t("or")} `)} ${unit}`;
   }
 
-  const TIER_KEY = { borderline: "statusBorderline", abnormal: "statusAbnormal" };
+  const TIER_KEY = { elite: "statusElite", borderline: "statusBorderline", abnormal: "statusAbnormal" };
 
   function manualValue(id) {
     const record = state.entries[id];
@@ -960,6 +964,10 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
         ? `<span class="optimal-si">SI: ${formatOpt(range.optimal_si)} ${esc(entry.si.unit)}</span>`
         : "";
     const note = range.note ? `<p class="range-note"${enAttr()}>${esc(range.note)}</p>` : "";
+    const elite = range.elite
+      ? `<div class="elite"><p><span class="tier-badge elite">${esc(t("statusElite"))}</span> ${formatOpt(range.elite)} ${esc(entry.unit)} ${basisBadge(range.elite.basis)}${range.elite.note ? ` · <span${enAttr()}>${esc(range.elite.note)}</span>` : ""}</p>
+  ${sourceBlock(range.elite.source, t("eliteSource"))}</div>`
+      : "";
     const abnormal = range.abnormal
       ? `<div class="abnormal"><p><span class="tier-badge abnormal">${esc(t("statusAbnormal"))}</span> ${esc(abnormalText(range.abnormal, entry.unit))}${range.abnormal.note ? ` · <span${enAttr()}>${esc(range.abnormal.note)}</span>` : ""}</p>
   ${sourceBlock(range.abnormal.source, t("thresholdSource"))}</div>`
@@ -973,6 +981,7 @@ ${evaluation.range ? targetBox(entry, evaluation.range) : ""}`;
   </div>
   ${note}
   ${sourceBlock(range.source)}
+  ${elite}
   ${abnormal}
 </div>`;
   }

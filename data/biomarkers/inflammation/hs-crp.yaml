@@ -22,6 +22,17 @@ ranges:
         - https://pubmed.ncbi.nlm.nih.gov/12551878/
       quote: "The cutpoints of low risk (<1.0 mg/L), average risk (1.0 to 3.0 mg/L), and high risk (>3.0 mg/L)"
       accessed: "2026-12-17"
+    elite:
+      min: null
+      max: 0.49
+      basis: longevity
+      source:
+        citation: "Ridker 2003, Circulation 107:363-369: Clinical application of C-reactive protein for cardiovascular disease detection and prevention (hsCRP quintiles)"
+        urls:
+          - https://eclass.uoa.gr/modules/document/file.php/DIAT101/%CE%9A%CE%A1%CE%9F%CE%A5%CE%A0%CE%97%CE%A3%20%CE%94%CE%99%CE%91%CE%9B%CE%95%CE%9E%CE%95%CE%99%CE%A3/CARDIAC%20Markers/CARDIAC%20Markers%20papers/CRP/CRP%20Ridker%20Circulation.pdf
+        quote: "approximate quintile cut-points of <0.5, 0.5 to 1.0, 1.0 to 2.0, 2.0 to 4.0, and >4.0 mg/L have been suggested for use"
+        accessed: "2026-12-18"
+      note: "Bottom quintile of the hsCRP distribution (below 0.5 mg/L), where cardiovascular risk is lowest along a graded relation; not a separate guideline category."
     abnormal:
       high: { gt: 3 }
       source:

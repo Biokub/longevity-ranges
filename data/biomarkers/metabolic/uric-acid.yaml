@@ -30,3 +30,14 @@ ranges:
         - https://lamkinclinic.com/uric-acid/
       quote: "FM Optimal Below 5.5 mg/dL"
       accessed: "2026-12-17"
+    elite:
+      min: null
+      max: 4.9
+      basis: functional
+      source:
+        citation: "Peter Attia, Metabolic dysfunction case study and a framework for metabolic health (The Drive show notes)"
+        urls:
+          - https://peterattiamd.com/metabolic-dysfunction-case-study-and-a-framework-for-metabolic-health/
+        quote: "Peter wants his patients below 5 on the uric acid scale, 'non-negotiable'"
+        accessed: "2026-12-18"
+      note: "Clinician target from a podcast, not outcome data; upper bound 4.9 on a one-decimal report."

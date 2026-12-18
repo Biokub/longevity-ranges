@@ -48,6 +48,8 @@ For matching and sampling, each entry also carries `aliases` (other names found 
 
 Where a clinical guideline sets a diagnostic cut-off, a range also carries `abnormal` thresholds, with their own source. A value is then **optimal** inside the optimal range, **abnormal** past the guideline threshold (for example fasting glucose ≥ 126 mg/dL, eGFR < 60), and **borderline** in between. Ranges without `abnormal` only tell optimal from outside optimal.
 
+Some ranges also carry an **elite** target: a stricter band nested inside the optimal range, with its own source and basis, for people aiming beyond optimal (for example hs-CRP < 0.5 mg/L, ApoB ≤ 40 mg/dL). A value inside it is both optimal and elite. Elite targets are often expert or clinician targets rather than outcome thresholds; their `basis` and `note` say which.
+
 The bold abbreviation of each entry links to its detailed YAML source file (under `data/biomarkers/` or `data/calculations/`).
 
 Ranges are expressed in **conventional US units** (mg/dL, ng/mL, …), one primary unit per entry. Where a validated conversion exists, the SI unit (mmol/L, µmol/L, …) is shown under the unit in the tables and the converted bounds are included in JSON and CSV. Cycle-dependent female hormones use the phase named in the source (follicular or luteal). Fatty acids are percentages of total red blood cell fatty acids.

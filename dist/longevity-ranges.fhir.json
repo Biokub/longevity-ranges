@@ -171,6 +171,43 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "No lower bound: the source recommends going as low as possible."
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/elite",
+                "extension": [
+                  {
+                    "url": "range",
+                    "valueRange": {
+                      "high": {
+                        "value": 40,
+                        "unit": "mg/dL",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg/dL"
+                      }
+                    }
+                  },
+                  {
+                    "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                    "extension": [
+                      {
+                        "url": "citation",
+                        "valueString": "Peter Attia, Early and aggressive lowering of ApoB (The Drive show notes): ApoB below 40 mg/dL sustained over a long period linked to very low ASCVD odds"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://peterattiamd.com/early-and-aggressive-lowering-of-apob/"
+                      },
+                      {
+                        "url": "quote",
+                        "valueString": "ApoB below 40 milligrams per deciliter for a very long period of time"
+                      },
+                      {
+                        "url": "accessed",
+                        "valueDate": "2026-12-18"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -527,6 +564,47 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "No lower bound: the sources consider very low LDL-C safe."
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/elite",
+                "extension": [
+                  {
+                    "url": "range",
+                    "valueRange": {
+                      "high": {
+                        "value": 54,
+                        "unit": "mg/dL",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg/dL"
+                      }
+                    }
+                  },
+                  {
+                    "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                    "extension": [
+                      {
+                        "url": "citation",
+                        "valueString": "2019 ESC/EAS Guidelines for the management of dyslipidaemias (Mach et al., Eur Heart J), as summarised by the American College of Cardiology"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2019/09/12/15/13/2019-esc-eas-guidelines-for-dyslipidaemias"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://doi.org/10.1093/eurheartj/ehz455"
+                      },
+                      {
+                        "url": "quote",
+                        "valueString": "in which the LDL-C target is ≥50% reduction in LDL-C with goal <55 mg/dl"
+                      },
+                      {
+                        "url": "accessed",
+                        "valueDate": "2026-12-18"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -2040,6 +2118,43 @@
                     "valueDate": "2026-12-17"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/elite",
+                "extension": [
+                  {
+                    "url": "range",
+                    "valueRange": {
+                      "high": {
+                        "value": 4.9,
+                        "unit": "mg/dL",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg/dL"
+                      }
+                    }
+                  },
+                  {
+                    "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                    "extension": [
+                      {
+                        "url": "citation",
+                        "valueString": "Peter Attia, Metabolic dysfunction case study and a framework for metabolic health (The Drive show notes)"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://peterattiamd.com/metabolic-dysfunction-case-study-and-a-framework-for-metabolic-health/"
+                      },
+                      {
+                        "url": "quote",
+                        "valueString": "Peter wants his patients below 5 on the uric acid scale, 'non-negotiable'"
+                      },
+                      {
+                        "url": "accessed",
+                        "valueDate": "2026-12-18"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -2616,6 +2731,43 @@
                   {
                     "url": "accessed",
                     "valueDate": "2026-12-17"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/elite",
+                "extension": [
+                  {
+                    "url": "range",
+                    "valueRange": {
+                      "high": {
+                        "value": 0.49,
+                        "unit": "mg/L",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg/L"
+                      }
+                    }
+                  },
+                  {
+                    "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                    "extension": [
+                      {
+                        "url": "citation",
+                        "valueString": "Ridker 2003, Circulation 107:363-369: Clinical application of C-reactive protein for cardiovascular disease detection and prevention (hsCRP quintiles)"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://eclass.uoa.gr/modules/document/file.php/DIAT101/%CE%9A%CE%A1%CE%9F%CE%A5%CE%A0%CE%97%CE%A3%20%CE%94%CE%99%CE%91%CE%9B%CE%95%CE%9E%CE%95%CE%99%CE%A3/CARDIAC%20Markers/CARDIAC%20Markers%20papers/CRP/CRP%20Ridker%20Circulation.pdf"
+                      },
+                      {
+                        "url": "quote",
+                        "valueString": "approximate quintile cut-points of <0.5, 0.5 to 1.0, 1.0 to 2.0, 2.0 to 4.0, and >4.0 mg/L have been suggested for use"
+                      },
+                      {
+                        "url": "accessed",
+                        "valueDate": "2026-12-18"
+                      }
+                    ]
                   }
                 ]
               }
@@ -8839,6 +8991,43 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established."
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/elite",
+                "extension": [
+                  {
+                    "url": "range",
+                    "valueRange": {
+                      "high": {
+                        "value": 19,
+                        "unit": "U/L",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "U/L"
+                      }
+                    }
+                  },
+                  {
+                    "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                    "extension": [
+                      {
+                        "url": "citation",
+                        "valueString": "Peter Attia, Metabolic dysfunction case study and a framework for metabolic health (The Drive show notes)"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://peterattiamd.com/metabolic-dysfunction-case-study-and-a-framework-for-metabolic-health/"
+                      },
+                      {
+                        "url": "quote",
+                        "valueString": "Peter thinks of normal ALT and AST as being below 20 whereas the labs will say that below 40 is normal"
+                      },
+                      {
+                        "url": "accessed",
+                        "valueDate": "2026-12-18"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -18707,6 +18896,47 @@
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
                 "valueString": "13.7% is the lower edge of the 75th-95th percentile group, whose mortality was higher (HR 1.42) than the 25th-75th percentile group. RDW below the 25th percentile (12.6%) carried the lowest risk."
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/elite",
+                "extension": [
+                  {
+                    "url": "range",
+                    "valueRange": {
+                      "high": {
+                        "value": 12.5,
+                        "unit": "%",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "%"
+                      }
+                    }
+                  },
+                  {
+                    "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                    "extension": [
+                      {
+                        "url": "citation",
+                        "valueString": "Tonelli et al. 2019, PLoS One: red cell distribution width and clinical outcomes in 3.16 million Alberta adults"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/30865651/"
+                      },
+                      {
+                        "url": "url",
+                        "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6415845/"
+                      },
+                      {
+                        "url": "quote",
+                        "valueString": "Minimum value 8.0 11.4 11.9 12.6 13.1 13.7"
+                      },
+                      {
+                        "url": "accessed",
+                        "valueDate": "2026-12-18"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }

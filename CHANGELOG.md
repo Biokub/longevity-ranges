@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `docs/API.md`: reference for the public, read-only MCP server and REST API that serve the dataset at `https://api.biokub.com/api/longevity-ranges` (endpoints, profile resolution, classification statuses, errors, rate limits).
 - Explorer: "MCP & API" tab (also opened with `#api`) with the MCP endpoint, client configuration and tools, the REST endpoints and an example request, each with a copy button.
+- Elite tier: optional `elite` on a range, a stricter band nested inside the optimal range with its own source and basis. Validated at build (inside optimal, same shape, stricter on at least one side), exported in JSON (`elite`, `elite_si`), CSV (`elite_*` columns, appended at the end), FHIR (`elite` extension) and shown in the explorer, where a value inside it gets an "Elite" badge.
+- Elite targets for ApoB (≤ 40 mg/dL, Attia), LDL-C (≤ 54 mg/dL, 2019 ESC/EAS very-high-risk goal), hs-CRP (≤ 0.49 mg/L, Ridker 2003 bottom quintile), RDW (≤ 12.5 %, Tonelli 2019 bottom quartile), uric acid (≤ 4.9 mg/dL, Attia) and ALT in men (≤ 19 U/L, Attia).
 
 ### Changed
 
