@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-18
+
 ### Added
 
 - `docs/API.md`: reference for the public, read-only MCP server and REST API that serve the dataset at `https://api.biokub.com/api/longevity-ranges` (endpoints, profile resolution, classification statuses, errors, rate limits).
@@ -75,7 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Derived calculations with schema and formula validation, starting with HOMA-IR.
 - Publish the dataset on npm.
 
-[Unreleased]: https://github.com/Biokub/longevity-ranges/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/Biokub/longevity-ranges/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/Biokub/longevity-ranges/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Biokub/longevity-ranges/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Biokub/longevity-ranges/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Biokub/longevity-ranges/releases/tag/v1.0.0
