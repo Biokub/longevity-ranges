@@ -26,6 +26,7 @@ const HTML = `<!doctype html>
     <p class="disclaimer" id="disclaimer"></p>
     <nav class="tabs" aria-label="Views">
       <button class="tab active" type="button" data-tab="explore"><span data-i18n="tabExplore">Explore</span></button>
+      <button class="tab" type="button" data-tab="api"><span data-i18n="tabApi">MCP &amp; API</span></button>
       <button class="tab" type="button" data-tab="panel"><span data-i18n="tabPanel">My results</span> <span class="pill" id="panel-count">0</span></button>
       <button class="tab" type="button" data-tab="pheno"><span data-i18n="tabPheno">PhenoAge</span></button>
     </nav>
@@ -111,6 +112,69 @@ const HTML = `<!doctype html>
   <section id="view-pheno" class="view">
     <div id="pheno-view" class="pheno-view"></div>
   </section>
+
+  <section id="view-api" class="view">
+    <div class="api-view">
+      <div class="pheno-intro">
+        <p class="pheno-eyebrow" data-i18n="apiEyebrow">For developers</p>
+        <h2 data-i18n="apiTitle">MCP &amp; API</h2>
+        <p class="pheno-text" data-i18n="apiIntro">The same dataset, served by Biokub as an MCP server for AI assistants and a public REST API. Read-only, no key or sign-up needed.</p>
+        <p class="pheno-text"><a href="__API_DOCS__" target="_blank" rel="noopener noreferrer" data-i18n="apiDocs">Full documentation</a></p>
+      </div>
+
+      <div class="api-grid">
+        <article class="api-card">
+          <h3 data-i18n="apiMcpTitle">MCP server</h3>
+          <p class="api-text" data-i18n="apiMcpText">Streamable HTTP, stateless, no authentication. Add it to any MCP client (Claude, Cursor, etc.) to query the ranges from an assistant.</p>
+          <div class="api-endpoint"><code>https://api.biokub.com/api/longevity-ranges/mcp</code><button class="btn small copy-btn" type="button" data-copy="https://api.biokub.com/api/longevity-ranges/mcp" data-i18n="copy">Copy</button></div>
+          <p class="api-label" data-i18n="apiConfig">Client configuration</p>
+          <div class="api-code"><pre id="api-mcp-config">{
+  "mcpServers": {
+    "biokub-longevity-ranges": {
+      "type": "http",
+      "url": "https://api.biokub.com/api/longevity-ranges/mcp"
+    }
+  }
+}</pre><button class="btn small copy-btn" type="button" data-copy-target="api-mcp-config" data-i18n="copy">Copy</button></div>
+          <p class="api-label" data-i18n="apiTools">Read-only tools</p>
+          <ul class="api-tools">
+            <li><code>get_dataset_info</code></li>
+            <li><code>list_biomarkers</code></li>
+            <li><code>get_biomarker</code></li>
+            <li><code>classify_biomarker_value</code></li>
+            <li><code>list_calculations</code></li>
+            <li><code>get_calculation</code></li>
+            <li><code>evaluate_calculation</code></li>
+          </ul>
+        </article>
+
+        <article class="api-card">
+          <h3 data-i18n="apiRestTitle">REST API</h3>
+          <p class="api-text" data-i18n="apiRestText">Search entries, resolve the range for a sex, age and ancestry profile, classify a value and evaluate derived calculations.</p>
+          <div class="api-endpoint"><code>https://api.biokub.com/api/longevity-ranges</code><button class="btn small copy-btn" type="button" data-copy="https://api.biokub.com/api/longevity-ranges" data-i18n="copy">Copy</button></div>
+          <p class="api-label" data-i18n="apiExample">Example</p>
+          <div class="api-code"><pre id="api-example-curl">curl 'https://api.biokub.com/api/longevity-ranges/biomarkers/apob?sex=male&amp;age=42'</pre><button class="btn small copy-btn" type="button" data-copy-target="api-example-curl" data-i18n="copy">Copy</button></div>
+        </article>
+      </div>
+
+      <article class="api-card api-endpoints">
+        <h3 data-i18n="apiEndpoints">REST endpoints</h3>
+        <ul class="api-routes">
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges</code></div><p data-i18n="epMeta">Dataset metadata: version, license, disclaimer, counts, categories, populations</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/dataset</code></div><p data-i18n="epDataset">The complete dataset JSON</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/biomarkers?category=&amp;q=</code></div><p data-i18n="epBiomarkers">Biomarker and longevity-metric summaries</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/biomarkers/:id?sex=&amp;age=&amp;ancestry=</code></div><p data-i18n="epBiomarker">One entry and the range matching the profile</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/biomarkers/:id/classify?value=&amp;sex=&amp;age=&amp;ancestry=</code></div><p data-i18n="epClassify">Classifies a measured value: optimal, borderline, abnormal, outside_optimal or unresolved</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/calculations?category=&amp;q=</code></div><p data-i18n="epCalcs">Derived-calculation summaries</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/calculations/:id?sex=&amp;age=&amp;ancestry=</code></div><p data-i18n="epCalc">One calculation with inputs, formula, sources and resolved range</p></li>
+          <li><div class="api-route"><span class="api-method post">POST</span><code>/api/longevity-ranges/calculations/:id/evaluate</code></div><p data-i18n="epEvaluate">Computes a calculation from supplied inputs</p></li>
+        </ul>
+        <p class="api-note" data-i18n="apiIdNote">:id accepts the kebab id or the UPPER_SNAKE code (apob or APO_B). A missing sex, age or ancestry only matches unisex, unbounded or default rows.</p>
+      </article>
+
+      <p class="honesty-note" data-i18n="apiLimits">Limits: 120 requests per minute per IP for REST, 60 for MCP. Reads are cached for 5 minutes. The API serves the dataset version deployed on Biokub's backend, reported by the metadata endpoint. Educational reference, not medical advice.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="no-print">
@@ -154,6 +218,7 @@ export function toExplorer(doc: unknown, calcJs: string, functionNames: Record<s
   return HTML.replace("__CSS__", () => css.replace("__FONT__", () => font))
     .replaceAll("__GITHUB__", () => github)
     .replaceAll("__NPM__", () => npm)
+    .replaceAll("__API_DOCS__", () => "https://github.com/Biokub/longevity-ranges/blob/main/docs/API.md")
     .replace("__DATA__", () => json)
     .replace("__CALC__", () => toCalcScript(calcJs, functionNames).replace(/<\/script/gi, "<\\/script"))
     .replace("__JS__", () => js);

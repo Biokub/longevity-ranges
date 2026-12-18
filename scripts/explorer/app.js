@@ -51,6 +51,31 @@
         "Status compares each measured value with the published optimal range for your profile. The dataset has no population standard deviations or risk model, so no z-score or hazard ratio is computed. Distances are shown in the entry's own units.",
       footer: "Educational reference for adults. Not medical advice. Data CC BY 4.0 · Code MIT",
       sourceRepo: "Source repository",
+      tabApi: "MCP & API",
+      apiEyebrow: "For developers",
+      apiTitle: "MCP & API",
+      apiIntro: "The same dataset, served by Biokub as an MCP server for AI assistants and a public REST API. Read-only, no key or sign-up needed.",
+      apiDocs: "Full documentation",
+      apiRestTitle: "REST API",
+      apiRestText: "Search entries, resolve the range for a sex, age and ancestry profile, classify a value and evaluate derived calculations.",
+      apiMcpTitle: "MCP server",
+      apiMcpText: "Streamable HTTP, stateless, no authentication. Add it to any MCP client (Claude, Cursor, etc.) to query the ranges from an assistant.",
+      apiExample: "Example",
+      apiConfig: "Client configuration",
+      apiTools: "Read-only tools",
+      apiEndpoints: "REST endpoints",
+      epMeta: "Dataset metadata: version, license, disclaimer, counts, categories, populations",
+      epDataset: "The complete dataset JSON",
+      epBiomarkers: "Biomarker and longevity-metric summaries",
+      epBiomarker: "One entry and the range matching the profile",
+      epClassify: "Classifies a measured value: optimal, borderline, abnormal, outside_optimal or unresolved",
+      epCalcs: "Derived-calculation summaries",
+      epCalc: "One calculation with inputs, formula, sources and resolved range",
+      epEvaluate: "Computes a calculation from supplied inputs",
+      apiIdNote: ":id accepts the kebab id or the UPPER_SNAKE code (apob or APO_B). A missing sex, age or ancestry only matches unisex, unbounded or default rows.",
+      apiLimits: "Limits: 120 requests per minute per IP for REST, 60 for MCP. Reads are cached for 5 minutes. The API serves the dataset version deployed on Biokub's backend, reported by the metadata endpoint. Educational reference, not medical advice.",
+      copy: "Copy",
+      toastCopied: "Copied",
       disclaimer: "Educational reference for adults. Not medical advice.",
       datasetMeta: "{entries} entries · {ranges} sourced ranges · dataset v{version}",
       kindBiomarker: "Biomarker",
@@ -217,6 +242,31 @@
         "Le statut compare chaque valeur mesurée à la plage optimale publiée pour votre profil. Le jeu de données ne contient ni écart-type de population ni modèle de risque : aucun z-score ni hazard ratio n'est calculé. Les écarts sont exprimés dans l'unité de chaque entrée.",
       footer: "Référence éducative pour adultes. Ne constitue pas un avis médical. Données CC BY 4.0 · Code MIT",
       sourceRepo: "Dépôt source",
+      tabApi: "MCP et API",
+      apiEyebrow: "Pour les développeurs",
+      apiTitle: "MCP et API",
+      apiIntro: "Le même jeu de données, servi par Biokub via un serveur MCP pour les assistants IA et une API REST publique. Lecture seule, sans clé ni inscription.",
+      apiDocs: "Documentation complète",
+      apiRestTitle: "API REST",
+      apiRestText: "Rechercher des entrées, obtenir la plage adaptée à un profil (sexe, âge, ascendance), classer une valeur et évaluer les calculs dérivés.",
+      apiMcpTitle: "Serveur MCP",
+      apiMcpText: "Streamable HTTP, sans état, sans authentification. Ajoutez-le à n'importe quel client MCP (Claude, Cursor, etc.) pour interroger les plages depuis un assistant.",
+      apiExample: "Exemple",
+      apiConfig: "Configuration du client",
+      apiTools: "Outils en lecture seule",
+      apiEndpoints: "Endpoints REST",
+      epMeta: "Métadonnées : version, licence, avertissement, compteurs, catégories, populations",
+      epDataset: "Le jeu de données JSON complet",
+      epBiomarkers: "Résumés des biomarqueurs et indicateurs de longévité",
+      epBiomarker: "Une entrée et la plage correspondant au profil",
+      epClassify: "Classe une valeur mesurée : optimal, borderline, abnormal, outside_optimal ou unresolved",
+      epCalcs: "Résumés des calculs dérivés",
+      epCalc: "Un calcul avec ses entrées, sa formule, ses sources et sa plage",
+      epEvaluate: "Calcule un résultat à partir des entrées fournies",
+      apiIdNote: ":id accepte l'id kebab ou le code UPPER_SNAKE (apob ou APO_B). Sans sexe, âge ou ascendance, seules les lignes unisexes, sans borne d'âge ou par défaut s'appliquent.",
+      apiLimits: "Limites : 120 requêtes par minute et par IP pour REST, 60 pour MCP. Les lectures sont mises en cache 5 minutes. L'API sert la version du jeu de données déployée sur le backend Biokub, indiquée par l'endpoint de métadonnées. Référence éducative, pas un avis médical.",
+      copy: "Copier",
+      toastCopied: "Copié",
       disclaimer: "Référence éducative pour adultes. Ne constitue pas un avis médical.",
       datasetMeta: "{entries} entrées · {ranges} plages sourcées · données v{version}",
       kindBiomarker: "Biomarqueur",
@@ -1229,6 +1279,7 @@ ${group.ids
     document.querySelectorAll(".view").forEach((view) => {
       view.classList.toggle("active", view.id === `view-${name}`);
     });
+    document.body.dataset.tab = name;
   }
 
   function updatePanelCount() {
@@ -1558,6 +1609,25 @@ ${phenoResultHtml(status)}
   function init() {
     document.getElementById("homepage-link").href = DATA.homepage;
     document.getElementById("github-link").href = DATA.homepage;
+    document.querySelectorAll(".copy-btn").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const target = button.dataset.copyTarget
+          ? document.getElementById(button.dataset.copyTarget)
+          : button.parentElement.querySelector("code");
+        const text = button.dataset.copy || target.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(t("toastCopied"));
+        } catch {
+          // Clipboard can be unavailable (file:// or denied permission): select the text instead.
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+      });
+    });
     applyLanguage();
     document.querySelectorAll(".lang-switch button[data-lang]").forEach((button) => {
       button.addEventListener("click", () => setLanguage(button.dataset.lang));
@@ -1594,6 +1664,8 @@ ${phenoResultHtml(status)}
     document.querySelectorAll(".tab").forEach((button) => {
       button.addEventListener("click", () => switchTab(button.dataset.tab));
     });
+    // explorer.biokub.com/#api opens the API & MCP tab directly.
+    if (location.hash === "#api") switchTab("api");
 
     document.getElementById("results").addEventListener("click", (event) => {
       const withInputs = event.target.closest("button[data-add-with-inputs]");

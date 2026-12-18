@@ -15,7 +15,7 @@ An open, machine-readable reference for clinicians, coaches, researchers and dev
 [![CI](https://github.com/Biokub/longevity-ranges/actions/workflows/ci.yml/badge.svg)](https://github.com/Biokub/longevity-ranges/actions/workflows/ci.yml)
 <!-- generated:badges:end -->
 
-[How to read it](#how-to-read-a-range) · [The ranges](#the-ranges) · [Use the data](#use-the-data) · [Contribute](#contributing)
+[How to read it](#how-to-read-a-range) · [The ranges](#the-ranges) · [Use the data](#use-the-data) · [API & MCP](#public-longevity-ranges-api-and-mcp) · [Contribute](#contributing)
 
 </div>
 
@@ -549,6 +549,8 @@ The data is published as JSON, CSV, an experimental FHIR R4 export and a self-co
 | FHIR R4 (experimental) | `https://raw.githubusercontent.com/Biokub/longevity-ranges/main/dist/longevity-ranges.fhir.json` |
 | Explorer + personal panel (GitHub Pages) | https://explorer.biokub.com/ |
 | Explorer + personal panel (self-contained HTML) | `https://cdn.jsdelivr.net/gh/Biokub/longevity-ranges@main/dist/explorer.html` |
+| MCP server (Streamable HTTP) | `https://api.biokub.com/api/longevity-ranges/mcp` ([docs](docs/API.md#mcp-server)) |
+| REST API (public, read-only) | `https://api.biokub.com/api/longevity-ranges` ([docs](docs/API.md)) |
 
 The JSON carries `biomarkers`, derived `calculations`, and the declared `populations`. The FHIR export is a lossy convenience mapping (`ObservationDefinition.qualifiedInterval`): `optimal` is not a laboratory reference interval, open bounds and the sex/ancestry override rules are not native FHIR concepts, and sources sit in custom extensions.
 
@@ -621,6 +623,7 @@ Each biomarker looks like this:
 - an EN/FR switch for the interface and the bilingual labels (entry, category and ancestry names, calculation interpretations). It defaults to the browser language, can be forced with `?lang=en` or `?lang=fr`, and is remembered in `localStorage`. Descriptions, range notes, citations and quotes are published in English only and stay in English;
 - a PhenoAge tab: enter the 9 routine blood tests and see Levine phenotypic age and its gap with the profile age, computed with the same function as `dist/calculations.js`. Values are shared with the "My results" tab;
 - a private "My results" tab (lab panel) that stores measured values in the browser's `localStorage`, compares each value with the matching optimal range (below, within or above), shows the distance to the optimal bounds, and groups entries by status priority or category. Derived calculations are computed from the values already in the panel and the profile's age and sex, using the same generated functions as `dist/calculations.js`; a value typed by hand overrides the computed one. Nothing is sent anywhere: the panel and profile stay in this browser until cleared.
+- an "MCP & API" tab (also opened by `#api` in the URL) with the [public MCP server and REST API](docs/API.md): the MCP client configuration and list of tools, then the REST endpoints and an example request, each with a copy button.
 
 Because the dataset has no population standard deviation or risk model, the panel reports range distances only; it does not compute z-scores or modeled hazard ratios.
 
@@ -636,6 +639,30 @@ egfrCreatinineCystatinC({ cr: 1, cys: 1, age: 50, sex: "male" }); // 88.14...
 ```
 
 Inputs use the variable names and units listed in the dataset (`inputs[].as` and `inputs[].unit`). Demographic formulas accept `age` in years and `sex` as `"male"`/`"female"` or `1`/`0`. The generated module uses the same parser and semantics as the dataset validator (`+ - * / **`, parentheses, `min`, `max`, `pow`, `abs`, `log10`).
+
+### Public longevity-ranges API and MCP
+
+The dataset is also served by two public, read-only surfaces, with no key or sign-up:
+
+| Surface | URL |
+| :-- | :-- |
+| MCP server (Streamable HTTP) | `https://api.biokub.com/api/longevity-ranges/mcp` |
+| REST API | `https://api.biokub.com/api/longevity-ranges` |
+
+The REST API lists and searches entries, resolves the range matching a sex, age and ancestry profile, classifies a measured value and evaluates derived calculations. The MCP server exposes the same operations as read-only tools for AI assistants:
+
+```json
+{
+  "mcpServers": {
+    "biokub-longevity-ranges": {
+      "type": "http",
+      "url": "https://api.biokub.com/api/longevity-ranges/mcp"
+    }
+  }
+}
+```
+
+Endpoints, parameters, errors and rate limits are documented in [`docs/API.md`](docs/API.md).
 
 ## Related projects
 
@@ -661,8 +688,6 @@ Each range was checked against the page it cites. Where the source did not state
 - **Calculations:** 16 derived calculations with a sourced formula.
 - **Ancestry:** 4 ancestry-specific ranges among 4 declared populations (see data/populations.yaml).
 <!-- generated:gaps:end -->
-
-Help closing these gaps is the most valuable contribution you can make.
 
 ## References
 
