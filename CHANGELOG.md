@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `docs/API.md`: reference for the public, read-only MCP server and REST API that serve the dataset at `https://api.biokub.com/api/longevity-ranges` (endpoints, profile resolution, classification statuses, errors, rate limits).
+- Explorer: "MCP & API" tab (also opened with `#api`) with the MCP endpoint, client configuration and tools, the REST endpoints and an example request, each with a copy button.
+
+### Changed
+
+- README: short "Public longevity-ranges API and MCP" section linking to `docs/API.md`; removed the closing sentence of the known-gaps section.
+
 ## [1.2.0] - 2026-12-18
 
 ### Added

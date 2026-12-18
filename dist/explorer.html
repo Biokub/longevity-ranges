@@ -205,6 +205,7 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--ink); ma
 main { max-width: var(--page); margin: 0 auto; padding: 24px 20px 56px; }
 .view { display: none; }
 .view.active { display: block; }
+body[data-tab="api"] .profile-bar { display: none; }
 
 /* Explore filters */
 .filters {
@@ -250,6 +251,31 @@ main { max-width: var(--page); margin: 0 auto; padding: 24px 20px 56px; }
 .pheno-bar span { display: block; height: 100%; background: var(--ink); border-radius: 6px; }
 .pheno-source { margin: 14px 0 6px; color: var(--muted); font-size: 12.5px; }
 .pheno-result .btn { margin-left: -13px; }
+
+/* API & MCP tab */
+.api-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.api-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; min-width: 0; }
+.api-card h3 { margin: 0; font-size: 19px; font-weight: 600; }
+.api-text { margin: 6px 0 0; color: var(--ink-soft); font-size: 14.5px; }
+.api-label { margin: 18px 0 6px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.api-endpoint { margin-top: 14px; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; background: var(--surface); border-radius: var(--radius-sm); }
+.api-endpoint code { flex: 1 1 auto; min-width: 0; background: none; padding: 0; color: var(--ink); font-size: 13.5px; overflow-wrap: anywhere; }
+.api-endpoint .btn, .api-code .btn { flex: 0 0 auto; }
+.api-code { position: relative; }
+.api-code pre { margin: 0; padding: 12px 14px; padding-right: 84px; background: var(--band); color: var(--band-ink); border-radius: var(--radius-sm); font: 12.5px/1.55 var(--mono); overflow-x: auto; }
+.api-code .btn { position: absolute; top: 8px; right: 8px; background: transparent; color: var(--band-ink); border-color: var(--band-line); }
+.api-code .btn:hover { border-color: var(--band-ink); }
+.api-tools { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.api-endpoints { margin-top: 16px; }
+.api-routes { margin: 10px 0 0; padding: 0; list-style: none; }
+.api-routes li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.api-routes li:last-child { border-bottom: 0; padding-bottom: 0; }
+.api-route { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.api-route code { background: none; padding: 0; color: var(--ink); font-size: 13.5px; overflow-wrap: anywhere; }
+.api-routes p { margin: 4px 0 0 54px; color: var(--ink-soft); font-size: 14px; }
+.api-method { flex: 0 0 auto; display: inline-block; min-width: 44px; text-align: center; padding: 2px 6px; border-radius: 6px; font: 700 11px/1.5 var(--mono); background: var(--within-bg); color: var(--within); }
+.api-method.post { background: var(--surface); color: var(--ink); }
+.api-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
 
 /* Entry cards */
 .cards { display: flex; flex-direction: column; gap: 12px; }
@@ -431,6 +457,8 @@ footer a:hover { color: var(--band-ink); text-decoration-color: currentColor; }
   .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pheno-layout { grid-template-columns: 1fr; }
   .pheno-result { position: static; }
+  .api-grid { grid-template-columns: 1fr; }
+  .api-routes p { margin-left: 0; }
   .card-actions { flex-direction: row; align-items: center; flex-wrap: wrap; }
   .pe-body { grid-template-columns: 1fr; }
   .card-head { flex-direction: column; }
@@ -476,6 +504,7 @@ footer a:hover { color: var(--band-ink); text-decoration-color: currentColor; }
     <p class="disclaimer" id="disclaimer"></p>
     <nav class="tabs" aria-label="Views">
       <button class="tab active" type="button" data-tab="explore"><span data-i18n="tabExplore">Explore</span></button>
+      <button class="tab" type="button" data-tab="api"><span data-i18n="tabApi">MCP &amp; API</span></button>
       <button class="tab" type="button" data-tab="panel"><span data-i18n="tabPanel">My results</span> <span class="pill" id="panel-count">0</span></button>
       <button class="tab" type="button" data-tab="pheno"><span data-i18n="tabPheno">PhenoAge</span></button>
     </nav>
@@ -560,6 +589,69 @@ footer a:hover { color: var(--band-ink); text-decoration-color: currentColor; }
 
   <section id="view-pheno" class="view">
     <div id="pheno-view" class="pheno-view"></div>
+  </section>
+
+  <section id="view-api" class="view">
+    <div class="api-view">
+      <div class="pheno-intro">
+        <p class="pheno-eyebrow" data-i18n="apiEyebrow">For developers</p>
+        <h2 data-i18n="apiTitle">MCP &amp; API</h2>
+        <p class="pheno-text" data-i18n="apiIntro">The same dataset, served by Biokub as an MCP server for AI assistants and a public REST API. Read-only, no key or sign-up needed.</p>
+        <p class="pheno-text"><a href="https://github.com/Biokub/longevity-ranges/blob/main/docs/API.md" target="_blank" rel="noopener noreferrer" data-i18n="apiDocs">Full documentation</a></p>
+      </div>
+
+      <div class="api-grid">
+        <article class="api-card">
+          <h3 data-i18n="apiMcpTitle">MCP server</h3>
+          <p class="api-text" data-i18n="apiMcpText">Streamable HTTP, stateless, no authentication. Add it to any MCP client (Claude, Cursor, etc.) to query the ranges from an assistant.</p>
+          <div class="api-endpoint"><code>https://api.biokub.com/api/longevity-ranges/mcp</code><button class="btn small copy-btn" type="button" data-copy="https://api.biokub.com/api/longevity-ranges/mcp" data-i18n="copy">Copy</button></div>
+          <p class="api-label" data-i18n="apiConfig">Client configuration</p>
+          <div class="api-code"><pre id="api-mcp-config">{
+  "mcpServers": {
+    "biokub-longevity-ranges": {
+      "type": "http",
+      "url": "https://api.biokub.com/api/longevity-ranges/mcp"
+    }
+  }
+}</pre><button class="btn small copy-btn" type="button" data-copy-target="api-mcp-config" data-i18n="copy">Copy</button></div>
+          <p class="api-label" data-i18n="apiTools">Read-only tools</p>
+          <ul class="api-tools">
+            <li><code>get_dataset_info</code></li>
+            <li><code>list_biomarkers</code></li>
+            <li><code>get_biomarker</code></li>
+            <li><code>classify_biomarker_value</code></li>
+            <li><code>list_calculations</code></li>
+            <li><code>get_calculation</code></li>
+            <li><code>evaluate_calculation</code></li>
+          </ul>
+        </article>
+
+        <article class="api-card">
+          <h3 data-i18n="apiRestTitle">REST API</h3>
+          <p class="api-text" data-i18n="apiRestText">Search entries, resolve the range for a sex, age and ancestry profile, classify a value and evaluate derived calculations.</p>
+          <div class="api-endpoint"><code>https://api.biokub.com/api/longevity-ranges</code><button class="btn small copy-btn" type="button" data-copy="https://api.biokub.com/api/longevity-ranges" data-i18n="copy">Copy</button></div>
+          <p class="api-label" data-i18n="apiExample">Example</p>
+          <div class="api-code"><pre id="api-example-curl">curl 'https://api.biokub.com/api/longevity-ranges/biomarkers/apob?sex=male&amp;age=42'</pre><button class="btn small copy-btn" type="button" data-copy-target="api-example-curl" data-i18n="copy">Copy</button></div>
+        </article>
+      </div>
+
+      <article class="api-card api-endpoints">
+        <h3 data-i18n="apiEndpoints">REST endpoints</h3>
+        <ul class="api-routes">
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges</code></div><p data-i18n="epMeta">Dataset metadata: version, license, disclaimer, counts, categories, populations</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/dataset</code></div><p data-i18n="epDataset">The complete dataset JSON</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/biomarkers?category=&amp;q=</code></div><p data-i18n="epBiomarkers">Biomarker and longevity-metric summaries</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/biomarkers/:id?sex=&amp;age=&amp;ancestry=</code></div><p data-i18n="epBiomarker">One entry and the range matching the profile</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/biomarkers/:id/classify?value=&amp;sex=&amp;age=&amp;ancestry=</code></div><p data-i18n="epClassify">Classifies a measured value: optimal, borderline, abnormal, outside_optimal or unresolved</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/calculations?category=&amp;q=</code></div><p data-i18n="epCalcs">Derived-calculation summaries</p></li>
+          <li><div class="api-route"><span class="api-method">GET</span><code>/api/longevity-ranges/calculations/:id?sex=&amp;age=&amp;ancestry=</code></div><p data-i18n="epCalc">One calculation with inputs, formula, sources and resolved range</p></li>
+          <li><div class="api-route"><span class="api-method post">POST</span><code>/api/longevity-ranges/calculations/:id/evaluate</code></div><p data-i18n="epEvaluate">Computes a calculation from supplied inputs</p></li>
+        </ul>
+        <p class="api-note" data-i18n="apiIdNote">:id accepts the kebab id or the UPPER_SNAKE code (apob or APO_B). A missing sex, age or ancestry only matches unisex, unbounded or default rows.</p>
+      </article>
+
+      <p class="honesty-note" data-i18n="apiLimits">Limits: 120 requests per minute per IP for REST, 60 for MCP. Reads are cached for 5 minutes. The API serves the dataset version deployed on Biokub's backend, reported by the metadata endpoint. Educational reference, not medical advice.</p>
+    </div>
   </section>
 </main>
 
@@ -730,6 +822,31 @@ function transferrinSaturation(inputs) {
         "Status compares each measured value with the published optimal range for your profile. The dataset has no population standard deviations or risk model, so no z-score or hazard ratio is computed. Distances are shown in the entry's own units.",
       footer: "Educational reference for adults. Not medical advice. Data CC BY 4.0 · Code MIT",
       sourceRepo: "Source repository",
+      tabApi: "MCP & API",
+      apiEyebrow: "For developers",
+      apiTitle: "MCP & API",
+      apiIntro: "The same dataset, served by Biokub as an MCP server for AI assistants and a public REST API. Read-only, no key or sign-up needed.",
+      apiDocs: "Full documentation",
+      apiRestTitle: "REST API",
+      apiRestText: "Search entries, resolve the range for a sex, age and ancestry profile, classify a value and evaluate derived calculations.",
+      apiMcpTitle: "MCP server",
+      apiMcpText: "Streamable HTTP, stateless, no authentication. Add it to any MCP client (Claude, Cursor, etc.) to query the ranges from an assistant.",
+      apiExample: "Example",
+      apiConfig: "Client configuration",
+      apiTools: "Read-only tools",
+      apiEndpoints: "REST endpoints",
+      epMeta: "Dataset metadata: version, license, disclaimer, counts, categories, populations",
+      epDataset: "The complete dataset JSON",
+      epBiomarkers: "Biomarker and longevity-metric summaries",
+      epBiomarker: "One entry and the range matching the profile",
+      epClassify: "Classifies a measured value: optimal, borderline, abnormal, outside_optimal or unresolved",
+      epCalcs: "Derived-calculation summaries",
+      epCalc: "One calculation with inputs, formula, sources and resolved range",
+      epEvaluate: "Computes a calculation from supplied inputs",
+      apiIdNote: ":id accepts the kebab id or the UPPER_SNAKE code (apob or APO_B). A missing sex, age or ancestry only matches unisex, unbounded or default rows.",
+      apiLimits: "Limits: 120 requests per minute per IP for REST, 60 for MCP. Reads are cached for 5 minutes. The API serves the dataset version deployed on Biokub's backend, reported by the metadata endpoint. Educational reference, not medical advice.",
+      copy: "Copy",
+      toastCopied: "Copied",
       disclaimer: "Educational reference for adults. Not medical advice.",
       datasetMeta: "{entries} entries · {ranges} sourced ranges · dataset v{version}",
       kindBiomarker: "Biomarker",
@@ -896,6 +1013,31 @@ function transferrinSaturation(inputs) {
         "Le statut compare chaque valeur mesurée à la plage optimale publiée pour votre profil. Le jeu de données ne contient ni écart-type de population ni modèle de risque : aucun z-score ni hazard ratio n'est calculé. Les écarts sont exprimés dans l'unité de chaque entrée.",
       footer: "Référence éducative pour adultes. Ne constitue pas un avis médical. Données CC BY 4.0 · Code MIT",
       sourceRepo: "Dépôt source",
+      tabApi: "MCP et API",
+      apiEyebrow: "Pour les développeurs",
+      apiTitle: "MCP et API",
+      apiIntro: "Le même jeu de données, servi par Biokub via un serveur MCP pour les assistants IA et une API REST publique. Lecture seule, sans clé ni inscription.",
+      apiDocs: "Documentation complète",
+      apiRestTitle: "API REST",
+      apiRestText: "Rechercher des entrées, obtenir la plage adaptée à un profil (sexe, âge, ascendance), classer une valeur et évaluer les calculs dérivés.",
+      apiMcpTitle: "Serveur MCP",
+      apiMcpText: "Streamable HTTP, sans état, sans authentification. Ajoutez-le à n'importe quel client MCP (Claude, Cursor, etc.) pour interroger les plages depuis un assistant.",
+      apiExample: "Exemple",
+      apiConfig: "Configuration du client",
+      apiTools: "Outils en lecture seule",
+      apiEndpoints: "Endpoints REST",
+      epMeta: "Métadonnées : version, licence, avertissement, compteurs, catégories, populations",
+      epDataset: "Le jeu de données JSON complet",
+      epBiomarkers: "Résumés des biomarqueurs et indicateurs de longévité",
+      epBiomarker: "Une entrée et la plage correspondant au profil",
+      epClassify: "Classe une valeur mesurée : optimal, borderline, abnormal, outside_optimal ou unresolved",
+      epCalcs: "Résumés des calculs dérivés",
+      epCalc: "Un calcul avec ses entrées, sa formule, ses sources et sa plage",
+      epEvaluate: "Calcule un résultat à partir des entrées fournies",
+      apiIdNote: ":id accepte l'id kebab ou le code UPPER_SNAKE (apob ou APO_B). Sans sexe, âge ou ascendance, seules les lignes unisexes, sans borne d'âge ou par défaut s'appliquent.",
+      apiLimits: "Limites : 120 requêtes par minute et par IP pour REST, 60 pour MCP. Les lectures sont mises en cache 5 minutes. L'API sert la version du jeu de données déployée sur le backend Biokub, indiquée par l'endpoint de métadonnées. Référence éducative, pas un avis médical.",
+      copy: "Copier",
+      toastCopied: "Copié",
       disclaimer: "Référence éducative pour adultes. Ne constitue pas un avis médical.",
       datasetMeta: "{entries} entrées · {ranges} plages sourcées · données v{version}",
       kindBiomarker: "Biomarqueur",
@@ -1908,6 +2050,7 @@ ${group.ids
     document.querySelectorAll(".view").forEach((view) => {
       view.classList.toggle("active", view.id === `view-${name}`);
     });
+    document.body.dataset.tab = name;
   }
 
   function updatePanelCount() {
@@ -2237,6 +2380,25 @@ ${phenoResultHtml(status)}
   function init() {
     document.getElementById("homepage-link").href = DATA.homepage;
     document.getElementById("github-link").href = DATA.homepage;
+    document.querySelectorAll(".copy-btn").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const target = button.dataset.copyTarget
+          ? document.getElementById(button.dataset.copyTarget)
+          : button.parentElement.querySelector("code");
+        const text = button.dataset.copy || target.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(t("toastCopied"));
+        } catch {
+          // Clipboard can be unavailable (file:// or denied permission): select the text instead.
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+      });
+    });
     applyLanguage();
     document.querySelectorAll(".lang-switch button[data-lang]").forEach((button) => {
       button.addEventListener("click", () => setLanguage(button.dataset.lang));
@@ -2273,6 +2435,8 @@ ${phenoResultHtml(status)}
     document.querySelectorAll(".tab").forEach((button) => {
       button.addEventListener("click", () => switchTab(button.dataset.tab));
     });
+    // explorer.biokub.com/#api opens the API & MCP tab directly.
+    if (location.hash === "#api") switchTab("api");
 
     document.getElementById("results").addEventListener("click", (event) => {
       const withInputs = event.target.closest("button[data-add-with-inputs]");
