@@ -22,6 +22,17 @@ ranges:
       quote: "SLD was identified by alanine aminotransferase (ALT) levels >20 U/L in women and >30 U/L in men (primary analysis)"
       accessed: "2026-12-17"
     note: "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established."
+    elite:
+      min: null
+      max: 19
+      basis: functional
+      source:
+        citation: "Peter Attia, Metabolic dysfunction case study and a framework for metabolic health (The Drive show notes)"
+        urls:
+          - https://peterattiamd.com/metabolic-dysfunction-case-study-and-a-framework-for-metabolic-health/
+        quote: "Peter thinks of normal ALT and AST as being below 20 whereas the labs will say that below 40 is normal"
+        accessed: "2026-12-18"
+      note: "Clinician target from a podcast, not outcome data; matches the female optimal bound. Upper bound 19 on a whole-number report."
   - sex: female
     age: { min: null, max: null }
     optimal: { min: null, max: 20 }

@@ -23,3 +23,14 @@ ranges:
       quote: "Peter views the “ceiling” to be ~60 milligrams per deciliter"
       accessed: "2026-12-17"
     note: "No lower bound: the source recommends going as low as possible."
+    elite:
+      min: null
+      max: 40
+      basis: longevity
+      source:
+        citation: "Peter Attia, Early and aggressive lowering of ApoB (The Drive show notes): ApoB below 40 mg/dL sustained over a long period linked to very low ASCVD odds"
+        urls:
+          - https://peterattiamd.com/early-and-aggressive-lowering-of-apob/
+        quote: "ApoB below 40 milligrams per deciliter for a very long period of time"
+        accessed: "2026-12-18"
+      note: "Expert target, not a guideline threshold; the source reasons from Mendelian randomization and trial data."

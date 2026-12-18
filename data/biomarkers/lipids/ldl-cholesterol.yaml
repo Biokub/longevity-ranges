@@ -41,6 +41,18 @@ ranges:
       quote: "use a LDL-C threshold of 70 mg/dL (1.8 mmol/L) / LDL cholesterol below 30 or an ApoB below 40 milligrams per deciliter"
       accessed: "2026-12-17"
     note: "No lower bound: the sources consider very low LDL-C safe."
+    elite:
+      min: null
+      max: 54
+      basis: longevity
+      source:
+        citation: "2019 ESC/EAS Guidelines for the management of dyslipidaemias (Mach et al., Eur Heart J), as summarised by the American College of Cardiology"
+        urls:
+          - https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2019/09/12/15/13/2019-esc-eas-guidelines-for-dyslipidaemias
+          - https://doi.org/10.1093/eurheartj/ehz455
+        quote: "in which the LDL-C target is ≥50% reduction in LDL-C with goal <55 mg/dl"
+        accessed: "2026-12-18"
+      note: "Guideline goal for very-high-risk patients (<55 mg/dL, about 1.4 mmol/L), used here as a stricter target for primary prevention; upper bound 54 on a whole-number report."
     abnormal:
       high: { gte: 160 }
       source:
