@@ -13,12 +13,13 @@ direction: in_range
 ranges:
   - sex: all
     age: { min: null, max: null }
-    optimal: { min: 120, max: 200 }
-    basis: functional
+    optimal: { min: 120, max: 160 }
+    basis: longevity
     source:
-      citation: "Lamkin Clinic, Lab Reference Library: IGF-1 (functional medicine optimal range)"
+      citation: "Rahmani et al. 2022, Aging Cell: Association between IGF-1 levels ranges and all-cause mortality, a meta-analysis (30,876 subjects)"
       urls:
-        - https://lamkinclinic.com/igf-1/
-      quote: "FM Optimal 120 to 200 ng/mL"
-      accessed: "2026-12-17"
-    note: "One adult band in the source. IGF-1 falls with age, and both low and high levels are associated with higher mortality."
+        - https://pubmed.ncbi.nlm.nih.gov/35048526/
+        - https://pmc.ncbi.nlm.nih.gov/articles/PMC8844108/
+      quote: "Both high and low levels of IGF‐1 increase mortality risk, with a specific 120–160 ng/ml range being associated with the lowest mortality."
+      accessed: "2026-12-18"
+    note: "U-shaped relation with all-cause mortality, lowest in the 120-160 ng/mL range across pooled adult cohorts. Not age-specific: IGF-1 falls with age, and the authors note a low value from frailty or illness does not carry the same meaning as a low value from diet. Two authors hold equity in a company selling a medical food."

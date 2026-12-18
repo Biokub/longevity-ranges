@@ -6,9 +6,9 @@
 An open, machine-readable reference for clinicians, coaches, researchers and developers.
 
 <!-- generated:badges:start -->
-[![Biomarkers](https://img.shields.io/badge/biomarkers-155-2f855a)](#biomarkers)
+[![Biomarkers](https://img.shields.io/badge/biomarkers-156-2f855a)](#biomarkers)
 [![Longevity metrics](https://img.shields.io/badge/longevity%20metrics-17-6b46c1)](#longevity-metrics)
-[![Ranges](https://img.shields.io/badge/ranges-297-2b6cb0)](#the-ranges)
+[![Ranges](https://img.shields.io/badge/ranges-299-2b6cb0)](#the-ranges)
 [![Calculations](https://img.shields.io/badge/calculations-16-805ad5)](#derived-calculations)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE)
@@ -65,12 +65,12 @@ Where a source gives a distinct threshold for a defined population, a range carr
 
 | Category | Biomarkers | Ranges |
 | :-- | --: | --: |
-| [Lipids & cardiovascular](#lipids--cardiovascular) | 16 | 17 |
+| [Lipids & cardiovascular](#lipids--cardiovascular) | 17 | 18 |
 | [Glucose & metabolic health](#glucose--metabolic-health) | 9 | 11 |
 | [Inflammation](#inflammation) | 12 | 14 |
 | [Immunity & autoimmunity](#immunity--autoimmunity) | 6 | 6 |
 | [Longevity & aging](#longevity--aging) | 2 | 2 |
-| [Liver, pancreas & enzymes](#liver-pancreas--enzymes) | 12 | 14 |
+| [Liver, pancreas & enzymes](#liver-pancreas--enzymes) | 12 | 15 |
 | [Kidney](#kidney) | 5 | 6 |
 | [Thyroid](#thyroid) | 8 | 9 |
 | [Sex hormones](#sex-hormones) | 11 | 34 |
@@ -83,7 +83,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | [Prostate](#prostate) | 3 | 9 |
 | [Tumor markers](#tumor-markers) | 1 | 1 |
 | [Toxic metals](#toxic-metals) | 5 | 5 |
-| **Subtotal biomarkers** | **155** | **207** |
+| **Subtotal biomarkers** | **156** | **209** |
 
 **Longevity metrics**
 
@@ -103,7 +103,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | :-- | --: |
 | [Derived calculations](#derived-calculations) | 16 |
 
-**Total: 172 entries (155 biomarkers, 17 longevity metrics), 297 ranges.**
+**Total: 173 entries (156 biomarkers, 17 longevity metrics), 299 ranges.**
 <!-- generated:index:end -->
 
 <!-- generated:tables:start -->
@@ -123,6 +123,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | [**LDL-P**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/ldl-particle-number.yaml)<br><sub>LDL particle number</sub> | **≤&nbsp;1000** | nmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [7](#ref-7) |
 | [**Lp-PLA2**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/lp-pla2.yaml)<br><sub>Lipoprotein-associated phospholipase A2</sub> | **≤&nbsp;100** | ng/mL | All adults | 🔵&nbsp;Functional | [8](#ref-8) |
 | [**Lp(a)**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/lipoprotein-a.yaml)<br><sub>Lipoprotein(a)</sub> | **≤&nbsp;30** | mg/dL | All adults | 🟢&nbsp;Longevity | [9](#ref-9) |
+| [**Lp(a)-P**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/lipoprotein-a-molar.yaml)<br><sub>Lipoprotein(a), molar concentration</sub> | **≤&nbsp;75** | nmol/L | All adults | 🟢&nbsp;Longevity | [9](#ref-9) |
 | [**NT-proBNP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/nt-probnp.yaml)<br><sub>N-terminal pro-B-type natriuretic peptide</sub> | **≤&nbsp;125** | pg/mL | All adults | 🟢&nbsp;Longevity | [5](#ref-5) |
 | [**oxLDL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/oxidized-ldl.yaml)<br><sub>Oxidized LDL</sub> | **≤&nbsp;40** | U/L | All adults | 🔵&nbsp;Functional | [10](#ref-10) |
 | [**sdLDL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/lipids/small-dense-ldl.yaml)<br><sub>Small dense LDL cholesterol</sub> | **≤&nbsp;20** | mg/dL | All adults | 🔵&nbsp;Functional | [11](#ref-11) |
@@ -139,7 +140,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 |  | **≥&nbsp;12** | µg/mL | Women | 🔵&nbsp;Functional | [16](#ref-16) |
 | [**C-peptide**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/c-peptide.yaml)<br><sub>C-peptide</sub> | **1&nbsp;–&#8288;&nbsp;2.5** | ng/mL | All adults | 🔵&nbsp;Functional | [17](#ref-17) |
 | [**CGM**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/cgm-glucose.yaml)<br><sub>Glucose (continuous monitoring)</sub> | **70&nbsp;–&#8288;&nbsp;140** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [18](#ref-18) |
-| [**FPG**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/fasting-glucose.yaml)<br><sub>Fasting glucose</sub> | **72&nbsp;–&#8288;&nbsp;85** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🔵&nbsp;Functional | [19](#ref-19) |
+| [**FPG**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/fasting-glucose.yaml)<br><sub>Fasting glucose</sub> | **72&nbsp;–&#8288;&nbsp;85** | mg/dL<br><sub>SI: mmol/L</sub> | All adults | 🟢&nbsp;Longevity | [19](#ref-19) |
 | [**Fructosamine**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/fructosamine.yaml)<br><sub>Fructosamine</sub> | **200&nbsp;–&#8288;&nbsp;285** | µmol/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [20](#ref-20) |
 | [**HbA1c**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/hba1c.yaml)<br><sub>Glycated hemoglobin</sub> | **5&nbsp;–&#8288;&nbsp;5.4** | %<br><sub>SI: mmol/mol</sub> | All adults | 🟢&nbsp;Longevity | [21](#ref-21) |
 | [**Insulin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/metabolic/fasting-insulin.yaml)<br><sub>Fasting insulin</sub> | **2&nbsp;–&#8288;&nbsp;6** | µIU/mL<br><sub>SI: mIU/L</sub> | All adults | 🔵&nbsp;Functional | [22](#ref-22) |
@@ -196,7 +197,8 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | [**CK**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/creatine-kinase.yaml)<br><sub>Creatine kinase</sub> | **39&nbsp;–&#8288;&nbsp;308** | U/L | Men | ⚪&nbsp;Lab&nbsp;reference | [63](#ref-63) |
 |  | **26&nbsp;–&#8288;&nbsp;192** | U/L | Women | ⚪&nbsp;Lab&nbsp;reference | [63](#ref-63) |
 | [**DBIL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/direct-bilirubin.yaml)<br><sub>Direct bilirubin</sub> | **≤&nbsp;0.3** | mg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [64](#ref-64) |
-| [**GGT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ggt.yaml)<br><sub>Gamma-glutamyl transferase</sub> | **≤&nbsp;25** | U/L | All adults | 🟢&nbsp;Longevity | [65](#ref-65) |
+| [**GGT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ggt.yaml)<br><sub>Gamma-glutamyl transferase</sub> | **≤&nbsp;24** | U/L | Men | 🟢&nbsp;Longevity | [65](#ref-65) |
+|  | **≤&nbsp;13** | U/L | Women | 🟢&nbsp;Longevity | [65](#ref-65) |
 | [**Globulin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/globulin.yaml)<br><sub>Globulin</sub> | **2.4&nbsp;–&#8288;&nbsp;2.8** | g/dL | All adults | 🔵&nbsp;Functional | [66](#ref-66) |
 | [**LDH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ldh.yaml)<br><sub>Lactate dehydrogenase</sub> | **140&nbsp;–&#8288;&nbsp;200** | U/L | All adults | 🔵&nbsp;Functional | [67](#ref-67) |
 | [**LPS**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/lipase.yaml)<br><sub>Lipase</sub> | **13&nbsp;–&#8288;&nbsp;60** | U/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [68](#ref-68) |
@@ -280,7 +282,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 |  | **≤&nbsp;5** | ng/mL | All, 61+&nbsp;y | ⚪&nbsp;Lab&nbsp;reference | [101](#ref-101) |
 | [**DHEA-S**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/dhea-s.yaml)<br><sub>DHEA sulfate</sub> | **300&nbsp;–&#8288;&nbsp;450** | µg/dL<br><sub>SI: µmol/L</sub> | Men | 🔵&nbsp;Functional | [102](#ref-102) |
 |  | **150&nbsp;–&#8288;&nbsp;300** | µg/dL<br><sub>SI: µmol/L</sub> | Women | 🔵&nbsp;Functional | [102](#ref-102) |
-| [**IGF-1**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/igf-1.yaml)<br><sub>Insulin-like growth factor 1</sub> | **120&nbsp;–&#8288;&nbsp;200** | ng/mL | All adults | 🔵&nbsp;Functional | [103](#ref-103) |
+| [**IGF-1**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/igf-1.yaml)<br><sub>Insulin-like growth factor 1</sub> | **120&nbsp;–&#8288;&nbsp;160** | ng/mL | All adults | 🟢&nbsp;Longevity | [103](#ref-103) |
 | [**IGFBP-3**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/adrenal-growth/igfbp-3.yaml)<br><sub>Insulin-like growth factor-binding protein 3</sub> | **5&nbsp;–&#8288;&nbsp;7.8** | mg/L | All, 18–25&nbsp;y | 🔵&nbsp;Functional | [104](#ref-104) |
 |  | **4.5&nbsp;–&#8288;&nbsp;7.5** | mg/L | All, 26–35&nbsp;y | 🔵&nbsp;Functional | [104](#ref-104) |
 |  | **4&nbsp;–&#8288;&nbsp;7** | mg/L | All, 36–50&nbsp;y | 🔵&nbsp;Functional | [104](#ref-104) |
@@ -329,8 +331,8 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | Biomarker | Optimal | Unit | Applies to | Basis | Source |
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | [**Fe**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/serum-iron.yaml)<br><sub>Serum iron</sub> | **70&nbsp;–&#8288;&nbsp;130** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | 🔵&nbsp;Functional | [129](#ref-129) |
-| [**Ferritin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/ferritin.yaml)<br><sub>Ferritin</sub> | **70&nbsp;–&#8288;&nbsp;150** | ng/mL<br><sub>SI: µg/L</sub> | Men | 🔵&nbsp;Functional | [130](#ref-130) |
-|  | **50&nbsp;–&#8288;&nbsp;100** | ng/mL<br><sub>SI: µg/L</sub> | Women | 🔵&nbsp;Functional | [130](#ref-130) |
+| [**Ferritin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/ferritin.yaml)<br><sub>Ferritin</sub> | **45&nbsp;–&#8288;&nbsp;193** | ng/mL<br><sub>SI: µg/L</sub> | Men | 🟢&nbsp;Longevity | [130](#ref-130) |
+|  | **45&nbsp;–&#8288;&nbsp;115** | ng/mL<br><sub>SI: µg/L</sub> | Women | 🟢&nbsp;Longevity | [130](#ref-130) |
 | [**Tf**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/transferrin.yaml)<br><sub>Transferrin</sub> | **200&nbsp;–&#8288;&nbsp;360** | mg/dL<br><sub>SI: g/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [131](#ref-131) |
 | [**TIBC**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/iron/tibc.yaml)<br><sub>Total iron-binding capacity</sub> | **250&nbsp;–&#8288;&nbsp;370** | µg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [132](#ref-132) |
 
@@ -683,10 +685,10 @@ Other open resources that overlap with, or complement, this repository:
 Each range was checked against the page it cites. Where the source did not state the number, the range was aligned to the source or given a source that does. The rule is strict: **every bound appears, word for word, in a cited source**, and each range carries that quote and the date it was checked. If a source gives only an upper limit, the lower bound is left open rather than invented. Where several sources disagree, the range follows the one it cites, not an average. Derived calculations follow the same rule for their formula and constants: the formula cites a source with a verbatim quote, and its optimal range cites its own source. SI conversion factors are cited per biomarker.
 
 <!-- generated:gaps:start -->
-- **Basis mix:** 110 ranges 🟢 longevity, 76 🔵 functional, 111 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
-- **Source links:** all 297 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
-- **LOINC:** 153 of 155 biomarkers and 11 of 17 longevity metrics carry a LOINC code. Missing: `klotho`, `waist-to-hip-ratio`, `waist-to-height-ratio`, `bone-mineral-density`, `coronary-artery-calcium`, `sleep-efficiency`, `sleep-regularity-index`, `vitamin-k2`.
-- **Units:** 37 of 155 biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.
+- **Basis mix:** 116 ranges 🟢 longevity, 72 🔵 functional, 111 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
+- **Source links:** all 299 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
+- **LOINC:** 154 of 156 biomarkers and 11 of 17 longevity metrics carry a LOINC code. Missing: `klotho`, `waist-to-hip-ratio`, `waist-to-height-ratio`, `bone-mineral-density`, `coronary-artery-calcium`, `sleep-efficiency`, `sleep-regularity-index`, `vitamin-k2`.
+- **Units:** 37 of 156 biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.
 - **Calculations:** 16 derived calculations with a sourced formula.
 - **Ancestry:** 4 ancestry-specific ranges among 4 declared populations (see data/populations.yaml).
 <!-- generated:gaps:end -->
@@ -712,7 +714,7 @@ Each range was checked against the page it cites. Where the source did not state
 16. <a id="ref-16"></a>Lamkin Clinic, Lab Reference Library: Adiponectin (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/adiponectin/)
 17. <a id="ref-17"></a>Lamkin Clinic, Lab Reference Library: C-Peptide (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/c-peptide/)
 18. <a id="ref-18"></a>Time in Tight Range consensus 70-140 mg/dL (International Consensus on Time in Range, Diabetes Care 2019; TITR review Dom 2024) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC6467165/) · [onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/10.1111/dom.16033)
-19. <a id="ref-19"></a>Lamkin Clinic, Lab Reference Library: Fasting Glucose (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/fasting-glucose/)
+19. <a id="ref-19"></a>Bjørnholt et al. 1999, Diabetes Care: fasting blood glucose and cardiovascular death over 22 years in 1,973 healthy nondiabetic men (upper bound); Lamkin Clinic functional range (lower bound) · [PubMed 10333902](https://pubmed.ncbi.nlm.nih.gov/10333902/) · [doi.org](https://doi.org/10.2337/diacare.22.1.45) · [lamkinclinic.com](https://lamkinclinic.com/fasting-glucose/)
 20. <a id="ref-20"></a>Lilium Diagnostics, Fructosamine Blood Test (laboratory reference range) · [liliumdiagnostics.ca](https://www.liliumdiagnostics.ca/products/fructosamine)
 21. <a id="ref-21"></a>Selvin et al. 2010, N Engl J Med (ARIC; HbA1c 5.0–<5.5% reference band) · [PubMed 20200384](https://pubmed.ncbi.nlm.nih.gov/20200384/)
 22. <a id="ref-22"></a>Lamkin Clinic, Lab Reference Library: Fasting Insulin (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/fasting-insulin/)
@@ -758,7 +760,7 @@ Each range was checked against the page it cites. Where the source did not state
 62. <a id="ref-62"></a>Lamkin Clinic, Lab Reference Library: AST (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/ast/)
 63. <a id="ref-63"></a>Mayo Clinic Laboratories, Creatine Kinase (CK), Serum (adult reference values) · [mayocliniclabs.com](https://www.mayocliniclabs.com/test-catalog/overview/8336)
 64. <a id="ref-64"></a>Mayo Clinic Laboratories, Bilirubin, Direct, Serum (adult reference values) · [mayocliniclabs.com](https://www.mayocliniclabs.com/test-catalog/overview/81787/bilirubin-direct-serum)
-65. <a id="ref-65"></a>Emdin et al. 2009, Int J Cardiol (GGT and cardiac mortality in coronary artery disease) · [PubMed 18656271](https://pubmed.ncbi.nlm.nih.gov/18656271/)
+65. <a id="ref-65"></a>Cho et al. 2023, Sci Rep: GGT and all-cause and disease-specific mortality in 9,687,066 Korean adults (nationwide cohort, sex-specific tertiles) · [PubMed 36720971](https://pubmed.ncbi.nlm.nih.gov/36720971/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC9888340/)
 66. <a id="ref-66"></a>OptimalDX, Protein Biomarkers: Total Globulin (ODX functional optimal range) · [optimaldx.com](https://www.optimaldx.com/research-blog/protein-biomarkers-total-globulin)
 67. <a id="ref-67"></a>OptimalDX, Biomarkers of Liver and Gallbladder Function: LDH (ODX functional optimal range) · [optimaldx.com](https://www.optimaldx.com/research-blog/biomarkers-of-liver-and-gallbladder-function-ldh)
 68. <a id="ref-68"></a>Mayo Clinic Laboratories, Lipase, Serum (adult reference values) · [mayocliniclabs.com](https://www.mayocliniclabs.com/test-catalog/overview/8328)
@@ -796,7 +798,7 @@ Each range was checked against the page it cites. Where the source did not state
 100. <a id="ref-100"></a>Lamkin Clinic, Lab Reference Library: Cortisol (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/cortisol/)
 101. <a id="ref-101"></a>Mayo Clinic Laboratories, Dehydroepiandrosterone (DHEA), Serum (adult reference values) · [mayocliniclabs.com](https://www.mayocliniclabs.com/test-catalog/overview/81405/dehydroepiandrosterone-dhea-serum)
 102. <a id="ref-102"></a>Lamkin Clinic, Lab Reference Library: DHEA-S (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/dhea-s/)
-103. <a id="ref-103"></a>Lamkin Clinic, Lab Reference Library: IGF-1 (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/igf-1/)
+103. <a id="ref-103"></a>Rahmani et al. 2022, Aging Cell: Association between IGF-1 levels ranges and all-cause mortality, a meta-analysis (30,876 subjects) · [PubMed 35048526](https://pubmed.ncbi.nlm.nih.gov/35048526/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8844108/)
 104. <a id="ref-104"></a>Lamkin Clinic, Lab Reference Library: IGFBP-3 (functional medicine age-specific target) · [lamkinclinic.com](https://lamkinclinic.com/igfbp-3/)
 105. <a id="ref-105"></a>ARUP Laboratories Test Directory, Cortisol, Salivary (test 3016866, LC-MS/MS) · [ltd.aruplab.com](https://ltd.aruplab.com/Tests/Pub/3016866)
 106. <a id="ref-106"></a>Gaksch et al. 2017, PLoS One (individual participant data meta-analysis, 26,916 participants) · [PubMed 28207791](https://pubmed.ncbi.nlm.nih.gov/28207791/) · [journals.plos.org](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0170791)
@@ -823,7 +825,7 @@ Each range was checked against the page it cites. Where the source did not state
 127. <a id="ref-127"></a>Hurst et al. 2010, Am J Clin Nutr (RCT, plasma selenium at which selenoprotein P was optimised; lower bound) / Bleys et al. 2008, Arch Intern Med (NHANES III; U-shaped selenium mortality; upper bound) · [PubMed 20181815](https://pubmed.ncbi.nlm.nih.gov/20181815/) · [PubMed 18299496](https://pubmed.ncbi.nlm.nih.gov/18299496/)
 128. <a id="ref-128"></a>Lamkin Clinic, Lab Reference Library: Zinc (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/zinc/)
 129. <a id="ref-129"></a>Lamkin Clinic, Lab Reference Library: Iron (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/iron/)
-130. <a id="ref-130"></a>Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range) · [lamkinclinic.com](https://lamkinclinic.com/ferritin/)
+130. <a id="ref-130"></a>AGA 2020 guideline on the gastrointestinal evaluation of iron deficiency anemia (Ko et al., Gastroenterology), lower bound; Kadoglou et al. 2017, PLoS One: ferritin and mortality in 5,471 adults aged 52 and over (English Longitudinal Study of Ageing), upper bound · [gastro.org](https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/) · [doi.org](https://doi.org/10.1053/j.gastro.2020.06.046) · [PubMed 28591160](https://pubmed.ncbi.nlm.nih.gov/28591160/) · [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC5462410/)
 131. <a id="ref-131"></a>Mayo Clinic Laboratories, Transferrin, Serum (adult reference values) · [mayocliniclabs.com](https://www.mayocliniclabs.com/test-catalog/overview/34623)
 132. <a id="ref-132"></a>Lamkin Clinic, Lab Reference Library: TIBC (standard range) · [lamkinclinic.com](https://lamkinclinic.com/tibc/)
 133. <a id="ref-133"></a>OmegaQuant Analytics, Omega-3 Index Complete report (reference ranges cover about 99% of US adults) · [cdn.shopify.com](https://cdn.shopify.com/s/files/1/0400/2273/files/Omega_Quant_Complete.pdf)

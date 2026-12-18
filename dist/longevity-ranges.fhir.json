@@ -829,7 +829,85 @@
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "The quoted 30 mg/dL is the ESC 'rule out' threshold for low risk, not a proven optimal target; risk rises continuously and lower is better. Results depend on the assay. 30 mg/dL corresponds to about 75 nmol/L. Lp(a) concentration varies by ancestry (higher in people of African and South Asian ancestry); the EAS applies the same cut-offs to all ancestries, so no ancestry-specific range is given."
+                "valueString": "The quoted 30 mg/dL is the ESC 'rule out' threshold for low risk, not a proven optimal target; risk rises continuously and lower is better. Results depend on the assay. The source states the cut-off in each unit (30 mg/dL, 75 nmol/L); for a result in nmol/L use lipoprotein-a-molar rather than converting, since the conversion depends on the assay. Lp(a) concentration varies by ancestry (higher in people of African and South Asian ancestry); the EAS applies the same cut-offs to all ancestries, so no ancestry-specific range is given."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ObservationDefinition",
+        "id": "lipoprotein-a-molar",
+        "status": "active",
+        "experimental": true,
+        "publisher": "Biokub",
+        "title": "Lipoprotein(a), molar concentration",
+        "description": "Lp(a) reported in nmol/L, the particle concentration that the EAS recommends. Converting from mg/dL depends on the assay and apolipoprotein(a) isoform size, so a result in nmol/L is matched here rather than converted.",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "43583-4",
+              "display": "Lipoprotein(a), molar concentration"
+            },
+            {
+              "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/biomarkers",
+              "code": "LP_A_MOLAR",
+              "display": "Lipoprotein(a), molar concentration"
+            }
+          ],
+          "text": "Lipoprotein(a), molar concentration"
+        },
+        "qualifiedInterval": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "range": {
+              "high": {
+                "value": 75,
+                "unit": "nmol/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "nmol/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Kronenberg et al. 2022, European Atherosclerosis Society consensus statement on lipoprotein(a), Eur Heart J"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36036785/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "Lp(a) cut-offs to ‘rule out’ (<30 mg/dL or <75 nmol/L) or ‘rule-in’ (>50 mg/dL or >125 nmol/L) risk"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "75 nmol/L is the EAS 'rule out' threshold for low risk, not a proven optimal target; risk rises continuously and lower is better. Same cut-off as 30 mg/dL in the mass entry (lipoprotein-a), stated by the source in each unit rather than converted. Lp(a) concentration varies by ancestry; the EAS applies the same cut-offs to all ancestries."
               }
             ]
           }
@@ -1645,8 +1723,8 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
@@ -1670,7 +1748,15 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Fasting Glucose (functional medicine optimal range)"
+                    "valueString": "Bjørnholt et al. 1999, Diabetes Care: fasting blood glucose and cardiovascular death over 22 years in 1,973 healthy nondiabetic men (upper bound); Lamkin Clinic functional range (lower bound)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/10333902/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.2337/diacare.22.1.45"
                   },
                   {
                     "url": "url",
@@ -1678,13 +1764,17 @@
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal 72 to 85 mg/dL"
+                    "valueString": "men in the highest glucose quartile (fasting blood glucose > 85 mg/dl) had a significantly higher mortality rate from cardiovascular diseases / FM Optimal 72 to 85 mg/dL"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Upper bound from outcome data: above 85 mg/dL, cardiovascular death rose (adjusted RR 1.4) in middle-aged men. Consistent with Tirosh et al. 2005 (NEJM, 13,163 young men), where type 2 diabetes risk rose progressively from 87 mg/dL. The 72 mg/dL floor is a functional-medicine bound, not outcome data."
               }
             ]
           }
@@ -9388,9 +9478,10 @@
                 }
               ]
             },
+            "gender": "male",
             "range": {
               "high": {
-                "value": 25,
+                "value": 24,
                 "unit": "U/L",
                 "system": "http://unitsofmeasure.org",
                 "code": "U/L"
@@ -9402,25 +9493,80 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Emdin et al. 2009, Int J Cardiol (GGT and cardiac mortality in coronary artery disease)"
+                    "valueString": "Cho et al. 2023, Sci Rep: GGT and all-cause and disease-specific mortality in 9,687,066 Korean adults (nationwide cohort, sex-specific tertiles)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/18656271/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36720971/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9888340/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "At a 3-year follow-up, cardiac mortality was 9% in patients with serum GGT activity >25 U/L vs. 3.5% in those with serum GGT<25 U/L (p=0.028)."
+                    "valueString": "low tertile (< 25 IU/L), middle tertile (25–43 IU/L), and high tertile (≥ 44 IU/L) for men and low tertile (< 14 IU/L), middle tertile (14–20 IU/L), and high tertile (≥ 21 IU/L) for women"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Outcome cohort was patients with angiographic coronary artery disease; the 25 U/L threshold corresponds to the functional-medicine optimal range."
+                "valueString": "Low tertile (below 25 U/L), the lowest-risk group; all-cause mortality was higher in the middle (HR 1.05) and high (HR 1.33) tertiles. Upper bound 24 on a whole-number report. Korean general population without viral hepatitis or cirrhosis."
+              }
+            ]
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
+                  "code": "longevity",
+                  "display": "longevity"
+                }
+              ]
+            },
+            "gender": "female",
+            "range": {
+              "high": {
+                "value": 13,
+                "unit": "U/L",
+                "system": "http://unitsofmeasure.org",
+                "code": "U/L"
+              }
+            },
+            "extension": [
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/source",
+                "extension": [
+                  {
+                    "url": "citation",
+                    "valueString": "Cho et al. 2023, Sci Rep: GGT and all-cause and disease-specific mortality in 9,687,066 Korean adults (nationwide cohort, sex-specific tertiles)"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/36720971/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9888340/"
+                  },
+                  {
+                    "url": "quote",
+                    "valueString": "low tertile (< 25 IU/L), middle tertile (25–43 IU/L), and high tertile (≥ 44 IU/L) for men and low tertile (< 14 IU/L), middle tertile (14–20 IU/L), and high tertile (≥ 21 IU/L) for women"
+                  },
+                  {
+                    "url": "accessed",
+                    "valueDate": "2026-12-18"
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Low tertile (below 14 U/L), the lowest-risk group; all-cause mortality was higher in the middle (HR 1.05) and high (HR 1.33) tertiles. Upper bound 13 on a whole-number report. Korean general population without viral hepatitis or cirrhosis."
               }
             ]
           }
@@ -13763,8 +13909,8 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
@@ -13776,7 +13922,7 @@
                 "code": "ng/mL"
               },
               "high": {
-                "value": 200,
+                "value": 160,
                 "unit": "ng/mL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/mL"
@@ -13788,25 +13934,29 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: IGF-1 (functional medicine optimal range)"
+                    "valueString": "Rahmani et al. 2022, Aging Cell: Association between IGF-1 levels ranges and all-cause mortality, a meta-analysis (30,876 subjects)"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/igf-1/"
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/35048526/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8844108/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal 120 to 200 ng/mL"
+                    "valueString": "Both high and low levels of IGF‐1 increase mortality risk, with a specific 120–160 ng/ml range being associated with the lowest mortality."
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "One adult band in the source. IGF-1 falls with age, and both low and high levels are associated with higher mortality."
+                "valueString": "U-shaped relation with all-cause mortality, lowest in the 120-160 ng/mL range across pooled adult cohorts. Not age-specific: IGF-1 falls with age, and the authors note a low value from frailty or illness does not carry the same meaning as a low value from diet. Two authors hold equity in a company selling a medical food."
               }
             ]
           }
@@ -16363,21 +16513,21 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
             "gender": "male",
             "range": {
               "low": {
-                "value": 70,
+                "value": 45,
                 "unit": "ng/mL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/mL"
               },
               "high": {
-                "value": 150,
+                "value": 193,
                 "unit": "ng/mL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/mL"
@@ -16389,21 +16539,37 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range)"
+                    "valueString": "AGA 2020 guideline on the gastrointestinal evaluation of iron deficiency anemia (Ko et al., Gastroenterology), lower bound; Kadoglou et al. 2017, PLoS One: ferritin and mortality in 5,471 adults aged 52 and over (English Longitudinal Study of Ageing), upper bound"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/ferritin/"
+                    "valueUrl": "https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1053/j.gastro.2020.06.046"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/28591160/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5462410/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal (M) 70 to 150 ng/mL"
+                    "valueString": "AGA recommends using a cutoff of 45 ng/mL over 15 ng/mL when using ferritin to diagnose iron deficiency / second highest (reference category) (119-193ng/ml) and highest (194-598ng/ml) ferritin quartiles"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Below 45 ng/mL suggests iron deficiency (AGA, in patients with anemia). In men, all-cause mortality was higher in the top quartile (194 ng/mL and above, HR 1.49 in men without major chronic disease); the lowest quartile (2-69 ng/mL) carried no excess risk, so no higher floor is set. Ferritin rises with inflammation."
               }
             ]
           },
@@ -16412,21 +16578,21 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "functional",
-                  "display": "functional"
+                  "code": "longevity",
+                  "display": "longevity"
                 }
               ]
             },
             "gender": "female",
             "range": {
               "low": {
-                "value": 50,
+                "value": 45,
                 "unit": "ng/mL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/mL"
               },
               "high": {
-                "value": 100,
+                "value": 115,
                 "unit": "ng/mL",
                 "system": "http://unitsofmeasure.org",
                 "code": "ng/mL"
@@ -16438,21 +16604,37 @@
                 "extension": [
                   {
                     "url": "citation",
-                    "valueString": "Lamkin Clinic, Lab Reference Library: Ferritin (functional medicine optimal range)"
+                    "valueString": "AGA 2020 guideline on the gastrointestinal evaluation of iron deficiency anemia (Ko et al., Gastroenterology), lower bound; Kadoglou et al. 2017, PLoS One: ferritin and mortality in 5,471 adults aged 52 and over (English Longitudinal Study of Ageing), upper bound"
                   },
                   {
                     "url": "url",
-                    "valueUrl": "https://lamkinclinic.com/ferritin/"
+                    "valueUrl": "https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://doi.org/10.1053/j.gastro.2020.06.046"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pubmed.ncbi.nlm.nih.gov/28591160/"
+                  },
+                  {
+                    "url": "url",
+                    "valueUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5462410/"
                   },
                   {
                     "url": "quote",
-                    "valueString": "FM Optimal (W) 50 to 100 ng/mL"
+                    "valueString": "AGA recommends using a cutoff of 45 ng/mL over 15 ng/mL when using ferritin to diagnose iron deficiency / lowest (2-44ng/ml), second lowest (45-73ng/ml), second highest (reference category) (74-115ng/ml) and highest (116-341ng/ml) ferritin quartiles"
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-18"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "Below 45 ng/mL suggests iron deficiency (AGA, in patients with anemia), and women in the lowest quartile (2-44 ng/mL) had higher all-cause mortality (HR 1.59). Upper bound is the top of the reference quartile in women aged 52 and over; premenopausal women usually run lower. Ferritin rises with inflammation."
               }
             ]
           }
