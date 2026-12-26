@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Explorer: compact one-line header with the Biokub logo, icon links to GitHub and npm, and the dataset version next to the medical notice.
 - README: animated preview of the explorer (`docs/explorer-graph.gif`).
 
+### Fixed
+
+- GGT in women: optimal is now ≤ 20 U/L (was ≤ 13). In the cited cohort (Cho 2023), all-cause mortality in women was not higher at 14 to 20 U/L (HR 0.98) and rose from 21 U/L (HR 1.13); the previous bound relied on the hazard ratios for both sexes combined. The bound for men is unchanged (≤ 24 U/L), with its note corrected to the men-specific hazard ratios.
+
 ## [1.3.0] - 2026-12-18
 
 ### Added

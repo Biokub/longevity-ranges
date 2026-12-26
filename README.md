@@ -199,7 +199,7 @@ Where a source gives a distinct threshold for a defined population, a range carr
 |  | **26&nbsp;–&#8288;&nbsp;192** | U/L | Women | ⚪&nbsp;Lab&nbsp;reference | [64](#ref-64) |
 | [**DBIL**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/direct-bilirubin.yaml)<br><sub>Direct bilirubin</sub> | **≤&nbsp;0.3** | mg/dL<br><sub>SI: µmol/L</sub> | All adults | ⚪&nbsp;Lab&nbsp;reference | [65](#ref-65) |
 | [**GGT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ggt.yaml)<br><sub>Gamma-glutamyl transferase</sub> | **≤&nbsp;24** | U/L | Men | 🟢&nbsp;Longevity | [66](#ref-66) |
-|  | **≤&nbsp;13** | U/L | Women | 🟢&nbsp;Longevity | [66](#ref-66) |
+|  | **≤&nbsp;20** | U/L | Women | 🟢&nbsp;Longevity | [66](#ref-66) |
 | [**Globulin**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/globulin.yaml)<br><sub>Globulin</sub> | **2.4&nbsp;–&#8288;&nbsp;2.8** | g/dL | All adults | 🔵&nbsp;Functional | [67](#ref-67) |
 | [**LDH**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ldh.yaml)<br><sub>Lactate dehydrogenase</sub> | **140&nbsp;–&#8288;&nbsp;200** | U/L | All adults | 🔵&nbsp;Functional | [68](#ref-68) |
 | [**LPS**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/lipase.yaml)<br><sub>Lipase</sub> | **13&nbsp;–&#8288;&nbsp;60** | U/L | All adults | ⚪&nbsp;Lab&nbsp;reference | [69](#ref-69) |

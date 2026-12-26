@@ -28,18 +28,18 @@ ranges:
       urls:
         - https://pubmed.ncbi.nlm.nih.gov/36720971/
         - https://pmc.ncbi.nlm.nih.gov/articles/PMC9888340/
-      quote: "low tertile (< 25 IU/L), middle tertile (25–43 IU/L), and high tertile (≥ 44 IU/L) for men and low tertile (< 14 IU/L), middle tertile (14–20 IU/L), and high tertile (≥ 21 IU/L) for women"
-      accessed: "2026-12-18"
-    note: "Low tertile (below 25 U/L), the lowest-risk group; all-cause mortality was higher in the middle (HR 1.05) and high (HR 1.33) tertiles. Upper bound 24 on a whole-number report. Korean general population without viral hepatitis or cirrhosis."
+      quote: "low tertile (< 25 IU/L), middle tertile (25–43 IU/L), and high tertile (≥ 44 IU/L) for men and low tertile (< 14 IU/L), middle tertile (14–20 IU/L), and high tertile (≥ 21 IU/L) for women / Among men, higher serum GGT groups had a higher all-cause mortality (HR = 1.07, 95% CI 1.06–1.08 in middle tertile; 1.44, 1.43–1.46 in high tertile) compared to the low tertile."
+      accessed: "2026-12-26"
+    note: "Low tertile (below 25 U/L), the lowest-risk group; all-cause mortality was higher in the middle (HR 1.07) and high (HR 1.44) tertiles in men. Upper bound 24 on a whole-number report. Korean general population without viral hepatitis or cirrhosis."
   - sex: female
     age: { min: null, max: null }
-    optimal: { min: null, max: 13 }
+    optimal: { min: null, max: 20 }
     basis: longevity
     source:
       citation: "Cho et al. 2023, Sci Rep: GGT and all-cause and disease-specific mortality in 9,687,066 Korean adults (nationwide cohort, sex-specific tertiles)"
       urls:
         - https://pubmed.ncbi.nlm.nih.gov/36720971/
         - https://pmc.ncbi.nlm.nih.gov/articles/PMC9888340/
-      quote: "low tertile (< 25 IU/L), middle tertile (25–43 IU/L), and high tertile (≥ 44 IU/L) for men and low tertile (< 14 IU/L), middle tertile (14–20 IU/L), and high tertile (≥ 21 IU/L) for women"
-      accessed: "2026-12-18"
-    note: "Low tertile (below 14 U/L), the lowest-risk group; all-cause mortality was higher in the middle (HR 1.05) and high (HR 1.33) tertiles. Upper bound 13 on a whole-number report. Korean general population without viral hepatitis or cirrhosis."
+      quote: "low tertile (< 25 IU/L), middle tertile (25–43 IU/L), and high tertile (≥ 44 IU/L) for men and low tertile (< 14 IU/L), middle tertile (14–20 IU/L), and high tertile (≥ 21 IU/L) for women / women had a slightly lower all-cause mortality (HR = 0.98, 95% CI 0.96–0.99) in the middle tertile of serum GGT level and a higher all-cause mortality (HR = 1.13, 95% CI 1.12–1.15) in the high tertile compared to the low tertile"
+      accessed: "2026-12-26"
+    note: "Low and middle tertiles (below 21 U/L): in women, all-cause mortality was not higher in the middle tertile (14-20 U/L, HR 0.98) and rose in the high tertile (HR 1.13). Liver-related mortality was already higher in the middle tertile (HR 1.38). Upper bound 20 on a whole-number report. Korean general population without viral hepatitis or cirrhosis."
