@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-26
+
 ### Changed
 
 - Explorer: the Explore tab is now a dark context graph. Entries are points grouped in their category bubble, laid out so that categories joined by a derived calculation sit side by side, and links join each calculation to its inputs. Hover shows the optimal range for the profile; click opens the full card with sources and connected entries. Search, kind, category, basis and the sex, age and ancestry profile filter the graph; a Graph/List toggle keeps the card list, which is also used for printing.
@@ -90,7 +92,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Derived calculations with schema and formula validation, starting with HOMA-IR.
 - Publish the dataset on npm.
 
-[Unreleased]: https://github.com/Biokub/longevity-ranges/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/Biokub/longevity-ranges/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/Biokub/longevity-ranges/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Biokub/longevity-ranges/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Biokub/longevity-ranges/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Biokub/longevity-ranges/releases/tag/v1.1.0
