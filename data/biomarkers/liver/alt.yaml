@@ -14,14 +14,14 @@ ranges:
   - sex: male
     age: { min: null, max: null }
     optimal: { min: null, max: 30 }
-    basis: longevity
+    basis: functional
     source:
       citation: "Männistö et al. 2024, JHEP Rep (general population cohort; ALT thresholds for steatotic liver disease)"
       urls:
         - https://pubmed.ncbi.nlm.nih.gov/39430577/
       quote: "SLD was identified by alanine aminotransferase (ALT) levels >20 U/L in women and >30 U/L in men (primary analysis)"
-      accessed: "2026-12-17"
-    note: "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established."
+      accessed: "2026-12-26"
+    note: "Upper bound is the sex-specific ALT threshold the study used to define steatotic liver disease, not a cutoff it derived from outcome data; no lower bound is established."
     elite:
       min: null
       max: 19
@@ -36,11 +36,11 @@ ranges:
   - sex: female
     age: { min: null, max: null }
     optimal: { min: null, max: 20 }
-    basis: longevity
+    basis: functional
     source:
       citation: "Männistö et al. 2024, JHEP Rep (general population cohort; ALT thresholds for steatotic liver disease)"
       urls:
         - https://pubmed.ncbi.nlm.nih.gov/39430577/
       quote: "SLD was identified by alanine aminotransferase (ALT) levels >20 U/L in women and >30 U/L in men (primary analysis)"
-      accessed: "2026-12-17"
-    note: "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established."
+      accessed: "2026-12-26"
+    note: "Upper bound is the sex-specific ALT threshold the study used to define steatotic liver disease, not a cutoff it derived from outcome data; no lower bound is established."

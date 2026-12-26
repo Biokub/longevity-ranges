@@ -20,4 +20,5 @@ ranges:
       urls:
         - https://pubmed.ncbi.nlm.nih.gov/9605898/
       quote: "perform a biopsy for all patients at or below a cutoff of 25% free PSA"
-      accessed: "2026-12-17"
+      accessed: "2026-12-26"
+    note: "The study recommends a biopsy at 25% or below, so 25% itself is the cutoff, not a reassuring value. Applies only to men with a total PSA of 4.0 to 10.0 ng/mL and a palpably benign gland (studied at ages 50 to 75). A cancer-detection cutoff, not mortality data; a lower percentage means a higher probability of cancer."

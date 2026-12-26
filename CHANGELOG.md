@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Explorer: the Explore tab is now a dark context graph. Entries are points grouped in their category bubble, laid out so that categories joined by a derived calculation sit side by side, and links join each calculation to its inputs. Hover shows the optimal range for the profile; click opens the full card with sources and connected entries. Search, kind, category, basis and the sex, age and ancestry profile filter the graph; a Graph/List toggle keeps the card list, which is also used for printing.
 - Explorer: compact one-line header with the Biokub logo, icon links to GitHub and npm, and the dataset version next to the medical notice.
 - README: animated preview of the explorer (`docs/explorer-graph.gif`).
+- ALT: basis is now functional (was longevity), bounds unchanged. The cited study uses these thresholds to define steatotic liver disease; it does not derive them from outcome data.
+- Ferritin in women and VO₂max: notes now give the sex-specific results. Mortality in women was not significantly higher above 115 ng/mL, and the advantage of elite over high fitness was not significant in men or women taken separately. Bounds unchanged.
+- Free-to-total PSA ratio: a note now states that the 25 % cutoff applies only to a total PSA of 4 to 10 ng/mL, and that the cited study recommends a biopsy at 25 % or below. Bound unchanged.
 
 ### Fixed
 
