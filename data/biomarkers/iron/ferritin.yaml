@@ -67,7 +67,7 @@ ranges:
         - https://pmc.ncbi.nlm.nih.gov/articles/PMC5462410/
       quote: "AGA recommends using a cutoff of 45 ng/mL over 15 ng/mL when using ferritin to diagnose iron deficiency / lowest (2-44ng/ml), second lowest (45-73ng/ml), second highest (reference category) (74-115ng/ml) and highest (116-341ng/ml) ferritin quartiles"
       accessed: "2026-12-18"
-    note: "Below 45 ng/mL suggests iron deficiency (AGA, in patients with anemia), and women in the lowest quartile (2-44 ng/mL) had higher all-cause mortality (HR 1.59). Upper bound is the top of the reference quartile in women aged 52 and over; premenopausal women usually run lower. Ferritin rises with inflammation."
+    note: "Below 45 ng/mL suggests iron deficiency (AGA, in patients with anemia), and women in the lowest quartile (2-44 ng/mL) had higher all-cause mortality (HR 1.59). Upper bound is the top of the reference quartile in women aged 52 and over; all-cause mortality was not significantly higher above it (116-341 ng/mL, HR 1.23, 95% CI 0.91-1.66); premenopausal women usually run lower. Ferritin rises with inflammation."
     abnormal:
       low: { lt: 15 }
       high: { gt: 150 }

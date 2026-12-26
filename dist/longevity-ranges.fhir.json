@@ -7954,13 +7954,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8013,13 +8013,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8072,13 +8072,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8131,13 +8131,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8190,13 +8190,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8249,13 +8249,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8308,13 +8308,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8361,13 +8361,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8420,13 +8420,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8479,13 +8479,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8538,13 +8538,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8597,13 +8597,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8656,13 +8656,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8715,13 +8715,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8774,13 +8774,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           },
@@ -8827,13 +8827,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
+                "valueString": "Elite = ≥97.7th percentile of age- and sex-matched estimated METs (top 2.3%), the group with the lowest risk-adjusted all-cause mortality in Mandsager et al. (122,007 adults; elite vs low adjusted HR 0.20, both sexes combined). By sex, the advantage of elite over high performers was not statistically significant (men HR 0.81, 95% CI 0.64-1.03; women HR 0.65, 95% CI 0.41-1.02). Converted at 3.5 mL/kg/min per estimated MET; estimated from treadmill testing, not directly measured CPET; observational, and the advantage over high performers was not significant in younger adults."
               }
             ]
           }
@@ -9273,8 +9273,8 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "longevity",
-                  "display": "longevity"
+                  "code": "functional",
+                  "display": "functional"
                 }
               ]
             },
@@ -9305,13 +9305,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established."
+                "valueString": "Upper bound is the sex-specific ALT threshold the study used to define steatotic liver disease, not a cutoff it derived from outcome data; no lower bound is established."
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/elite",
@@ -9357,8 +9357,8 @@
               "coding": [
                 {
                   "system": "https://github.com/Biokub/longevity-ranges/CodeSystem/basis",
-                  "code": "longevity",
-                  "display": "longevity"
+                  "code": "functional",
+                  "display": "functional"
                 }
               ]
             },
@@ -9389,13 +9389,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Upper bound is the sex-specific ALT threshold used to define steatotic liver disease in a general population cohort; no lower bound is established."
+                "valueString": "Upper bound is the sex-specific ALT threshold the study used to define steatotic liver disease, not a cutoff it derived from outcome data; no lower bound is established."
               }
             ]
           }
@@ -17670,7 +17670,7 @@
               },
               {
                 "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
-                "valueString": "Below 45 ng/mL suggests iron deficiency (AGA, in patients with anemia), and women in the lowest quartile (2-44 ng/mL) had higher all-cause mortality (HR 1.59). Upper bound is the top of the reference quartile in women aged 52 and over; premenopausal women usually run lower. Ferritin rises with inflammation."
+                "valueString": "Below 45 ng/mL suggests iron deficiency (AGA, in patients with anemia), and women in the lowest quartile (2-44 ng/mL) had higher all-cause mortality (HR 1.59). Upper bound is the top of the reference quartile in women aged 52 and over; all-cause mortality was not significantly higher above it (116-341 ng/mL, HR 1.23, 95% CI 0.91-1.66); premenopausal women usually run lower. Ferritin rises with inflammation."
               }
             ]
           }
@@ -20301,9 +20301,13 @@
                   },
                   {
                     "url": "accessed",
-                    "valueDate": "2026-12-17"
+                    "valueDate": "2026-12-26"
                   }
                 ]
+              },
+              {
+                "url": "https://github.com/Biokub/longevity-ranges/fhir/StructureDefinition/note",
+                "valueString": "The study recommends a biopsy at 25% or below, so 25% itself is the cutoff, not a reassuring value. Applies only to men with a total PSA of 4.0 to 10.0 ng/mL and a palpably benign gland (studied at ages 50 to 75). A cancer-detection cutoff, not mortality data; a lower percentage means a higher probability of cancer."
               }
             ]
           }

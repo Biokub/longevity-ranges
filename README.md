@@ -192,8 +192,8 @@ Where a source gives a distinct threshold for a defined population, a range carr
 | :-- | :-: | :-- | :-- | :-- | :-: |
 | [**ALB**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/albumin.yaml)<br><sub>Albumin</sub> | **4.5&nbsp;–&#8288;&nbsp;5** | g/dL<br><sub>SI: g/L</sub> | All adults | 🔵&nbsp;Functional | [60](#ref-60) |
 | [**ALP**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/alp.yaml)<br><sub>Alkaline phosphatase</sub> | **≤&nbsp;80** | U/L | All adults | 🔵&nbsp;Functional | [61](#ref-61) |
-| [**ALT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/alt.yaml)<br><sub>Alanine aminotransferase</sub> | **≤&nbsp;30** | U/L | Men | 🟢&nbsp;Longevity | [62](#ref-62) |
-|  | **≤&nbsp;20** | U/L | Women | 🟢&nbsp;Longevity | [62](#ref-62) |
+| [**ALT**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/alt.yaml)<br><sub>Alanine aminotransferase</sub> | **≤&nbsp;30** | U/L | Men | 🔵&nbsp;Functional | [62](#ref-62) |
+|  | **≤&nbsp;20** | U/L | Women | 🔵&nbsp;Functional | [62](#ref-62) |
 | [**AST**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/ast.yaml)<br><sub>Aspartate aminotransferase</sub> | **≤&nbsp;25** | U/L | All adults | 🔵&nbsp;Functional | [63](#ref-63) |
 | [**CK**](https://github.com/Biokub/longevity-ranges/blob/main/data/biomarkers/liver/creatine-kinase.yaml)<br><sub>Creatine kinase</sub> | **39&nbsp;–&#8288;&nbsp;308** | U/L | Men | ⚪&nbsp;Lab&nbsp;reference | [64](#ref-64) |
 |  | **26&nbsp;–&#8288;&nbsp;192** | U/L | Women | ⚪&nbsp;Lab&nbsp;reference | [64](#ref-64) |
@@ -702,7 +702,7 @@ Other open resources that overlap with, or complement, this repository:
 Each range was checked against the page it cites. Where the source did not state the number, the range was aligned to the source or given a source that does. The rule is strict: **every bound appears, word for word, in a cited source**, and each range carries that quote and the date it was checked. If a source gives only an upper limit, the lower bound is left open rather than invented. Where several sources disagree, the range follows the one it cites, not an average. Derived calculations follow the same rule for their formula and constants: the formula cites a source with a verbatim quote, and its optimal range cites its own source. SI conversion factors are cited per biomarker.
 
 <!-- generated:gaps:start -->
-- **Basis mix:** 133 ranges 🟢 longevity, 69 🔵 functional, 111 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
+- **Basis mix:** 131 ranges 🟢 longevity, 71 🔵 functional, 111 ⚪ lab reference. Moving lab-reference rows to outcome-based targets is the main open work.
 - **Source links:** all 313 ranges link to at least one source. Some publishers block automated link checkers, so a link that fails in a script may still open in a browser.
 - **LOINC:** 154 of 156 biomarkers and 11 of 18 longevity metrics carry a LOINC code. Missing: `klotho`, `visceral-adipose-tissue-mass`, `waist-to-hip-ratio`, `waist-to-height-ratio`, `bone-mineral-density`, `coronary-artery-calcium`, `sleep-efficiency`, `sleep-regularity-index`, `vitamin-k2`.
 - **Units:** 37 of 156 biomarkers include a sourced SI conversion; the rest are reported in conventional US units only.
